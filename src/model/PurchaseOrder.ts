@@ -21,7 +21,6 @@ export interface PurchaseOrderItem {
 
 export interface PurchaseOrder {
   id?: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   items: PurchaseOrderItem[];

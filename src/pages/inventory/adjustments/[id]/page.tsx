@@ -55,7 +55,6 @@ interface AdjustmentItem {
 
 interface Adjustment {
   id: string;
-  adjustmentNumber: string;
   type: AdjustmentType;
   items: AdjustmentItem[];
   reason: string;
@@ -138,15 +137,8 @@ const renderStatusPill = (status: AdjustmentStatus) => {
   );
 };
 
-const formatDate = (rawDate: any, adjustmentNumber?: string) => {
+const formatDate = (rawDate: any) => {
   if (!rawDate) {
-    if (adjustmentNumber) {
-      const match = adjustmentNumber.match(/ADJ-(\d{4})(\d{2})-/i);
-      if (match) {
-        const [, year, month] = match;
-        return `${year}-${month}-01 00:00`;
-      }
-    }
     return "—";
   }
   try {
@@ -163,13 +155,6 @@ const formatDate = (rawDate: any, adjustmentNumber?: string) => {
     }
     const d = dayjs(date);
     if (!d.isValid()) {
-      if (adjustmentNumber) {
-        const match = adjustmentNumber.match(/ADJ-(\d{4})(\d{2})-/i);
-        if (match) {
-          const [, year, month] = match;
-          return `${year}-${month}-01 00:00`;
-        }
-      }
       return "—";
     }
     return d.format("DD MMM YYYY, hh:mm A");
@@ -317,7 +302,7 @@ export default function AdjustmentDetailPage() {
   const handleDeleteDraft = () => {
     showConfirmation({
       title: "Delete Draft Adjustment?",
-      message: `Are you sure you want to delete draft adjustment #${adjustment?.adjustmentNumber}? This action cannot be undone.`,
+      message: `Are you sure you want to delete draft adjustment ${adjustment?.id}? This action cannot be undone.`,
       variant: "danger",
       confirmText: "Delete",
       onSuccess: async () => {
@@ -432,7 +417,7 @@ export default function AdjustmentDetailPage() {
   ];
 
   return (
-    <PageContainer title={adjustment.adjustmentNumber}>
+    <PageContainer title={adjustment.id}>
       <div className="space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
@@ -442,8 +427,8 @@ export default function AdjustmentDetailPage() {
               <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
                 Adjustment Details
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
-                #{adjustment.adjustmentNumber}
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none font-mono">
+                {adjustment.id}
               </h2>
             </div>
           </div>
@@ -492,13 +477,13 @@ export default function AdjustmentDetailPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
-            {/* 1. Adjustment Number */}
+            {/* 1. Adjustment Ref */}
             <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                Adjustment Number
+                Adjustment Ref
               </span>
               <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate block">
-                #{adjustment.adjustmentNumber}
+                {adjustment.id}
               </span>
             </div>
 
@@ -566,7 +551,7 @@ export default function AdjustmentDetailPage() {
               </span>
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 truncate font-mono">
                 <IconCalendar size={14} className="text-slate-400 shrink-0" />
-                {formatDate(adjustment.createdAt, adjustment.adjustmentNumber)}
+                {formatDate(adjustment.createdAt)}
               </span>
             </div>
 
@@ -577,7 +562,7 @@ export default function AdjustmentDetailPage() {
               </span>
               <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 truncate font-mono">
                 <IconClock size={14} className="text-slate-400 shrink-0" />
-                {formatDate(adjustment.updatedAt, adjustment.adjustmentNumber)}
+                {formatDate(adjustment.updatedAt)}
               </span>
             </div>
 
@@ -606,7 +591,7 @@ export default function AdjustmentDetailPage() {
                 </span>
                 <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 truncate font-mono">
                   <IconCalendar size={14} className="text-emerald-500 shrink-0" />
-                  {formatDate(adjustment.approvedAt || adjustment.updatedAt, adjustment.adjustmentNumber)}
+                  {formatDate(adjustment.approvedAt || adjustment.updatedAt)}
                 </span>
               </div>
             )}
@@ -636,7 +621,7 @@ export default function AdjustmentDetailPage() {
                 </span>
                 <span className="text-xs font-semibold text-rose-700 dark:text-rose-300 flex items-center gap-1.5 truncate font-mono">
                   <IconCalendar size={14} className="text-rose-500 shrink-0" />
-                  {formatDate(adjustment.rejectedAt || adjustment.updatedAt, adjustment.adjustmentNumber)}
+                  {formatDate(adjustment.rejectedAt || adjustment.updatedAt)}
                 </span>
               </div>
             )}

@@ -119,7 +119,7 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
       title={
         <div className="flex items-center gap-3">
           <span className="text-sm font-bold text-text-main dark:text-text-main-dark font-mono">
-            Voucher {entry.voucherNo || `#${entry.id?.slice(-6)}`}
+            Voucher {entry.voucherNo || entry.id}
           </span>
           {renderStatus(entry.status)}
         </div>
@@ -169,7 +169,7 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
 
       <Descriptions bordered column={2} size="small" className="font-mono text-xs">
         <Descriptions.Item label="Voucher No">
-          {entry.voucherNo || `PCV-${entry.id?.slice(-6).toUpperCase()}`}
+          {entry.voucherNo || entry.id}
         </Descriptions.Item>
         <Descriptions.Item label="Payee / Recipient">
           {entry.payee || "—"}

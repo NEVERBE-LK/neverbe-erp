@@ -53,9 +53,7 @@ interface GRNItem {
 
 interface GRN {
   id: string;
-  grnNumber: string;
   purchaseOrderId: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   items: GRNItem[];
@@ -341,7 +339,7 @@ const ViewGRNPage = () => {
   ];
 
   return (
-    <PageContainer title={grn.grnNumber}>
+    <PageContainer title={grn.id}>
       <div className="space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
@@ -352,7 +350,7 @@ const ViewGRNPage = () => {
                 Goods Received Note
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none font-mono">
-                #{grn.grnNumber}
+                {grn.id}
               </h2>
             </div>
           </div>
@@ -416,13 +414,13 @@ const ViewGRNPage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-            {/* 1. GRN Number */}
+            {/* 1. GRN Ref */}
             <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                GRN Number
+                GRN Ref
               </span>
               <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate block">
-                #{grn.grnNumber}
+                {grn.id}
               </span>
             </div>
 
@@ -437,7 +435,7 @@ const ViewGRNPage = () => {
                   className="text-sm font-bold text-slate-900 dark:text-slate-100 hover:underline flex items-center gap-1.5 font-mono truncate"
                 >
                   <IconFileText size={15} className="text-slate-400 shrink-0" />
-                  #{grn.poNumber || grn.purchaseOrderId}
+                  {grn.purchaseOrderId}
                 </Link>
               ) : (
                 <span className="text-sm font-semibold text-slate-500 font-mono">

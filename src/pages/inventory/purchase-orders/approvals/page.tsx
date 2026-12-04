@@ -20,7 +20,6 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 
 interface PurchaseOrder {
   id: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   status: string;
@@ -116,13 +115,13 @@ const POApprovalsPage = () => {
 
   const columns: ColumnsType<PurchaseOrder> = [
     {
-      title: "PO Number",
-      key: "poNumber",
+      title: "PO Ref",
+      key: "id",
       render: (_, po) => (
         <Space>
           <IconFileText size={16} className="text-slate-400 dark:text-slate-500" />
           <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-sm tracking-wide">
-            {po.poNumber}
+            {po.id}
           </span>
         </Space>
       ),

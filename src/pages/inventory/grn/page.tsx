@@ -27,8 +27,7 @@ import Spinner from "@/pages/components/shared/Spinner";
 
 interface GRN {
   id: string;
-  grnNumber: string;
-  poNumber: string;
+  purchaseOrderId: string;
   supplierName: string;
   totalAmount: number;
   receivedDate: string;
@@ -134,32 +133,32 @@ const GRNListPage = () => {
   const filteredGRNs = useMemo(() => {
     return grns.filter(
       (g) =>
-        g.grnNumber.toLowerCase().includes(search.toLowerCase()) ||
-        g.poNumber.toLowerCase().includes(search.toLowerCase()) ||
+        g.id.toLowerCase().includes(search.toLowerCase()) ||
+        (g.purchaseOrderId && g.purchaseOrderId.toLowerCase().includes(search.toLowerCase())) ||
         g.supplierName.toLowerCase().includes(search.toLowerCase()),
     );
   }, [grns, search]);
 
   const columns: ColumnsType<GRN> = [
     {
-      title: "GRN Number",
-      key: "gRNNumber",
+      title: "GRN Ref",
+      key: "id",
       render: (_, grn) => (
         <Space>
           <IconFileText size={16} className="text-slate-400" />
           <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-sm">
-            {grn.grnNumber}
+            {grn.id}
           </span>
         </Space>
       ),
     },
     {
-      title: "PO Number",
-      key: "pONumber",
+      title: "PO Ref",
+      key: "purchaseOrderId",
       render: (_, grn) => (
         <Space className="text-slate-500 dark:text-slate-400 text-xs">
           <IconFileText size={14} className="text-slate-400" />
-          <span className="font-mono">{grn.poNumber}</span>
+          <span className="font-mono">{grn.purchaseOrderId || "Direct"}</span>
         </Space>
       ),
     },
@@ -299,7 +298,7 @@ const GRNListPage = () => {
               <Form.Item name="search" label={<span className="text-xs font-semibold text-text-sub dark:text-slate-400">Search</span>} className="!mb-0">
                 <Input
                   prefix={<IconSearch size={15} className="text-text-sub" />}
-                  placeholder="Search by GRN#, PO#, or supplier..."
+                  placeholder="Search by GRN Ref, PO Ref, or supplier..."
                   allowClear
                   className="rounded-xl border-card-border dark:border-card-border-dark bg-transparent text-text-main dark:text-text-main-dark h-10 w-full"
                 />

@@ -28,7 +28,6 @@ import dayjs from "dayjs";
 
 interface PurchaseOrder {
   id: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   status: PurchaseOrderStatus;
@@ -185,7 +184,7 @@ const PurchaseOrdersPage = () => {
     const actionLabel = newStatus === "APPROVED" ? "Approve" : "Reject";
     showConfirmation({
       title: `${actionLabel.toUpperCase()} PURCHASE ORDER?`,
-      message: `Are you sure you want to ${actionLabel.toLowerCase()} purchase order #${record.poNumber}?`,
+      message: `Are you sure you want to ${actionLabel.toLowerCase()} purchase order ${record.id}?`,
       variant: newStatus === "REJECTED" ? "danger" : "default",
       onSuccess: async () => {
         try {
@@ -216,7 +215,7 @@ const PurchaseOrdersPage = () => {
   const handleDeleteDraftPO = (record: PurchaseOrder) => {
     showConfirmation({
       title: "DELETE DRAFT PURCHASE ORDER?",
-      message: `Are you sure you want to delete draft purchase order #${record.poNumber}? This action cannot be undone.`,
+      message: `Are you sure you want to delete draft purchase order ${record.id}? This action cannot be undone.`,
       variant: "danger",
       onSuccess: async () => {
         try {
@@ -234,7 +233,7 @@ const PurchaseOrdersPage = () => {
   const filteredOrders = useMemo(() => {
     return orders.filter(
       (o) =>
-        o.poNumber.toLowerCase().includes(search.toLowerCase()) ||
+        o.id.toLowerCase().includes(search.toLowerCase()) ||
         (o.supplierName &&
           o.supplierName.toLowerCase().includes(search.toLowerCase())),
     );
@@ -242,13 +241,13 @@ const PurchaseOrdersPage = () => {
 
   const columns: ColumnsType<PurchaseOrder> = [
     {
-      title: "PO Number",
-      dataIndex: "poNumber",
-      key: "poNumber",
-      render: (poNumber: string) => (
+      title: "PO Ref",
+      dataIndex: "id",
+      key: "id",
+      render: (id: string) => (
         <span className="inline-flex items-center gap-1.5 font-mono font-bold text-xs text-slate-900 dark:text-slate-100">
           <IconFileText size={14} className="text-slate-400 shrink-0" />
-          <span>#{poNumber}</span>
+          <span>{id}</span>
         </span>
       ),
     },
@@ -414,7 +413,7 @@ const PurchaseOrdersPage = () => {
               <Form.Item name="search" label="Search" className="!mb-0">
                 <Input
                   prefix={<IconSearch size={15} className="text-slate-400" />}
-                  placeholder="Search PO Number or Supplier..."
+                  placeholder="Search PO Ref or Supplier..."
                   allowClear
                   className="rounded-xl w-full"
                 />

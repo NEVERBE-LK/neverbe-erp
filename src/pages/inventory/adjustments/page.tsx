@@ -39,7 +39,6 @@ type AdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
 
 interface Adjustment {
   id: string;
-  adjustmentNumber: string;
   type: AdjustmentType;
   reason: string;
   items: { productName: string; quantity: number }[];
@@ -122,15 +121,8 @@ const renderStatusPill = (status: any) => {
   );
 };
 
-const formatDate = (rawDate: any, adjustmentNumber?: string) => {
+const formatDate = (rawDate: any) => {
   if (!rawDate) {
-    if (adjustmentNumber) {
-      const match = adjustmentNumber.match(/ADJ-(\d{4})(\d{2})-/i);
-      if (match) {
-        const [, year, month] = match;
-        return `${year}-${month}-01 00:00`;
-      }
-    }
     return "—";
   }
   try {
@@ -147,13 +139,6 @@ const formatDate = (rawDate: any, adjustmentNumber?: string) => {
     }
     const d = dayjs(date);
     if (!d.isValid()) {
-      if (adjustmentNumber) {
-        const match = adjustmentNumber.match(/ADJ-(\d{4})(\d{2})-/i);
-        if (match) {
-          const [, year, month] = match;
-          return `${year}-${month}-01 00:00`;
-        }
-      }
       return "—";
     }
     return d.format("YYYY-MM-DD HH:mm");
@@ -253,10 +238,10 @@ const AdjustmentsPage = () => {
     handleFilterSubmit({});
   };
 
-  const handleDelete = (id: string, adjNumber: string) => {
+  const handleDelete = (id: string) => {
     showConfirmation({
       title: "Delete Draft Adjustment?",
-      message: `Are you sure you want to delete draft adjustment #${adjNumber}? This action cannot be undone.`,
+      message: `Are you sure you want to delete draft adjustment ${id}? This action cannot be undone.`,
       variant: "danger",
       confirmText: "Delete",
       onSuccess: async () => {
@@ -274,13 +259,13 @@ const AdjustmentsPage = () => {
 
   const columns: ColumnsType<Adjustment> = [
     {
-      title: "Adjustment #",
-      key: "adjustment",
+      title: "Ref",
+      key: "id",
       render: (_, adj) => (
         <div className="flex items-center gap-2">
           <IconFileText size={16} className="text-slate-400 dark:text-slate-500" />
           <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
-            {adj.adjustmentNumber}
+            {adj.id}
           </span>
         </div>
       ),
@@ -294,7 +279,7 @@ const AdjustmentsPage = () => {
         return (
           <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-xs font-mono">
             <IconCalendar size={14} className="text-slate-400 dark:text-slate-500" />
-            <span>{formatDate(rawDate, adj.adjustmentNumber)}</span>
+            <span>{formatDate(rawDate)}</span>
           </div>
         );
       },
@@ -376,7 +361,7 @@ const AdjustmentsPage = () => {
             key: "delete",
             icon: <IconTrash size={14} className="text-rose-500" />,
             label: <span className="text-rose-600 font-semibold">Delete Draft</span>,
-            onClick: () => handleDelete(adjId, adj.adjustmentNumber),
+            onClick: () => handleDelete(adjId),
           });
         }
 
@@ -396,7 +381,7 @@ const AdjustmentsPage = () => {
             {isDraft && (
               <button
                 type="button"
-                onClick={() => handleDelete(adjId, adj.adjustmentNumber)}
+                onClick={() => handleDelete(adjId)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-semibold cursor-pointer transition-colors"
                 title="Delete Draft"
               >
@@ -468,7 +453,7 @@ const AdjustmentsPage = () => {
               <Form.Item name="search" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Search</span>} className="!mb-0">
                 <Input
                   prefix={<IconSearch size={15} className="text-slate-400" />}
-                  placeholder="Search by ID or reason..."
+                  placeholder="Search by Ref or reason..."
                   allowClear
                   className="rounded-xl h-10 w-full"
                 />

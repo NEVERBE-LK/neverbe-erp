@@ -22,7 +22,6 @@ export interface AdjustmentItem {
 
 export interface InventoryAdjustment {
   id?: string;
-  adjustmentNumber: string;
   type: AdjustmentType;
   items: AdjustmentItem[];
   reason: string;

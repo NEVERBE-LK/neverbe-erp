@@ -249,7 +249,7 @@ export default function PettyCashList() {
         <div className="flex flex-col gap-0.5">
           <div className="flex items-center gap-2 font-mono">
             <span className="font-bold text-xs text-text-main dark:text-text-main-dark">
-              {entry.voucherNo || `PCV-${entry.id?.slice(-6).toUpperCase()}`}
+              {entry.voucherNo || entry.id}
             </span>
             {entry.payee && (
               <span className="text-[10px] font-semibold text-text-sub bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">

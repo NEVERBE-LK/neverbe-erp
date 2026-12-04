@@ -51,7 +51,7 @@ const PettyCashFormModal: React.FC<PettyCashFormModalProps> = ({
     if (open) {
       if (entry) {
         form.setFieldsValue({
-          voucherNo: entry.voucherNo || `PCV-${entry.id?.slice(-6).toUpperCase()}`,
+          voucherNo: entry.voucherNo || entry.id,
           payee: entry.payee || "",
           amount: entry.amount,
           category: entry.category,

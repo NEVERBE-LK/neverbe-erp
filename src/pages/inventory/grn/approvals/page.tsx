@@ -20,8 +20,7 @@ import Spinner from "@/pages/components/shared/Spinner";
 
 interface GRN {
   id: string;
-  grnNumber: string;
-  poNumber: string;
+  purchaseOrderId: string;
   supplierName: string;
   totalAmount: number;
   receivedDate: string;
@@ -111,23 +110,23 @@ const GRNApprovalsPage = () => {
 
   const columns: ColumnsType<GRN> = [
     {
-      title: "GRN Number",
-      key: "grnNumber",
+      title: "GRN Ref",
+      key: "id",
       render: (_, grn) => (
         <Space>
           <IconFileText size={16} className="text-slate-400" />
           <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-sm">
-            {grn.grnNumber}
+            {grn.id}
           </span>
         </Space>
       ),
     },
     {
-      title: "PO Number",
-      key: "poNumber",
+      title: "PO Ref",
+      key: "purchaseOrderId",
       render: (_, grn) => (
         <span className="font-mono text-slate-500 dark:text-slate-400 text-xs">
-          {grn.poNumber}
+          {grn.purchaseOrderId || "Direct GRN"}
         </span>
       ),
     },

@@ -123,7 +123,12 @@ const ViewPurchaseOrderPage = () => {
 
   const resolvedStockName = useMemo(() => {
     if (!po) return "—";
-    if (po.stockName && !po.stockName.startsWith("stock-")) {
+    if (
+      po.stockName &&
+      po.stockName !== po.stockId &&
+      !po.stockName.startsWith("STK") &&
+      !po.stockName.startsWith("stock-")
+    ) {
       return po.stockName;
     }
     if (po.stockId) {
@@ -133,7 +138,7 @@ const ViewPurchaseOrderPage = () => {
       if (match?.label) return match.label;
       if (match?.name) return match.name;
     }
-    if (po.stockName && po.stockName.startsWith("stock-")) {
+    if (po.stockName && (po.stockName.startsWith("STK") || po.stockName.startsWith("stock-"))) {
       return "Main Warehouse";
     }
     return po.stockName || po.stockId || "—";
@@ -205,7 +210,7 @@ const ViewPurchaseOrderPage = () => {
     if (!po) return;
     showConfirmation({
       title: "DELETE DRAFT PURCHASE ORDER?",
-      message: `Are you sure you want to delete draft purchase order #${po.poNumber}? This action cannot be undone.`,
+      message: `Are you sure you want to delete draft purchase order ${po.id}? This action cannot be undone.`,
       variant: "danger",
       onSuccess: async () => {
         setUpdating(true);
@@ -363,7 +368,7 @@ const ViewPurchaseOrderPage = () => {
     currentUser?.permissions?.includes("create_purchase_orders");
 
   return (
-    <PageContainer title={po.poNumber}>
+    <PageContainer title={po.id || "Purchase Order"}>
       <div className="space-y-6">
         {/* Header Bar */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
@@ -374,7 +379,7 @@ const ViewPurchaseOrderPage = () => {
                 Purchase Order Details
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none font-mono">
-                #{po.poNumber}
+                {po.id}
               </h2>
             </div>
           </div>
@@ -452,13 +457,13 @@ const ViewPurchaseOrderPage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
-            {/* 1. PO Number */}
+            {/* 1. PO Ref */}
             <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
-                PO Number
+                PO Ref
               </span>
               <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate block">
-                #{po.poNumber}
+                {po.id}
               </span>
             </div>
 

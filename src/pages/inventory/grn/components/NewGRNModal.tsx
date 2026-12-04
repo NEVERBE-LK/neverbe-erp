@@ -37,7 +37,6 @@ interface POItem {
 
 interface PurchaseOrder {
   id: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   items: POItem[];
@@ -233,7 +232,6 @@ const NewGRNModal: React.FC<NewGRNModalProps> = ({
             "data",
             JSON.stringify({
               purchaseOrderId: selectedPO.id,
-              poNumber: selectedPO.poNumber,
               supplierId: selectedPO.supplierId,
               supplierName: selectedPO.supplierName,
               receivedDate,
@@ -377,7 +375,7 @@ const NewGRNModal: React.FC<NewGRNModalProps> = ({
                   onChange={handlePOChange}
                   options={pendingPOs.map((po) => ({
                     value: po.id,
-                    label: `${po.poNumber} - ${po.supplierName}`,
+                    label: `${po.id} - ${po.supplierName}`,
                   }))}
                 />
               </div>
@@ -416,8 +414,8 @@ const NewGRNModal: React.FC<NewGRNModalProps> = ({
                 </span>
               </div>
               <Descriptions size="small" column={{ xs: 1, sm: 2, md: 3 }} className="p-2">
-                <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">PO Number</span>}>
-                  <span className="font-mono font-bold text-text-main dark:text-text-main-dark">{selectedPO.poNumber}</span>
+                <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">PO Ref</span>}>
+                  <span className="font-mono font-bold text-text-main dark:text-text-main-dark">{selectedPO.id}</span>
                 </Descriptions.Item>
                 <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">Supplier</span>}>
                   <span className="font-bold text-text-main dark:text-text-main-dark">{selectedPO.supplierName}</span>

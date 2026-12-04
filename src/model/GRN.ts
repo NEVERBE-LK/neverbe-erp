@@ -15,9 +15,7 @@ export interface GRNItem {
 
 export interface GRN {
   id?: string;
-  grnNumber: string;
   purchaseOrderId: string;
-  poNumber: string;
   supplierId: string;
   supplierName: string;
   items: GRNItem[];
