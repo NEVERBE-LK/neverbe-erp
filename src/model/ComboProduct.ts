@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 import { Img } from "./index";
 import { VariantMode } from "./Promotion";
 

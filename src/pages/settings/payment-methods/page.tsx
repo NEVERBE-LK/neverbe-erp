@@ -14,7 +14,6 @@ import {
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import { PaymentMethod } from "@/model/PaymentMethod";
-import { auth } from "@/firebase/firebaseClient";
 import api from "@/lib/api";
 import {
   Modal,
@@ -60,10 +59,8 @@ const PaymentMethodsPage = () => {
   };
 
   useEffect(() => {
-    if (auth.currentUser) {
-      fetchMethods();
-    }
-  }, [auth.currentUser]);
+    fetchMethods();
+  }, []);
 
   const handleOpenDialog = (method?: PaymentMethod) => {
     setImageFile(null);

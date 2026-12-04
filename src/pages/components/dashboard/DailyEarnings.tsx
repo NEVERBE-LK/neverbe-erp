@@ -11,9 +11,6 @@ import {
 } from "@tabler/icons-react";
 import { Row, Col, Statistic, Card, Tag, Button } from "antd";
 import Spinner from "../shared/Spinner";
-import { collection, query, where, onSnapshot, Timestamp } from "firebase/firestore";
-import { db } from "@/firebase/firebaseClient";
-import { dayjs, SL_TIMEZONE } from "@/utils/dateUtils";
 
 const DailyEarnings = () => {
   const { data: summaryData, loading: summaryLoading } = useDashboardSummary();
@@ -58,31 +55,13 @@ const DailyEarnings = () => {
 
     fetchDailyEarnings(true);
 
-    let isFirst = true;
-    const now = dayjs().tz(SL_TIMEZONE);
-    const startOfDay = now.startOf("day").toDate();
-    const endOfDay = now.endOf("day").toDate();
-
-    const q = query(
-      collection(db, "orders"),
-      where("createdAt", ">=", Timestamp.fromDate(startOfDay)),
-      where("createdAt", "<=", Timestamp.fromDate(endOfDay))
-    );
-
-    const unsubscribe = onSnapshot(
-      q,
-      () => {
-        if (!isFirst) {
-          fetchDailyEarnings(false);
-        }
-        isFirst = false;
-      },
-      (error) => {
-        console.error("[DailyEarnings] Firestore live snapshot failed:", error);
+    const interval = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        fetchDailyEarnings(false);
       }
-    );
+    }, 30000);
 
-    return () => unsubscribe();
+    return () => window.clearInterval(interval);
   }, [currentUser]);
 
   return (

@@ -9,7 +9,6 @@ import React, { useEffect, useState } from "react";
 import { Permission, Role } from "@/model/Role";
 import { useNavigate, useParams } from "react-router-dom";
 import toast from "react-hot-toast";
-import { auth } from "@/firebase/firebaseClient";
 import {
   IconDeviceFloppy,
   IconSearch,
@@ -41,7 +40,6 @@ const EditRolePage = () => {
       if (!id) return;
 
       try {
-        await auth.currentUser?.getIdToken();
         const [permRes, roleRes] = await Promise.all([
           api.get("/api/v1/erp/users/roles"),
           api.get(`/api/v1/erp/users/roles/${id}`),
@@ -84,7 +82,6 @@ const EditRolePage = () => {
       const formData = new FormData();
       formData.append("data", JSON.stringify(payload));
 
-      await auth.currentUser?.getIdToken();
       await api.put(`/api/v1/erp/users/roles/${roleId}`, formData);
       toast.success("Role updated successfully");
       navigate("/roles");

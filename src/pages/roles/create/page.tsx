@@ -3,7 +3,6 @@ import api from "@/lib/api";
 import { Permission } from "@/model/Role";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { auth } from "@/firebase/firebaseClient";
 import PageContainer from "../../components/container/PageContainer";
 import Spinner from "../../components/shared/Spinner";
 import {
@@ -36,7 +35,6 @@ const CreateRolePage = () => {
   useEffect(() => {
     const fetchPermissions = async () => {
       try {
-        await auth.currentUser?.getIdToken();
         const res = await api.get("/api/v1/erp/users/roles");
         const perms = res.data.permissions || [];
         setPermissionsList(perms);
@@ -67,7 +65,6 @@ const CreateRolePage = () => {
       const formData = new FormData();
       formData.append("data", JSON.stringify(payload));
 
-      await auth.currentUser?.getIdToken();
       await api.post("/api/v1/erp/users/roles", formData);
       toast.success("Role created successfully");
       navigate("/roles");

@@ -1,8 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { messaging, fcmGetToken, onMessage, db, auth } from "@/firebase/firebaseClient";
-import { doc, updateDoc, arrayUnion, onSnapshot, collection, query, orderBy, limit } from "firebase/firestore";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
+import { useAppSelector } from "@/lib/hooks";
 import { playNotificationChime } from "@/utils/audioChime";
 
 export interface Notification {
@@ -78,203 +77,91 @@ export const isOrderAlertTarget = (n: Partial<Notification>) => {
   return isCod || isPaid;
 };
 
+const POLL_INTERVAL_MS = 15000;
+
 export const useNotifications = () => {
-  const [fcmToken, setFcmToken] = useState<string | null>(null);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [isRegistering, setIsRegistering] = useState(false);
+  const { currentUser } = useAppSelector((state) => state.authSlice);
   const initialLoadRef = useRef(true);
+  const seenIdsRef = useRef<Set<string>>(new Set());
 
-  const registerAndGetToken = async (vapidKey: string, isRetry = false): Promise<string | null> => {
-    if (!('serviceWorker' in navigator) || isRegistering) return null;
-    
-    setIsRegistering(true);
+  const requestPermission = useCallback(async () => {
     try {
-      if (isRetry) {
-        const existingRegs = await navigator.serviceWorker.getRegistrations();
-        for (const reg of existingRegs) {
-          try {
-            const sub = await reg.pushManager.getSubscription();
-            if (sub) {
-              await sub.unsubscribe();
-              console.log("[useNotifications] Cleared stale push subscription");
-            }
-          } catch (e) {}
-          await reg.unregister();
-        }
-        await new Promise(resolve => setTimeout(resolve, 1500));
+      if (typeof window === "undefined" || !("Notification" in window)) return;
+      if (window.Notification.permission === "default") {
+        await window.Notification.requestPermission();
       }
-
-      const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', {
-        updateViaCache: 'none'
-      });
-
-      await new Promise<void>((resolve, reject) => {
-        if (registration.active) return resolve();
-        const timeout = setTimeout(() => reject(new Error("SW activation timeout")), 10000);
-        const worker = registration.installing || registration.waiting;
-        if (!worker) {
-          clearTimeout(timeout);
-          return resolve();
-        }
-        worker.addEventListener('statechange', (e) => {
-          if ((e.target as ServiceWorker).state === 'activated') {
-            clearTimeout(timeout);
-            resolve();
-          }
-        });
-      });
-
-      try {
-        const token = await fcmGetToken(messaging, {
-          vapidKey: vapidKey.trim(),
-          serviceWorkerRegistration: registration,
-        });
-        return token;
-      } catch (error: any) {
-        if (error.name === 'AbortError' && !isRetry) {
-          console.warn("[useNotifications] Retrying push registration...");
-          setIsRegistering(false);
-          return registerAndGetToken(vapidKey, true);
-        }
-        throw error;
-      }
-    } finally {
-      setIsRegistering(false);
+    } catch {
+      // Browser notification permission is optional.
     }
-  };
-
-  const requestPermission = async () => {
-    try {
-      if (Notification.permission === "denied") return;
-      let permission: NotificationPermission = Notification.permission;
-      if (permission === "default") {
-        permission = await Notification.requestPermission();
-      }
-      if (permission === "granted") {
-        const vapidKey = import.meta.env.VITE_FIREBASE_VAPID_KEY;
-        if (!vapidKey) return;
-        const token = await registerAndGetToken(vapidKey);
-        if (token) {
-          setFcmToken(token);
-          saveTokenToUser(token);
-        }
-      }
-    } catch (error: any) {
-      if (error.name === 'AbortError') {
-        toast.error("Push registration connection failed. Please refresh.");
-      }
-    }
-  };
-
-  const saveTokenToUser = async (token: string) => {
-    const user = auth.currentUser;
-    if (user && token) {
-      try {
-        const userRef = doc(db, "users", user.uid);
-        await updateDoc(userRef, {
-          fcmTokens: arrayUnion(token),
-          notificationsEnabled: true,
-          updatedAt: new Date()
-        });
-      } catch (error) {}
-    }
-  };
-
-  // 3. Listen for Background/Foreground Messages (Targeted Alert Filter + Chime)
-  useEffect(() => {
-    if (!messaging) return;
-
-    const unsubscribe = onMessage(messaging, (payload) => {
-      const title = payload.notification?.title || "";
-      const body = payload.notification?.body || "";
-      const meta = payload.data || {};
-
-      const isTarget = isOrderAlertTarget({ title, message: body, metadata: meta, type: "ORDER" });
-      if (isTarget) {
-        playNotificationChime();
-        toast.success(`${title}: ${body}`, {
-          icon: "🔔",
-          duration: 6000,
-        });
-      }
-    });
-
-    return () => unsubscribe();
   }, []);
 
   const fetchFromApi = useCallback(async () => {
+    if (!currentUser) return;
     try {
       const res = await api.get("/api/v1/erp/notifications");
-      const list = Array.isArray(res.data) ? res.data : [];
+      const list: Notification[] = Array.isArray(res.data) ? res.data : [];
       const valid = list.filter(isOrderAlertTarget);
+
+      if (!initialLoadRef.current) {
+        for (const item of valid) {
+          if (!seenIdsRef.current.has(item.id) && !item.read) {
+            playNotificationChime();
+            toast.success(`${item.title}: ${item.message}`, {
+              icon: "🔔",
+              duration: 6000,
+            });
+            if (
+              typeof window !== "undefined" &&
+              "Notification" in window &&
+              window.Notification.permission === "granted"
+            ) {
+              try {
+                new window.Notification(item.title, { body: item.message });
+              } catch {
+                // Ignore Notification constructor errors in restricted browsers.
+              }
+            }
+          }
+        }
+      } else {
+        initialLoadRef.current = false;
+      }
+
+      for (const item of valid) {
+        seenIdsRef.current.add(item.id);
+      }
+
       setNotifications(valid);
-      setUnreadCount(valid.filter((n: any) => !n.read).length);
+      setUnreadCount(valid.filter((n) => !n.read).length);
     } catch (err) {
       console.error("[useNotifications] Failed to fetch notifications via API:", err);
     }
-  }, []);
+  }, [currentUser]);
 
-  // 4. Live Firestore Notifications Listener
   useEffect(() => {
-    const unsubscribeAuth = auth.onAuthStateChanged((user) => {
-      if (!user) {
-        setNotifications([]);
-        return;
+    if (!currentUser) {
+      setNotifications([]);
+      setUnreadCount(0);
+      initialLoadRef.current = true;
+      seenIdsRef.current.clear();
+      return;
+    }
+
+    void fetchFromApi();
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void fetchFromApi();
       }
+    }, POLL_INTERVAL_MS);
 
-      const q = query(
-        collection(db, "erp_notifications"),
-        orderBy("createdAt", "desc"),
-        limit(20)
-      );
-
-      const unsubscribeSnapshot = onSnapshot(
-        q,
-        (snapshot) => {
-          // Play chime & show toast for newly arrived order/system alerts (excluding initial batch)
-          if (!initialLoadRef.current) {
-            snapshot.docChanges().forEach((change) => {
-              if (change.type === "added") {
-                const item = { id: change.doc.id, ...change.doc.data() } as Notification;
-                if (isOrderAlertTarget(item)) {
-                  playNotificationChime();
-                  toast.success(`${item.title}: ${item.message}`, {
-                    icon: "🔔",
-                    duration: 6000,
-                  });
-                }
-              }
-            });
-          } else {
-            initialLoadRef.current = false;
-          }
-
-          const docs = snapshot.docs.map((d) => ({
-            id: d.id,
-            ...d.data(),
-          })) as Notification[];
-
-          const validAlerts = docs.filter(isOrderAlertTarget);
-          setNotifications(validAlerts);
-          setUnreadCount(validAlerts.filter((n) => !n.read).length);
-        },
-        (error) => {
-          console.warn("[useNotifications] Firestore onSnapshot issue, falling back to API:", error.message || error);
-          fetchFromApi();
-        }
-      );
-
-      return () => unsubscribeSnapshot();
-    });
-
-    return () => unsubscribeAuth();
-  }, [fetchFromApi]);
+    return () => window.clearInterval(timer);
+  }, [currentUser, fetchFromApi]);
 
   return {
     notifications,
     unreadCount,
-    fcmToken,
     requestPermission,
     refreshNotifications: fetchFromApi,
   };

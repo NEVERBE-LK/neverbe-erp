@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 
 /**
  * Variant targeting mode for product-level campaign restrictions

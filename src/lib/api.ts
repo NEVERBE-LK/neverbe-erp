@@ -1,10 +1,7 @@
 import axios from "axios";
-import { auth } from "@/firebase/firebaseClient";
-import { signOut } from "firebase/auth";
+import { clearERPAuth, getERPToken } from "@/lib/authToken";
 
-const API_BASE_URL = import.meta.env.PROD
-  ? "https://api.neverbe.lk"
-  : "http://localhost:8080";
+const API_BASE_URL = (import.meta.env.PROD ? "https://api.neverbe.lk" : "http://localhost:8080");
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -13,16 +10,11 @@ const api = axios.create({
 // Track whether we're already handling a 401 to prevent cascading logouts
 let isLoggingOut = false;
 
-// Request interceptor — wait for Firebase auth to restore, then inject token
+// Request interceptor — inject Go JWT bearer token
 api.interceptors.request.use(
   async (config) => {
-    // Wait for Firebase to finish restoring the session from IndexedDB
-    // This prevents 401s on page reload when auth.currentUser is still null
-    await auth.authStateReady();
-
-    const user = auth.currentUser;
-    if (user) {
-      const token = await user.getIdToken();
+    const token = getERPToken();
+    if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
 
@@ -41,20 +33,15 @@ api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const status = error.response?.status;
+    const url = String(error.config?.url || "");
+    const isAuthAttempt = url.includes("/auth/login") || url.includes("/auth/verify");
 
-    // Auto-logout on 401 (expired/revoked token)
-    // signOut triggers onAuthStateChanged → GlobalProvider clears Redux → ProtectedRoute redirects
-    if (status === 401 && !isLoggingOut) {
+    if (status === 401 && !isAuthAttempt && !isLoggingOut) {
       isLoggingOut = true;
-      console.warn("[Auth] Token expired or invalid — signing out");
-      window.localStorage.removeItem("nvrUser");
-      try {
-        await signOut(auth);
-      } catch (signOutError) {
-        console.error("[Auth] Sign out failed:", signOutError);
-      } finally {
-        isLoggingOut = false;
-      }
+      console.warn("[Auth] Session expired or invalid — signing out");
+      clearERPAuth();
+      window.dispatchEvent(new CustomEvent("neverbe-erp-unauthorized"));
+      isLoggingOut = false;
     }
 
     const message =

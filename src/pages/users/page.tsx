@@ -25,7 +25,6 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import ERPCredentialVerifyAndRequestAuthorizeForm from "@/components/ERPCredentialVerifyAndRequestAuthorizeForm";
 import * as XLSX from "xlsx";
 import { usePermission } from "@/hooks/usePermission";
-import { auth } from "@/firebase/firebaseClient";
 import { RootState } from "@/lib/store";
 import {
   Table,
@@ -92,7 +91,6 @@ const UserForm = ({
 
   const fetchRoles = async () => {
     try {
-      await auth.currentUser?.getIdToken();
       const res = await api.get("/api/v1/erp/users/roles");
       setRoles(res.data.roles || []);
     } catch (error) {

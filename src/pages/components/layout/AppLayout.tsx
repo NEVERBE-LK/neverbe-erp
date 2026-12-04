@@ -8,7 +8,6 @@ import { IconMenu2, IconBell, IconSun, IconMoon } from "@tabler/icons-react";
 import AppBreadcrumb from "./AppBreadcrumb";
 import NotificationPanel from "./header/NotificationPanel";
 import { useNotifications } from "@/hooks/useNotifications";
-import api from "@/lib/api";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { IconAlertTriangle } from "@tabler/icons-react";
@@ -22,7 +21,7 @@ export default function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(true);
-  const { unreadCount, requestPermission, fcmToken } = useNotifications();
+  const { unreadCount, requestPermission } = useNotifications();
   const [hoverTimeout, setHoverTimeout] = useState<ReturnType<
     typeof setTimeout
   > | null>(null);
@@ -53,21 +52,13 @@ export default function AppLayout() {
     }
   };
 
-  // Push Permission & Topic Subscription
+  // Browser Notification Permission Request
   useEffect(() => {
     const enrollNotifications = async () => {
       await requestPermission();
     };
     enrollNotifications();
-  }, []);
-
-  // Subscribe token to topic once obtained
-  useEffect(() => {
-    if (fcmToken) {
-      api.post("/api/v1/erp/notifications/subscribe", { token: fcmToken })
-         .catch(err => console.warn("Failed to subscribe token on server", err));
-    }
-  }, [fcmToken]);
+  }, [requestPermission]);
 
   return (
     <Layout

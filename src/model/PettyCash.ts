@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 
 export interface PettyCash {
   id: string; // e.g. "ex-0ack"

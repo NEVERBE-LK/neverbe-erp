@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 import { OrderItem } from "./OrderItem";
 import { Customer } from "./Customer";
 import { Payment } from "./Payment";

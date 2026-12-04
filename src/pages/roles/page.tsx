@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { Role } from "@/model/Role";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
-import { auth } from "@/firebase/firebaseClient";
 import PageContainer from "../components/container/PageContainer";
 import Spinner from "../components/shared/Spinner";
 import {
@@ -36,7 +35,6 @@ const RolesPage = () => {
   const fetchRoles = async () => {
     setLoading(true);
     try {
-      await auth.currentUser?.getIdToken();
       const response = await api.get("/api/v1/erp/users/roles");
       setRoles(response.data.roles || []);
     } catch (error) {
@@ -61,7 +59,6 @@ const RolesPage = () => {
       onSuccess: async () => {
         setDeleting(id);
         try {
-          await auth.currentUser?.getIdToken();
           await api.delete(`/api/v1/erp/users/roles/${id}`);
           toast.success("Role deleted successfully");
           fetchRoles();

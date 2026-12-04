@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 
 export interface Role {
   id: string; // e.g., 'manager', 'editor' (document ID)

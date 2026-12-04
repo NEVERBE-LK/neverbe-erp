@@ -1,5 +1,5 @@
 {
-  "name": "neverbe-erp",
+  "name": "erp",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -21,7 +21,6 @@
     "date-fns": "^4.1.0",
     "date-fns-tz": "^3.2.0",
     "dayjs": "^1.11.19",
-    "firebase": "^12.9.0",
     "html2canvas": "^1.4.1",
     "html5-qrcode": "^2.3.8",
     "jspdf": "^4.2.1",

@@ -9,15 +9,11 @@ import {
   IconChartBar,
   IconPackage,
 } from "@tabler/icons-react";
-import {
-  authenticateUserAction,
-  signInWithGoogleAction,
-} from "@/actions/authActions";
+import { authenticateUserAction } from "@/actions/authActions";
 import { setUser } from "@/lib/authSlice/authSlice";
 import { User } from "@/model/User";
 import toast from "react-hot-toast";
 import PageContainer from "../components/container/PageContainer";
-import { FcGoogle } from "react-icons/fc";
 import BrandLogo from "@/components/BrandLogo";
 
 const Login = () => {
@@ -52,28 +48,6 @@ const Login = () => {
     } catch (e: any) {
       console.error(e);
       toast.error(e.message || "Invalid credentials");
-      setSubmitting(false);
-    }
-  };
-
-  const handleGoogleLogin = async () => {
-    setSubmitting(true);
-    try {
-      const user: User = await signInWithGoogleAction();
-      dispatch(setUser(user));
-      window.localStorage.setItem("nvrUser", JSON.stringify(user));
-      toast.success("Signed in with Google");
-      handleRedirect();
-    } catch (e: any) {
-      console.error(e);
-      if (
-        e.message?.includes("404") ||
-        e.message?.toLowerCase().includes("not found")
-      ) {
-        toast.error("ERP account not found. Please contact administration.");
-      } else {
-        toast.error(e.message || "Google sign-in failed");
-      }
       setSubmitting(false);
     }
   };
@@ -190,26 +164,6 @@ const Login = () => {
               <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
                 Sign in to your authorized workspace
               </p>
-            </div>
-
-            {/* Google OAuth */}
-            <button
-              type="button"
-              onClick={handleGoogleLogin}
-              disabled={submitting}
-              className="w-full h-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#141414] hover:bg-zinc-50 dark:hover:bg-[#1c1c1c] text-zinc-800 dark:text-zinc-200 text-sm font-semibold flex items-center justify-center gap-2.5 transition-all cursor-pointer disabled:opacity-50 shadow-xs"
-            >
-              <FcGoogle size={20} />
-              Continue with Google
-            </button>
-
-            {/* Divider */}
-            <div className="flex items-center gap-3 my-6">
-              <div className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
-              <span className="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono">
-                or sign in with email
-              </span>
-              <div className="flex-1 h-px bg-zinc-200 dark:bg-zinc-800" />
             </div>
 
             {/* Email/Password Form */}

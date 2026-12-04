@@ -1,4 +1,4 @@
-import { Timestamp } from "firebase/firestore";
+import type { Timestamp } from "./Timestamp";
 import { ProductVariantTarget } from "./Promotion";
 
 export interface Coupon {
