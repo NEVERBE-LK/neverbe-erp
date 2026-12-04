@@ -12,7 +12,6 @@ import { clearUser } from "@/lib/authSlice/authSlice";
 import { logoutUserAction } from "@/actions/authActions";
 import toast from "react-hot-toast";
 import Menuitems from "./MenuItems";
-import { useTheme } from "@/contexts/ThemeContext";
 import BrandLogo from "@/components/BrandLogo";
 
 interface SidebarProps {
@@ -32,7 +31,6 @@ const Sidebar = ({
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { currentUser } = useAppSelector((state) => state.authSlice);
-  const { theme } = useTheme();
 
   // Track which submenus are open by their key
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
@@ -132,24 +130,24 @@ const Sidebar = ({
 
   return (
     <aside
-      className={`${sidebarWidth} ${isMobile ? "h-full" : "fixed h-screen z-50 left-0 top-0"} flex flex-col bg-white dark:bg-[#0a0a0a] border-r border-zinc-200/80 dark:border-zinc-800/80 transition-all duration-300 select-none`}
+      className={`${sidebarWidth} ${isMobile ? "h-full" : "fixed h-screen z-50 left-0 top-0"} flex flex-col bg-white border-r border-zinc-200/80 transition-all duration-300 select-none`}
     >
       {/* ── Logo ── */}
-      <div className="h-16 flex items-center px-5 border-b border-zinc-200/80 dark:border-zinc-800/80 flex-shrink-0 overflow-hidden">
+      <div className="h-16 flex items-center px-5 border-b border-zinc-200/80 flex-shrink-0 overflow-hidden">
         {collapsed && !isMobile ? (
           <Link to="/dashboard" className="flex items-center justify-center w-full" title="NEVERBE Dashboard">
             <BrandLogo
               variant="short"
-              className="h-6 w-auto text-black dark:text-white"
+              className="h-6 w-auto text-black"
             />
           </Link>
         ) : (
           <Link to="/dashboard" className="flex items-center gap-2.5">
             <BrandLogo
-              variant="full"
-              className="h-4.5 w-auto text-black dark:text-white"
+              variant="short"
+              className="h-5 w-auto text-black"
             />
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-widest bg-black text-white dark:bg-white dark:text-black font-mono">
+            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-widest bg-black text-white font-mono">
               ERP
             </span>
           </Link>

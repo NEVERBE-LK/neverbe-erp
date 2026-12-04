@@ -7,53 +7,52 @@ import GlobalProvider from "@/components/GlobalProvider";
 import { ConfirmationDialogProvider } from "@/contexts/ConfirmationDialogContext";
 import { Toaster } from "react-hot-toast";
 import { ConfigProvider, theme as antdThemeHelper } from "antd";
-import { ThemeProvider, useTheme } from "@/contexts/ThemeContext";
 import App from "./App";
 import "./index.css";
 
 import { SettingsProvider } from "@/contexts/SettingsContext";
 
-const AntdAppWrapper = () => {
-  const { theme } = useTheme();
+if (typeof document !== "undefined") {
+  document.documentElement.classList.remove("dark");
+  document.documentElement.classList.add("light");
+  document.documentElement.dataset.theme = "light";
+  try {
+    localStorage.removeItem("erp-theme");
+  } catch {
+    // Ignore storage access errors
+  }
+}
 
+const AntdAppWrapper = () => {
   return (
     <ConfigProvider
       theme={{
-        algorithm:
-          theme === "dark"
-            ? antdThemeHelper.darkAlgorithm
-            : antdThemeHelper.defaultAlgorithm,
+        algorithm: antdThemeHelper.defaultAlgorithm,
         token: {
-          colorPrimary: theme === "dark" ? "#ffffff" : "#0a0a0a",
-          colorPrimaryHover: theme === "dark" ? "#e5e5e5" : "#262626",
-          colorPrimaryActive: theme === "dark" ? "#d4d4d4" : "#000000",
+          colorPrimary: "#0a0a0a",
+          colorPrimaryHover: "#262626",
+          colorPrimaryActive: "#000000",
           colorSuccess: "#10b981",
-          controlOutline:
-            theme === "dark"
-              ? "rgba(255, 255, 255, 0.12)"
-              : "rgba(10, 10, 10, 0.08)",
+          controlOutline: "rgba(10, 10, 10, 0.08)",
           fontFamily:
             "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
           borderRadius: 10,
         },
         components: {
           Input: {
-            activeBorderColor: theme === "dark" ? "#ffffff" : "#0a0a0a",
-            hoverBorderColor: theme === "dark" ? "#525252" : "#a1a1aa",
-            activeShadow:
-              theme === "dark"
-                ? "0 0 0 2px rgba(255, 255, 255, 0.12)"
-                : "0 0 0 2px rgba(10, 10, 10, 0.08)",
+            activeBorderColor: "#0a0a0a",
+            hoverBorderColor: "#a1a1aa",
+            activeShadow: "0 0 0 2px rgba(10, 10, 10, 0.08)",
           },
           Select: {
-            colorPrimary: theme === "dark" ? "#ffffff" : "#0a0a0a",
-            colorPrimaryHover: theme === "dark" ? "#e5e5e5" : "#262626",
-            activeBorderColor: theme === "dark" ? "#ffffff" : "#0a0a0a",
-            hoverBorderColor: theme === "dark" ? "#525252" : "#a1a1aa",
+            colorPrimary: "#0a0a0a",
+            colorPrimaryHover: "#262626",
+            activeBorderColor: "#0a0a0a",
+            hoverBorderColor: "#a1a1aa",
           },
           Pagination: {
-            itemActiveBg: theme === "dark" ? "#ffffff" : "#0a0a0a",
-            colorPrimary: theme === "dark" ? "#0a0a0a" : "#ffffff",
+            itemActiveBg: "#0a0a0a",
+            colorPrimary: "#ffffff",
           },
         },
       }}
@@ -74,9 +73,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-        <ThemeProvider>
-          <AntdAppWrapper />
-        </ThemeProvider>
+        <AntdAppWrapper />
       </BrowserRouter>
     </Provider>
   </React.StrictMode>,

@@ -6,7 +6,6 @@ import toast from "react-hot-toast";
 import { getYearlySalesAction } from "@/actions/reportsActions";
 import { useDashboardSummary } from "./DashboardContext";
 import Spinner from "../shared/Spinner";
-import { useTheme } from "@/contexts/ThemeContext";
 
 const Chart = lazy(() => import("react-apexcharts"));
 
@@ -37,11 +36,8 @@ const SalesOverview = () => {
   );
 
   const { currentUser } = useAppSelector((state) => state.authSlice);
-  const { theme } = useTheme();
 
-  const isDark = theme === "dark";
-
-  const primaryColor = isDark ? "#cbd5e1" : "#0f172a";
+  const primaryColor = "#0f172a";
   const secondaryColor = "#3b82f6";
 
   const chartHeight = 300;
@@ -64,7 +60,7 @@ const SalesOverview = () => {
       categories: months,
       labels: {
         style: {
-          colors: isDark ? "#64748b" : "#94a3b8",
+          colors: "#94a3b8",
           fontSize: "11px",
           fontFamily: "inherit",
           fontWeight: 600,
@@ -76,7 +72,7 @@ const SalesOverview = () => {
     yaxis: {
       labels: {
         style: {
-          colors: isDark ? "#64748b" : "#94a3b8",
+          colors: "#94a3b8",
           fontSize: "11px",
           fontFamily: "inherit",
           fontWeight: 600,
@@ -85,7 +81,7 @@ const SalesOverview = () => {
       },
     },
     grid: {
-      borderColor: isDark ? "#1e293b" : "#f1f5f9",
+      borderColor: "#f1f5f9",
       strokeDashArray: 3,
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
@@ -95,7 +91,7 @@ const SalesOverview = () => {
       show: false,
     },
     tooltip: {
-      theme: isDark ? "dark" : "light",
+      theme: "light",
       style: { fontSize: "12px", fontFamily: "inherit" },
       marker: { show: true },
       x: { show: false },

@@ -4,11 +4,10 @@ import Sidebar from "./header/Sidebar";
 import { Layout, Button, Drawer, Badge, Tooltip } from "antd";
 import Spinner from "../shared/Spinner";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import { IconMenu2, IconBell, IconSun, IconMoon } from "@tabler/icons-react";
+import { IconMenu2, IconBell } from "@tabler/icons-react";
 import AppBreadcrumb from "./AppBreadcrumb";
 import NotificationPanel from "./header/NotificationPanel";
 import { useNotifications } from "@/hooks/useNotifications";
-import { useTheme } from "@/contexts/ThemeContext";
 import { useSettings } from "@/contexts/SettingsContext";
 import { IconAlertTriangle } from "@tabler/icons-react";
 import BrandLogo from "@/components/BrandLogo";
@@ -16,7 +15,6 @@ import BrandLogo from "@/components/BrandLogo";
 const { Content } = Layout;
 
 export default function AppLayout() {
-  const { theme, toggleTheme } = useTheme();
   const { settings } = useSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
@@ -62,7 +60,7 @@ export default function AppLayout() {
 
   return (
     <Layout
-      className="bg-[#f5f5f5] dark:bg-[#0a0a0a] text-zinc-900 dark:text-zinc-100 font-sans selection:bg-black selection:text-white flex flex-row overflow-x-hidden"
+      className="bg-[#f5f5f5] text-zinc-900 font-sans selection:bg-black selection:text-white flex flex-row overflow-x-hidden"
       style={{ minHeight: "100vh" }}
     >
       {/* Desktop Fixed Sidebar */}
@@ -78,11 +76,11 @@ export default function AppLayout() {
       {/* Main Content Area */}
       <Layout
         hasSider={false}
-        className={`bg-[#f5f5f5] dark:bg-[#0a0a0a] transition-all duration-300 flex flex-col flex-1 ${collapsed ? "lg:ml-[80px]" : "lg:ml-[260px]"}`}
+        className={`bg-[#f5f5f5] transition-all duration-300 flex flex-col flex-1 ${collapsed ? "lg:ml-[80px]" : "lg:ml-[260px]"}`}
         style={{ minHeight: "100vh" }}
       >
         {/* Global Brand Accent */}
-        <div className="w-full h-[2px] bg-black dark:bg-white fixed top-0 z-[100] left-0"></div>
+        <div className="w-full h-[2px] bg-black fixed top-0 z-[100] left-0"></div>
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
@@ -92,39 +90,28 @@ export default function AppLayout() {
           </div>
         )}
 
-        <header className="sticky top-0 bg-white/90 dark:bg-[#0a0a0a]/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80 h-16 flex items-center justify-between px-4 sm:px-6 z-40">
+        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-16 flex items-center justify-between px-4 sm:px-6 z-40">
           <div className="flex items-center gap-4">
             <div className="lg:hidden flex items-center gap-3">
               <Button
                 type="text"
-                icon={<IconMenu2 size={22} className="text-zinc-700 dark:text-zinc-300" />}
+                icon={<IconMenu2 size={22} className="text-zinc-700" />}
                 onClick={() => setMobileMenuOpen(true)}
               />
-              <BrandLogo variant="short" className="h-5 w-auto text-black dark:text-white" />
+              <BrandLogo variant="short" className="h-5 w-auto text-black" />
             </div>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
-            {/* Theme Toggle Button */}
-            <Tooltip title={theme === "light" ? "Switch to Dark Mode" : "Switch to Light Mode"}>
-              <button 
-                type="button"
-                className="w-10 h-10 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800/80 rounded-full cursor-pointer transition-colors text-zinc-600 dark:text-zinc-300 border-none bg-transparent p-0"
-                onClick={toggleTheme}
-              >
-                {theme === "light" ? <IconMoon size={19} /> : <IconSun size={19} />}
-              </button>
-            </Tooltip>
-
             {/* Notifications Button */}
             <Tooltip title="Notifications">
               <button 
                 type="button"
-                className="w-10 h-10 flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800/80 rounded-full cursor-pointer transition-colors border-none bg-transparent p-0"
+                className="w-10 h-10 flex items-center justify-center hover:bg-zinc-100 rounded-full cursor-pointer transition-colors border-none bg-transparent p-0"
                 onClick={() => setNotificationOpen(true)}
               >
                 <Badge count={unreadCount} size="small" offset={[2, 0]} className="flex items-center justify-center">
-                  <IconBell size={19} className="text-zinc-600 dark:text-zinc-300" />
+                  <IconBell size={19} className="text-zinc-600" />
                 </Badge>
               </button>
             </Tooltip>
@@ -166,8 +153,8 @@ export default function AppLayout() {
         </Content>
 
         {/* Footer */}
-        <footer className="w-full py-4 text-center border-t border-zinc-200/80 dark:border-zinc-800/80 mt-auto bg-[#f5f5f5] dark:bg-[#0a0a0a]">
-          <p className="text-[10px] font-bold text-zinc-400 dark:text-zinc-600 uppercase tracking-widest m-0 font-mono">
+        <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5]">
+          <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest m-0 font-mono">
             &copy; {new Date().getFullYear()} NEVERBE &middot; Enterprise Platform
           </p>
         </footer>

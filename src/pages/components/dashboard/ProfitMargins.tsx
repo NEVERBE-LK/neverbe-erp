@@ -7,7 +7,6 @@ import toast from "react-hot-toast";
 import { IconPercentage, IconRefresh, IconCoin } from "@tabler/icons-react";
 import { Progress, Statistic, Button, Tag, Card } from "antd";
 import Spinner from "../shared/Spinner";
-import { useTheme } from "@/contexts/ThemeContext";
 
 interface MarginData {
   grossMargin: number;
@@ -20,7 +19,6 @@ const ProfitMargins = () => {
   const [data, setData] = useState<MarginData | null>(null);
   const [loading, setLoading] = useState(true);
   const { currentUser } = useAppSelector((state) => state.authSlice);
-  const { theme } = useTheme();
 
   useEffect(() => {
     if (summaryData?.profitMargins) {
@@ -59,8 +57,6 @@ const ProfitMargins = () => {
     }
   };
 
-  const isDark = theme === "dark";
-
   return (
     <DashboardCard 
       title="Profit Margins" 
@@ -84,7 +80,7 @@ const ProfitMargins = () => {
                   percent={Math.max(0, data.grossMargin)}
                   showInfo={false}
                   strokeColor="#3b82f6"
-                  trailColor={isDark ? "#334155" : "#f1f5f9"}
+                  trailColor="#f1f5f9"
                   size="small"
                 />
               </div>
@@ -102,7 +98,7 @@ const ProfitMargins = () => {
                   percent={Math.max(0, data.netMargin)}
                   showInfo={false}
                   strokeColor={data.netMargin >= 0 ? "#10b981" : "#ef4444"}
-                  trailColor={isDark ? "#334155" : "#f1f5f9"}
+                  trailColor="#f1f5f9"
                   size="small"
                 />
               </div>

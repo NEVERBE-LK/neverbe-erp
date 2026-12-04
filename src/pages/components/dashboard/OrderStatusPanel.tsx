@@ -13,7 +13,6 @@ import {
 } from "@tabler/icons-react";
 import { Button, Tag } from "antd";
 import Spinner from "../shared/Spinner";
-import { useTheme } from "@/contexts/ThemeContext";
 
 const Chart = lazy(() => import("react-apexcharts"));
 
@@ -29,9 +28,6 @@ const OrderStatusPanel = () => {
   const [statusData, setStatusData] = useState<StatusData | null>(null);
   const [loading, setLoading] = useState(true);
   const { currentUser } = useAppSelector((state) => state.authSlice);
-  const { theme } = useTheme();
-
-  const isDark = theme === "dark";
 
   useEffect(() => {
     if (summaryData?.orderStatusDistribution) {
@@ -89,14 +85,14 @@ const OrderStatusPanel = () => {
               fontSize: "11px",
               fontFamily: "inherit",
               fontWeight: 500,
-              color: isDark ? "#64748b" : "#94a3b8",
+              color: "#94a3b8",
             },
             value: {
               show: true,
               fontSize: "20px",
               fontFamily: "inherit",
               fontWeight: 600,
-              color: isDark ? "#f1f5f9" : "#0f172a",
+              color: "#0f172a",
             },
             total: {
               show: true,
@@ -104,7 +100,7 @@ const OrderStatusPanel = () => {
               fontSize: "11px",
               fontFamily: "inherit",
               fontWeight: 500,
-              color: isDark ? "#64748b" : "#94a3b8",
+              color: "#94a3b8",
               formatter: (w) =>
                 w.globals.seriesTotals.reduce(
                   (a: number, b: number) => a + b,
