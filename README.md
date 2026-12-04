@@ -16,12 +16,10 @@ Enterprise Resource Planning (ERP) application built with **React 19**, **TypeSc
 - **Styling & UI:** Tailwind CSS v4, Ant Design
 - **Backend & Auth:** Go API server (`../server`) with JWT bearer authentication
 
-## Environment Setup
+## API Configuration
 
-```env
-VITE_BASE_URL="https://erp.neverbe.lk"
-VITE_API_BASE_URL="http://localhost:8080"
-```
+ERP uses `https://api.neverbe.lk` in production and `http://localhost:8080`
+in local development. No ERP env file is required.
 
 ## Scripts
 
