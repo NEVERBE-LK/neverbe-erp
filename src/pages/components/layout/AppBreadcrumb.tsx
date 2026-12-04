@@ -108,19 +108,7 @@ export default function AppBreadcrumb() {
     "payment-methods",
     "email-templates",
     "daily-summary",
-    "monthly-summary",
-    "yearly-summary",
-    "top-products",
-    "by-category",
-    "by-brand",
-    "by-payment-method",
-    "sales-vs-discount",
-    "refunds-returns",
-    "daily-revenue",
-    "monthly-revenue",
-    "yearly-revenue",
-    "live-stock",
-    "low-stock",
+    "pnl",
     "reset-password",
   ]);
 
@@ -249,7 +237,7 @@ export default function AppBreadcrumb() {
   }
 
   return (
-    <div className="flex items-center gap-2 text-zinc-500 text-xs mb-6 px-4 sm:px-8 lg:px-12 pt-4 font-mono uppercase tracking-wider">
+    <div className="flex items-center gap-2 text-zinc-500 text-xs mb-6 px-4 sm:px-8 lg:px-12 pt-4 font-mono uppercase tracking-wider print:hidden">
       {hasPermission("view_dashboard") ? (
         <Link
           to="/dashboard"

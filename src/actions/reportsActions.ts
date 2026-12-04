@@ -1,25 +1,5 @@
 import api from "@/lib/api";
 
-export const getMonthlyOverviewAction = async (from: string, to: string) => {
-  try {
-    const res = await api.get(
-      `/api/v1/erp/reports/overview/monthly?from=${from}&to=${to}`,
-    );
-    return res.data;
-  } catch (e: any) {
-    throw new Error(e.response ? e.response.data.message : e.message);
-  }
-};
-export const getSalesReportAction = async (from: string, to: string) => {
-  try {
-    return await api({
-      method: "GET",
-      url: `/api/v1/erp/reports/sales?fromDate=${from}&toDate=${to}`,
-    });
-  } catch (e) {
-    throw new Error(e.response ? e.response.data.message : e.message);
-  }
-};
 export const getDailyOverviewAction = async () => {
   try {
     const res = await api({
@@ -27,50 +7,18 @@ export const getDailyOverviewAction = async () => {
       url: "/api/v1/erp/dashboard/daily",
     });
     return res.data;
-  } catch (e) {
+  } catch (e: any) {
     throw new Error(e.response ? e.response.data.message : e.message);
   }
 };
 
 export const getDashboardSummaryAction = async (refresh = false) => {
   try {
-    const res = await api.get(`/api/v1/erp/dashboard/summary${refresh ? "?refresh=true" : ""}`);
+    const res = await api.get(
+      `/api/v1/erp/dashboard/summary${refresh ? "?refresh=true" : ""}`,
+    );
     return res.data;
   } catch (e: any) {
-    throw new Error(e.response ? e.response.data.message : e.message);
-  }
-};
-export const getStocksReportAction = async () => {
-  try {
-    const res = await api({
-      method: "GET",
-      url: "/api/v1/erp/reports/stock",
-    });
-    return res.data;
-  } catch (e) {
-    throw new Error(e.response ? e.response.data.message : e.message);
-  }
-};
-
-export const getCashReportAction = async (from: string, to: string) => {
-  try {
-    return api({
-      method: "GET",
-      url: "/api/v1/erp/reports/cash?from=" + from + "&to=" + to,
-    });
-  } catch (e) {
-    throw new Error(e.response ? e.response.data.message : e.message);
-  }
-};
-
-export const getExpenseReportAction = async (from: string, to: string) => {
-  try {
-    const res = await api({
-      method: "GET",
-      url: "/api/v1/erp/reports/expense?from=" + from + "&to=" + to,
-    });
-    return res.data;
-  } catch (e) {
     throw new Error(e.response ? e.response.data.message : e.message);
   }
 };
@@ -101,10 +49,6 @@ export const getRecentOrdersAction = async (limit: number = 6) => {
     throw new Error(e.response ? e.response.data.message : e.message);
   }
 };
-
-// ============================================================
-// NEW DASHBOARD ACTIONS
-// ============================================================
 
 export const getLowStockAlertsAction = async (
   threshold: number = 5,

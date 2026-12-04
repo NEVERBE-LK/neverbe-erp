@@ -6,6 +6,7 @@ import {
   IconUser,
   IconLogout,
   IconChevronRight,
+  IconX,
 } from "@tabler/icons-react";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { clearUser } from "@/lib/authSlice/authSlice";
@@ -109,7 +110,10 @@ const Sidebar = ({
       key: "profile",
       label: <span className="text-sm font-medium">My Profile</span>,
       icon: <IconUser size={16} />,
-      onClick: () => navigate("/profile"),
+      onClick: () => {
+        navigate("/profile");
+        onClose?.();
+      },
     },
     { type: "divider" },
     {
@@ -133,7 +137,7 @@ const Sidebar = ({
       className={`${sidebarWidth} ${isMobile ? "h-full" : "fixed h-screen z-50 left-0 top-0"} flex flex-col bg-white border-r border-zinc-200/80 transition-all duration-300 select-none`}
     >
       {/* ── Logo ── */}
-      <div className="h-16 flex items-center px-5 border-b border-zinc-200/80 flex-shrink-0 overflow-hidden">
+      <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-200/80 flex-shrink-0 overflow-hidden">
         {collapsed && !isMobile ? (
           <Link to="/dashboard" className="flex items-center justify-center w-full" title="NEVERBE Dashboard">
             <BrandLogo
@@ -142,7 +146,11 @@ const Sidebar = ({
             />
           </Link>
         ) : (
-          <Link to="/dashboard" className="flex items-center gap-2.5">
+          <Link
+            to="/dashboard"
+            onClick={() => onClose?.()}
+            className="flex items-center gap-2.5"
+          >
             <BrandLogo
               variant="short"
               className="h-5 w-auto text-black"
@@ -151,6 +159,16 @@ const Sidebar = ({
               ERP
             </span>
           </Link>
+        )}
+        {onClose && (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close navigation menu"
+            className="w-8 h-8 rounded-lg hover:bg-zinc-100 text-zinc-500 hover:text-zinc-900 flex items-center justify-center transition-colors border-none bg-transparent cursor-pointer"
+          >
+            <IconX size={18} />
+          </button>
         )}
       </div>
 

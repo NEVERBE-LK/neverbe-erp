@@ -18,12 +18,12 @@ export interface CompanyConfig {
 }
 
 export const companyConfig: CompanyConfig = {
-  name: "Neverbe",
-  tagline: "Business Intelligence & ERP Platform",
+  name: "NEVERBE",
+  tagline: "Shoes & Clothing ERP",
   addressLine1: "330/4/10, New Kandy Road, Delgoda",
   addressLine2: "Gampaha, Sri Lanka",
   phone: "+94 70 520 8999",
-  email: "info@neverbe.com",
+  email: "info@neverbe.lk",
   website: "www.neverbe.lk",
   primaryColor: "#111827", // gray-900
   accentColor: "#16a34a", // green-600

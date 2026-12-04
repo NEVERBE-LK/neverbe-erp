@@ -1,5 +1,5 @@
 import { useState, useEffect, Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import Sidebar from "./header/Sidebar";
 import { Layout, Button, Drawer, Badge, Tooltip } from "antd";
 import Spinner from "../shared/Spinner";
@@ -16,39 +16,9 @@ const { Content } = Layout;
 
 export default function AppLayout() {
   const { settings } = useSettings();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(true);
   const { unreadCount, requestPermission } = useNotifications();
-  const [hoverTimeout, setHoverTimeout] = useState<ReturnType<
-    typeof setTimeout
-  > | null>(null);
-
-  const handleMouseEnter = () => {
-    if (hoverTimeout) {
-      clearTimeout(hoverTimeout);
-      setHoverTimeout(null);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (!collapsed) {
-      const timeout = setTimeout(() => {
-        setCollapsed(true);
-      }, 500); // 500ms delay
-      setHoverTimeout(timeout);
-    }
-  };
-
-  const handleSidebarClick = (e: React.MouseEvent) => {
-    const target = e.target as HTMLElement;
-    const isMenuItem =
-      target.closest(".ant-menu-item") || target.closest(".ant-menu-submenu");
-
-    if (collapsed && !isMenuItem) {
-      setCollapsed(false);
-    }
-  };
 
   // Browser Notification Permission Request
   useEffect(() => {
@@ -63,43 +33,39 @@ export default function AppLayout() {
       className="bg-[#f5f5f5] text-zinc-900 font-sans selection:bg-black selection:text-white flex flex-row overflow-x-hidden"
       style={{ minHeight: "100vh" }}
     >
-      {/* Desktop Fixed Sidebar */}
-      <div
-        className="hidden lg:block h-screen fixed top-0 left-0 z-50 transition-all duration-300"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleSidebarClick}
-      >
-        <Sidebar collapsed={collapsed} onCollapse={setCollapsed} />
-      </div>
-
       {/* Main Content Area */}
       <Layout
         hasSider={false}
-        className={`bg-[#f5f5f5] transition-all duration-300 flex flex-col flex-1 ${collapsed ? "lg:ml-[80px]" : "lg:ml-[260px]"}`}
+        className="bg-[#f5f5f5] print:bg-white flex flex-col flex-1 w-full"
         style={{ minHeight: "100vh" }}
       >
         {/* Global Brand Accent */}
-        <div className="w-full h-[2px] bg-black fixed top-0 z-[100] left-0"></div>
+        <div className="w-full h-[2px] bg-black fixed top-0 z-[100] left-0 print:hidden"></div>
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
-          <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-bold font-mono flex items-center justify-center gap-2 z-50 shadow-xs">
+          <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-bold font-mono flex items-center justify-center gap-2 z-50 shadow-xs print:hidden">
             <IconAlertTriangle size={16} />
             <span>SYSTEM MAINTENANCE MODE IS ACTIVE — Storefront checkout is locked.</span>
           </div>
         )}
 
-        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-16 flex items-center justify-between px-4 sm:px-6 z-40">
-          <div className="flex items-center gap-4">
-            <div className="lg:hidden flex items-center gap-3">
-              <Button
-                type="text"
-                icon={<IconMenu2 size={22} className="text-zinc-700" />}
-                onClick={() => setMobileMenuOpen(true)}
-              />
+        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-16 flex items-center justify-between px-4 sm:px-6 z-40 print:hidden">
+          <div className="flex items-center gap-3">
+            <Button
+              type="text"
+              aria-label="Open navigation menu"
+              aria-expanded={menuOpen}
+              icon={<IconMenu2 size={22} className="text-zinc-700" />}
+              onClick={() => setMenuOpen(true)}
+            />
+            <Link
+              to="/dashboard"
+              className="flex items-center text-black hover:opacity-80 transition-opacity"
+              aria-label="NEVERBE ERP Dashboard"
+            >
               <BrandLogo variant="short" className="h-5 w-auto text-black" />
-            </div>
+            </Link>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-2">
@@ -118,25 +84,25 @@ export default function AppLayout() {
           </div>
         </header>
 
-        {/* Mobile Drawer Sidebar */}
+        {/* Navigation Drawer Sidebar (Desktop & Mobile) */}
         <Drawer
           placement="left"
-          onClose={() => setMobileMenuOpen(false)}
-          open={mobileMenuOpen}
+          onClose={() => setMenuOpen(false)}
+          open={menuOpen}
           styles={{ body: { padding: 0 } }}
           width={260}
           closable={false}
         >
           <div className="h-full">
-            <Sidebar isMobile onClose={() => setMobileMenuOpen(false)} />
+            <Sidebar isMobile onClose={() => setMenuOpen(false)} />
           </div>
         </Drawer>
 
-        <Content className="grow flex flex-col pt-8 lg:pt-12">
+        <Content className="grow flex flex-col pt-8 lg:pt-12 print:pt-0">
           {/* Global Padding Container matched to old ERP */}
-          <div className="w-full mx-auto pb-12 flex-1 flex flex-col">
+          <div className="w-full mx-auto pb-12 print:pb-0 flex-1 flex flex-col">
             <AppBreadcrumb />
-            <div className="px-4 xl:px-8 flex-1 flex flex-col">
+            <div className="px-4 xl:px-8 print:px-0 flex-1 flex flex-col">
               <ErrorBoundary>
                 <Suspense 
                   fallback={
@@ -153,7 +119,7 @@ export default function AppLayout() {
         </Content>
 
         {/* Footer */}
-        <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5]">
+        <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5] print:hidden">
           <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest m-0 font-mono">
             &copy; {new Date().getFullYear()} NEVERBE &middot; Enterprise Platform
           </p>

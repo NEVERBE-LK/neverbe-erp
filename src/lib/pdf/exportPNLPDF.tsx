@@ -1,21 +1,15 @@
 import { pdf } from "@react-pdf/renderer";
 import React from "react";
 import { PNLPDFDocument, PNLPDFDocumentProps } from "./PNLPDFDocument";
-import { fetchLogoBase64 } from "./exportReportPDF";
+import { fetchLogoBase64, formatGeneratedTimestamp } from "./pdfUtils";
 
-export async function exportPNLPDF(
+export async function generatePNLPDFPreview(
   options: Omit<PNLPDFDocumentProps, "logoBase64" | "generatedAt"> & {
     filename?: string;
-  }
-): Promise<void> {
+  },
+): Promise<{ blobUrl: string; filename: string }> {
   const logoBase64 = await fetchLogoBase64();
-  const generatedAt = new Date().toLocaleString("en-US", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+  const generatedAt = formatGeneratedTimestamp();
 
   const doc = (
     <PNLPDFDocument
@@ -27,12 +21,8 @@ export async function exportPNLPDF(
   );
 
   const blob = await pdf(doc).toBlob();
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${options.filename || "pnl_statement"}.pdf`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  const blobUrl = URL.createObjectURL(blob);
+  const rawName = options.filename || "pnl_statement";
+  const filename = rawName.endsWith(".pdf") ? rawName : `${rawName}.pdf`;
+  return { blobUrl, filename };
 }

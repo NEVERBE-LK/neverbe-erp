@@ -1,26 +1,17 @@
 import api from "@/lib/api";
-import React, { useEffect, useState, useMemo } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import {
   IconEye,
-  IconFileInvoice,
-  IconEdit,
   IconSearch,
-  IconFilter,
-  IconAdjustmentsHorizontal,
   IconX,
   IconCreditCard,
   IconPackageExport,
   IconDeviceFloppy,
-  IconCoin,
-  IconHourglassHigh,
-  IconTruckDelivery,
-  IconShoppingCart,
   IconCalendar,
   IconBuildingStore,
   IconWorld,
   IconUser,
-  IconShield,
   IconShieldCheck,
   IconCamera,
   IconDotsVertical,
@@ -40,20 +31,14 @@ import {
   Input,
   Select,
   DatePicker,
-  Tag,
   Space,
   Tooltip,
   Form,
-  Card,
-  Typography,
-  Divider,
   Modal,
   Dropdown,
   MenuProps,
 } from "antd";
-import type { ColumnsType } from "antd/es/table";
-import dayjs from "dayjs";
-import { formatSLDateTime } from "@/utils/dateUtils";
+import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { Html5Qrcode } from "html5-qrcode";
 import Spinner from "@/pages/components/shared/Spinner";
 import { InvoicePreviewModal } from "./[orderId]/components/InvoicePreviewModal";
@@ -74,7 +59,8 @@ const OrdersPage = () => {
   const [form] = Form.useForm();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialPage = parseInt(searchParams.get("page") || "1", 10);
+  const parsedPage = parseInt(searchParams.get("page") || "1", 10);
+  const initialPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
 
   // --- View Detection ---
   const isProcessingView = location.pathname.includes("/processing");
@@ -83,62 +69,31 @@ const OrdersPage = () => {
   // --- Pagination state ---
   const [pagination, setPagination] = useState({
     current: initialPage,
-    pageSize: 10,
+    pageSize: 20,
     total: 0,
   });
+  const paginationRef = React.useRef(pagination);
+  paginationRef.current = pagination;
 
   // --- Orders state ---
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [stocks, setStocks] = useState<{ id: string; label: string }[]>([]);
-  const [paymentMethods, setPaymentMethods] = useState<any[]>([]);
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
-
-  // --- Date filter period preset state (Default to Current Month for general order list) ---
-  const isGeneralOrderList = !isPaymentPendingView && !isProcessingView;
-  const [selectedPeriod, setSelectedPeriod] = useState<
-    "today" | "week" | "month" | "last_month" | "all" | "custom"
-  >(isGeneralOrderList ? "month" : "all");
-
-  const rangePresets: { label: string; value: [dayjs.Dayjs, dayjs.Dayjs] }[] = useMemo(
-    () => [
-      { label: "Today", value: [dayjs().startOf("day"), dayjs().endOf("day")] },
-      { label: "This Week", value: [dayjs().startOf("week"), dayjs().endOf("day")] },
-      { label: "This Month", value: [dayjs().startOf("month"), dayjs().endOf("day")] },
-      {
-        label: "Last Month",
-        value: [
-          dayjs().subtract(1, "month").startOf("month"),
-          dayjs().subtract(1, "month").endOf("month"),
-        ],
-      },
-      {
-        label: "Last 90 Days",
-        value: [dayjs().subtract(90, "day").startOf("day"), dayjs().endOf("day")],
-      },
-    ],
-    []
-  );
 
   // --- Active Filter Watchers ---
   const searchVal = Form.useWatch("search", form);
   const paymentVal = Form.useWatch("payment", form);
   const statusVal = Form.useWatch("status", form);
   const fromVal = Form.useWatch("from", form);
+  const dateRangeVal = Form.useWatch("dateRange", form);
 
-  const isSearchActive = Boolean(searchVal && String(searchVal).trim());
-  const isPaymentActive = !isPaymentPendingView && paymentVal && paymentVal !== "all";
-  const isStatusActive = !isProcessingView && statusVal && statusVal !== "all";
-  const isFromActive = fromVal && fromVal !== "all";
-  const isDateCustom = selectedPeriod !== (isGeneralOrderList ? "month" : "all");
-
-  const activeFiltersCount = [
-    isSearchActive,
-    isPaymentActive,
-    isStatusActive,
-    isFromActive,
-    isDateCustom,
-  ].filter(Boolean).length;
+  const hasActiveFilters = Boolean(
+    (searchVal && String(searchVal).trim()) ||
+      (!isPaymentPendingView && paymentVal && paymentVal !== "all") ||
+      (!isProcessingView && statusVal && statusVal !== "all") ||
+      (fromVal && fromVal !== "all") ||
+      (Array.isArray(dateRangeVal) && dateRangeVal.length === 2),
+  );
 
   // --- Bulk Action State ---
   const [isBulkLoading, setIsBulkLoading] = useState(false);
@@ -241,145 +196,115 @@ const OrdersPage = () => {
     };
   }, [scannerActive, scanningOrderId]);
 
-  // --- Fetch dropdown data ---
-  const fetchDropdownData = async () => {
-    try {
-      const [stocksRes, pmRes] = await Promise.all([
-        api.get("/api/v1/erp/master/stocks/dropdown"),
-        api.get("/api/v1/erp/finance/payment-methods"),
-      ]);
-      setStocks(stocksRes.data);
-      setPaymentMethods(pmRes.data);
-    } catch (err) {
-      console.error("Failed to fetch dropdown data", err);
-    }
-  };
+  // --- Fetch orders from API ---
+  const fetchOrders = useCallback(
+    async (
+      page?: number,
+      pageSize?: number,
+      overrideValues?: Record<string, unknown>,
+    ) => {
+      const targetPage = page ?? paginationRef.current.current;
+      const targetPageSize = pageSize ?? paginationRef.current.pageSize;
+      try {
+        setIsLoading(true);
+        const params = new URLSearchParams();
+        params.append("page", String(targetPage));
+        params.append("size", String(targetPageSize));
 
+        const formValues = form.getFieldsValue();
+        const filters = overrideValues
+          ? { ...formValues, ...overrideValues }
+          : formValues;
+
+        const effectivePayment = isPaymentPendingView
+          ? "Pending"
+          : (filters.payment as string) || "all";
+        const effectiveStatus = isProcessingView
+          ? "Processing"
+          : (filters.status as string) || "all";
+
+        if (effectivePayment !== "all")
+          params.append("payment", effectivePayment);
+        if (effectiveStatus !== "all")
+          params.append("status", effectiveStatus);
+
+        const hasSearch = Boolean(
+          filters.search && String(filters.search).trim(),
+        );
+        if (hasSearch)
+          params.append("search", String(filters.search).trim());
+
+        if (Array.isArray(filters.dateRange) && filters.dateRange.length === 2) {
+          const range = filters.dateRange as [
+            { format: (f: string) => string },
+            { format: (f: string) => string },
+          ];
+          if (range[0]) params.append("startDate", range[0].format("YYYY-MM-DD"));
+          if (range[1]) params.append("endDate", range[1].format("YYYY-MM-DD"));
+        }
+        if (filters.from && filters.from !== "all")
+          params.append("from", String(filters.from));
+
+        const { data } = await api.get(`/api/v1/erp/orders?${params.toString()}`);
+        setOrders(Array.isArray(data?.dataList) ? data.dataList : []);
+        setPagination((prev) => ({
+          ...prev,
+          current: targetPage,
+          pageSize: targetPageSize,
+          total: Number(data?.total || 0),
+        }));
+      } catch (err: unknown) {
+        const e = err as { response?: { data?: { message?: string } } };
+        toast.error(e?.response?.data?.message || "Failed to fetch orders");
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [form, isPaymentPendingView, isProcessingView],
+  );
+
+  // --- Initialize view filters and load paginated orders ---
   useEffect(() => {
-    fetchDropdownData();
-  }, []);
-
-  // --- Initialize view-based filters ---
-  useEffect(() => {
-    const isGeneral = !isPaymentPendingView && !isProcessingView;
-    const initialPeriod = isGeneral ? "month" : "all";
-    setSelectedPeriod(initialPeriod);
-
-    const defaultFilters: any = {
+    if (!currentUser) return;
+    const defaultFilters = {
       payment: isPaymentPendingView ? "Pending" : "all",
       status: isProcessingView ? "Processing" : "all",
       from: "all",
-      stockId: "all",
-      paymentMethod: "all",
-      dateRange: isGeneral
-        ? [dayjs().startOf("month"), dayjs().endOf("day")]
-        : undefined,
+      dateRange: undefined,
+      search: undefined,
     };
     form.setFieldsValue(defaultFilters);
-    fetchOrders(defaultFilters);
-  }, [location.pathname]);
+    const pageFromUrl = parseInt(searchParams.get("page") || "1", 10);
+    const validPage = Number.isFinite(pageFromUrl) && pageFromUrl > 0 ? pageFromUrl : 1;
+    fetchOrders(validPage, pagination.pageSize, defaultFilters);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, currentUser]);
 
-  // --- Fetch orders from API ---
-  const fetchOrders = async (values?: Record<string, unknown>) => {
-    try {
-      setIsLoading(true);
-      const params = new URLSearchParams();
-      params.append("page", String(pagination.current));
-      params.append("size", String(pagination.pageSize));
-
-      const formValues = form.getFieldsValue();
-      const filters = values ? { ...formValues, ...values } : formValues;
-      
-      // Enforce view-specific filters (even if form fields are hidden)
-      const effectivePayment = isPaymentPendingView ? "Pending" : (filters.payment || "all");
-      const effectiveStatus = isProcessingView ? "Processing" : (filters.status || "all");
-
-      if (effectivePayment !== "all")
-        params.append("payment", effectivePayment as string);
-      if (effectiveStatus !== "all")
-        params.append("status", effectiveStatus as string);
-
-      const hasSearch = Boolean(filters.search && (filters.search as string).trim());
-      if (hasSearch)
-        params.append("search", (filters.search as string).trim());
-
-      // Smart ERP search: if searching by Order ID / customer, search across all time.
-      // Otherwise apply active date range filter.
-      if (filters.dateRange && !hasSearch) {
-        const range = filters.dateRange as [
-          { format: (f: string) => string },
-          { format: (f: string) => string },
-        ];
-        if (range[0]) params.append("startDate", range[0].format("YYYY-MM-DD"));
-        if (range[1]) params.append("endDate", range[1].format("YYYY-MM-DD"));
-      }
-      if (filters.from && filters.from !== "all")
-        params.append("from", filters.from as string);
-      if (filters.stockId && filters.stockId !== "all")
-        params.append("stockId", filters.stockId as string);
-      if (filters.paymentMethod && filters.paymentMethod !== "all")
-        params.append("paymentMethod", filters.paymentMethod as string);
-
-      const { data } = await api.get(`/api/v1/erp/orders?${params.toString()}`);
-      setOrders(data.dataList);
-      setPagination((prev) => ({ ...prev, total: data.total }));
-    } catch (err: unknown) {
-      const e = err as { response?: { data?: { message?: string } } };
-      toast.error(e?.response?.data?.message || "Failed to fetch orders");
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Re-fetch when pagination changes
-  useEffect(() => {
-    if (currentUser) fetchOrders();
-  }, [pagination.current, pagination.pageSize, currentUser]);
-
-  const handleTableChange = (newPagination: any) => {
-    setPagination(newPagination);
+  const handleTableChange = (newPagination: TablePaginationConfig) => {
+    const nextSize = newPagination.pageSize || pagination.pageSize;
+    const sizeChanged = nextSize !== pagination.pageSize;
+    const nextPage = sizeChanged ? 1 : (newPagination.current || 1);
     setSearchParams((prev) => {
-      prev.set("page", String(newPagination.current));
+      prev.set("page", String(nextPage));
       return prev;
     });
+    fetchOrders(nextPage, nextSize);
   };
 
-  const handleFilterSubmit = (values: any) => {
-    setPagination((prev) => ({ ...prev, current: 1 }));
-    if (pagination.current === 1) {
-      fetchOrders(values);
-    } else {
-      setPagination((prev) => ({ ...prev, current: 1 }));
-      setSearchParams((prev) => {
-        prev.set("page", "1");
-        return prev;
-      });
-    }
-  };
-
-  const handleQuickDateFilter = (
-    period: "today" | "week" | "month" | "last_month" | "all",
-    range?: [dayjs.Dayjs, dayjs.Dayjs]
-  ) => {
-    setSelectedPeriod(period);
-    form.setFieldsValue({ dateRange: range });
-    handleFilterSubmit({ ...form.getFieldsValue(), dateRange: range });
+  const handleFilterSubmit = (overrideValues?: Record<string, unknown>) => {
+    setSearchParams((prev) => {
+      prev.set("page", "1");
+      return prev;
+    });
+    fetchOrders(1, pagination.pageSize, overrideValues);
   };
 
   const handleClearFilters = () => {
-    form.resetFields();
-    const defaultPeriod = isGeneralOrderList ? "month" : "all";
-    const defaultRange = isGeneralOrderList
-      ? [dayjs().startOf("month"), dayjs().endOf("day")]
-      : undefined;
-    setSelectedPeriod(defaultPeriod);
     const cleared = {
       payment: isPaymentPendingView ? "Pending" : "all",
       status: isProcessingView ? "Processing" : "all",
       from: "all",
-      stockId: "all",
-      paymentMethod: "all",
-      dateRange: defaultRange,
+      dateRange: undefined,
       search: undefined,
     };
     form.setFieldsValue(cleared);
@@ -867,187 +792,98 @@ const OrdersPage = () => {
         </div>
 
         {/* Filter Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-3.5">
+        <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
           <Form
             form={form}
-            onFinish={handleFilterSubmit}
-            className="w-full space-y-3.5"
+            onFinish={(vals) => handleFilterSubmit(vals)}
+            className="flex flex-wrap items-center gap-3 w-full"
           >
-            {/* Tier 1: Search & Date Range Toolbar */}
-            <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-              {/* Search Bar */}
-              <div className="flex-1 min-w-[260px] max-w-2xl">
-                <Form.Item name="search" className="!mb-0">
-                  <Input
-                    prefix={<IconSearch size={16} className="text-text-sub shrink-0" />}
-                    placeholder="Search order number, customer name, email, phone..."
-                    allowClear
-                    onPressEnter={() => handleFilterSubmit(form.getFieldsValue())}
-                    onChange={(e) => {
-                      if (!e.target.value) {
-                        handleFilterSubmit({ ...form.getFieldsValue(), search: "" });
-                      }
-                    }}
-                    className="rounded-xl h-10 border-card-border dark:border-card-border-dark bg-background dark:bg-background-dark text-xs"
-                  />
-                </Form.Item>
-              </div>
+            <Form.Item name="search" className="!mb-0 flex-1 min-w-[240px]">
+              <Input
+                prefix={<IconSearch size={16} className="text-text-sub shrink-0" />}
+                placeholder="Search order #, tracking #, or customer name..."
+                allowClear
+                onPressEnter={() => handleFilterSubmit(form.getFieldsValue())}
+                onChange={(e) => {
+                  if (!e.target.value) {
+                    handleFilterSubmit({ ...form.getFieldsValue(), search: "" });
+                  }
+                }}
+                className="rounded-xl h-10 border-card-border bg-background text-xs"
+              />
+            </Form.Item>
 
-              {/* Unified Date Controls: Quick Period Segment + Custom RangePicker */}
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-card-border/60 dark:border-card-border-dark/60 gap-0.5">
-                  {([
-                    {
-                      key: "today",
-                      label: "Today",
-                      getRange: () => [dayjs().startOf("day"), dayjs().endOf("day")] as [dayjs.Dayjs, dayjs.Dayjs],
-                    },
-                    {
-                      key: "week",
-                      label: "This Week",
-                      getRange: () => [dayjs().startOf("week"), dayjs().endOf("day")] as [dayjs.Dayjs, dayjs.Dayjs],
-                    },
-                    {
-                      key: "month",
-                      label: "This Month",
-                      getRange: () => [dayjs().startOf("month"), dayjs().endOf("day")] as [dayjs.Dayjs, dayjs.Dayjs],
-                    },
-                    {
-                      key: "last_month",
-                      label: "Last Month",
-                      getRange: () => [
-                        dayjs().subtract(1, "month").startOf("month"),
-                        dayjs().subtract(1, "month").endOf("month"),
-                      ] as [dayjs.Dayjs, dayjs.Dayjs],
-                    },
-                    {
-                      key: "all",
-                      label: "All Time",
-                      getRange: () => undefined,
-                    },
-                  ] as const).map((p) => {
-                    const isActive = selectedPeriod === p.key;
-                    return (
-                      <button
-                        key={p.key}
-                        type="button"
-                        onClick={() => handleQuickDateFilter(p.key, p.getRange())}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border-none cursor-pointer ${
-                          isActive
-                            ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs"
-                            : "text-text-sub hover:text-text-main dark:hover:text-text-main-dark hover:bg-slate-200/60 dark:hover:bg-slate-700/60 bg-transparent"
-                        }`}
-                      >
-                        {p.label}
-                      </button>
-                    );
-                  })}
-                </div>
+            {!isPaymentPendingView && (
+              <Form.Item name="payment" className="!mb-0">
+                <Select
+                  className="h-10 min-w-[145px] rounded-xl text-xs"
+                  onChange={(value) =>
+                    handleFilterSubmit({ ...form.getFieldsValue(), payment: value })
+                  }
+                  popupMatchSelectWidth={false}
+                >
+                  <Option value="all">Payment: All</Option>
+                  <Option value="Paid">Payment: Paid</Option>
+                  <Option value="Pending">Payment: Pending</Option>
+                  <Option value="Failed">Payment: Failed</Option>
+                  <Option value="Refunded">Payment: Refunded</Option>
+                </Select>
+              </Form.Item>
+            )}
 
-                {/* Custom Date Range Picker */}
-                <Form.Item name="dateRange" className="!mb-0">
-                  <RangePicker
-                    presets={rangePresets}
-                    placeholder={["Start Date", "End Date"]}
-                    onChange={(val) => {
-                      if (!val) {
-                        setSelectedPeriod("all");
-                        handleQuickDateFilter("all", undefined);
-                      } else {
-                        setSelectedPeriod("custom");
-                        handleFilterSubmit({ ...form.getFieldsValue(), dateRange: val });
-                      }
-                    }}
-                    className="h-10 w-56 sm:w-60 rounded-xl border-card-border dark:border-card-border-dark text-xs"
-                  />
-                </Form.Item>
-              </div>
-            </div>
+            {!isProcessingView && (
+              <Form.Item name="status" className="!mb-0">
+                <Select
+                  className="h-10 min-w-[145px] rounded-xl text-xs"
+                  onChange={(value) =>
+                    handleFilterSubmit({ ...form.getFieldsValue(), status: value })
+                  }
+                  popupMatchSelectWidth={false}
+                >
+                  <Option value="all">Status: All</Option>
+                  <Option value="Pending">Status: Pending</Option>
+                  <Option value="Processing">Status: Processing</Option>
+                  <Option value="Completed">Status: Completed</Option>
+                  <Option value="Cancelled">Status: Cancelled</Option>
+                </Select>
+              </Form.Item>
+            )}
 
-            {/* Tier 2: Attribute Filters & Actions */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-card-border/60 dark:border-card-border-dark/60">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <div className="flex items-center gap-1.5 text-text-sub text-[11px] font-bold uppercase tracking-wider mr-1">
-                  <IconAdjustmentsHorizontal size={15} />
-                  <span>Filters</span>
-                  {activeFiltersCount > 0 && (
-                    <span className="inline-flex items-center justify-center min-w-4.5 h-4.5 px-1 text-[10px] font-bold rounded-full bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">
-                      {activeFiltersCount}
-                    </span>
-                  )}
-                </div>
+            <Form.Item name="from" className="!mb-0">
+              <Select
+                className="h-10 min-w-[135px] rounded-xl text-xs"
+                onChange={(value) =>
+                  handleFilterSubmit({ ...form.getFieldsValue(), from: value })
+                }
+                popupMatchSelectWidth={false}
+              >
+                <Option value="all">Channel: All</Option>
+                <Option value="website">Channel: Website</Option>
+                <Option value="store">Channel: Store</Option>
+                <Option value="admin">Channel: Admin</Option>
+              </Select>
+            </Form.Item>
 
-                {!isPaymentPendingView && (
-                  <Form.Item name="payment" className="!mb-0">
-                    <Select
-                      className="h-9 min-w-[145px] rounded-xl text-xs"
-                      onChange={() => handleFilterSubmit(form.getFieldsValue())}
-                      popupMatchSelectWidth={false}
-                    >
-                      <Option value="all">Payment: All</Option>
-                      <Option value="Paid">Payment: Paid</Option>
-                      <Option value="Pending">Payment: Pending</Option>
-                      <Option value="Failed">Payment: Failed</Option>
-                      <Option value="Refunded">Payment: Refunded</Option>
-                    </Select>
-                  </Form.Item>
-                )}
+            <Form.Item name="dateRange" className="!mb-0">
+              <RangePicker
+                allowClear
+                placeholder={["Start Date", "End Date"]}
+                onChange={(val) =>
+                  handleFilterSubmit({ ...form.getFieldsValue(), dateRange: val || undefined })
+                }
+                className="h-10 w-56 sm:w-60 rounded-xl border-card-border text-xs"
+              />
+            </Form.Item>
 
-                {!isProcessingView && (
-                  <Form.Item name="status" className="!mb-0">
-                    <Select
-                      className="h-9 min-w-[145px] rounded-xl text-xs"
-                      onChange={() => handleFilterSubmit(form.getFieldsValue())}
-                      popupMatchSelectWidth={false}
-                    >
-                      <Option value="all">Status: All</Option>
-                      <Option value="Pending">Status: Pending</Option>
-                      <Option value="Processing">Status: Processing</Option>
-                      <Option value="Completed">Status: Completed</Option>
-                      <Option value="Cancelled">Status: Cancelled</Option>
-                    </Select>
-                  </Form.Item>
-                )}
-
-                <Form.Item name="from" className="!mb-0">
-                  <Select
-                    className="h-9 min-w-[135px] rounded-xl text-xs"
-                    onChange={() => handleFilterSubmit(form.getFieldsValue())}
-                    popupMatchSelectWidth={false}
-                  >
-                    <Option value="all">Channel: All</Option>
-                    <Option value="website">Channel: Website</Option>
-                    <Option value="store">Channel: Store</Option>
-                    <Option value="admin">Channel: Admin</Option>
-                  </Select>
-                </Form.Item>
-
-                <Space size={8}>
-                  <Button
-                    type="default"
-                    htmlType="submit"
-                    icon={<IconFilter size={14} />}
-                    className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none text-white text-xs font-bold h-9 px-3.5 rounded-xl cursor-pointer inline-flex items-center gap-1.5"
-                  >
-                    Apply
-                  </Button>
-
-                  {activeFiltersCount > 0 && (
-                    <Button
-                      icon={<IconX size={14} />}
-                      onClick={handleClearFilters}
-                      className="border border-card-border dark:border-card-border-dark text-text-sub hover:text-rose-600 dark:hover:text-rose-400 text-xs font-semibold h-9 px-3 rounded-xl cursor-pointer inline-flex items-center gap-1 bg-transparent"
-                    >
-                      Reset
-                    </Button>
-                  )}
-                </Space>
-              </div>
-
-              <div className="text-[11px] text-text-sub/70 italic hidden md:flex items-center gap-1">
-                Tip: Order ID search searches across all lifetime records
-              </div>
-            </div>
+            {hasActiveFilters && (
+              <Button
+                icon={<IconX size={14} />}
+                onClick={handleClearFilters}
+                className="border border-card-border text-text-sub hover:text-rose-600 text-xs font-semibold h-10 px-3.5 rounded-xl cursor-pointer inline-flex items-center gap-1 bg-transparent"
+              >
+                Reset
+              </Button>
+            )}
           </Form>
         </div>
 
@@ -1108,7 +944,13 @@ const OrdersPage = () => {
               columns={columns}
               dataSource={orders}
               rowKey="orderId"
-              pagination={{ ...pagination, position: ["bottomRight"], showTotal: (total) => `Total ${total} records` }}
+              pagination={{
+                ...pagination,
+                position: ["bottomRight"],
+                showSizeChanger: true,
+                pageSizeOptions: ["10", "20", "50", "100"],
+                showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} orders`,
+              }}
               onChange={handleTableChange}
               scroll={{ x: 1200 }}
               className="ant-table-fluid"
@@ -1178,7 +1020,7 @@ const OrdersPage = () => {
           setSelectedOrderForAction(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
 
@@ -1190,7 +1032,7 @@ const OrdersPage = () => {
           setSelectedOrderForPayment(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
 
@@ -1202,7 +1044,7 @@ const OrdersPage = () => {
           setSelectedOrderForAction(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
 
@@ -1214,7 +1056,7 @@ const OrdersPage = () => {
           setSelectedOrderForAction(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
 
@@ -1226,7 +1068,7 @@ const OrdersPage = () => {
           setSelectedOrderForEditCustomer(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
 
@@ -1238,7 +1080,7 @@ const OrdersPage = () => {
           setSelectedOrderForEditItems(null);
         }}
         onSuccess={() => {
-          fetchOrders({ page: pagination.current });
+          fetchOrders(pagination.current, pagination.pageSize);
         }}
       />
     </PageContainer>

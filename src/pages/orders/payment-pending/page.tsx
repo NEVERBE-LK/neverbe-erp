@@ -36,7 +36,7 @@ export const ProcessPaymentsPage = () => {
 
   const [pagination, setPagination] = useState({
     current: 1,
-    pageSize: 10,
+    pageSize: 20,
     total: 0,
   });
 
@@ -60,22 +60,31 @@ export const ProcessPaymentsPage = () => {
     fetchPendingPaymentOrders(1);
   }, []);
 
-  const fetchPendingPaymentOrders = async (page = 1) => {
+  const fetchPendingPaymentOrders = async (
+    page = 1,
+    pageSize = pagination.pageSize,
+    search = searchQuery,
+  ) => {
     try {
       setIsLoading(true);
       const params: any = {
         page,
-        limit: pagination.pageSize,
+        size: pageSize,
         payment: "Pending",
       };
-      if (searchQuery.trim()) params.search = searchQuery.trim();
+      if (search.trim()) params.search = search.trim();
 
       const res = await api.get("/api/v1/erp/orders", { params });
       const list = res.data?.data || res.data?.dataList || res.data || [];
-      const totalCount = res.data?.total || list.length;
+      const totalCount = Number(res.data?.total ?? (Array.isArray(list) ? list.length : 0));
 
       setOrders(Array.isArray(list) ? list : []);
-      setPagination((prev) => ({ ...prev, current: page, total: totalCount }));
+      setPagination((prev) => ({
+        ...prev,
+        current: page,
+        pageSize,
+        total: totalCount,
+      }));
     } catch (err: any) {
       console.error("Fetch process payments error:", err);
       toast.error(err.message || "Failed to fetch orders with pending payments");
@@ -258,8 +267,13 @@ export const ProcessPaymentsPage = () => {
             <Input
               placeholder="Search Order ID, Phone, Customer..."
               prefix={<IconSearch size={16} className="text-slate-400" />}
+              allowClear
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchQuery(val);
+                if (!val) fetchPendingPaymentOrders(1, pagination.pageSize, "");
+              }}
               onPressEnter={() => fetchPendingPaymentOrders(1)}
               className="w-full md:w-64 h-10 rounded-xl font-mono text-xs"
             />
@@ -311,8 +325,15 @@ export const ProcessPaymentsPage = () => {
                 current: pagination.current,
                 pageSize: pagination.pageSize,
                 total: pagination.total,
-                onChange: (page) => fetchPendingPaymentOrders(page),
-                showSizeChanger: false,
+                showSizeChanger: true,
+                pageSizeOptions: ["10", "20", "50", "100"],
+                showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} orders`,
+              }}
+              onChange={(newPagination) => {
+                const nextSize = newPagination.pageSize || pagination.pageSize;
+                const nextPage =
+                  nextSize !== pagination.pageSize ? 1 : (newPagination.current || 1);
+                fetchPendingPaymentOrders(nextPage, nextSize);
               }}
               scroll={{ x: 750 }}
             />

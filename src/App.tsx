@@ -91,43 +91,7 @@ const Reports = lazy(() => import("@/pages/reports/page"));
 const DailySummary = lazy(
   () => import("@/pages/reports/sales/daily-summary/page"),
 );
-const MonthlySummary = lazy(
-  () => import("@/pages/reports/sales/monthly-summary/page"),
-);
-const YearlySummary = lazy(
-  () => import("@/pages/reports/sales/yearly-summary/page"),
-);
-const TopProducts = lazy(
-  () => import("@/pages/reports/sales/top-products/page"),
-);
-const ByCategory = lazy(() => import("@/pages/reports/sales/by-category/page"));
-const ByBrand = lazy(() => import("@/pages/reports/sales/by-brand/page"));
-const ByPaymentMethod = lazy(
-  () => import("@/pages/reports/sales/by-payment-method/page"),
-);
-const SalesVsDiscount = lazy(
-  () => import("@/pages/reports/sales/sales-vs-discount/page"),
-);
-const RefundsReturns = lazy(
-  () => import("@/pages/reports/sales/refunds-returns/page"),
-);
-const DailyRevenue = lazy(
-  () => import("@/pages/reports/revenues/daily-revenue/page"),
-);
-const MonthlyRevenue = lazy(
-  () => import("@/pages/reports/revenues/monthly-revenue/page"),
-);
-const YearlyRevenue = lazy(
-  () => import("@/pages/reports/revenues/yearly-revenue/page"),
-);
-const LiveStock = lazy(() => import("@/pages/reports/stocks/live-stock/page"));
-const LowStock = lazy(() => import("@/pages/reports/stocks/low-stock/page"));
-const Valuation = lazy(() => import("@/pages/reports/stocks/valuation/page"));
-const Cashflow = lazy(() => import("@/pages/reports/cash/cashflow/page"));
-const Customers = lazy(() => import("@/pages/reports/customers/page"));
-const Expenses = lazy(() => import("@/pages/reports/expenses/page"));
 const PnL = lazy(() => import("@/pages/reports/pnl/page"));
-const Tax = lazy(() => import("@/pages/reports/tax/page"));
 
 // Settings
 const Settings = lazy(() => import("@/pages/settings/page"));
@@ -287,49 +251,7 @@ export default function App() {
             path="reports/sales/daily-summary"
             element={<ProtectedRoute permission="view_reports"><DailySummary /></ProtectedRoute>}
           />
-          <Route
-            path="reports/sales/monthly-summary"
-            element={<ProtectedRoute permission="view_reports"><MonthlySummary /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/sales/yearly-summary"
-            element={<ProtectedRoute permission="view_reports"><YearlySummary /></ProtectedRoute>}
-          />
-          <Route path="reports/sales/top-products" element={<ProtectedRoute permission="view_reports"><TopProducts /></ProtectedRoute>} />
-          <Route path="reports/sales/by-category" element={<ProtectedRoute permission="view_reports"><ByCategory /></ProtectedRoute>} />
-          <Route path="reports/sales/by-brand" element={<ProtectedRoute permission="view_reports"><ByBrand /></ProtectedRoute>} />
-          <Route
-            path="reports/sales/by-payment-method"
-            element={<ProtectedRoute permission="view_reports"><ByPaymentMethod /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/sales/sales-vs-discount"
-            element={<ProtectedRoute permission="view_reports"><SalesVsDiscount /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/sales/refunds-returns"
-            element={<ProtectedRoute permission="view_reports"><RefundsReturns /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/revenues/daily-revenue"
-            element={<ProtectedRoute permission="view_reports"><DailyRevenue /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/revenues/monthly-revenue"
-            element={<ProtectedRoute permission="view_reports"><MonthlyRevenue /></ProtectedRoute>}
-          />
-          <Route
-            path="reports/revenues/yearly-revenue"
-            element={<ProtectedRoute permission="view_reports"><YearlyRevenue /></ProtectedRoute>}
-          />
-          <Route path="reports/stocks/live-stock" element={<ProtectedRoute permission="view_reports"><LiveStock /></ProtectedRoute>} />
-          <Route path="reports/stocks/low-stock" element={<ProtectedRoute permission="view_reports"><LowStock /></ProtectedRoute>} />
-          <Route path="reports/stocks/valuation" element={<ProtectedRoute permission="view_reports"><Valuation /></ProtectedRoute>} />
-          <Route path="reports/cash/cashflow" element={<ProtectedRoute permission="view_reports"><Cashflow /></ProtectedRoute>} />
-          <Route path="reports/customers" element={<ProtectedRoute permission="view_reports"><Customers /></ProtectedRoute>} />
-          <Route path="reports/expenses" element={<ProtectedRoute permission="view_reports"><Expenses /></ProtectedRoute>} />
           <Route path="reports/pnl" element={<ProtectedRoute permission="view_reports"><PnL /></ProtectedRoute>} />
-          <Route path="reports/tax" element={<ProtectedRoute permission="view_reports"><Tax /></ProtectedRoute>} />
 
           {/* Settings */}
           <Route path="settings" element={<ProtectedRoute permission="view_settings"><Settings /></ProtectedRoute>} />

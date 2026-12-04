@@ -1,29 +1,33 @@
 import api from "@/lib/api";
-import {
-  Form,
-  Table,
-  DatePicker,
-  Select,
-  Button,
-} from "antd";
+import { Form, Table, DatePicker, Select, Button } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useState, useEffect } from "react";
-import { IconFilter, IconFileTypePdf, IconShoppingCart, IconTrendingUp, IconPackages, IconPercentage, IconCurrencyDollar, IconTruckDelivery, IconFileSpreadsheet } from "@tabler/icons-react";
+import {
+  IconFilter,
+  IconFileTypePdf,
+  IconShoppingCart,
+  IconTrendingUp,
+  IconPackages,
+  IconPercentage,
+  IconCurrencyDollar,
+  IconTruckDelivery,
+  IconFileSpreadsheet,
+  IconPrinter,
+} from "@tabler/icons-react";
 import PageContainer from "@/pages/components/container/PageContainer";
-import Spinner from "@/pages/components/shared/Spinner";
 import * as XLSX from "xlsx";
 import toast from "react-hot-toast";
 import dayjs from "dayjs";
-import { exportReportPDF } from "@/lib/pdf/exportReportPDF";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
-
-const fmt = (v: number) =>
-  v.toLocaleString(undefined, {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-
+import { generateDailySalesPDFPreview } from "@/lib/pdf/exportDailySalesPDF";
+import {
+  DailySalesRow,
+  DailySalesSummaryData,
+} from "@/lib/pdf/DailySalesPDFDocument";
+import ReportPDFPreviewModal from "@/lib/pdf/ReportPDFPreviewModal";
+import { companyConfig } from "@/lib/pdf/companyConfig";
+import { formatGeneratedTimestamp } from "@/lib/pdf/pdfUtils";
 import {
   LineChart,
   Line,
@@ -36,10 +40,27 @@ import {
   Bar,
 } from "recharts";
 
+interface DailySummaryFilterValues {
+  dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
+  status?: string;
+}
+
+const fmt = (v: number) =>
+  (v || 0).toLocaleString("en-LK", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+const round2 = (v: number) => Math.round((v || 0) * 100) / 100;
+
 const DailySummaryPage = () => {
   const [form] = Form.useForm();
   const [loading, setLoading] = useState(false);
-  const [summary, setSummary] = useState<any>(null);
+  const [summary, setSummary] = useState<DailySalesSummaryData | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string>("Paid");
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewFilename, setPreviewFilename] = useState("daily_sales_summary.pdf");
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
 
@@ -48,10 +69,10 @@ const DailySummaryPage = () => {
     dayjs().format("YYYY-MM-DD"),
   ]);
 
-  const fetchReport = async (values?: any) => {
+  const fetchReport = async (values?: DailySummaryFilterValues) => {
     const from = values?.dateRange?.[0]?.format("YYYY-MM-DD") || dateRange[0];
     const to = values?.dateRange?.[1]?.format("YYYY-MM-DD") || dateRange[1];
-    const status = values?.status || "Paid";
+    const status = values?.status || statusFilter || "Paid";
 
     const start = new Date(from);
     const end = new Date(to);
@@ -63,21 +84,22 @@ const DailySummaryPage = () => {
     }
 
     if (diffDays > 62) {
-      toast.error(`Max allowed range is 62 days for daily summary`);
+      toast.error("Max allowed range is 62 days for daily summary");
       return;
     }
 
     setDateRange([from, to]);
+    setStatusFilter(status);
     setLoading(true);
     try {
       const res = await api.get("/api/v1/erp/reports/sales/daily-summary", {
         params: { from, to, status },
       });
       setSummary(res.data.summary || null);
-    } catch (e: any) {
-      console.log(e);
+    } catch (e: unknown) {
+      const err = e as { response?: { data?: { error?: string } }; message?: string };
       toast.error(
-        e.response?.data?.error || e.message || "Failed to fetch report",
+        err.response?.data?.error || err.message || "Failed to fetch report",
       );
     } finally {
       setLoading(false);
@@ -86,95 +108,172 @@ const DailySummaryPage = () => {
 
   useEffect(() => {
     if (currentUser) {
+      const initialRange: [string, string] = [
+        dayjs().subtract(30, "day").format("YYYY-MM-DD"),
+        dayjs().format("YYYY-MM-DD"),
+      ];
       form.setFieldsValue({
-        dateRange: [dayjs(dateRange[0]), dayjs(dateRange[1])],
+        dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
+        status: "Paid",
+      });
+      fetchReport({
+        dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
         status: "Paid",
       });
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
 
-  const handleExportExcel = () => {
-    if (!summary?.daily || summary.daily.length === 0) return;
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
-    const exportData = summary.daily.map((d: any) => ({
-      Date: d.date,
-      "Total Orders": d.orders,
-      "Total Revenue (Rs)": d.sales.toFixed(2),
-      "Total Net Sales": d.netSales.toFixed(2),
-      "Total COGS (Rs)": (d.cogs || 0).toFixed(2),
-      "Total Gross Profit (Rs)": (d.grossProfit || 0).toFixed(2),
-      "Gross Profit Margin (%)": (d.grossProfitMargin || 0).toFixed(2),
-      "Avg Order Value (Rs)": (d.averageOrderValue || 0).toFixed(2),
-      "Shipping (Rs)": d.shipping.toFixed(2),
-      "Discount (Rs)": d.discount.toFixed(2),
-      "Transaction Fee (Rs)": d.transactionFee.toFixed(2),
-      "Items Sold": d.itemsSold,
-    }));
-
-    const ws = XLSX.utils.json_to_sheet(exportData);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Daily Summary");
-    XLSX.writeFile(wb, `daily_summary_${dateRange[0]}_${dateRange[1]}.xlsx`);
+  const handleClosePreview = () => {
+    setPreviewOpen(false);
+    if (previewUrl) {
+      URL.revokeObjectURL(previewUrl);
+      setPreviewUrl(null);
+    }
   };
 
-  const handleExportPDF = async () => {
-    if (!summary?.daily?.length) {
+  const handleExportExcel = () => {
+    if (!summary?.daily || summary.daily.length === 0) {
       toast.error("No data to export");
       return;
     }
 
-    const toastId = toast.loading("Generating PDF...");
+    // Sheet 1: Executive Summary
+    const summaryRows = [
+      ["NEVERBE ERP — Daily Sales Summary"],
+      ["Period", `${dateRange[0]} to ${dateRange[1]}`],
+      ["Order Status", statusFilter],
+      ["Generated On", formatGeneratedTimestamp()],
+      [],
+      ["Metric", "Value"],
+      ["Total Orders", summary.totalOrders],
+      ["Total Items Sold", summary.totalItemsSold],
+      ["Gross Revenue (LKR)", round2(summary.totalSales)],
+      ["Net Sales (LKR)", round2(summary.totalNetSales)],
+      ["Total COGS (LKR)", round2(summary.totalCOGS)],
+      ["Gross Profit (LKR)", round2(summary.totalGrossProfit)],
+      ["Gross Profit Margin (%)", round2(summary.totalGrossProfitMargin)],
+      ["Average Order Value (LKR)", round2(summary.averageOrderValue)],
+      ["Total Shipping (LKR)", round2(summary.totalShipping)],
+      ["Total Discounts (LKR)", round2(summary.totalDiscount)],
+      ["Total Transaction Fees (LKR)", round2(summary.totalTransactionFee)],
+    ];
+    const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
+    wsSummary["!cols"] = [{ wch: 30 }, { wch: 24 }];
+
+    // Sheet 2: Day-by-Day Breakdown
+    const headers = [
+      "Date",
+      "Orders",
+      "Items Sold",
+      "Gross Revenue (LKR)",
+      "Net Sales (LKR)",
+      "COGS (LKR)",
+      "Gross Profit (LKR)",
+      "Gross Margin (%)",
+      "Avg Order Value (LKR)",
+      "Shipping (LKR)",
+      "Discount (LKR)",
+      "Transaction Fee (LKR)",
+    ];
+    const dataRows = summary.daily.map((d) => [
+      d.date,
+      d.orders,
+      d.itemsSold,
+      round2(d.sales),
+      round2(d.netSales),
+      round2(d.cogs),
+      round2(d.grossProfit),
+      round2(d.grossProfitMargin),
+      round2(d.averageOrderValue),
+      round2(d.shipping),
+      round2(d.discount),
+      round2(d.transactionFee),
+    ]);
+    const totalRow = [
+      "TOTAL",
+      summary.totalOrders,
+      summary.totalItemsSold,
+      round2(summary.totalSales),
+      round2(summary.totalNetSales),
+      round2(summary.totalCOGS),
+      round2(summary.totalGrossProfit),
+      round2(summary.totalGrossProfitMargin),
+      round2(summary.averageOrderValue),
+      round2(summary.totalShipping),
+      round2(summary.totalDiscount),
+      round2(summary.totalTransactionFee),
+    ];
+
+    const wsDaily = XLSX.utils.aoa_to_sheet([
+      ["Daily Sales Breakdown", `${dateRange[0]} to ${dateRange[1]} (${statusFilter})`],
+      [],
+      headers,
+      ...dataRows,
+      totalRow,
+    ]);
+    wsDaily["!cols"] = [
+      { wch: 13 },
+      { wch: 9 },
+      { wch: 11 },
+      { wch: 18 },
+      { wch: 16 },
+      { wch: 14 },
+      { wch: 17 },
+      { wch: 15 },
+      { wch: 19 },
+      { wch: 14 },
+      { wch: 14 },
+      { wch: 18 },
+    ];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, wsSummary, "Summary");
+    XLSX.utils.book_append_sheet(wb, wsDaily, "Daily Breakdown");
+    XLSX.writeFile(
+      wb,
+      `daily_sales_summary_${dateRange[0]}_to_${dateRange[1]}.xlsx`,
+    );
+    toast.success("Excel exported!");
+  };
+
+  const handleOpenPDFPreview = async () => {
+    if (!summary?.daily?.length) {
+      toast.error("No data to preview");
+      return;
+    }
+
+    const toastId = toast.loading("Generating PDF preview...");
     try {
-      await exportReportPDF({
-        title: "Daily Sales Summary",
-        subtitle: "Comprehensive daily sales and profit breakdown",
-        period: `${dateRange[0]} – ${dateRange[1]}`,
-        summaryItems: [
-          { label: "Total Orders", value: String(summary.totalOrders) },
-          { label: "Total Revenue", value: `LKR ${fmt(summary.totalSales)}` },
-          {
-            label: "Gross Profit",
-            value: `LKR ${fmt(summary.totalGrossProfit || 0)}`,
-            sub: `${(summary.totalGrossProfitMargin || 0).toFixed(1)}% margin`,
-          },
-          {
-            label: "Avg Order Value",
-            value: `LKR ${fmt(summary.averageOrderValue || 0)}`,
-          },
-        ],
-        chartSpecs: [
-          { title: "Daily Sales Trend", elementId: "daily-sales-trend-chart" },
-        ],
-        tables: [
-          {
-            title: "Daily Breakdown",
-            columns: [
-              "Date",
-              "Orders",
-              "Net Sales",
-              "COGS",
-              "Profit",
-              "Shipping",
-            ],
-            rows: summary.daily.map((d: any) => [
-              d.date,
-              String(d.orders),
-              fmt(d.netSales),
-              fmt(d.cogs || 0),
-              fmt(d.grossProfit || 0),
-              fmt(d.shipping),
-            ]),
-            boldCols: [0],
-            greenCols: [4],
-          },
-        ],
-        filename: `daily_sales_summary_${dateRange[0]}_${dateRange[1]}`,
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      const { blobUrl, filename } = await generateDailySalesPDFPreview({
+        from: dateRange[0],
+        to: dateRange[1],
+        statusFilter,
+        summary,
       });
-      toast.success("PDF exported!", { id: toastId });
+      setPreviewUrl(blobUrl);
+      setPreviewFilename(filename);
+      setPreviewOpen(true);
+      toast.dismiss(toastId);
     } catch (e) {
       console.error(e);
-      toast.error("Failed to generate PDF", { id: toastId });
+      toast.error("Failed to generate PDF preview", { id: toastId });
     }
+  };
+
+  const handleNativePrint = () => {
+    if (!summary?.daily?.length) {
+      toast.error("No data to print");
+      return;
+    }
+    window.print();
   };
 
   const SummaryCard = ({
@@ -188,35 +287,33 @@ const DailySummaryPage = () => {
     sub?: string;
     icon: React.ReactNode;
   }) => (
-    <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-4 rounded-xl shadow-xs flex flex-col justify-between font-mono">
+    <div className="bg-card border border-card-border p-4 rounded-xl shadow-xs flex flex-col justify-between font-mono">
       <div className="flex items-center justify-between mb-2">
         <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub">
           {title}
         </span>
-        <div className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-text-sub">
+        <div className="p-2 rounded-xl bg-slate-100 text-text-sub">
           {icon}
         </div>
       </div>
       <div>
-        <span className="text-xl font-bold text-text-main dark:text-text-main-dark tracking-tight">
+        <span className="text-xl font-bold text-text-main tracking-tight">
           {value}
         </span>
         {sub && (
-          <span className="text-[10px] text-text-sub dark:text-slate-400 block mt-0.5">
-            {sub}
-          </span>
+          <span className="text-[10px] text-text-sub block mt-0.5">{sub}</span>
         )}
       </div>
     </div>
   );
 
-  const columns: ColumnsType<any> = [
+  const columns: ColumnsType<DailySalesRow> = [
     {
       title: "Date",
       dataIndex: "date",
       key: "date",
       render: (text) => (
-        <span className="font-semibold text-xs text-text-main dark:text-text-main-dark font-mono">
+        <span className="font-semibold text-xs text-text-main font-mono">
           {text}
         </span>
       ),
@@ -227,7 +324,7 @@ const DailySummaryPage = () => {
       key: "orders",
       align: "center",
       render: (text) => (
-        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub border border-card-border dark:border-card-border-dark">
+        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-slate-100 text-text-sub border border-card-border">
           {text}
         </span>
       ),
@@ -238,7 +335,7 @@ const DailySummaryPage = () => {
       key: "sales",
       align: "right",
       render: (val) => (
-        <span className="font-bold text-xs text-text-main dark:text-text-main-dark font-mono">
+        <span className="font-bold text-xs text-text-main font-mono">
           LKR {fmt(val)}
         </span>
       ),
@@ -249,9 +346,7 @@ const DailySummaryPage = () => {
       key: "netSales",
       align: "right",
       render: (val) => (
-        <span className="text-xs text-text-sub dark:text-slate-400 font-mono">
-          LKR {fmt(val)}
-        </span>
+        <span className="text-xs text-text-sub font-mono">LKR {fmt(val)}</span>
       ),
     },
     {
@@ -260,7 +355,7 @@ const DailySummaryPage = () => {
       key: "cogs",
       align: "right",
       render: (val) => (
-        <span className="text-xs text-rose-600 dark:text-rose-400 font-mono">
+        <span className="text-xs text-rose-600 font-mono">
           (LKR {fmt(val || 0)})
         </span>
       ),
@@ -274,8 +369,8 @@ const DailySummaryPage = () => {
         <span
           className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-full font-mono ${
             val >= 0
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-              : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40"
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+              : "bg-rose-50 text-rose-700 border border-rose-200/60"
           }`}
         >
           {val < 0 ? "(" : ""}LKR {fmt(Math.abs(val || 0))}
@@ -298,34 +393,42 @@ const DailySummaryPage = () => {
       key: "shipping",
       align: "right",
       render: (val) => (
-        <span className="text-xs text-text-sub dark:text-slate-400 font-mono">
-          LKR {fmt(val)}
-        </span>
+        <span className="text-xs text-text-sub font-mono">LKR {fmt(val)}</span>
       ),
     },
   ];
 
   return (
     <PageContainer title="Daily Sales Summary">
-      <div className="w-full space-y-6">
+      <style>{`
+        @media print {
+          @page { size: A4; margin: 12mm; }
+          .ant-modal-root { display: none !important; }
+          body { background: #ffffff !important; }
+          #printable-daily-sales-report table { width: 100%; border-collapse: collapse; page-break-inside: auto; }
+          #printable-daily-sales-report thead { display: table-header-group; }
+          #printable-daily-sales-report tr { break-inside: avoid; page-break-inside: avoid; }
+        }
+      `}</style>
+
+      {/* Screen View */}
+      <div className="w-full space-y-6 print:hidden">
         {/* Header */}
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-slate-900 rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Sales Intelligence
               </span>
-              <div className="flex items-center gap-2 font-mono">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
-                  Daily Sales Summary
-                </h2>
-              </div>
+              <h2 className="text-2xl font-bold text-text-main tracking-tight leading-none font-mono m-0">
+                Daily Sales Summary
+              </h2>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto w-full xl:w-auto">
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-2 flex items-center">
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full xl:w-auto">
+            <div className="bg-card border border-card-border rounded-xl p-1.5 flex items-center">
               <Form
                 form={form}
                 layout="inline"
@@ -333,10 +436,10 @@ const DailySummaryPage = () => {
                 className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 w-full sm:w-auto"
               >
                 <Form.Item name="dateRange" className="!mb-0">
-                  <DatePicker.RangePicker allowClear={false} className="h-10 rounded-xl" />
+                  <DatePicker.RangePicker allowClear={false} className="h-9 rounded-lg" />
                 </Form.Item>
                 <Form.Item name="status" className="!mb-0 w-32">
-                  <Select className="h-10">
+                  <Select className="h-9">
                     <Select.Option value="Paid">Paid</Select.Option>
                     <Select.Option value="Pending">Pending</Select.Option>
                     <Select.Option value="Refunded">Refunded</Select.Option>
@@ -347,8 +450,9 @@ const DailySummaryPage = () => {
                   <Button
                     htmlType="submit"
                     type="primary"
+                    loading={loading}
                     icon={<IconFilter size={15} />}
-                    className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+                    className="bg-slate-900 hover:bg-slate-800 border-none h-9 px-4 rounded-lg text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
                   >
                     Filter
                   </Button>
@@ -357,23 +461,35 @@ const DailySummaryPage = () => {
             </div>
 
             <button
-              onClick={handleExportExcel} disabled={!summary?.daily?.length}
-              className="flex-1 sm:flex-none justify-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl px-3.5 py-2 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+              type="button"
+              onClick={handleExportExcel}
+              disabled={!summary?.daily?.length}
+              className="flex-1 sm:flex-none justify-center bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
             >
               <IconFileSpreadsheet size={15} />
               <span>Excel</span>
             </button>
             <button
-              onClick={handleExportPDF} disabled={!summary?.daily?.length}
-              className="flex-1 sm:flex-none justify-center bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl px-3.5 py-2 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+              type="button"
+              onClick={handleOpenPDFPreview}
+              disabled={!summary?.daily?.length}
+              className="flex-1 sm:flex-none justify-center bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
             >
               <IconFileTypePdf size={15} />
-              <span>PDF</span>
+              <span>PDF Preview</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleNativePrint}
+              disabled={!summary?.daily?.length}
+              className="flex-1 sm:flex-none justify-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
+            >
+              <IconPrinter size={15} />
+              <span>Print</span>
             </button>
           </div>
         </div>
 
-        {/* Loading State */}
         {/* Content */}
         {summary && (
           <div className="space-y-6">
@@ -427,7 +543,7 @@ const DailySummaryPage = () => {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div
                   id="daily-sales-trend-chart"
-                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-5 rounded-xl shadow-xs space-y-4"
+                  className="bg-card border border-card-border p-5 rounded-xl shadow-xs space-y-4"
                 >
                   <span className="text-[10px] uppercase font-bold tracking-widest text-text-sub font-mono block">
                     Daily Revenue Trend
@@ -435,14 +551,14 @@ const DailySummaryPage = () => {
                   <div className="h-[280px] w-full text-xs font-mono">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={summary.daily}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.3} />
-                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }} />
-                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }} width={60} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.5} />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} width={60} />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: "#0f172a",
                             borderColor: "#1e293b",
-                            borderRadius: "12px",
+                            borderRadius: "10px",
                             color: "#f8fafc",
                             fontSize: "12px",
                           }}
@@ -453,21 +569,24 @@ const DailySummaryPage = () => {
                   </div>
                 </div>
 
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-5 rounded-xl shadow-xs space-y-4">
+                <div
+                  id="daily-sales-volume-chart"
+                  className="bg-card border border-card-border p-5 rounded-xl shadow-xs space-y-4"
+                >
                   <span className="text-[10px] uppercase font-bold tracking-widest text-text-sub font-mono block">
                     Daily Volume (Items Sold)
                   </span>
                   <div className="h-[280px] w-full text-xs font-mono">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={summary.daily}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.3} />
-                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }} />
-                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#94a3b8", fontSize: 10 }} width={40} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.5} />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} width={40} />
                         <Tooltip
                           contentStyle={{
                             backgroundColor: "#0f172a",
                             borderColor: "#1e293b",
-                            borderRadius: "12px",
+                            borderRadius: "10px",
                             color: "#f8fafc",
                             fontSize: "12px",
                           }}
@@ -481,19 +600,141 @@ const DailySummaryPage = () => {
             )}
 
             {/* Table Container */}
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl shadow-xs overflow-hidden">
-              <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
-                <Table loading={loading} pagination={false} className="pnl-table"
-                  columns={columns}
-                  dataSource={summary.daily || []}
-                  rowKey={(record, index) => index as number}
-                  scroll={{ x: 800 }}
-                />
-              </div>
+            <div className="bg-card border border-card-border rounded-xl shadow-xs overflow-hidden">
+              <Table
+                loading={loading}
+                pagination={false}
+                className="pnl-table"
+                columns={columns}
+                dataSource={summary.daily || []}
+                rowKey={(record) => record.date}
+                scroll={{ x: 800 }}
+              />
             </div>
           </div>
         )}
       </div>
+
+      {/* Native Browser Print Layout */}
+      {summary && (
+        <div
+          id="printable-daily-sales-report"
+          className="hidden print:block bg-white text-slate-900 font-sans w-full"
+        >
+          {/* Print Header */}
+          <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-5">
+            <div className="flex items-center gap-3">
+              <img src="/logo.png" alt={companyConfig.name} className="h-9 w-auto object-contain" />
+              <div>
+                <h1 className="text-lg font-bold text-slate-900 m-0 leading-tight font-mono">
+                  {companyConfig.name}
+                </h1>
+                <p className="text-[10px] text-slate-500 m-0">
+                  {companyConfig.addressLine1} • {companyConfig.phone}
+                </p>
+              </div>
+            </div>
+            <div className="text-right font-mono">
+              <h2 className="text-base font-bold uppercase text-slate-900 m-0">
+                Daily Sales Summary
+              </h2>
+              <p className="text-[11px] font-semibold text-slate-700 m-0 mt-0.5">
+                Period: {dateRange[0]} to {dateRange[1]} • Status: {statusFilter}
+              </p>
+              <p className="text-[10px] text-slate-500 m-0 mt-0.5">
+                Generated: {formatGeneratedTimestamp()}
+              </p>
+            </div>
+          </div>
+
+          {/* Print KPI Summary */}
+          <div className="grid grid-cols-4 gap-2.5 mb-5 font-mono">
+            <div className="border border-slate-300 rounded p-2.5">
+              <span className="block text-[9px] uppercase text-slate-500 font-bold">Total Orders</span>
+              <span className="text-sm font-bold text-slate-900">{summary.totalOrders.toLocaleString()}</span>
+              <span className="block text-[9px] text-slate-500">{summary.totalItemsSold} items</span>
+            </div>
+            <div className="border border-slate-300 rounded p-2.5">
+              <span className="block text-[9px] uppercase text-slate-500 font-bold">Gross Revenue</span>
+              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalSales)}</span>
+            </div>
+            <div className="border border-slate-300 rounded p-2.5">
+              <span className="block text-[9px] uppercase text-slate-500 font-bold">Net Sales / COGS</span>
+              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalNetSales)}</span>
+              <span className="block text-[9px] text-slate-500">COGS: LKR {fmt(summary.totalCOGS)}</span>
+            </div>
+            <div className="border border-slate-900 rounded p-2.5 bg-slate-50">
+              <span className="block text-[9px] uppercase text-slate-500 font-bold">Gross Profit</span>
+              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalGrossProfit)}</span>
+              <span className="block text-[9px] text-slate-600">{(summary.totalGrossProfitMargin || 0).toFixed(1)}% Margin</span>
+            </div>
+          </div>
+
+          {/* Print Data Table */}
+          <table className="w-full text-[10px] font-mono border border-slate-300">
+            <thead className="bg-slate-900 text-white">
+              <tr>
+                <th className="py-2 px-2 text-left uppercase">Date</th>
+                <th className="py-2 px-1.5 text-center uppercase">Orders</th>
+                <th className="py-2 px-1.5 text-center uppercase">Items</th>
+                <th className="py-2 px-2 text-right uppercase">Revenue</th>
+                <th className="py-2 px-2 text-right uppercase">Net Sales</th>
+                <th className="py-2 px-2 text-right uppercase">COGS</th>
+                <th className="py-2 px-2 text-right uppercase">Profit</th>
+                <th className="py-2 px-1.5 text-right uppercase">Margin</th>
+                <th className="py-2 px-2 text-right uppercase">Shipping</th>
+                <th className="py-2 px-2 text-right uppercase">Discount</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200">
+              {summary.daily.map((row) => (
+                <tr key={row.date}>
+                  <td className="py-1.5 px-2 font-semibold">{row.date}</td>
+                  <td className="py-1.5 px-1.5 text-center">{row.orders}</td>
+                  <td className="py-1.5 px-1.5 text-center">{row.itemsSold}</td>
+                  <td className="py-1.5 px-2 text-right font-semibold">{fmt(row.sales)}</td>
+                  <td className="py-1.5 px-2 text-right">{fmt(row.netSales)}</td>
+                  <td className="py-1.5 px-2 text-right">{fmt(row.cogs)}</td>
+                  <td className="py-1.5 px-2 text-right font-semibold">{fmt(row.grossProfit)}</td>
+                  <td className="py-1.5 px-1.5 text-right">{(row.grossProfitMargin || 0).toFixed(1)}%</td>
+                  <td className="py-1.5 px-2 text-right">{fmt(row.shipping)}</td>
+                  <td className="py-1.5 px-2 text-right">{fmt(row.discount)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot className="bg-slate-100 border-t-2 border-slate-900 font-bold">
+              <tr>
+                <td className="py-2 px-2">TOTAL</td>
+                <td className="py-2 px-1.5 text-center">{summary.totalOrders}</td>
+                <td className="py-2 px-1.5 text-center">{summary.totalItemsSold}</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalSales)}</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalNetSales)}</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalCOGS)}</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalGrossProfit)}</td>
+                <td className="py-2 px-1.5 text-right">{(summary.totalGrossProfitMargin || 0).toFixed(1)}%</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalShipping)}</td>
+                <td className="py-2 px-2 text-right">{fmt(summary.totalDiscount)}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div className="mt-4 pt-2 border-t border-slate-200 flex justify-between text-[9px] text-slate-500 font-mono">
+            <span>{companyConfig.name} ERP • {companyConfig.email}</span>
+            <span>Confidential Sales Report • All values in LKR</span>
+          </div>
+        </div>
+      )}
+
+      {/* PDF Preview Modal */}
+      <ReportPDFPreviewModal
+        open={previewOpen}
+        onClose={handleClosePreview}
+        title="Daily Sales Summary"
+        subtitle={`${dateRange[0]} – ${dateRange[1]} (${statusFilter})`}
+        pdfUrl={previewUrl}
+        downloadFilename={previewFilename}
+        onNativePrint={handleNativePrint}
+      />
     </PageContainer>
   );
 };

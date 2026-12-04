@@ -19,7 +19,7 @@ const AIOperationalInsights = () => {
       try {
         const [productsRes, salesRes] = await Promise.all([
           api.get("/api/v1/erp/master/products?page=1&size=100").catch(() => ({ data: { data: [] } })),
-          api.get("/api/v1/erp/reports/sales-overview").catch(() => ({ data: { totalSales: 0 } })),
+          api.get("/api/v1/erp/dashboard/daily").catch(() => ({ data: { totalNetSales: 0, totalGrossSales: 0 } })),
         ]);
 
         const products = productsRes.data?.data || [];
@@ -27,7 +27,7 @@ const AIOperationalInsights = () => {
 
         setMetrics({
           lowStockCount: lowStockItems.length,
-          todaySales: salesRes.data?.totalSales || 0,
+          todaySales: salesRes.data?.totalNetSales ?? salesRes.data?.totalGrossSales ?? 0,
           loading: false,
         });
       } catch (err) {
