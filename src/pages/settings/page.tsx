@@ -9,8 +9,6 @@ import {
   IconTruckDelivery,
   IconCreditCard,
   IconReceiptTax,
-  IconMail,
-  IconMessage,
   IconBuildingStore,
   IconCurrencyDollar,
   IconShieldCheck,
@@ -270,18 +268,6 @@ const SettingPage = () => {
       icon: <IconReceiptTax size={20} />,
       path: "/settings/tax",
     },
-    {
-      title: "Email Templates",
-      description: "Order & invoice Handlebars HTML",
-      icon: <IconMail size={20} />,
-      path: "/settings/email-templates",
-    },
-    {
-      title: "SMS Notifications",
-      description: "Order dispatch & OTP SMS triggers",
-      icon: <IconMessage size={20} />,
-      path: "/settings/templates",
-    },
   ];
 
   const settingsTabs = [
@@ -334,7 +320,7 @@ const SettingPage = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-text-sub font-mono block px-1">
             Dedicated Settings Sub-modules
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono">
             {subModuleLaunchers.map((launcher) => (
               <div
                 key={launcher.path}

@@ -106,7 +106,6 @@ export default function AppBreadcrumb() {
     "supplier-invoices",
     "bank-accounts",
     "payment-methods",
-    "email-templates",
     "daily-summary",
     "pnl",
     "reset-password",

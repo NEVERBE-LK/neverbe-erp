@@ -100,10 +100,6 @@ const PaymentMethods = lazy(
 );
 const Shipping = lazy(() => import("@/pages/settings/shipping/page"));
 const TaxSettings = lazy(() => import("@/pages/settings/tax/page"));
-const TemplatesSettings = lazy(() => import("@/pages/settings/templates/page"));
-const EmailTemplatesSettings = lazy(
-  () => import("@/pages/settings/email-templates/page"),
-);
 
 
 // Users & Roles
@@ -258,11 +254,6 @@ export default function App() {
           <Route path="settings/payment-methods" element={<ProtectedRoute permission="view_payment_methods"><PaymentMethods /></ProtectedRoute>} />
           <Route path="settings/shipping" element={<ProtectedRoute permission="view_shipping"><Shipping /></ProtectedRoute>} />
           <Route path="settings/tax" element={<ProtectedRoute permission="view_tax_settings"><TaxSettings /></ProtectedRoute>} />
-          <Route path="settings/templates" element={<ProtectedRoute permission="view_settings"><TemplatesSettings /></ProtectedRoute>} />
-          <Route
-            path="settings/email-templates"
-            element={<ProtectedRoute permission="view_settings"><EmailTemplatesSettings /></ProtectedRoute>}
-          />
 
           {/* Users & Roles */}
           <Route path="users" element={<ProtectedRoute permission="view_users"><Users /></ProtectedRoute>} />

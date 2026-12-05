@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Table, Input, Button, Modal, Descriptions, Form, Select, Row, Col, Divider, Tooltip, Dropdown } from "antd";
+import { Table, Input, Button, Modal, Descriptions, Form, Select, Row, Col, Dropdown } from "antd";
 import type { MenuProps } from "antd";
-import { IconSearch, IconEye, IconRefresh, IconMessage2, IconPlus, IconTemplate, IconFilter, IconDotsVertical, IconX } from "@tabler/icons-react";
+import { IconSearch, IconEye, IconRefresh, IconMessage2, IconPlus, IconDotsVertical } from "@tabler/icons-react";
 import { Link } from "react-router-dom";
 import api from "@/lib/api";
 import PageContainer from "../components/container/PageContainer";
@@ -23,14 +23,6 @@ interface NotificationLog {
   hashValue?: string;
 }
 
-interface SMSTemplate {
-  id: string;
-  name: string;
-  en: string;
-  si: string;
-  ta: string;
-}
-
 const CommunicationsPage = () => {
   const [logs, setLogs] = useState<NotificationLog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -49,14 +41,12 @@ const CommunicationsPage = () => {
   
   const [isComposeOpen, setIsComposeOpen] = useState(false);
   const [sending, setSending] = useState(false);
-  const [templates, setTemplates] = useState<SMSTemplate[]>([]);
   const [form] = Form.useForm();
   const [msgType, setMsgType] = useState<"sms" | "email">("sms");
   const [messageText, setMessageText] = useState("");
 
   useEffect(() => {
     fetchLogs(pagination.current, pagination.pageSize, searchText);
-    fetchTemplates();
   }, [pagination.current, pagination.pageSize]);
 
   useEffect(() => {
@@ -84,15 +74,6 @@ const CommunicationsPage = () => {
     }
   };
 
-  const fetchTemplates = async () => {
-    try {
-      const response = await api.get("/api/v1/erp/settings/sms-templates");
-      setTemplates(response.data.data || []);
-    } catch (error) {
-      console.error("Failed to fetch templates:", error);
-    }
-  };
-
   const handleSend = async (values: any) => {
     try {
       setSending(true);
@@ -109,12 +90,6 @@ const CommunicationsPage = () => {
     } finally {
       setSending(false);
     }
-  };
-
-  const applyTemplate = (template: SMSTemplate, lang: "en" | "si" | "ta" = "en") => {
-    const content = template[lang] || template.en || template.si || template.ta || "";
-    form.setFieldsValue({ content });
-    setMessageText(content);
   };
 
   const getSMSCount = (text: string) => {
@@ -335,131 +310,76 @@ const CommunicationsPage = () => {
         okText="Send Message"
         okButtonProps={{ className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 border-none h-10 px-6 rounded-xl font-bold text-xs" }}
         cancelButtonProps={{ className: "h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-xs font-semibold" }}
-        width={750}
+        width={560}
       >
         <Form form={form} layout="vertical" onFinish={handleSend} className="py-4">
-          <Row gutter={20}>
-            <Col span={15}>
-               <div className="space-y-3">
-                  <Row gutter={12}>
-                    <Col span={12}>
-                      <Form.Item label="Channel" required className="!mb-3">
-                         <Select 
-                           value={msgType} 
-                           onChange={(val) => {
-                             setMsgType(val);
-                             form.resetFields(["content", "subject"]);
-                             setMessageText("");
-                           }} 
-                           className="h-10 rounded-xl"
-                         >
-                            <Option value="sms">SMS Message</Option>
-                            <Option value="email">Email Notification</Option>
-                         </Select>
-                      </Form.Item>
-                    </Col>
-                    <Col span={12}>
-                      <Form.Item name="orderId" label="Link to Order (Optional)" className="!mb-3">
-                         <Input placeholder="e.g. WB1234" className="h-10 rounded-xl font-mono text-xs" />
-                      </Form.Item>
-                    </Col>
-                  </Row>
-
-                  <Form.Item name="to" label={msgType === 'sms' ? "Recipient Phone" : "Recipient Email"} rules={[{ required: true }]} className="!mb-3">
-                    <Input placeholder={msgType === 'sms' ? "+9477..." : "customer@example.com"} className="h-10 rounded-xl font-mono text-xs" />
-                  </Form.Item>
-
-                  {msgType === 'email' && (
-                    <Form.Item name="subject" label="Email Subject" rules={[{ required: true }]} className="!mb-3">
-                       <Input placeholder="Enter message subject..." className="h-10 rounded-xl text-xs" />
-                    </Form.Item>
-                  )}
-
-                  <Form.Item 
-                    name="content" 
-                    label={
-                      <div className="flex justify-between items-center w-full">
-                        <span>Message Content</span>
-                        {msgType === "sms" && messageText.length > 0 && (
-                          <span className={`text-[9px] font-bold font-mono ${smsMetrics.parts > 1 ? "text-amber-600" : "text-text-sub"}`}>
-                            {smsMetrics.chars}/{smsMetrics.limit} Chars ({smsMetrics.parts} part{smsMetrics.parts > 1 ? "s" : ""})
-                          </span>
-                        )}
-                      </div>
-                    }
-                    rules={[{ required: true }]}
-                    className="!mb-3"
+          <div className="space-y-3">
+            <Row gutter={12}>
+              <Col span={12}>
+                <Form.Item label="Channel" required className="!mb-3">
+                  <Select
+                    value={msgType}
+                    onChange={(val) => {
+                      setMsgType(val);
+                      form.resetFields(["content", "subject"]);
+                      setMessageText("");
+                    }}
+                    className="h-10 rounded-xl"
                   >
-                    <Input.TextArea 
-                      rows={5} 
-                      onChange={(e) => setMessageText(e.target.value)}
-                      placeholder="Type your message here..." 
-                      className="rounded-xl font-mono text-xs" 
-                    />
-                  </Form.Item>
+                    <Option value="sms">SMS Message</Option>
+                    <Option value="email">Email Notification</Option>
+                  </Select>
+                </Form.Item>
+              </Col>
+              <Col span={12}>
+                <Form.Item name="orderId" label="Link to Order (Optional)" className="!mb-3">
+                  <Input placeholder="e.g. 261204663854" className="h-10 rounded-xl font-mono text-xs" />
+                </Form.Item>
+              </Col>
+            </Row>
 
-                  {msgType === "sms" && (
-                    <div className="flex flex-col gap-1">
-                      <div className="flex justify-between items-center text-[9px] font-bold font-mono text-text-sub">
-                        <span>
-                          {smsMetrics.isUnicode ? "✨ Unicode mode (Sinhala/Tamil detected)" : "GSM 7-bit alphabet"}
-                        </span>
-                        <span>Limit per part: {smsMetrics.limit} chars</span>
-                      </div>
-                    </div>
+            <Form.Item name="to" label={msgType === 'sms' ? "Recipient Phone" : "Recipient Email"} rules={[{ required: true }]} className="!mb-3">
+              <Input placeholder={msgType === 'sms' ? "+9477..." : "customer@example.com"} className="h-10 rounded-xl font-mono text-xs" />
+            </Form.Item>
+
+            {msgType === 'email' && (
+              <Form.Item name="subject" label="Email Subject" rules={[{ required: true }]} className="!mb-3">
+                <Input placeholder="Enter message subject..." className="h-10 rounded-xl text-xs" />
+              </Form.Item>
+            )}
+
+            <Form.Item
+              name="content"
+              label={
+                <div className="flex justify-between items-center w-full">
+                  <span>Message Content (English)</span>
+                  {msgType === "sms" && messageText.length > 0 && (
+                    <span className={`text-[9px] font-bold font-mono ${smsMetrics.parts > 1 ? "text-amber-600" : "text-text-sub"}`}>
+                      {smsMetrics.chars}/{smsMetrics.limit} Chars ({smsMetrics.parts} part{smsMetrics.parts > 1 ? "s" : ""})
+                    </span>
                   )}
-               </div>
-            </Col>
-            <Col span={9}>
-               <div className="bg-slate-50 dark:bg-slate-800/40 p-3.5 rounded-xl border border-card-border dark:border-card-border-dark h-[460px] flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center gap-2 mb-3">
-                      <IconTemplate size={16} className="text-text-sub" />
-                      <span className="text-[10px] font-bold uppercase text-text-sub tracking-widest font-mono">Use Template</span>
-                    </div>
-                    <div className="space-y-2 overflow-y-auto max-h-[340px] pr-1 font-mono">
-                       {templates.map(t => (
-                         <div 
-                           key={t.id} 
-                           className="bg-card dark:bg-card-dark p-2.5 rounded-xl border border-card-border dark:border-card-border-dark flex flex-col gap-1"
-                         >
-                            <div className="text-[10px] font-bold text-text-main dark:text-text-main-dark truncate">{t.name}</div>
-                            <div className="flex flex-wrap gap-1 mt-1">
-                              {t.en && (
-                                <button
-                                  type="button"
-                                  onClick={() => applyTemplate(t, "en")}
-                                  className="px-2 py-0.5 text-[9px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-md cursor-pointer border-none"
-                                >
-                                  EN
-                                </button>
-                              )}
-                              {t.si && (
-                                <button
-                                  type="button"
-                                  onClick={() => applyTemplate(t, "si")}
-                                  className="px-2 py-0.5 text-[9px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 rounded-md cursor-pointer border-none"
-                                >
-                                  සිංහල
-                                </button>
-                              )}
-                              {t.ta && (
-                                <button
-                                  type="button"
-                                  onClick={() => applyTemplate(t, "ta")}
-                                  className="px-2 py-0.5 text-[9px] font-bold bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 rounded-md cursor-pointer border-none"
-                                >
-                                  தமிழ்
-                                </button>
-                              )}
-                            </div>
-                         </div>
-                       ))}
-                    </div>
-                  </div>
-               </div>
-            </Col>
-          </Row>
+                </div>
+              }
+              rules={[{ required: true }]}
+              className="!mb-3"
+            >
+              <Input.TextArea
+                rows={5}
+                onChange={(e) => setMessageText(e.target.value)}
+                placeholder="Type your English message here..."
+                className="rounded-xl font-mono text-xs"
+              />
+            </Form.Item>
+
+            {msgType === "sms" && (
+              <div className="flex justify-between items-center text-[9px] font-bold font-mono text-text-sub">
+                <span>
+                  {smsMetrics.isUnicode ? "Unicode characters detected" : "English GSM 7-bit"}
+                </span>
+                <span>Limit per part: {smsMetrics.limit} chars</span>
+              </div>
+            )}
+          </div>
         </Form>
       </Modal>
 

@@ -272,18 +272,6 @@ const Menuitems = [
         href: "/settings/tax",
         permission: "view_tax_settings",
       },
-      {
-        id: uniqueId(),
-        title: "SMS Templates",
-        href: "/settings/templates",
-        permission: "view_settings",
-      },
-      {
-        id: uniqueId(),
-        title: "Email Templates",
-        href: "/settings/email-templates",
-        permission: "view_settings",
-      },
     ],
   },
 ];
