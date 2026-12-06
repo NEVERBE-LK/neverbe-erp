@@ -5,7 +5,6 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Order } from "@/model/Order";
 import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
 import PageContainer from "@/pages/components/container/PageContainer";
-import Spinner from "@/pages/components/shared/Spinner";
 
 import { useAppSelector } from "@/lib/hooks";
 
@@ -37,17 +36,14 @@ const OrderInvoice = () => {
 
   const handlePrint = () => window.print();
 
-  if (loading)
-    return (
-      <div className="flex items-center justify-center min-h-screen bg-canvas dark:bg-canvas-dark">
-        <Spinner spinning={true} tip="Generating Invoice..." />
-      </div>
-    );
-
-  if (!order) return null;
+  if (!loading && !order) return null;
 
   return (
-    <PageContainer title={`Invoice #${order.orderId}`} loading={loading}>
+    <PageContainer
+      title={order ? `Invoice #${order.orderId}` : "Order Invoice"}
+      loading={loading}
+      loadingTip="Generating Invoice..."
+    >
       <style key="print-style">
         {`
           @media print {

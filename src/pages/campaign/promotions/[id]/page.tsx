@@ -180,9 +180,11 @@ const EditPromotionPage = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center py-32">
-        <Spinner size="large" tip="Loading Promotion Details..." />
-      </div>
+      <PageContainer
+        title="Edit Promotion"
+        loading
+        loadingTip="Loading Promotion Details..."
+      />
     );
   }
 

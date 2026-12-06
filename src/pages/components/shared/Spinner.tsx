@@ -70,4 +70,22 @@ const Spinner = ({
   return spinnerElement;
 };
 
+export const PageLoader = ({
+  tip = "Loading...",
+  fullScreen = false,
+}: {
+  tip?: string;
+  fullScreen?: boolean;
+}) => (
+  <div
+    className={
+      fullScreen
+        ? "flex items-center justify-center min-h-screen bg-canvas dark:bg-canvas-dark"
+        : "flex-1 flex items-center justify-center min-h-[55vh]"
+    }
+  >
+    <Spinner size="large" tip={tip} />
+  </div>
+);
+
 export default Spinner;

@@ -1,8 +1,8 @@
 import { useState, useEffect, Suspense } from "react";
-import { Link, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./header/Sidebar";
 import { Layout, Button, Drawer, Badge, Tooltip } from "antd";
-import Spinner from "../shared/Spinner";
+import { PageLoader } from "../shared/Spinner";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { IconMenu2, IconBell } from "@tabler/icons-react";
 import AppBreadcrumb from "./AppBreadcrumb";
@@ -15,6 +15,7 @@ import BrandLogo from "@/components/BrandLogo";
 const { Content } = Layout;
 
 export default function AppLayout() {
+  const location = useLocation();
   const { settings } = useSettings();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
@@ -111,14 +112,8 @@ export default function AppLayout() {
           <div className="w-full mx-auto pb-12 print:pb-0 flex-1 flex flex-col">
             <AppBreadcrumb />
             <div className="px-3 sm:px-4 xl:px-8 print:px-0 flex-1 flex flex-col">
-              <ErrorBoundary>
-                <Suspense 
-                  fallback={
-                    <div className="flex items-center justify-center min-h-[400px]">
-                      <Spinner size="large" tip="Loading page..." />
-                    </div>
-                  }
-                >
+              <ErrorBoundary key={location.pathname}>
+                <Suspense fallback={<PageLoader tip="Loading page..." />}>
                   <Outlet />
                 </Suspense>
               </ErrorBoundary>

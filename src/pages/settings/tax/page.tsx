@@ -4,7 +4,6 @@ import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
 import { IconReceipt2, IconInfoCircle, IconDeviceFloppy } from "@tabler/icons-react";
 import PageContainer from "@/pages/components/container/PageContainer";
-import Spinner from "@/pages/components/shared/Spinner";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
@@ -87,11 +86,11 @@ const TaxSettingsPage = () => {
 
   if (loading) {
     return (
-      <PageContainer title="Tax Settings">
-        <div className="flex justify-center items-center py-32">
-          <Spinner size="large" tip="Loading Tax Configuration..." />
-        </div>
-      </PageContainer>
+      <PageContainer
+        title="Tax Settings"
+        loading
+        loadingTip="Loading Tax Configuration..."
+      />
     );
   }
 

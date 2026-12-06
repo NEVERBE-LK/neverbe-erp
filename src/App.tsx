@@ -1,36 +1,25 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import Spinner from "@/pages/components/shared/Spinner";
+import ErrorBoundary from "@/components/ErrorBoundary";
+import { PageLoader } from "@/pages/components/shared/Spinner";
+import AppLayout from "@/pages/components/layout/AppLayout";
 import { lazyWithRetry as lazy } from "@/utils/chunkRetry";
 
-import AppLayout from "@/pages/components/layout/AppLayout";
-
-// Lazy-load all pages
+// Auth & Public
 const LoginPage = lazy(() => import("@/pages/auth/LoginPage"));
 const ResetPassword = lazy(() => import("@/pages/auth/reset-password/page"));
 const Unauthorized = lazy(() => import("@/pages/unauthorized/page"));
+
+// Dashboard & Orders
 const Dashboard = lazy(() => import("@/pages/dashboard/page"));
 const Orders = lazy(() => import("@/pages/orders/page"));
-const OrderDetail = lazy(() => import("@/pages/orders/[orderId]/page"));
 const OrderView = lazy(() => import("@/pages/orders/[orderId]/view/page"));
-const OrderLegacyRedirect = () => {
-  const { orderId } = useParams();
-  return <Navigate to={`/orders/${orderId}/view`} replace />;
-};
-const OrderTrackingLegacyRedirect = () => {
-  const { orderId } = useParams();
-  return <Navigate to={`/orders/${orderId}/view`} replace />;
-};
-const OrderInvoice = lazy(
-  () => import("@/pages/orders/[orderId]/invoice/page"),
-);
+const OrderInvoice = lazy(() => import("@/pages/orders/[orderId]/invoice/page"));
 
 // Master Data
 const Products = lazy(() => import("@/pages/master/products/page"));
-const ProductView = lazy(
-  () => import("@/pages/master/products/[productId]/view/page"),
-);
+const ProductView = lazy(() => import("@/pages/master/products/[productId]/view/page"));
 const Categories = lazy(() => import("@/pages/master/categories/page"));
 const Brands = lazy(() => import("@/pages/master/brands/page"));
 const Sizes = lazy(() => import("@/pages/master/sizes/page"));
@@ -40,56 +29,34 @@ const Spammers = lazy(() => import("@/pages/master/spammers/page"));
 // Inventory
 const Inventory = lazy(() => import("@/pages/inventory/page"));
 const Suppliers = lazy(() => import("@/pages/inventory/suppliers/page"));
-const PurchaseOrders = lazy(
-  () => import("@/pages/inventory/purchase-orders/page"),
-);
-const PurchaseOrderDetail = lazy(
-  () => import("@/pages/inventory/purchase-orders/[id]/page"),
-);
-const POCreate = lazy(
-  () => import("@/pages/inventory/purchase-orders/create/page"),
-);
-const POApprovals = lazy(
-  () => import("@/pages/inventory/purchase-orders/approvals/page"),
-);
+const PurchaseOrders = lazy(() => import("@/pages/inventory/purchase-orders/page"));
+const PurchaseOrderDetail = lazy(() => import("@/pages/inventory/purchase-orders/[id]/page"));
+const POCreate = lazy(() => import("@/pages/inventory/purchase-orders/create/page"));
+const POApprovals = lazy(() => import("@/pages/inventory/purchase-orders/approvals/page"));
 const GRNList = lazy(() => import("@/pages/inventory/grn/page"));
 const GRNDetail = lazy(() => import("@/pages/inventory/grn/[id]/page"));
 const GRNCreate = lazy(() => import("@/pages/inventory/grn/create/page"));
-const GRNApprovals = lazy(
-  () => import("@/pages/inventory/grn/approvals/page"),
-);
+const GRNApprovals = lazy(() => import("@/pages/inventory/grn/approvals/page"));
 const Adjustments = lazy(() => import("@/pages/inventory/adjustments/page"));
-const AdjustmentDetail = lazy(
-  () => import("@/pages/inventory/adjustments/[id]/page"),
-);
+const AdjustmentDetail = lazy(() => import("@/pages/inventory/adjustments/[id]/page"));
 
 // Finance
 const Finance = lazy(() => import("@/pages/finance/page"));
 const BankAccounts = lazy(() => import("@/pages/finance/bank-accounts/page"));
-const ExpenseCategories = lazy(
-  () => import("@/pages/finance/expense-categories/page"),
-);
+const ExpenseCategories = lazy(() => import("@/pages/finance/expense-categories/page"));
 const PettyCash = lazy(() => import("@/pages/finance/petty-cash/page"));
-const SupplierInvoices = lazy(
-  () => import("@/pages/finance/supplier-invoices/page"),
-);
+const SupplierInvoices = lazy(() => import("@/pages/finance/supplier-invoices/page"));
 
 // Campaign
 const Combos = lazy(() => import("@/pages/campaign/combos/page"));
 const Coupons = lazy(() => import("@/pages/campaign/coupons/page"));
 const Promotions = lazy(() => import("@/pages/campaign/promotions/page"));
-const PromotionCreate = lazy(
-  () => import("@/pages/campaign/promotions/create/page"),
-);
-const PromotionEdit = lazy(
-  () => import("@/pages/campaign/promotions/[id]/page"),
-);
+const PromotionCreate = lazy(() => import("@/pages/campaign/promotions/create/page"));
+const PromotionEdit = lazy(() => import("@/pages/campaign/promotions/[id]/page"));
 
 // Reports
 const Reports = lazy(() => import("@/pages/reports/page"));
-const DailySummary = lazy(
-  () => import("@/pages/reports/sales/daily-summary/page"),
-);
+const DailySummary = lazy(() => import("@/pages/reports/sales/daily-summary/page"));
 const PnL = lazy(() => import("@/pages/reports/pnl/page"));
 const CashFlowReport = lazy(() => import("@/pages/reports/cashflow/page"));
 const ItemMovementReport = lazy(() => import("@/pages/reports/item-movement/page"));
@@ -98,12 +65,9 @@ const InventoryValuationReport = lazy(() => import("@/pages/reports/inventory-va
 
 // Settings
 const Settings = lazy(() => import("@/pages/settings/page"));
-const PaymentMethods = lazy(
-  () => import("@/pages/settings/payment-methods/page"),
-);
+const PaymentMethods = lazy(() => import("@/pages/settings/payment-methods/page"));
 const Shipping = lazy(() => import("@/pages/settings/shipping/page"));
 const TaxSettings = lazy(() => import("@/pages/settings/tax/page"));
-
 
 // Users & Roles
 const Users = lazy(() => import("@/pages/users/page"));
@@ -117,179 +81,134 @@ const Banner = lazy(() => import("@/pages/website/banner/page"));
 const Navigation = lazy(() => import("@/pages/website/navigation/page"));
 const Collections = lazy(() => import("@/pages/website/collections/page"));
 
-
-// Profile
+// Profile & Communications
 const Profile = lazy(() => import("@/pages/profile/page"));
-
-// Communications
 const Communications = lazy(() => import("@/pages/communications/page"));
 
-function Loading() {
-  return (
-    <div className="flex items-center justify-center h-screen bg-canvas dark:bg-canvas-dark">
-      <Spinner size="large" tip="SYNCING WORKSPACE..." />
-    </div>
-  );
-}
+const OrderViewRedirect = () => {
+  const { orderId } = useParams();
+  return <Navigate to={`/orders/${orderId}/view`} replace />;
+};
 
-import ErrorBoundary from "@/components/ErrorBoundary";
+const withPublicPage = (element: ReactNode) => (
+  <Suspense fallback={<PageLoader fullScreen />}>{element}</Suspense>
+);
+
+const withPermission = (permission: string, element: ReactNode) => (
+  <ProtectedRoute permission={permission}>
+    <Suspense fallback={<PageLoader tip="Loading page..." />}>{element}</Suspense>
+  </ProtectedRoute>
+);
 
 export default function App() {
   return (
     <ErrorBoundary>
-      <Suspense fallback={<Loading />}>
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
 
-        {/* Auth */}
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/unauthorized" element={<Unauthorized />} />
+        {/* Public Auth Routes */}
+        <Route path="/login" element={withPublicPage(<LoginPage />)} />
+        <Route path="/reset-password" element={withPublicPage(<ResetPassword />)} />
+        <Route path="/unauthorized" element={withPublicPage(<Unauthorized />)} />
 
-        {/* Protected Routes Wrapper */}
+        {/* Protected ERP Workspace */}
         <Route
           path="/"
           element={
-            <ProtectedRoute>
+            <ProtectedRoute fullScreen>
               <AppLayout />
             </ProtectedRoute>
           }
         >
-          {/* Dashboard */}
-          <Route path="dashboard" element={<ProtectedRoute permission="view_dashboard"><Dashboard /></ProtectedRoute>} />
+          <Route path="dashboard" element={withPermission("view_dashboard", <Dashboard />)} />
 
           {/* Orders */}
           <Route path="orders" element={<Navigate to="/orders/order-list" replace />} />
           <Route path="orders/all" element={<Navigate to="/orders/order-list" replace />} />
-          <Route path="orders/order-list" element={<ProtectedRoute permission="view_orders"><Orders /></ProtectedRoute>} />
+          <Route path="orders/order-list" element={withPermission("view_orders", <Orders />)} />
           <Route path="orders/processing" element={<Navigate to="/orders/order-list" replace />} />
           <Route path="orders/payment-pending" element={<Navigate to="/orders/order-list" replace />} />
-          <Route path="orders/:orderId" element={<ProtectedRoute permission="view_orders"><OrderDetail /></ProtectedRoute>} />
-          <Route path="orders/:orderId/view" element={<ProtectedRoute permission="view_orders"><OrderView /></ProtectedRoute>} />
-          <Route path="orders/:orderId/customer" element={<ProtectedRoute permission="view_orders"><OrderLegacyRedirect /></ProtectedRoute>} />
-          <Route path="orders/:orderId/items" element={<ProtectedRoute permission="view_orders"><OrderLegacyRedirect /></ProtectedRoute>} />
-          <Route path="orders/:orderId/tracking" element={<ProtectedRoute permission="view_orders"><OrderTrackingLegacyRedirect /></ProtectedRoute>} />
-          <Route path="orders/:orderId/invoice" element={<ProtectedRoute permission="view_orders"><OrderInvoice /></ProtectedRoute>} />
+          <Route path="orders/:orderId" element={withPermission("view_orders", <OrderViewRedirect />)} />
+          <Route path="orders/:orderId/view" element={withPermission("view_orders", <OrderView />)} />
+          <Route path="orders/:orderId/customer" element={withPermission("view_orders", <OrderViewRedirect />)} />
+          <Route path="orders/:orderId/items" element={withPermission("view_orders", <OrderViewRedirect />)} />
+          <Route path="orders/:orderId/tracking" element={withPermission("view_orders", <OrderViewRedirect />)} />
+          <Route path="orders/:orderId/invoice" element={withPermission("view_orders", <OrderInvoice />)} />
 
           {/* Master Data */}
-          <Route path="master/products" element={<ProtectedRoute permission="view_master_data"><Products /></ProtectedRoute>} />
-          <Route
-            path="master/products/:productId/view"
-            element={<ProtectedRoute permission="view_master_data"><ProductView /></ProtectedRoute>}
-          />
-          <Route path="master/categories" element={<ProtectedRoute permission="view_master_data"><Categories /></ProtectedRoute>} />
-          <Route path="master/brands" element={<ProtectedRoute permission="view_master_data"><Brands /></ProtectedRoute>} />
-          <Route path="master/sizes" element={<ProtectedRoute permission="view_master_data"><Sizes /></ProtectedRoute>} />
-          <Route path="master/stocks" element={<ProtectedRoute permission="view_master_data"><Stocks /></ProtectedRoute>} />
-          <Route path="master/spammers" element={<ProtectedRoute permission="manage_spammers"><Spammers /></ProtectedRoute>} />
+          <Route path="master/products" element={withPermission("view_master_data", <Products />)} />
+          <Route path="master/products/:productId/view" element={withPermission("view_master_data", <ProductView />)} />
+          <Route path="master/categories" element={withPermission("view_master_data", <Categories />)} />
+          <Route path="master/brands" element={withPermission("view_master_data", <Brands />)} />
+          <Route path="master/sizes" element={withPermission("view_master_data", <Sizes />)} />
+          <Route path="master/stocks" element={withPermission("view_master_data", <Stocks />)} />
+          <Route path="master/spammers" element={withPermission("manage_spammers", <Spammers />)} />
 
           {/* Inventory */}
-          <Route path="inventory" element={<ProtectedRoute permission="view_inventory"><Inventory /></ProtectedRoute>} />
-          <Route path="inventory/suppliers" element={<ProtectedRoute permission="view_suppliers"><Suppliers /></ProtectedRoute>} />
-          <Route
-            path="inventory/purchase-orders"
-            element={<ProtectedRoute permission="view_purchase_orders"><PurchaseOrders /></ProtectedRoute>}
-          />
-          <Route
-            path="inventory/purchase-orders/create"
-            element={<ProtectedRoute permission="create_purchase_orders"><POCreate /></ProtectedRoute>}
-          />
-          <Route
-            path="inventory/purchase-orders/:id"
-            element={<ProtectedRoute permission="view_purchase_orders"><PurchaseOrderDetail /></ProtectedRoute>}
-          />
-          <Route
-            path="inventory/purchase-orders/approvals"
-            element={<ProtectedRoute permission="approve_po"><POApprovals /></ProtectedRoute>}
-          />
-          <Route path="inventory/grn" element={<ProtectedRoute permission="view_grn"><GRNList /></ProtectedRoute>} />
-          <Route
-            path="inventory/grn/create"
-            element={<ProtectedRoute permission="create_grn"><GRNCreate /></ProtectedRoute>}
-          />
-          <Route path="inventory/grn/:id" element={<ProtectedRoute permission="view_grn"><GRNDetail /></ProtectedRoute>} />
-          <Route
-            path="inventory/grn/approvals"
-            element={<ProtectedRoute permission="approve_grn"><GRNApprovals /></ProtectedRoute>}
-          />
-          <Route path="inventory/adjustments" element={<ProtectedRoute permission="view_adjustments"><Adjustments /></ProtectedRoute>} />
-          <Route
-            path="inventory/adjustments/:id"
-            element={<ProtectedRoute permission="view_adjustments"><AdjustmentDetail /></ProtectedRoute>}
-          />
+          <Route path="inventory" element={withPermission("view_inventory", <Inventory />)} />
+          <Route path="inventory/suppliers" element={withPermission("view_suppliers", <Suppliers />)} />
+          <Route path="inventory/purchase-orders" element={withPermission("view_purchase_orders", <PurchaseOrders />)} />
+          <Route path="inventory/purchase-orders/create" element={withPermission("create_purchase_orders", <POCreate />)} />
+          <Route path="inventory/purchase-orders/:id" element={withPermission("view_purchase_orders", <PurchaseOrderDetail />)} />
+          <Route path="inventory/purchase-orders/approvals" element={withPermission("approve_po", <POApprovals />)} />
+          <Route path="inventory/grn" element={withPermission("view_grn", <GRNList />)} />
+          <Route path="inventory/grn/create" element={withPermission("create_grn", <GRNCreate />)} />
+          <Route path="inventory/grn/:id" element={withPermission("view_grn", <GRNDetail />)} />
+          <Route path="inventory/grn/approvals" element={withPermission("approve_grn", <GRNApprovals />)} />
+          <Route path="inventory/adjustments" element={withPermission("view_adjustments", <Adjustments />)} />
+          <Route path="inventory/adjustments/:id" element={withPermission("view_adjustments", <AdjustmentDetail />)} />
 
           {/* Finance */}
-          <Route path="finance" element={<ProtectedRoute permission="view_finance"><Finance /></ProtectedRoute>} />
-          <Route path="finance/bank-accounts" element={<ProtectedRoute permission="view_bank_accounts"><BankAccounts /></ProtectedRoute>} />
-          <Route
-            path="finance/expense-categories"
-            element={<ProtectedRoute permission="view_expense_categories"><ExpenseCategories /></ProtectedRoute>}
-          />
-          <Route path="finance/petty-cash" element={<ProtectedRoute permission="view_petty_cash"><PettyCash /></ProtectedRoute>} />
-          <Route
-            path="finance/supplier-invoices"
-            element={<ProtectedRoute permission="view_supplier_invoices"><SupplierInvoices /></ProtectedRoute>}
-          />
+          <Route path="finance" element={withPermission("view_finance", <Finance />)} />
+          <Route path="finance/bank-accounts" element={withPermission("view_bank_accounts", <BankAccounts />)} />
+          <Route path="finance/expense-categories" element={withPermission("view_expense_categories", <ExpenseCategories />)} />
+          <Route path="finance/petty-cash" element={withPermission("view_petty_cash", <PettyCash />)} />
+          <Route path="finance/supplier-invoices" element={withPermission("view_supplier_invoices", <SupplierInvoices />)} />
 
           {/* Campaign */}
-          <Route path="campaign/combos" element={<ProtectedRoute permission="view_combos"><Combos /></ProtectedRoute>} />
-          <Route path="campaign/coupons" element={<ProtectedRoute permission="view_coupons"><Coupons /></ProtectedRoute>} />
-          <Route path="campaign/promotions" element={<ProtectedRoute permission="view_promotions"><Promotions /></ProtectedRoute>} />
-          <Route
-            path="campaign/promotions/create"
-            element={<ProtectedRoute permission="view_promotions"><PromotionCreate /></ProtectedRoute>}
-          />
-          <Route
-            path="campaign/promotions/:id"
-            element={<ProtectedRoute permission="view_promotions"><PromotionEdit /></ProtectedRoute>}
-          />
+          <Route path="campaign/combos" element={withPermission("view_combos", <Combos />)} />
+          <Route path="campaign/coupons" element={withPermission("view_coupons", <Coupons />)} />
+          <Route path="campaign/promotions" element={withPermission("view_promotions", <Promotions />)} />
+          <Route path="campaign/promotions/create" element={withPermission("view_promotions", <PromotionCreate />)} />
+          <Route path="campaign/promotions/:id" element={withPermission("view_promotions", <PromotionEdit />)} />
 
           {/* Reports */}
-          <Route path="reports" element={<ProtectedRoute permission="view_reports"><Reports /></ProtectedRoute>} />
-          <Route
-            path="reports/sales/daily-summary"
-            element={<ProtectedRoute permission="view_reports"><DailySummary /></ProtectedRoute>}
-          />
-          <Route path="reports/pnl" element={<ProtectedRoute permission="view_reports"><PnL /></ProtectedRoute>} />
-          <Route path="reports/cashflow" element={<ProtectedRoute permission="view_reports"><CashFlowReport /></ProtectedRoute>} />
-          <Route path="reports/item-movement" element={<ProtectedRoute permission="view_reports"><ItemMovementReport /></ProtectedRoute>} />
-          <Route path="reports/expenses" element={<ProtectedRoute permission="view_reports"><ExpenseReport /></ProtectedRoute>} />
-          <Route path="reports/inventory-valuation" element={<ProtectedRoute permission="view_reports"><InventoryValuationReport /></ProtectedRoute>} />
+          <Route path="reports" element={withPermission("view_reports", <Reports />)} />
+          <Route path="reports/sales/daily-summary" element={withPermission("view_reports", <DailySummary />)} />
+          <Route path="reports/pnl" element={withPermission("view_reports", <PnL />)} />
+          <Route path="reports/cashflow" element={withPermission("view_reports", <CashFlowReport />)} />
+          <Route path="reports/item-movement" element={withPermission("view_reports", <ItemMovementReport />)} />
+          <Route path="reports/expenses" element={withPermission("view_reports", <ExpenseReport />)} />
+          <Route path="reports/inventory-valuation" element={withPermission("view_reports", <InventoryValuationReport />)} />
 
           {/* Settings */}
-          <Route path="settings" element={<ProtectedRoute permission="view_settings"><Settings /></ProtectedRoute>} />
-          <Route path="settings/payment-methods" element={<ProtectedRoute permission="view_payment_methods"><PaymentMethods /></ProtectedRoute>} />
+          <Route path="settings" element={withPermission("view_settings", <Settings />)} />
+          <Route path="settings/payment-methods" element={withPermission("view_payment_methods", <PaymentMethods />)} />
           <Route path="settings/shipping" element={<Navigate to="/website/shipping" replace />} />
-          <Route path="settings/tax" element={<ProtectedRoute permission="view_tax_settings"><TaxSettings /></ProtectedRoute>} />
+          <Route path="settings/tax" element={withPermission("view_tax_settings", <TaxSettings />)} />
 
           {/* Users & Roles */}
-          <Route path="users" element={<ProtectedRoute permission="view_users"><Users /></ProtectedRoute>} />
-          <Route path="roles" element={<ProtectedRoute permission="manage_roles"><Roles /></ProtectedRoute>} />
-          <Route path="roles/create" element={<ProtectedRoute permission="manage_roles"><RoleCreate /></ProtectedRoute>} />
-          <Route path="roles/:id" element={<ProtectedRoute permission="manage_roles"><RoleEdit /></ProtectedRoute>} />
+          <Route path="users" element={withPermission("view_users", <Users />)} />
+          <Route path="roles" element={withPermission("manage_roles", <Roles />)} />
+          <Route path="roles/create" element={withPermission("manage_roles", <RoleCreate />)} />
+          <Route path="roles/:id" element={withPermission("manage_roles", <RoleEdit />)} />
 
           {/* Website */}
-          <Route path="website" element={<ProtectedRoute permission="view_website"><Website /></ProtectedRoute>} />
-          <Route path="website/banner" element={<ProtectedRoute permission="view_website"><Banner /></ProtectedRoute>} />
-          <Route path="website/navigation" element={<ProtectedRoute permission="view_website"><Navigation /></ProtectedRoute>} />
-          <Route path="website/collections" element={<ProtectedRoute permission="view_website"><Collections /></ProtectedRoute>} />
-          <Route path="website/shipping" element={<ProtectedRoute permission="view_shipping"><Shipping /></ProtectedRoute>} />
+          <Route path="website" element={withPermission("view_website", <Website />)} />
+          <Route path="website/banner" element={withPermission("view_website", <Banner />)} />
+          <Route path="website/navigation" element={withPermission("view_website", <Navigation />)} />
+          <Route path="website/collections" element={withPermission("view_website", <Collections />)} />
+          <Route path="website/shipping" element={withPermission("view_shipping", <Shipping />)} />
 
-
-          {/* Profile */}
+          {/* Profile & Communications */}
           <Route path="profile" element={<Profile />} />
+          <Route path="communications" element={withPermission("view_communications", <Communications />)} />
 
-          {/* Communications */}
-          <Route path="communications" element={<ProtectedRoute permission="view_communications"><Communications /></ProtectedRoute>} />
-
-          {/* Fallback inner match */}
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Route>
 
-        {/* Global Fallback */}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
-    </Suspense>
     </ErrorBoundary>
   );
 }

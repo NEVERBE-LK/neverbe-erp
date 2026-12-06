@@ -10,22 +10,15 @@ import OrderStatusPanel from "../components/dashboard/OrderStatusPanel";
 import ProfitMargins from "../components/dashboard/ProfitMargins";
 import RevenueByCategory from "../components/dashboard/RevenueByCategory";
 import DashboardCard from "../components/shared/DashboardCard";
-import Spinner from "../components/shared/Spinner";
 import { DashboardProvider } from "../components/dashboard/DashboardContext";
 
 import { Tabs } from "antd";
-import { Suspense } from "react";
 
 const Dashboard = () => {
   return (
     <PageContainer title="Dashboard" description="Overview of your business performance">
       <DashboardProvider>
-        <Suspense fallback={
-          <div className="flex items-center justify-center min-h-[50vh]">
-            <Spinner size="large" tip="SYNCING CORE DATA..." />
-          </div>
-        }>
-          <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
             {/* Row 1: High Level Performance (Hero Section) */}
             <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 items-stretch">
               <div className="xl:col-span-2">
@@ -85,7 +78,6 @@ const Dashboard = () => {
               </div>
             </div>
           </div>
-        </Suspense>
       </DashboardProvider>
     </PageContainer>
   );

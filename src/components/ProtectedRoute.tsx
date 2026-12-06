@@ -1,25 +1,23 @@
 import { Navigate, useLocation } from "react-router-dom";
 import { useAppSelector } from "@/lib/hooks";
-import Spinner from "@/pages/components/shared/Spinner";
+import { PageLoader } from "@/pages/components/shared/Spinner";
 
 const PRIVILEGED_ROLES = ["ADMIN", "SUPERADMIN", "MANAGER", "OWNER"];
 
 export default function ProtectedRoute({
   children,
   permission,
+  fullScreen = false,
 }: {
   children: React.ReactNode;
   permission?: string;
+  fullScreen?: boolean;
 }) {
   const { currentUser, loading } = useAppSelector((state) => state.authSlice);
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-screen bg-canvas dark:bg-canvas-dark">
-        <Spinner size="large" tip="AUTHENTICATING..." />
-      </div>
-    );
+    return <PageLoader fullScreen={fullScreen} tip="Authenticating..." />;
   }
 
   if (!currentUser) {

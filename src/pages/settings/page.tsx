@@ -22,7 +22,6 @@ import {
 } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
-import Spinner from "../components/shared/Spinner";
 import { useNavigate } from "react-router-dom";
 import {
   Button,
@@ -241,11 +240,11 @@ const SettingPage = () => {
 
   if (loading) {
     return (
-      <PageContainer title="ERP Settings">
-        <div className="flex justify-center items-center py-32">
-          <Spinner size="large" tip="Loading Enterprise ERP Settings..." />
-        </div>
-      </PageContainer>
+      <PageContainer
+        title="ERP Settings"
+        loading
+        loadingTip="Loading Enterprise ERP Settings..."
+      />
     );
   }
 

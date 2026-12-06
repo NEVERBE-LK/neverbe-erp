@@ -4,7 +4,6 @@ import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { Table, Empty } from "antd";
-import Spinner from "@/pages/components/shared/Spinner";
 import { parseToDayjs } from "@/utils/dateUtils";
 import {
   IconEdit,
@@ -165,11 +164,11 @@ const ProductViewPage = () => {
 
   if (loading) {
     return (
-      <PageContainer title="Loading Product...">
-        <div className="flex items-center justify-center min-h-[50vh]">
-          <Spinner size="large" tip="Loading product details..." />
-        </div>
-      </PageContainer>
+      <PageContainer
+        title="Loading Product..."
+        loading
+        loadingTip="Loading product details..."
+      />
     );
   }
 

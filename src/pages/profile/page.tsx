@@ -24,7 +24,6 @@ import {
   Button,
   Input,
   Form,
-  Spin,
   Card,
   Row,
   Col,
@@ -51,11 +50,7 @@ const ProfilePage = () => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   if (!currentUser && !isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-[50vh]">
-        <Spin size="large" />
-      </div>
-    );
+    return <PageContainer title="Profile" loading loadingTip="Loading Profile..." />;
   }
 
   // === HELPERS ===

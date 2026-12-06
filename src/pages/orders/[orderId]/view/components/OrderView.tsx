@@ -5,7 +5,7 @@ import { Order } from "@/model/Order";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { Table, Timeline, Button as AntButton, Divider, Image, Tag, Dropdown, MenuProps } from "antd";
-import Spinner from "@/pages/components/shared/Spinner";
+import Spinner, { PageLoader } from "@/pages/components/shared/Spinner";
 import {
   IconArrowLeft,
   IconEdit,
@@ -291,11 +291,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
   };
 
   if (loadingOrder) {
-    return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <Spinner size="large" tip="Loading Order Details..." />
-      </div>
-    );
+    return <PageLoader tip="Loading Order Details..." />;
   }
 
   const allowed = order?.allowedActions || [];

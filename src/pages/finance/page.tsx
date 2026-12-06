@@ -12,7 +12,6 @@ import {
 import type { FinanceDashboardData } from "@/model/FinanceDashboard";
 import { Row, Col, Statistic, Table, Button, Space, Select } from "antd";
 import DashboardCard from "@/pages/components/shared/DashboardCard";
-import Spinner from "@/pages/components/shared/Spinner";
 
 const Chart = lazy(() => import("react-apexcharts"));
 const { Option } = Select;
@@ -37,11 +36,11 @@ const FinanceDashboard = () => {
 
   if (loading) {
     return (
-      <PageContainer title="Finance Dashboard">
-        <div className="flex justify-center items-center h-[60vh]">
-          <Spinner size="large" tip="Loading Financial Overview..." />
-        </div>
-      </PageContainer>
+      <PageContainer
+        title="Finance Dashboard"
+        loading
+        loadingTip="Loading Financial Overview..."
+      />
     );
   }
 

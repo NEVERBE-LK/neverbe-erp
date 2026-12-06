@@ -324,11 +324,11 @@ export default function AdjustmentDetailPage() {
 
   if (loading) {
     return (
-      <PageContainer title="Adjustment">
-        <div className="flex justify-center py-20">
-          <Spinner size="large" />
-        </div>
-      </PageContainer>
+      <PageContainer
+        title="Adjustment"
+        loading
+        loadingTip="Loading Adjustment..."
+      />
     );
   }
 
