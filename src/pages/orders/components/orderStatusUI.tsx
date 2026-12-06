@@ -18,6 +18,52 @@ export const isCODOrder = (paymentMethod?: string): boolean => {
   return pm.includes("cod") || pm.includes("cash on delivery");
 };
 
+export const getOrderFinancialSummary = (order?: Partial<Order> | null) => {
+  const total = Number(order?.total || 0);
+  const shippingFee = Number(order?.shippingFee || 0);
+  const isCOD = isCODOrder(order?.paymentMethod);
+  const isFeePrepaid = isCOD && !!order?.deliveryFeePrepaid;
+  const status = (order?.status || "").toLowerCase();
+  const payStatus = (order?.paymentStatus || "").toLowerCase();
+  const isSettledOrClosed =
+    payStatus === "paid" ||
+    payStatus === "refunded" ||
+    payStatus === "voided" ||
+    payStatus === "cancelled" ||
+    status === "completed" ||
+    status === "cancelled" ||
+    status === "returned" ||
+    status === "refunded" ||
+    status === "refused (rto)";
+
+  const rawPaid = Number(order?.paidAmount || 0);
+  const prepaidDeliveryCredit =
+    isFeePrepaid && rawPaid === 0 && shippingFee > 0 ? shippingFee : 0;
+  const effectivePaid = rawPaid + prepaidDeliveryCredit;
+  const computedDue = Math.max(
+    0,
+    Math.round((total - effectivePaid) * 100) / 100,
+  );
+  const balanceDue = isSettledOrClosed
+    ? 0
+    : order?.balanceDue !== undefined && order?.balanceDue !== null
+      ? Math.max(0, Math.min(computedDue, Number(order.balanceDue)))
+      : computedDue;
+
+  return {
+    total,
+    shippingFee,
+    isCOD,
+    isFeePrepaid,
+    prepaidShippingAmount: isFeePrepaid ? shippingFee : 0,
+    paidAmount:
+      isSettledOrClosed && payStatus === "paid" && effectivePaid === 0
+        ? total
+        : effectivePaid,
+    balanceDue,
+  };
+};
+
 export const OrderStatusBadge: React.FC<{ status?: string }> = ({ status }) => {
   const st = (status || "Pending").toLowerCase();
   let cls = "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400";

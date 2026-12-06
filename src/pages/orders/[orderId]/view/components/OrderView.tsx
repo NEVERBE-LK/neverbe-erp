@@ -54,6 +54,7 @@ import {
   ChannelBadge,
   OrderRiskBadge,
   getOrderRiskTier,
+  getOrderFinancialSummary,
   isCODOrder,
   formatLKR,
 } from "@/pages/orders/components/orderStatusUI";
@@ -312,12 +313,16 @@ const OrderView = ({ orderId }: { orderId: string }) => {
     (order?.discount || 0) - couponDiscount - promotionDiscount - itemDiscountTotal,
   );
   const fee = order?.fee || 0;
-  const shippingFee = order?.shippingFee || 0;
-  const paidAmount = order?.paidAmount ?? 0;
   const refundedAmount = order?.refundedAmount ?? 0;
-  const balanceDue = order?.balanceDue ?? Math.max(0, (order?.total || 0) - paidAmount);
+  const {
+    shippingFee,
+    paidAmount,
+    balanceDue,
+    isCOD,
+    isFeePrepaid,
+    prepaidShippingAmount,
+  } = getOrderFinancialSummary(order);
   const netTotal = order?.netTotal ?? order?.total ?? 0;
-  const isCOD = isCODOrder(order?.paymentMethod);
   const riskTier = getOrderRiskTier(order, isSpammerBlacklisted);
   const stockLabel =
     stocks.find((s) => s.id === order?.stockId)?.label || order?.stockId || "Online Stock";
@@ -919,6 +924,12 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   <span>Paid Amount</span>
                   <span>{formatLKR(paidAmount)}</span>
                 </div>
+                {isFeePrepaid && prepaidShippingAmount > 0 && (
+                  <div className="flex justify-between gap-2 text-emerald-600 text-xs font-semibold">
+                    <span>Includes Prepaid Delivery Fee</span>
+                    <span>{formatLKR(prepaidShippingAmount)}</span>
+                  </div>
+                )}
                 {refundedAmount > 0 && (
                   <div className="flex justify-between gap-2 text-purple-600 font-bold">
                     <span>Refunded Amount</span>

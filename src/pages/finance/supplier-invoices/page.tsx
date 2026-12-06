@@ -9,6 +9,8 @@ import {
 } from "antd";
 import type { MenuProps } from "antd";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -33,6 +35,7 @@ import SupplierInvoiceFormModal from "./components/SupplierInvoiceFormModal";
 import SupplierPaymentModal from "./components/SupplierPaymentModal";
 
 const SupplierInvoicesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [invoices, setInvoices] = useState<SupplierInvoice[]>([]);
   const [summary, setSummary] = useState({
@@ -42,20 +45,28 @@ const SupplierInvoicesPage = () => {
     count: 0,
   });
 
-  const [search, setSearch] = useState("");
+  const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
   const [showModal, setShowModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [editingInvoice, setEditingInvoice] = useState<SupplierInvoice | null>(null);
   const [paymentInvoice, setPaymentInvoice] = useState<SupplierInvoice | null>(null);
   const [form] = Form.useForm();
 
+  useEffect(() => {
+    form.setFieldsValue({ search: search || undefined });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleFilterSubmit = (values: any) => {
-    setSearch(values.search || "");
+    const nextSearch = values.search || "";
+    setSearch(nextSearch);
+    syncUrlParams(setSearchParams, { search: nextSearch.trim() });
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
+    syncUrlParams(setSearchParams, { search: "" });
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);

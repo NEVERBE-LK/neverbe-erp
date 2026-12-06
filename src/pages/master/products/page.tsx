@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import PageContainer from "../../components/container/PageContainer";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconSearch,
@@ -48,6 +49,7 @@ const ProductPage = () => {
   const { showConfirmation } = useConfirmationDialog();
   const [form] = Form.useForm();
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [brands, setBrands] = useState<DropdownOption[]>([]);
@@ -60,23 +62,38 @@ const ProductPage = () => {
   const [loading, setLoading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 10,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 10),
     total: 0,
   });
 
   // --- Data Fetching ---
   useEffect(() => {
     if (currentUser && !authLoading) {
-      fetchProducts();
+      const initialFilters = {
+        search: getUrlString(searchParams, "search", "") || undefined,
+        brand: getUrlString(searchParams, "brand", "all"),
+        category: getUrlString(searchParams, "category", "all"),
+        status: getUrlString(searchParams, "status", "all"),
+        listing: getUrlString(searchParams, "listing", "all"),
+      };
+      form.setFieldsValue(initialFilters);
+      fetchProducts(initialFilters);
       fetchDropdown("/api/v1/erp/master/brands/dropdown", setBrands);
       fetchDropdown("/api/v1/erp/master/categories/dropdown", setCategories);
       fetchDropdown("/api/v1/erp/master/sizes/dropdown", setSizes);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser, authLoading]);
 
+  const isFirstPagRender = React.useRef(true);
   useEffect(() => {
+    if (isFirstPagRender.current) {
+      isFirstPagRender.current = false;
+      return;
+    }
     if (currentUser) fetchProducts();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pagination.current, pagination.pageSize]);
 
   const fetchProducts = async (values?: Record<string, unknown>) => {
@@ -125,8 +142,25 @@ const ProductPage = () => {
     }
   };
 
+  const persistProductFilters = (page: number, size: number, values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: values?.search ? String(values.search).trim() : "",
+        brand: values?.brand,
+        category: values?.category,
+        status: values?.status,
+        listing: values?.listing,
+      },
+      { page: 1, size: 10, brand: "all", category: "all", status: "all", listing: "all" },
+    );
+  };
+
   // --- Handlers ---
   const handleFilterSubmit = (values: any) => {
+    persistProductFilters(1, pagination.pageSize, values);
     if (pagination.current === 1) {
       fetchProducts(values);
     } else {
@@ -136,10 +170,14 @@ const ProductPage = () => {
 
   const handleClearFilters = () => {
     form.resetFields();
+    persistProductFilters(1, pagination.pageSize, {});
     handleFilterSubmit({});
   };
 
   const handleTableChange = (newPagination: any) => {
+    const nextPage = newPagination?.current || 1;
+    const nextSize = newPagination?.pageSize || pagination.pageSize;
+    persistProductFilters(nextPage, nextSize, form.getFieldsValue());
     setPagination(newPagination);
   };
 

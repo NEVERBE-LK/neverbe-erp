@@ -1,7 +1,8 @@
 import type { ColumnsType } from "antd/es/table";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import dayjs from "dayjs";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Form, Input, Select, Table, Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import {
@@ -177,12 +178,13 @@ const AdjustmentsPage = () => {
   const [loading, setLoading] = useState(true);
   const [adjustments, setAdjustments] = useState<Adjustment[]>([]);
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
   const { showConfirmation } = useConfirmationDialog();
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 15,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 15),
     total: 0,
   });
 
@@ -222,14 +224,41 @@ const AdjustmentsPage = () => {
   );
 
   useEffect(() => {
+    form.setFieldsValue({
+      search: getUrlString(searchParams, "search", "") || undefined,
+      type: getUrlString(searchParams, "type", "") || undefined,
+      status: getUrlString(searchParams, "status", "") || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (currentUser) fetchAdjustments();
   }, [currentUser, fetchAdjustments]);
 
+  const persistAdjustmentFilters = (page: number, size: number, values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: values?.search ? String(values.search).trim() : "",
+        type: values?.type,
+        status: values?.status,
+      },
+      { page: 1, size: 15 },
+    );
+  };
+
   const handleTableChange = (newPagination: any) => {
+    const nextPage = newPagination?.current || 1;
+    const nextSize = newPagination?.pageSize || pagination.pageSize;
+    persistAdjustmentFilters(nextPage, nextSize, form.getFieldsValue());
     setPagination(newPagination);
   };
 
   const handleFilterSubmit = (values: any) => {
+    persistAdjustmentFilters(1, pagination.pageSize, values);
     if (pagination.current === 1) {
       fetchAdjustments(values);
     } else {
@@ -239,6 +268,7 @@ const AdjustmentsPage = () => {
 
   const handleClearFilters = () => {
     form.resetFields();
+    persistAdjustmentFilters(1, pagination.pageSize, {});
     handleFilterSubmit({});
   };
 

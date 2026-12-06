@@ -3,6 +3,8 @@ import { Button, Table, Input, Select, Switch, Modal, Form, Dropdown } from "ant
 import type { MenuProps } from "antd";
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -28,14 +30,15 @@ interface ExpenseCategory {
 }
 
 const ExpenseCategoriesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [categories, setCategories] = useState<ExpenseCategory[]>([]);
   const [filters, setFilters] = useState<{
     type: "all" | "expense" | "income";
     search: string;
   }>({
-    type: "all",
-    search: "",
+    type: (getUrlString(searchParams, "type", "all") as "all" | "expense" | "income"),
+    search: getUrlString(searchParams, "search", ""),
   });
 
   const [showModal, setShowModal] = useState(false);
@@ -71,18 +74,33 @@ const ExpenseCategoriesPage = () => {
   };
 
   useEffect(() => {
+    form.setFieldsValue({
+      type: filters.type,
+      search: filters.search || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (currentUser) fetchCategories();
   }, [currentUser, filters.type]);
 
   const handleFilterSubmit = (values: Record<string, any>) => {
-    setFilters({
-      type: values.type || "all",
+    const next = {
+      type: (values.type || "all") as "all" | "expense" | "income",
       search: values.search || "",
-    });
+    };
+    syncUrlParams(
+      setSearchParams,
+      { type: next.type, search: next.search.trim() },
+      { type: "all" },
+    );
+    setFilters(next);
   };
 
   const handleClearFilters = () => {
     form.resetFields();
+    syncUrlParams(setSearchParams, { type: "all", search: "" }, { type: "all" });
     setFilters({
       type: "all",
       search: "",

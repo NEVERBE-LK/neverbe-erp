@@ -2,6 +2,8 @@ import type { ColumnsType } from "antd/es/table";
 import type { MenuProps } from "antd";
 import { Table, Input, Select, Modal, Form, Dropdown } from "antd";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -34,6 +36,7 @@ const DEFAULT_SUPPLIER: Supplier = {
 
 const SuppliersPage = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -71,15 +74,32 @@ const SuppliersPage = () => {
   );
 
   useEffect(() => {
-    if (currentUser) fetchSuppliers();
-  }, [currentUser, fetchSuppliers]);
+    if (currentUser) {
+      const initial = {
+        search: getUrlString(searchParams, "search", "") || undefined,
+        status: getUrlString(searchParams, "status", "all"),
+      };
+      form.setFieldsValue(initial);
+      fetchSuppliers(initial);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser]);
 
   const handleFilterSubmit = (values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        search: values?.search ? String(values.search).trim() : "",
+        status: values?.status,
+      },
+      { status: "all" },
+    );
     fetchSuppliers(values);
   };
 
   const handleClearFilters = () => {
     form.resetFields();
+    syncUrlParams(setSearchParams, { search: "", status: "all" }, { status: "all" });
     fetchSuppliers({});
   };
 

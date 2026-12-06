@@ -1,5 +1,7 @@
 import api from "@/lib/api";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Table, Input, Modal, Form, Select, Button as AntButton, Tooltip } from "antd";
 import toast from "react-hot-toast";
 import Spinner from "@/pages/components/shared/Spinner";
@@ -22,9 +24,10 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 const { Option } = Select;
 
 const SpammersPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [spammers, setSpammers] = useState<SpammerRecord[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(() => getUrlString(searchParams, "search", ""));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -47,6 +50,10 @@ const SpammersPage = () => {
   useEffect(() => {
     fetchSpammers();
   }, []);
+
+  useEffect(() => {
+    syncUrlParams(setSearchParams, { search: searchText.trim() });
+  }, [searchText, setSearchParams]);
 
   const handleOpenModal = () => {
     form.resetFields();

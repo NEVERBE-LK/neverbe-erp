@@ -2,6 +2,8 @@ import { Button } from "antd";
 import api from "@/lib/api";
 
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconChevronLeft,
   IconChevronRight,
@@ -16,9 +18,14 @@ import { useAppSelector } from "@/lib/hooks";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 
 const CombosPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [combos, setCombos] = useState<ComboProduct[]>([]);
   const [loading, setLoading] = useState(false);
-  const [pagination, setPagination] = useState({ page: 1, size: 20, total: 0 });
+  const [pagination, setPagination] = useState({
+    page: getUrlInt(searchParams, "page", 1),
+    size: getUrlInt(searchParams, "size", 20),
+    total: 0,
+  });
   const { currentUser } = useAppSelector((state) => state.authSlice);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ComboProduct | null>(null);
@@ -147,12 +154,11 @@ const CombosPage = () => {
           <div className="flex justify-end p-4 border-t border-card-border dark:border-card-border-dark font-mono">
             <div className="flex items-center gap-2">
               <button
-                onClick={() =>
-                  setPagination((prev) => ({
-                    ...prev,
-                    page: Math.max(1, prev.page - 1),
-                  }))
-                }
+                onClick={() => {
+                  const next = Math.max(1, pagination.page - 1);
+                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { page: 1, size: 20 });
+                  setPagination((prev) => ({ ...prev, page: next }));
+                }}
                 disabled={pagination.page === 1 || loading}
                 className="p-2 border border-card-border dark:border-card-border-dark rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors cursor-pointer"
               >
@@ -162,12 +168,11 @@ const CombosPage = () => {
                 Page {pagination.page}
               </span>
               <button
-                onClick={() =>
-                  setPagination((prev) => ({
-                    ...prev,
-                    page: prev.page + 1,
-                  }))
-                }
+                onClick={() => {
+                  const next = pagination.page + 1;
+                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { page: 1, size: 20 });
+                  setPagination((prev) => ({ ...prev, page: next }));
+                }}
                 disabled={loading || combos.length < pagination.size}
                 className="p-2 border border-card-border dark:border-card-border-dark rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 transition-colors cursor-pointer"
               >

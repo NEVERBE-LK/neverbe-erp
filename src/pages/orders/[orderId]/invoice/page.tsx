@@ -3,6 +3,7 @@ import api from "@/lib/api";
 import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Order } from "@/model/Order";
+import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
 import PageContainer from "@/pages/components/container/PageContainer";
 import Spinner from "@/pages/components/shared/Spinner";
 
@@ -406,12 +407,11 @@ const OrderInvoice = () => {
                 )}
 
                 {(() => {
-                  const isCOD =
-                    (order.paymentMethod || "").toLowerCase().includes("cod") ||
-                    (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
-                  const isFeePrepaid = isCOD && !!order.deliveryFeePrepaid;
-                  const prepaidShipping = isFeePrepaid ? (Number(order.shippingFee) || 450) : 0;
-                  const codBalance = Math.max(0, (Number(order.total) || 0) - prepaidShipping);
+                  const {
+                    isFeePrepaid,
+                    prepaidShippingAmount: prepaidShipping,
+                    balanceDue: codBalance,
+                  } = getOrderFinancialSummary(order);
 
                   if (!isFeePrepaid) {
                     return (
@@ -443,13 +443,15 @@ const OrderInvoice = () => {
                             Total Order Value
                           </span>
                           <span className="text-xs font-bold text-emerald-700 block mt-0.5">
-                            COD Balance to Collect
+                            {codBalance > 0 ? "COD Balance to Collect" : "COD Balance Due (Paid)"}
                           </span>
                         </div>
                         <div className="text-right">
-                          <span className="text-xs line-through text-gray-400 font-mono block">
-                            {Number(order.total).toFixed(2)} LKR
-                          </span>
+                          {codBalance > 0 && (
+                            <span className="text-xs line-through text-gray-400 font-mono block">
+                              {Number(order.total).toFixed(2)} LKR
+                            </span>
+                          )}
                           <span className="text-xl font-bold font-mono tracking-tighter text-emerald-700">
                             {codBalance.toFixed(2)}{" "}
                             <span className="text-xs text-gray-400 font-bold align-top">

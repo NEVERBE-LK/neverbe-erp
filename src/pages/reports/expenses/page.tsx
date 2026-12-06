@@ -2,6 +2,8 @@ import api from "@/lib/api";
 import { DatePicker, Form, Table, Button, Input, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlDateRange, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -48,15 +50,9 @@ const fmt = (v: number) =>
 
 const ExpenseReportPage: React.FC = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ExpenseReport | null>(null);
-
-  useEffect(() => {
-    form.setFieldsValue({
-      dateRange: [dayjs().startOf("month"), dayjs()],
-      category: "",
-    });
-  }, [form]);
 
   const handleGenerate = async (values?: {
     dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
@@ -68,6 +64,13 @@ const ExpenseReportPage: React.FC = () => {
       toast.error("Please select a date range");
       return;
     }
+    const from = range[0].format("YYYY-MM-DD");
+    const to = range[1].format("YYYY-MM-DD");
+    syncUrlParams(setSearchParams, {
+      from,
+      to,
+      category: vals.category ? String(vals.category).trim() : "",
+    });
 
     setLoading(true);
     try {
@@ -85,6 +88,22 @@ const ExpenseReportPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const urlRange = getUrlDateRange(searchParams, "from", "to");
+    const urlCategory = getUrlString(searchParams, "category", "");
+    form.setFieldsValue({
+      dateRange: urlRange || [dayjs().startOf("month"), dayjs()],
+      category: urlCategory,
+    });
+    if (urlRange || urlCategory) {
+      handleGenerate({
+        dateRange: urlRange || [dayjs().startOf("month"), dayjs()],
+        category: urlCategory,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExportExcel = () => {
     if (!report) return;

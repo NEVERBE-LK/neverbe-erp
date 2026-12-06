@@ -1,6 +1,7 @@
 import type { ColumnsType } from "antd/es/table";
 import React, { useState, useEffect, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Form, Input, Button, Space, Table, Select, Col, Row, Dropdown, MenuProps } from "antd";
 import {
   IconEye,
@@ -67,21 +68,34 @@ const GRN_STATUS_STYLING: Record<
 
 const GRNListPage = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
   const [grns, setGRNs] = useState<GRN[]>([]);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
+  const [status, setStatus] = useState(() => getUrlString(searchParams, "status", ""));
   const [form] = Form.useForm();
 
+  useEffect(() => {
+    form.setFieldsValue({
+      search: search || undefined,
+      status: status || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleFilterSubmit = (values: { search: string; status: string }) => {
-    setSearch(values.search || "");
-    setStatus(values.status || "");
+    const nextSearch = values.search || "";
+    const nextStatus = values.status || "";
+    setSearch(nextSearch);
+    setStatus(nextStatus);
+    syncUrlParams(setSearchParams, { search: nextSearch.trim(), status: nextStatus });
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
     setStatus("");
+    syncUrlParams(setSearchParams, { search: "", status: "" });
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);

@@ -2,6 +2,8 @@ import api from "@/lib/api";
 import { DatePicker, Form, Table, Button, Input, Select, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlDateRange, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -47,25 +49,10 @@ interface StockOption {
 
 const ItemMovementPage: React.FC = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ItemMovementReport | null>(null);
   const [stocks, setStocks] = useState<StockOption[]>([]);
-
-  useEffect(() => {
-    form.setFieldsValue({
-      dateRange: [dayjs().subtract(30, "day"), dayjs()],
-      stockId: "",
-      search: "",
-    });
-    api
-      .get("/api/v1/erp/master/stocks/dropdown")
-      .then((res) => {
-        if (Array.isArray(res.data)) {
-          setStocks(res.data);
-        }
-      })
-      .catch(() => {});
-  }, [form]);
 
   const handleGenerate = async (values?: {
     dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
@@ -78,6 +65,14 @@ const ItemMovementPage: React.FC = () => {
       toast.error("Please select a date range");
       return;
     }
+    const from = range[0].format("YYYY-MM-DD");
+    const to = range[1].format("YYYY-MM-DD");
+    syncUrlParams(setSearchParams, {
+      from,
+      to,
+      stockId: vals.stockId || "",
+      search: vals.search ? String(vals.search).trim() : "",
+    });
 
     setLoading(true);
     try {
@@ -96,6 +91,33 @@ const ItemMovementPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const urlRange = getUrlDateRange(searchParams, "from", "to");
+    const urlStockId = getUrlString(searchParams, "stockId", "");
+    const urlSearch = getUrlString(searchParams, "search", "");
+    form.setFieldsValue({
+      dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
+      stockId: urlStockId,
+      search: urlSearch,
+    });
+    api
+      .get("/api/v1/erp/master/stocks/dropdown")
+      .then((res) => {
+        if (Array.isArray(res.data)) {
+          setStocks(res.data);
+        }
+      })
+      .catch(() => {});
+    if (urlRange || urlStockId || urlSearch) {
+      handleGenerate({
+        dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
+        stockId: urlStockId,
+        search: urlSearch,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExportExcel = () => {
     if (!report) return;

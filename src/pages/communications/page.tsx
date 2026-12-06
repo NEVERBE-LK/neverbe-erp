@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Table, Input, Button, Modal, Descriptions, Form, Select, Row, Col, Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import { IconSearch, IconEye, IconRefresh, IconMessage2, IconPlus, IconDotsVertical } from "@tabler/icons-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import api from "@/lib/api";
 import PageContainer from "../components/container/PageContainer";
 import dayjs from "dayjs";
@@ -24,14 +25,15 @@ interface NotificationLog {
 }
 
 const CommunicationsPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [logs, setLogs] = useState<NotificationLog[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(() => getUrlString(searchParams, "search", ""));
   const [selectedLog, setSelectedLog] = useState<NotificationLog | null>(null);
   
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 20,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 20),
     total: 0
   });
   
@@ -56,11 +58,20 @@ const CommunicationsPage = () => {
     }
   }, [isComposeOpen, form]);
 
+  const persistLogFilters = (page: number, pageSize: number, search: string) => {
+    syncUrlParams(
+      setSearchParams,
+      { page, size: pageSize, search: search.trim() },
+      { page: 1, size: 20 },
+    );
+  };
+
   const fetchLogs = async (
     page: number = pagination.current, 
     pageSize: number = pagination.pageSize,
     search: string = searchText
   ) => {
+    persistLogFilters(page, pageSize, search);
     try {
       setLoading(true);
       const response = await api.get(`/api/v1/erp/communications?page=${page}&pageSize=${pageSize}&search=${search}`);

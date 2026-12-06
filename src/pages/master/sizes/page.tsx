@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconSearch,
@@ -32,12 +34,19 @@ import Spinner from "@/pages/components/shared/Spinner";
 const { Option } = Select;
 
 const SizePage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [sizes, setSizes] = useState<Size[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<"all" | "active" | "inactive">("all");
-  const [pagination, setPagination] = useState({ page: 1, size: 10, total: 0 });
+  const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
+  const [status, setStatus] = useState<"all" | "active" | "inactive">(
+    () => (getUrlString(searchParams, "status", "all") as "all" | "active" | "inactive"),
+  );
+  const [pagination, setPagination] = useState({
+    page: getUrlInt(searchParams, "page", 1),
+    size: getUrlInt(searchParams, "size", 10),
+    total: 0,
+  });
 
   const { currentUser, loading: authLoading } = useAppSelector(
     (state) => state.authSlice,
@@ -51,15 +60,17 @@ const SizePage: React.FC = () => {
   const [form] = Form.useForm();
 
   // Fetch Sizes
-  const fetchSizes = async () => {
+  const fetchSizes = async (override?: { search?: string; status?: string; page?: number; size?: number }) => {
     try {
       setLoading(true);
+      const qSearch = override?.search !== undefined ? override.search : search;
+      const qStatus = override?.status !== undefined ? override.status : status;
       const params: Record<string, unknown> = {
-        page: pagination.page,
-        size: pagination.size,
+        page: override?.page ?? pagination.page,
+        size: override?.size ?? pagination.size,
       };
-      if (search) params.search = search;
-      if (status !== "all") params.status = status;
+      if (qSearch) params.search = qSearch;
+      if (qStatus !== "all") params.status = qStatus;
       const { data } = await api.get("/api/v1/erp/master/sizes", { params });
       setSizes(data.dataList || []);
       setPagination((prev) => ({ ...prev, total: data.rowCount }));
@@ -144,16 +155,26 @@ const SizePage: React.FC = () => {
     });
   };
 
+  const persistSizeFilters = (nextPage: number, nextSize: number, nextSearch: string, nextStatus: string) => {
+    syncUrlParams(
+      setSearchParams,
+      { page: nextPage, size: nextSize, search: nextSearch.trim(), status: nextStatus },
+      { page: 1, size: 10, status: "all" },
+    );
+  };
+
   const handleFilterSearch = () => {
     setPagination((prev) => ({ ...prev, page: 1 }));
-    fetchSizes();
+    persistSizeFilters(1, pagination.size, search, status);
+    fetchSizes({ search, status, page: 1, size: pagination.size });
   };
 
   const handleClearFilters = () => {
     setSearch("");
     setStatus("all");
     setPagination((prev) => ({ ...prev, page: 1 }));
-    setTimeout(fetchSizes, 0);
+    persistSizeFilters(1, pagination.size, "", "all");
+    fetchSizes({ search: "", status: "all", page: 1, size: pagination.size });
   };
 
   const columns: ColumnsType<Size> = [
@@ -306,8 +327,10 @@ const SizePage: React.FC = () => {
               current: pagination.page,
               pageSize: pagination.size,
               total: pagination.total,
-              onChange: (page, size) =>
-                setPagination((prev) => ({ ...prev, page, size })),
+              onChange: (page, size) => {
+                persistSizeFilters(page, size, search, status);
+                setPagination((prev) => ({ ...prev, page, size }));
+              },
               showSizeChanger: true,
               position: ["bottomRight"],
             }}

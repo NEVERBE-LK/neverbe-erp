@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconSearch,
@@ -36,12 +38,19 @@ import { ColumnsType } from "antd/es/table";
 const { Option } = Select;
 
 const BrandPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [brands, setBrands] = useState<Brand[]>([]);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<"all" | "active" | "inactive">("all");
-  const [pagination, setPagination] = useState({ page: 1, size: 10, total: 0 });
+  const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
+  const [status, setStatus] = useState<"all" | "active" | "inactive">(
+    () => (getUrlString(searchParams, "status", "all") as "all" | "active" | "inactive"),
+  );
+  const [pagination, setPagination] = useState({
+    page: getUrlInt(searchParams, "page", 1),
+    size: getUrlInt(searchParams, "size", 10),
+    total: 0,
+  });
 
   const { showConfirmation } = useConfirmationDialog();
 
@@ -58,15 +67,17 @@ const BrandPage: React.FC = () => {
   const [logoPreview, setLogoPreview] = useState<string>("");
 
   // Fetch Brands
-  const fetchBrands = async () => {
+  const fetchBrands = async (override?: { search?: string; status?: string; page?: number; size?: number }) => {
     try {
       setLoading(true);
+      const qSearch = override?.search !== undefined ? override.search : search;
+      const qStatus = override?.status !== undefined ? override.status : status;
       const params: Record<string, unknown> = {
-        page: pagination.page,
-        size: pagination.size,
+        page: override?.page ?? pagination.page,
+        size: override?.size ?? pagination.size,
       };
-      if (search) params.search = search;
-      if (status !== "all") params.status = status;
+      if (qSearch) params.search = qSearch;
+      if (qStatus !== "all") params.status = qStatus;
 
       const { data } = await api.get("/api/v1/erp/master/brands", { params });
       setBrands(data.dataList || []);
@@ -175,16 +186,26 @@ const BrandPage: React.FC = () => {
     });
   };
 
+  const persistBrandFilters = (nextPage: number, nextSize: number, nextSearch: string, nextStatus: string) => {
+    syncUrlParams(
+      setSearchParams,
+      { page: nextPage, size: nextSize, search: nextSearch.trim(), status: nextStatus },
+      { page: 1, size: 10, status: "all" },
+    );
+  };
+
   const handleClearFilters = () => {
     setSearch("");
     setStatus("all");
     setPagination((prev) => ({ ...prev, page: 1 }));
-    setTimeout(fetchBrands, 0);
+    persistBrandFilters(1, pagination.size, "", "all");
+    fetchBrands({ search: "", status: "all", page: 1, size: pagination.size });
   };
 
   const handleFilterSearch = () => {
     setPagination((prev) => ({ ...prev, page: 1 }));
-    fetchBrands();
+    persistBrandFilters(1, pagination.size, search, status);
+    fetchBrands({ search, status, page: 1, size: pagination.size });
   };
 
   const columns: ColumnsType<Brand> = [
@@ -355,8 +376,10 @@ const BrandPage: React.FC = () => {
               current: pagination.page,
               pageSize: pagination.size,
               total: pagination.total,
-              onChange: (page, size) =>
-                setPagination((prev) => ({ ...prev, page, size })),
+              onChange: (page, size) => {
+                persistBrandFilters(page, size, search, status);
+                setPagination((prev) => ({ ...prev, page, size }));
+              },
               showSizeChanger: true,
               position: ["bottomRight"],
             }}

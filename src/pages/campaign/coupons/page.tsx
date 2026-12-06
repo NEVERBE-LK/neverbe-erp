@@ -1,6 +1,8 @@
 import { Button, Form, Input, Select } from "antd";
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import PageContainer from "../../components/container/PageContainer";
 import { IconPlus, IconX, IconFilter, IconSearch } from "@tabler/icons-react";
 import { Coupon } from "@/model/Coupon";
@@ -11,11 +13,12 @@ import { useAppSelector } from "@/lib/hooks";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 
 const CouponsPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [coupons, setCoupons] = useState<Coupon[]>([]);
   const [loading, setLoading] = useState(false);
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 20,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 20),
     total: 0,
   });
   const [form] = Form.useForm();
@@ -54,11 +57,33 @@ const CouponsPage = () => {
   );
 
   useEffect(() => {
+    form.setFieldsValue({
+      search: getUrlString(searchParams, "search", "") || undefined,
+      status: getUrlString(searchParams, "status", "") || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (!currentUser) return;
     fetchCoupons(form.getFieldsValue());
   }, [currentUser, pagination.current, pagination.pageSize, fetchCoupons]);
 
+  const persistCouponFilters = (page: number, size: number, values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: values?.search ? String(values.search).trim() : "",
+        status: values?.status,
+      },
+      { page: 1, size: 20 },
+    );
+  };
+
   const handleFilterSubmit = (values: any) => {
+    persistCouponFilters(1, pagination.pageSize, values);
     if (pagination.current === 1) {
       fetchCoupons(values);
     } else {
@@ -68,10 +93,14 @@ const CouponsPage = () => {
 
   const handleClearFilters = () => {
     form.resetFields();
+    persistCouponFilters(1, pagination.pageSize, {});
     handleFilterSubmit({});
   };
 
   const handleTableChange = (newPagination: any) => {
+    const nextPage = newPagination?.current || 1;
+    const nextSize = newPagination?.pageSize || pagination.pageSize;
+    persistCouponFilters(nextPage, nextSize, form.getFieldsValue());
     setPagination(newPagination);
   };
 

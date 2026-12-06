@@ -2,6 +2,12 @@ import api from "@/lib/api";
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import {
+  getUrlString,
+  getUrlInt,
+  getUrlDateRange,
+  syncUrlParams,
+} from "@/lib/urlFilters";
+import {
   IconEye,
   IconSearch,
   IconX,
@@ -56,6 +62,7 @@ import {
   PaymentStatusBadge,
   ChannelBadge,
   isCODOrder,
+  getOrderFinancialSummary,
   formatLKR,
 } from "./components/orderStatusUI";
 import { COURIER_OPTIONS, orderStatusList, paymentStatusList } from "@/constant";
@@ -78,8 +85,9 @@ const OrdersPage = () => {
   const [form] = Form.useForm();
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const parsedPage = parseInt(searchParams.get("page") || "1", 10);
-  const initialPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const parsedPage = getUrlInt(searchParams, "page", 1);
+  const initialPage = parsedPage;
+  const initialSize = getUrlInt(searchParams, "size", 20);
 
   // --- View Detection ---
   const isProcessingView = location.pathname.includes("/processing");
@@ -88,7 +96,7 @@ const OrdersPage = () => {
   // --- Pagination state ---
   const [pagination, setPagination] = useState({
     current: initialPage,
-    pageSize: 20,
+    pageSize: initialSize,
     total: 0,
   });
   const paginationRef = React.useRef(pagination);
@@ -278,36 +286,55 @@ const OrdersPage = () => {
 
   useEffect(() => {
     if (!currentUser) return;
-    const defaultFilters = {
-      payment: isPaymentPendingView ? "Pending" : "all",
-      status: isProcessingView ? "Processing" : "all",
-      from: "all",
-      dateRange: undefined,
-      search: undefined,
+    const urlFilters = {
+      payment: isPaymentPendingView ? "Pending" : getUrlString(searchParams, "payment", "all"),
+      status: isProcessingView ? "Processing" : getUrlString(searchParams, "status", "all"),
+      from: getUrlString(searchParams, "from", "all"),
+      dateRange: getUrlDateRange(searchParams, "startDate", "endDate"),
+      search: getUrlString(searchParams, "search", "") || undefined,
     };
-    form.setFieldsValue(defaultFilters);
-    const pageFromUrl = parseInt(searchParams.get("page") || "1", 10);
-    const validPage = Number.isFinite(pageFromUrl) && pageFromUrl > 0 ? pageFromUrl : 1;
-    fetchOrders(validPage, pagination.pageSize, defaultFilters);
+    form.setFieldsValue(urlFilters);
+    const validPage = getUrlInt(searchParams, "page", 1);
+    const validSize = getUrlInt(searchParams, "size", 20);
+    fetchOrders(validPage, validSize, urlFilters);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, currentUser]);
+
+  const persistOrderFilters = (
+    pageNum: number,
+    pageSizeNum: number,
+    filters: Record<string, unknown>,
+  ) => {
+    const range = Array.isArray(filters.dateRange) && filters.dateRange.length === 2
+      ? (filters.dateRange as [{ format: (f: string) => string }, { format: (f: string) => string }])
+      : undefined;
+    syncUrlParams(
+      setSearchParams,
+      {
+        page: pageNum,
+        size: pageSizeNum,
+        search: filters.search ? String(filters.search).trim() : "",
+        payment: isPaymentPendingView ? "" : (filters.payment as string),
+        status: isProcessingView ? "" : (filters.status as string),
+        from: filters.from as string,
+        startDate: range?.[0]?.format("YYYY-MM-DD"),
+        endDate: range?.[1]?.format("YYYY-MM-DD"),
+      },
+      { page: 1, size: 20, payment: "all", status: "all", from: "all" },
+    );
+  };
 
   const handleTableChange = (newPagination: TablePaginationConfig) => {
     const nextSize = newPagination.pageSize || pagination.pageSize;
     const sizeChanged = nextSize !== pagination.pageSize;
     const nextPage = sizeChanged ? 1 : newPagination.current || 1;
-    setSearchParams((prev) => {
-      prev.set("page", String(nextPage));
-      return prev;
-    });
+    persistOrderFilters(nextPage, nextSize, form.getFieldsValue());
     fetchOrders(nextPage, nextSize);
   };
 
   const handleFilterSubmit = (overrideValues?: Record<string, unknown>) => {
-    setSearchParams((prev) => {
-      prev.set("page", "1");
-      return prev;
-    });
+    const merged = { ...form.getFieldsValue(), ...(overrideValues || {}) };
+    persistOrderFilters(1, pagination.pageSize, merged);
     fetchOrders(1, pagination.pageSize, overrideValues);
   };
 
@@ -377,7 +404,7 @@ const OrdersPage = () => {
             sendNotification: true,
           });
         } else {
-          const balance = Math.max(0, (o.total || 0) - (o.paidAmount ?? 0));
+          const { balanceDue: balance } = getOrderFinancialSummary(o);
           await recordOrderPaymentAction(o.orderId, {
             amount: balance > 0 ? balance : o.total || 0,
             paymentMethod: o.paymentMethod || "COD",
@@ -742,17 +769,15 @@ const OrdersPage = () => {
       key: "total",
       align: "right" as const,
       render: (_: any, order: Order) => {
-        const isFeePrepaid = isCODOrder(order.paymentMethod) && order.deliveryFeePrepaid;
-        const shippingFee = order.shippingFee || 450;
-        const codBalance = Math.max(0, (order.total || 0) - shippingFee);
+        const { isFeePrepaid, balanceDue } = getOrderFinancialSummary(order);
         return (
           <div className="flex flex-col items-end py-1">
             <span className="font-black text-xs text-emerald-700 font-mono">
               {formatLKR(order.total)}
             </span>
-            {isFeePrepaid && (
+            {isFeePrepaid && balanceDue > 0 && (
               <span className="text-[10px] font-extrabold text-amber-700 font-mono">
-                COD Due: {formatLKR(codBalance)}
+                COD Due: {formatLKR(balanceDue)}
               </span>
             )}
           </div>
@@ -985,10 +1010,7 @@ const OrdersPage = () => {
               </div>
             ) : (
               orders.map((order) => {
-                const isCOD = isCODOrder(order.paymentMethod);
-                const isFeePrepaid = isCOD && order.deliveryFeePrepaid;
-                const shippingFee = order.shippingFee || 450;
-                const codBalance = Math.max(0, (order.total || 0) - shippingFee);
+                const { isCOD, isFeePrepaid, balanceDue } = getOrderFinancialSummary(order);
                 const isSelected = selectedRowKeys.includes(order.orderId);
 
                 return (
@@ -1058,9 +1080,9 @@ const OrdersPage = () => {
                         <span className="font-extrabold text-sm text-emerald-700 block">
                           {formatLKR(order.total)}
                         </span>
-                        {isFeePrepaid && (
+                        {isFeePrepaid && balanceDue > 0 && (
                           <span className="text-[10px] font-bold text-amber-700 block">
-                            COD Due: {formatLKR(codBalance)}
+                            COD Due: {formatLKR(balanceDue)}
                           </span>
                         )}
                       </div>

@@ -1,4 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import api from "@/lib/api";
 import {
   IconPlus,
@@ -212,17 +214,18 @@ const UserForm = ({
 
 // ============ MAIN USERS PAGE ============
 const UsersPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(false);
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 20,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 20),
     total: 0,
   });
   const [filters, setFilters] = useState({
-    search: "",
-    role: "all",
-    status: "all",
+    search: getUrlString(searchParams, "search", ""),
+    role: getUrlString(searchParams, "role", "all"),
+    status: getUrlString(searchParams, "status", "all"),
   });
   const [showAnonymous, setShowAnonymous] = useState(false);
 
@@ -282,18 +285,51 @@ const UsersPage = () => {
   );
 
   useEffect(() => {
+    form.setFieldsValue({
+      search: filters.search || undefined,
+      role: filters.role,
+      status: filters.status,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     fetchUsers();
   }, [fetchUsers]);
 
+  const persistUserFilters = (
+    page: number,
+    size: number,
+    nextFilters: { search?: string; role?: string; status?: string },
+  ) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: nextFilters.search ? String(nextFilters.search).trim() : "",
+        role: nextFilters.role,
+        status: nextFilters.status,
+      },
+      { page: 1, size: 20, role: "all", status: "all" },
+    );
+  };
+
   const handleFilterSubmit = (values: any) => {
-    setFilters(values);
+    const nextFilters = {
+      search: values.search || "",
+      role: values.role || "all",
+      status: values.status || "all",
+    };
+    persistUserFilters(1, pagination.pageSize, nextFilters);
+    setFilters(nextFilters);
     setLoading(true);
     getUsersV2Action({
       page: 1,
       size: pagination.pageSize,
-      search: values.search || "",
-      role: values.role,
-      status: values.status,
+      search: nextFilters.search,
+      role: nextFilters.role,
+      status: nextFilters.status,
     })
       .then((res) => {
         setUsers(res.users);
@@ -307,15 +343,15 @@ const UsersPage = () => {
   };
 
   const handleReset = () => {
+    const cleared = { search: "", role: "all", status: "all" };
     form.resetFields();
-    setFilters({ search: "", role: "all", status: "all" });
+    persistUserFilters(1, pagination.pageSize, cleared);
+    setFilters(cleared);
     setPagination((prev) => ({ ...prev, current: 1 }));
     getUsersV2Action({
       page: 1,
       size: pagination.pageSize,
-      search: "",
-      role: "all",
-      status: "all",
+      ...cleared,
     }).then((res) => {
       setUsers(res.users);
       setPagination((prev) => ({ ...prev, total: res.total, current: 1 }));
@@ -324,7 +360,10 @@ const UsersPage = () => {
   };
 
   const handleTableChange = (newPagination: any) => {
-    fetchUsers({ page: newPagination.current, size: newPagination.pageSize });
+    const nextPage = newPagination?.current || 1;
+    const nextSize = newPagination?.pageSize || pagination.pageSize;
+    persistUserFilters(nextPage, nextSize, filters);
+    fetchUsers({ page: nextPage, size: nextSize });
   };
 
   const handleDelete = async (userId: string) => {

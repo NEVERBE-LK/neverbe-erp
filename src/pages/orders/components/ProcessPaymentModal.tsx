@@ -4,6 +4,7 @@ import { IconCreditCard, IconCoin, IconCheck } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
 import { Order } from "@/model/Order";
+import { getOrderFinancialSummary } from "./orderStatusUI";
 import { recordOrderPaymentAction } from "@/actions/ordersActions";
 
 interface ProcessPaymentModalProps {
@@ -45,11 +46,7 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
   useEffect(() => {
     if (order && open) {
       setMarkFailed(false);
-      const isCOD =
-        (order.paymentMethod || "").toLowerCase().includes("cod") ||
-        (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
-      const paidSoFar = order.paidAmount ?? 0;
-      const defaultDue = Math.max(0, Math.round(((order.total || 0) - paidSoFar) * 100) / 100);
+      const { isCOD, balanceDue: defaultDue } = getOrderFinancialSummary(order);
 
       form.setFieldsValue({
         amount: defaultDue > 0 ? defaultDue : order.total || 0,
@@ -101,8 +98,7 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
     }
   };
 
-  const paidSoFar = order.paidAmount ?? 0;
-  const remainingDue = Math.max(0, (order.total || 0) - paidSoFar);
+  const { paidAmount: paidSoFar, balanceDue: remainingDue } = getOrderFinancialSummary(order);
 
   return (
     <Modal

@@ -1,6 +1,8 @@
 import api from "@/lib/api";
 import { DatePicker, Form, Progress } from "antd";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlDateRange, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -70,11 +72,12 @@ const pctOf = (part: number, total: number) => {
 
 const ProfitLossPage = () => {
   const [form] = Form.useForm();
-  const [from, setFrom] = useState(() =>
-    dayjs().startOf("year").format("YYYY-MM-DD"),
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [from, setFrom] = useState(
+    () => searchParams.get("from") || dayjs().startOf("year").format("YYYY-MM-DD"),
   );
-  const [to, setTo] = useState(() =>
-    dayjs().endOf("month").format("YYYY-MM-DD"),
+  const [to, setTo] = useState(
+    () => searchParams.get("to") || dayjs().endOf("month").format("YYYY-MM-DD"),
   );
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ProfitLossStatement | null>(null);
@@ -102,6 +105,7 @@ interface PnLFilterValues {
       setFrom(fromDate);
       setTo(toDate);
     }
+    syncUrlParams(setSearchParams, { from: fromDate, to: toDate });
 
     try {
       const res = await api.get<ProfitLossStatement>(
@@ -121,11 +125,15 @@ interface PnLFilterValues {
 
   useEffect(() => {
     if (currentUser) {
-      const defaultRange: [dayjs.Dayjs, dayjs.Dayjs] = [
+      const urlRange = getUrlDateRange(searchParams, "from", "to");
+      const defaultRange: [dayjs.Dayjs, dayjs.Dayjs] = urlRange || [
         dayjs().startOf("year"),
         dayjs(),
       ];
       form.setFieldsValue({ dateRange: defaultRange });
+      if (urlRange) {
+        fetchReport({ dateRange: urlRange });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);

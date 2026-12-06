@@ -1,7 +1,8 @@
 import api from "@/lib/api";
 import React, { useEffect, useState } from "react";
 import { Role } from "@/model/Role";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import toast from "react-hot-toast";
 import PageContainer from "../components/container/PageContainer";
 import Spinner from "../components/shared/Spinner";
@@ -24,11 +25,14 @@ import type { MenuProps } from "antd";
 type RoleWithPermissions = Role & { permissions: string[] };
 
 const RolesPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [roles, setRoles] = useState<RoleWithPermissions[]>([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<string | null>(null);
-  const [searchTerm, setSearchTerm] = useState("");
-  const [filterType, setFilterType] = useState<"ALL" | "SYSTEM" | "CUSTOM">("ALL");
+  const [searchTerm, setSearchTerm] = useState(() => getUrlString(searchParams, "search", ""));
+  const [filterType, setFilterType] = useState<"ALL" | "SYSTEM" | "CUSTOM">(
+    () => (getUrlString(searchParams, "type", "ALL") as "ALL" | "SYSTEM" | "CUSTOM"),
+  );
   const navigate = useNavigate();
   const { showConfirmation } = useConfirmationDialog();
 
@@ -48,6 +52,14 @@ const RolesPage = () => {
   useEffect(() => {
     fetchRoles();
   }, []);
+
+  useEffect(() => {
+    syncUrlParams(
+      setSearchParams,
+      { search: searchTerm.trim(), type: filterType },
+      { type: "ALL" },
+    );
+  }, [searchTerm, filterType, setSearchParams]);
 
   const handleDelete = async (id: string, name: string) => {
     showConfirmation({

@@ -11,6 +11,13 @@ import {
 import type { MenuProps, TablePaginationConfig } from "antd";
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import {
+  getUrlDateRange,
+  getUrlInt,
+  getUrlString,
+  syncUrlParams,
+} from "@/lib/urlFilters";
 import {
   IconEye,
   IconPlus,
@@ -38,10 +45,11 @@ import Spinner from "@/pages/components/shared/Spinner";
 const { RangePicker } = DatePicker;
 
 export default function PettyCashList() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [pettyCashList, setPettyCashList] = useState<PettyCash[]>([]);
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 10,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 10),
     total: 0,
   });
   const [loading, setLoading] = useState(false);
@@ -56,16 +64,27 @@ export default function PettyCashList() {
   const [form] = Form.useForm();
 
   const [appliedFilters, setAppliedFilters] = useState({
-    search: "",
-    status: "ALL",
-    type: "ALL",
-    category: "ALL",
-    fromDate: "",
-    toDate: "",
+    search: getUrlString(searchParams, "search", ""),
+    status: getUrlString(searchParams, "status", "ALL"),
+    type: getUrlString(searchParams, "type", "ALL"),
+    category: getUrlString(searchParams, "category", "ALL"),
+    fromDate: getUrlString(searchParams, "fromDate", ""),
+    toDate: getUrlString(searchParams, "toDate", ""),
   });
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
   const { showConfirmation } = useConfirmationDialog();
+
+  useEffect(() => {
+    form.setFieldsValue({
+      search: appliedFilters.search || undefined,
+      status: appliedFilters.status,
+      type: appliedFilters.type,
+      category: appliedFilters.category,
+      dateRange: getUrlDateRange(searchParams, "fromDate", "toDate"),
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (currentUser) fetchPettyCash();
@@ -102,6 +121,27 @@ export default function PettyCashList() {
     }
   };
 
+  const persistPettyCashFilters = (
+    page: number,
+    size: number,
+    f: typeof appliedFilters,
+  ) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: f.search.trim(),
+        status: f.status,
+        type: f.type,
+        category: f.category,
+        fromDate: f.fromDate,
+        toDate: f.toDate,
+      },
+      { page: 1, size: 10, status: "ALL", type: "ALL", category: "ALL" },
+    );
+  };
+
   const handleFilterSubmit = (values: Record<string, any>) => {
     let fromDate = "";
     let toDate = "";
@@ -110,35 +150,42 @@ export default function PettyCashList() {
       toDate = values.dateRange[1].format("YYYY-MM-DD");
     }
 
-    setAppliedFilters({
+    const nextFilters = {
       search: values.search || "",
       status: values.status || "ALL",
       type: values.type || "ALL",
       category: values.category || "ALL",
       fromDate,
       toDate,
-    });
+    };
+    persistPettyCashFilters(1, pagination.pageSize, nextFilters);
+    setAppliedFilters(nextFilters);
     setPagination((prev) => ({ ...prev, current: 1 }));
   };
 
   const handleClearFilters = () => {
-    form.resetFields();
-    setAppliedFilters({
+    const cleared = {
       search: "",
       status: "ALL",
       type: "ALL",
       category: "ALL",
       fromDate: "",
       toDate: "",
-    });
+    };
+    form.resetFields();
+    persistPettyCashFilters(1, pagination.pageSize, cleared);
+    setAppliedFilters(cleared);
     setPagination((prev) => ({ ...prev, current: 1 }));
   };
 
   const handleTableChange = (p: TablePaginationConfig) => {
+    const nextPage = p.current || 1;
+    const nextSize = p.pageSize || 10;
+    persistPettyCashFilters(nextPage, nextSize, appliedFilters);
     setPagination((prev) => ({
       ...prev,
-      current: p.current || 1,
-      pageSize: p.pageSize || 10,
+      current: nextPage,
+      pageSize: nextSize,
     }));
   };
 

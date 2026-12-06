@@ -2,6 +2,8 @@ import api from "@/lib/api";
 import { DatePicker, Form, Table, Button, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlDateRange, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -52,14 +54,9 @@ const fmt = (v: number) =>
 
 const CashFlowPage: React.FC = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<CashFlowReport | null>(null);
-
-  useEffect(() => {
-    form.setFieldsValue({
-      dateRange: [dayjs().subtract(30, "day"), dayjs()],
-    });
-  }, [form]);
 
   const handleGenerate = async (values?: { dateRange?: [dayjs.Dayjs, dayjs.Dayjs] }) => {
     const range = values?.dateRange || form.getFieldValue("dateRange");
@@ -69,6 +66,7 @@ const CashFlowPage: React.FC = () => {
     }
     const from = range[0].format("YYYY-MM-DD");
     const to = range[1].format("YYYY-MM-DD");
+    syncUrlParams(setSearchParams, { from, to });
 
     setLoading(true);
     try {
@@ -82,6 +80,17 @@ const CashFlowPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const urlRange = getUrlDateRange(searchParams, "from", "to");
+    form.setFieldsValue({
+      dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
+    });
+    if (urlRange) {
+      handleGenerate({ dateRange: urlRange });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExportExcel = () => {
     if (!report) return;

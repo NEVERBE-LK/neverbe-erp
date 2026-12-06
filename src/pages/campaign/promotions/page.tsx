@@ -1,7 +1,8 @@
 import { Button, Form, Input, Select } from "antd";
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import PageContainer from "../../components/container/PageContainer";
 import { IconPlus, IconX, IconFilter, IconSearch } from "@tabler/icons-react";
 import { Promotion } from "@/model/Promotion";
@@ -12,11 +13,12 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 
 const PromotionsPage = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [promotions, setPromotions] = useState<Promotion[]>([]);
   const [loading, setLoading] = useState(false);
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 20,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 20),
     total: 0,
   });
   const [form] = Form.useForm();
@@ -53,11 +55,33 @@ const PromotionsPage = () => {
   );
 
   useEffect(() => {
+    form.setFieldsValue({
+      search: getUrlString(searchParams, "search", "") || undefined,
+      status: getUrlString(searchParams, "status", "") || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
     if (!currentUser) return;
     fetchPromotions(form.getFieldsValue());
   }, [currentUser, pagination.current, pagination.pageSize, fetchPromotions]);
 
+  const persistPromotionFilters = (page: number, size: number, values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: values?.search ? String(values.search).trim() : "",
+        status: values?.status,
+      },
+      { page: 1, size: 20 },
+    );
+  };
+
   const handleFilterSubmit = (values: any) => {
+    persistPromotionFilters(1, pagination.pageSize, values);
     if (pagination.current === 1) {
       fetchPromotions(values);
     } else {
@@ -67,10 +91,14 @@ const PromotionsPage = () => {
 
   const handleClearFilters = () => {
     form.resetFields();
+    persistPromotionFilters(1, pagination.pageSize, {});
     handleFilterSubmit({});
   };
 
   const handleTableChange = (newPagination: any) => {
+    const nextPage = newPagination?.current || 1;
+    const nextSize = newPagination?.pageSize || pagination.pageSize;
+    persistPromotionFilters(nextPage, nextSize, form.getFieldsValue());
     setPagination(newPagination);
   };
 

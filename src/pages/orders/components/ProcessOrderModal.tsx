@@ -6,6 +6,7 @@ import dayjs from "dayjs";
 import { Order } from "@/model/Order";
 import { COURIER_OPTIONS } from "@/constant";
 import { shipOrderAction } from "@/actions/ordersActions";
+import { getOrderFinancialSummary } from "./orderStatusUI";
 
 interface ProcessOrderModalProps {
   open: boolean;
@@ -64,13 +65,13 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
     }
   };
 
-  const isCOD =
-    (order.paymentMethod || "").toLowerCase().includes("cod") ||
-    (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
+  const {
+    isCOD,
+    isFeePrepaid,
+    shippingFee,
+    balanceDue: codBalance,
+  } = getOrderFinancialSummary(order);
   const isHighRisk = (order.riskStatus === "HIGH_RISK" || order.ipqsRiskLevel === "CRITICAL") && isCOD;
-  const isFeePrepaid = isCOD && !!order.deliveryFeePrepaid;
-  const shippingFee = order.shippingFee || 450;
-  const codBalance = Math.max(0, (order.total || 0) - (order.paidAmount ?? (isFeePrepaid ? shippingFee : 0)));
 
   return (
     <Modal

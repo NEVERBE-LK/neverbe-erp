@@ -1,4 +1,6 @@
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import PageContainer from "../components/container/PageContainer";
 import {
   IconSearch,
@@ -46,6 +48,7 @@ const { Option } = Select;
 
 const InventoryPage = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { currentUser } = useAppSelector((state) => state.authSlice);
 
   const [inventoryItems, setInventoryItems] = useState<InventoryItem[]>([]);
@@ -63,25 +66,43 @@ const InventoryPage = () => {
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
 
   const [pagination, setPagination] = useState({
-    current: 1,
-    pageSize: 10,
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 10),
     total: 0,
   });
 
   // --- Data Fetching ---
   useEffect(() => {
     if (currentUser) {
-      fetchInventory(); // Initial fetch
+      const initialFilters = {
+        search: getUrlString(searchParams, "search", "") || undefined,
+        productId: getUrlString(searchParams, "productId", "") || undefined,
+        variantId: getUrlString(searchParams, "variantId", "all"),
+        size: getUrlString(searchParams, "sizeFilter", "all"),
+        stockId: getUrlString(searchParams, "stockId", "all"),
+      };
+      form.setFieldsValue(initialFilters);
+      if (initialFilters.productId) {
+        fetchVariantsDropdown(initialFilters.productId);
+      }
+      fetchInventory(initialFilters);
       fetchDropdown("/api/v1/erp/master/products/dropdown", setProducts);
       fetchDropdown("/api/v1/erp/master/sizes/dropdown", setSizes);
       fetchDropdown("/api/v1/erp/master/stocks/dropdown", setStockLocations);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
 
+  const isFirstPagRender = React.useRef(true);
   useEffect(() => {
+    if (isFirstPagRender.current) {
+      isFirstPagRender.current = false;
+      return;
+    }
     if (currentUser) {
       fetchInventory();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pagination.current, pagination.pageSize]);
 
   const fetchInventory = async (values?: Record<string, unknown>) => {
@@ -141,8 +162,25 @@ const InventoryPage = () => {
     }
   };
 
+  const persistInventoryFilters = (page: number, size: number, values: any) => {
+    syncUrlParams(
+      setSearchParams,
+      {
+        page,
+        size,
+        search: values.search ? String(values.search).trim() : "",
+        productId: values.productId,
+        variantId: values.variantId,
+        sizeFilter: values.size,
+        stockId: values.stockId,
+      },
+      { page: 1, size: 10, variantId: "all", sizeFilter: "all", stockId: "all" },
+    );
+  };
+
   // --- Handlers ---
   const handleFilterSubmit = (values: any) => {
+    persistInventoryFilters(1, pagination.pageSize, values);
     if (pagination.current === 1) {
       fetchInventory(values);
     } else {
@@ -153,6 +191,7 @@ const InventoryPage = () => {
   const handleClearFilters = () => {
     form.resetFields();
     setVariants([]);
+    persistInventoryFilters(1, pagination.pageSize, {});
     handleFilterSubmit({});
   };
 
@@ -170,6 +209,9 @@ const InventoryPage = () => {
     pageSize?: number;
     total?: number;
   }) => {
+    const nextPage = newPagination.current || 1;
+    const nextSize = newPagination.pageSize || pagination.pageSize;
+    persistInventoryFilters(nextPage, nextSize, form.getFieldsValue());
     setPagination(newPagination as typeof pagination);
   };
 

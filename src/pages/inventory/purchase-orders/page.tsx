@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Button, Form, Input, Select, Dropdown, MenuProps, Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import {
@@ -75,23 +76,36 @@ const formatDate = (dateStr?: string) => {
 
 const PurchaseOrdersPage = () => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const { showConfirmation } = useConfirmationDialog();
   const [loading, setLoading] = useState(true);
   const [orders, setOrders] = useState<PurchaseOrder[]>([]);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<string>("");
-  const [pageSize, setPageSize] = useState(15);
+  const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
+  const [statusFilter, setStatusFilter] = useState<string>(() => getUrlString(searchParams, "status", ""));
+  const [pageSize, setPageSize] = useState(() => getUrlInt(searchParams, "size", 15));
   const [form] = Form.useForm();
 
+  useEffect(() => {
+    form.setFieldsValue({
+      search: search || undefined,
+      status: statusFilter || undefined,
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const handleFilterSubmit = (values: any) => {
-    setSearch(values.search || "");
-    setStatusFilter(values.status || "");
+    const nextSearch = values.search || "";
+    const nextStatus = values.status || "";
+    setSearch(nextSearch);
+    setStatusFilter(nextStatus);
+    syncUrlParams(setSearchParams, { search: nextSearch.trim(), status: nextStatus });
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
     setStatusFilter("");
+    syncUrlParams(setSearchParams, { search: "", status: "" });
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);

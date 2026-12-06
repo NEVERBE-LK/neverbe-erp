@@ -2,6 +2,8 @@ import api from "@/lib/api";
 import { Form, Table, Button, Input, Select, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import {
   IconFilter,
@@ -59,24 +61,17 @@ const fmt = (v: number) =>
 
 const InventoryValuationPage: React.FC = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<InventoryValuationReport | null>(null);
   const [stocks, setStocks] = useState<StockOption[]>([]);
 
-  useEffect(() => {
-    form.setFieldsValue({ stockId: "", search: "" });
-    api
-      .get("/api/v1/erp/master/stocks/dropdown")
-      .then((res) => {
-        if (Array.isArray(res.data)) {
-          setStocks(res.data);
-        }
-      })
-      .catch(() => {});
-  }, [form]);
-
   const handleGenerate = async (values?: { stockId?: string; search?: string }) => {
     const vals = values || form.getFieldsValue();
+    syncUrlParams(setSearchParams, {
+      stockId: vals.stockId || "",
+      search: vals.search ? String(vals.search).trim() : "",
+    });
     setLoading(true);
     try {
       const res = await api.get<InventoryValuationReport>(
@@ -95,6 +90,24 @@ const InventoryValuationPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    const urlStockId = getUrlString(searchParams, "stockId", "");
+    const urlSearch = getUrlString(searchParams, "search", "");
+    form.setFieldsValue({ stockId: urlStockId, search: urlSearch });
+    api
+      .get("/api/v1/erp/master/stocks/dropdown")
+      .then((res) => {
+        if (Array.isArray(res.data)) {
+          setStocks(res.data);
+        }
+      })
+      .catch(() => {});
+    if (urlStockId || urlSearch) {
+      handleGenerate({ stockId: urlStockId, search: urlSearch });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleExportExcel = () => {
     if (!report) return;

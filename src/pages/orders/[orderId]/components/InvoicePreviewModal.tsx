@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Modal, Button } from "antd";
 import { IconPrinter, IconX } from "@tabler/icons-react";
 import { Order } from "@/model/Order";
+import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
 import { formatSLDateTime } from "@/utils/dateUtils";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -314,12 +315,11 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         doc.text(`Rs ${fee.toLocaleString()}`, valueX, currentY, { align: "right" });
       }
 
-      const isCOD =
-        (paymentMethod || "").toLowerCase().includes("cod") ||
-        (paymentMethod || "").toLowerCase().includes("cash on delivery");
-      const isFeePrepaid = isCOD && !!deliveryFeePrepaid;
-      const prepaidShipping = isFeePrepaid ? (shippingFee || 450) : 0;
-      const codBalance = Math.max(0, grandTotal - prepaidShipping);
+      const {
+        isFeePrepaid,
+        prepaidShippingAmount: prepaidShipping,
+        balanceDue: codBalance,
+      } = getOrderFinancialSummary(order);
 
       if (isFeePrepaid) {
         currentY += 6;
@@ -340,7 +340,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       doc.setTextColor(4, 120, 87); 
       doc.text(`Rs ${grandTotal.toLocaleString()}`, valueX, currentY, { align: "right" });
 
-      if (isFeePrepaid) {
+      if (isFeePrepaid && codBalance > 0) {
         currentY += 6;
         doc.setFontSize(9);
         doc.setTextColor(180, 83, 9);
@@ -380,12 +380,12 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
     (order.discount || 0) - (order.couponDiscount || 0) - (order.promotionDiscount || 0) - itemDiscountTotal
   );
 
-  const isCOD =
-    (order.paymentMethod || "").toLowerCase().includes("cod") ||
-    (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
-  const isFeePrepaid = isCOD && !!order.deliveryFeePrepaid;
-  const prepaidShipping = isFeePrepaid ? (order.shippingFee || 450) : 0;
-  const codBalance = Math.max(0, (order.total || 0) - prepaidShipping);
+  const {
+    isFeePrepaid,
+    prepaidShippingAmount: prepaidShipping,
+    paidAmount: effectivePaidAmount,
+    balanceDue: codBalance,
+  } = getOrderFinancialSummary(order);
 
   return (
     <Modal
@@ -604,17 +604,17 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               <span className="text-emerald-700">Rs {(order.total || 0).toLocaleString()}</span>
             </div>
 
-            {isFeePrepaid && (
+            {isFeePrepaid && codBalance > 0 && (
               <div className="pt-1 flex justify-between text-sm font-black text-amber-700">
                 <span className="uppercase">COD Balance to Collect</span>
                 <span>Rs {codBalance.toLocaleString()}</span>
               </div>
             )}
 
-            {(order.paidAmount ?? 0) > 0 && (
+            {effectivePaidAmount > 0 && (
               <div className="pt-1 flex justify-between text-xs font-bold text-blue-700">
                 <span className="uppercase">Paid Amount</span>
-                <span>Rs {(order.paidAmount || 0).toLocaleString()}</span>
+                <span>Rs {effectivePaidAmount.toLocaleString()}</span>
               </div>
             )}
 

@@ -2,6 +2,8 @@ import api from "@/lib/api";
 import { Form, Table, DatePicker, Select, Button } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { getUrlDateRange, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconFilter,
   IconFileTypePdf,
@@ -55,18 +57,21 @@ const round2 = (v: number) => Math.round((v || 0) * 100) / 100;
 
 const DailySummaryPage = () => {
   const [form] = Form.useForm();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<DailySalesSummaryData | null>(null);
-  const [statusFilter, setStatusFilter] = useState<string>("Paid");
+  const [statusFilter, setStatusFilter] = useState<string>(
+    () => getUrlString(searchParams, "status", "Paid"),
+  );
   const [previewOpen, setPreviewOpen] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewFilename, setPreviewFilename] = useState("daily_sales_summary.pdf");
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
 
-  const [dateRange, setDateRange] = useState<[string, string]>([
-    dayjs().subtract(30, "day").format("YYYY-MM-DD"),
-    dayjs().format("YYYY-MM-DD"),
+  const [dateRange, setDateRange] = useState<[string, string]>(() => [
+    searchParams.get("from") || dayjs().subtract(30, "day").format("YYYY-MM-DD"),
+    searchParams.get("to") || dayjs().format("YYYY-MM-DD"),
   ]);
 
   const fetchReport = async (values?: DailySummaryFilterValues) => {
@@ -90,6 +95,7 @@ const DailySummaryPage = () => {
 
     setDateRange([from, to]);
     setStatusFilter(status);
+    syncUrlParams(setSearchParams, { from, to, status }, { status: "Paid" });
     setLoading(true);
     try {
       const res = await api.get("/api/v1/erp/reports/sales/daily-summary", {
@@ -108,14 +114,22 @@ const DailySummaryPage = () => {
 
   useEffect(() => {
     if (currentUser) {
+      const urlRange = getUrlDateRange(searchParams, "from", "to");
+      const urlStatus = getUrlString(searchParams, "status", "Paid");
       const initialRange: [string, string] = [
-        dayjs().subtract(30, "day").format("YYYY-MM-DD"),
-        dayjs().format("YYYY-MM-DD"),
+        urlRange ? urlRange[0].format("YYYY-MM-DD") : dayjs().subtract(30, "day").format("YYYY-MM-DD"),
+        urlRange ? urlRange[1].format("YYYY-MM-DD") : dayjs().format("YYYY-MM-DD"),
       ];
       form.setFieldsValue({
         dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
-        status: "Paid",
+        status: urlStatus,
       });
+      if (urlRange || searchParams.has("status")) {
+        fetchReport({
+          dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
+          status: urlStatus,
+        });
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);
