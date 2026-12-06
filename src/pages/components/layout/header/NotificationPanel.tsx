@@ -1,42 +1,39 @@
-import { useEffect, useState } from "react";
-import { Drawer, List, Badge, Button, Space, Typography, Tag, Empty, Tooltip } from "antd";
+import { useState } from "react";
+import { Drawer, List, Badge, Button, Space, Typography, Tag, Empty, Tooltip, Popconfirm } from "antd";
 import { IconBell, IconCheck, IconExternalLink, IconTrash } from "@tabler/icons-react";
-import { useNotifications, Notification } from "@/hooks/useNotifications";
-import { dayjs, parseToDayjs } from "@/utils/dateUtils";
+import { Notification } from "@/hooks/useNotifications";
+import { parseToDayjs } from "@/utils/dateUtils";
 import { useNavigate } from "react-router-dom";
-import api from "@/lib/api";
-import toast from "react-hot-toast";
 
 const { Text, Title } = Typography;
 
 interface Props {
   open: boolean;
   onClose: () => void;
+  notifications: Notification[];
+  unreadCount: number;
+  onMarkAsRead: (id: string) => void;
+  onMarkAllAsRead: () => void;
+  onDelete: (id: string) => void;
+  onClearAll: () => void;
 }
 
-export default function NotificationPanel({ open, onClose }: Props) {
-  const { notifications, unreadCount } = useNotifications();
+export default function NotificationPanel({
+  open,
+  onClose,
+  notifications,
+  unreadCount,
+  onMarkAsRead,
+  onMarkAllAsRead,
+  onDelete,
+  onClearAll,
+}: Props) {
   const navigate = useNavigate();
 
-  const handleMarkAsRead = async (id: string) => {
-    try {
-      await api.patch("/api/v1/erp/notifications", { id });
-    } catch (err) {
-      console.error("Failed to mark as read", err);
-    }
-  };
-
-  const handleMarkAllAsRead = async () => {
-    try {
-      await api.patch("/api/v1/erp/notifications", { all: true });
-      toast.success("All notifications marked as read");
-    } catch (err) {
-      console.error("Failed to mark all as read", err);
-    }
-  };
-
   const handleNotificationClick = (n: Notification) => {
-    handleMarkAsRead(n.id);
+    if (!n.read) {
+      onMarkAsRead(n.id);
+    }
     onClose();
     
     if (n.metadata?.orderId) {
@@ -99,17 +96,38 @@ export default function NotificationPanel({ open, onClose }: Props) {
                    <Text className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono">{unreadCount} UNREAD UPDATES</Text>
                 </div>
               </Space>
-              {unreadCount > 0 && (
-                <Button 
-                  type="text" 
-                  size="small" 
-                  icon={<IconCheck size={14} />} 
-                  onClick={handleMarkAllAsRead}
-                  className="text-zinc-900 dark:text-zinc-100 font-bold text-[9px] uppercase tracking-widest hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg px-2.5 font-mono"
-                >
-                  Mark all
-                </Button>
-              )}
+              <Space size={4}>
+                {unreadCount > 0 && (
+                  <Button
+                    type="text"
+                    size="small"
+                    icon={<IconCheck size={14} />}
+                    onClick={onMarkAllAsRead}
+                    className="text-zinc-900 dark:text-zinc-100 font-bold text-[9px] uppercase tracking-widest hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg px-2.5 font-mono"
+                  >
+                    Mark all
+                  </Button>
+                )}
+                {notifications.length > 0 && (
+                  <Popconfirm
+                    title="Clear all notifications?"
+                    description="This will permanently remove all notifications."
+                    onConfirm={onClearAll}
+                    okText="Clear"
+                    okButtonProps={{ danger: true }}
+                    placement="bottomRight"
+                  >
+                    <Button
+                      type="text"
+                      size="small"
+                      icon={<IconTrash size={14} />}
+                      className="text-red-500 hover:text-red-600 font-bold text-[9px] uppercase tracking-widest hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg px-2.5 font-mono"
+                    >
+                      Clear all
+                    </Button>
+                  </Popconfirm>
+                )}
+              </Space>
             </div>
 
             <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
@@ -250,26 +268,41 @@ export default function NotificationPanel({ open, onClose }: Props) {
                       )}
                     </div>
                     
-                    <div className="mt-1 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between">
-                        <Button 
-                          type="primary" 
-                          size="small" 
-                          icon={<IconExternalLink size={14} />}
-                          onClick={(e) => { e.stopPropagation(); handleNotificationClick(item); }}
-                          className="bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 border-none rounded-xl text-[9px] font-bold uppercase tracking-wider h-8 px-3.5"
-                        >
-                          View Details
-                        </Button>
-                       {item.type === 'STOCK' && (
+                    <div className="mt-1 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
                           <Button 
-                            type="text" 
+                            type="primary" 
                             size="small" 
-                            onClick={(e) => { e.stopPropagation(); navigate("/inventory/purchase-orders"); onClose(); }}
-                            className="text-amber-500 font-bold text-[9px] uppercase tracking-wider font-mono"
+                            icon={<IconExternalLink size={14} />}
+                            onClick={(e) => { e.stopPropagation(); handleNotificationClick(item); }}
+                            className="bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 border-none rounded-xl text-[9px] font-bold uppercase tracking-wider h-8 px-3.5"
                           >
-                            New Reorder
+                            View Details
                           </Button>
-                       )}
+                          {item.type === 'STOCK' && (
+                            <Button 
+                              type="text" 
+                              size="small" 
+                              onClick={(e) => { e.stopPropagation(); navigate("/inventory/purchase-orders"); onClose(); }}
+                              className="text-amber-500 font-bold text-[9px] uppercase tracking-wider font-mono"
+                            >
+                              New Reorder
+                            </Button>
+                          )}
+                        </div>
+                        <Tooltip title="Delete notification">
+                          <Button
+                            type="text"
+                            size="small"
+                            aria-label="Delete notification"
+                            icon={<IconTrash size={14} />}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDelete(item.id);
+                            }}
+                            className="text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg"
+                          />
+                        </Tooltip>
                     </div>
                   </div>
                 </div>

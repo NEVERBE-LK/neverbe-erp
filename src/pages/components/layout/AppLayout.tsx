@@ -18,7 +18,15 @@ export default function AppLayout() {
   const { settings } = useSettings();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationOpen, setNotificationOpen] = useState(false);
-  const { unreadCount, requestPermission } = useNotifications();
+  const {
+    notifications,
+    unreadCount,
+    requestPermission,
+    markAsRead,
+    markAllAsRead,
+    deleteNotification,
+    clearAllNotifications,
+  } = useNotifications();
 
   // Browser Notification Permission Request
   useEffect(() => {
@@ -127,9 +135,15 @@ export default function AppLayout() {
       </Layout>
 
       {/* Global Notification Panel */}
-      <NotificationPanel 
-        open={notificationOpen} 
-        onClose={() => setNotificationOpen(false)} 
+      <NotificationPanel
+        open={notificationOpen}
+        onClose={() => setNotificationOpen(false)}
+        notifications={notifications}
+        unreadCount={unreadCount}
+        onMarkAsRead={markAsRead}
+        onMarkAllAsRead={markAllAsRead}
+        onDelete={deleteNotification}
+        onClearAll={clearAllNotifications}
       />
     </Layout>
   );

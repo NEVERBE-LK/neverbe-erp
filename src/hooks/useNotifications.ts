@@ -81,10 +81,10 @@ const POLL_INTERVAL_MS = 15000;
 
 export const useNotifications = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
   const { currentUser } = useAppSelector((state) => state.authSlice);
   const initialLoadRef = useRef(true);
   const seenIdsRef = useRef<Set<string>>(new Set());
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   const requestPermission = useCallback(async () => {
     try {
@@ -134,16 +134,69 @@ export const useNotifications = () => {
       }
 
       setNotifications(valid);
-      setUnreadCount(valid.filter((n) => !n.read).length);
     } catch (err) {
       console.error("[useNotifications] Failed to fetch notifications via API:", err);
     }
   }, [currentUser]);
 
+  const markAsRead = useCallback(
+    async (id: string) => {
+      setNotifications((prev) =>
+        prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+      );
+      try {
+        await api.patch("/api/v1/erp/notifications", { id });
+      } catch (err) {
+        console.error("[useNotifications] Failed to mark as read:", err);
+        void fetchFromApi();
+      }
+    },
+    [fetchFromApi],
+  );
+
+  const markAllAsRead = useCallback(async () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+    try {
+      await api.patch("/api/v1/erp/notifications", { all: true });
+      toast.success("All notifications marked as read");
+    } catch (err) {
+      console.error("[useNotifications] Failed to mark all as read:", err);
+      toast.error("Failed to mark all notifications as read");
+      void fetchFromApi();
+    }
+  }, [fetchFromApi]);
+
+  const deleteNotification = useCallback(
+    async (id: string) => {
+      setNotifications((prev) => prev.filter((n) => n.id !== id));
+      seenIdsRef.current.delete(id);
+      try {
+        await api.delete(`/api/v1/erp/notifications/${encodeURIComponent(id)}`);
+      } catch (err) {
+        console.error("[useNotifications] Failed to delete notification:", err);
+        toast.error("Failed to delete notification");
+        void fetchFromApi();
+      }
+    },
+    [fetchFromApi],
+  );
+
+  const clearAllNotifications = useCallback(async () => {
+    setNotifications([]);
+    seenIdsRef.current.clear();
+    try {
+      await api.delete("/api/v1/erp/notifications", { params: { all: true } });
+      toast.success("All notifications cleared");
+    } catch (err) {
+      console.error("[useNotifications] Failed to clear notifications:", err);
+      toast.error("Failed to clear notifications");
+      void fetchFromApi();
+    }
+  }, [fetchFromApi]);
+
   useEffect(() => {
     if (!currentUser) {
       setNotifications([]);
-      setUnreadCount(0);
       initialLoadRef.current = true;
       seenIdsRef.current.clear();
       return;
@@ -164,5 +217,9 @@ export const useNotifications = () => {
     unreadCount,
     requestPermission,
     refreshNotifications: fetchFromApi,
+    markAsRead,
+    markAllAsRead,
+    deleteNotification,
+    clearAllNotifications,
   };
 };
