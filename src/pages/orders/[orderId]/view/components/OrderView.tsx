@@ -15,7 +15,6 @@ import {
   IconCreditCard,
   IconTruck,
   IconShieldX,
-  IconLock,
   IconUser,
   IconMail,
   IconPhone,
@@ -571,11 +570,6 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                 #{order?.orderId}
               </h1>
               <ChannelBadge source={order?.from} />
-              {order?.invoiceLocked && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold font-mono border border-slate-200 dark:border-slate-700 whitespace-nowrap">
-                  <IconLock size={11} /> Invoice Locked
-                </span>
-              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
