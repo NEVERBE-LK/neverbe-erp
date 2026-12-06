@@ -55,7 +55,6 @@ import {
   OrderStatusBadge,
   PaymentStatusBadge,
   ChannelBadge,
-  OrderQueueNav,
   isCODOrder,
   formatLKR,
 } from "./components/orderStatusUI";
@@ -808,12 +807,6 @@ const OrdersPage = () => {
               </span>
             </div>
           </div>
-
-          <OrderQueueNav
-            active={
-              isProcessingView ? "processing" : isPaymentPendingView ? "payment-pending" : "all"
-            }
-          />
         </div>
 
         {/* Responsive Filter Panel */}

@@ -11,8 +11,6 @@ const ResetPassword = lazy(() => import("@/pages/auth/reset-password/page"));
 const Unauthorized = lazy(() => import("@/pages/unauthorized/page"));
 const Dashboard = lazy(() => import("@/pages/dashboard/page"));
 const Orders = lazy(() => import("@/pages/orders/page"));
-const ProcessOrders = lazy(() => import("@/pages/orders/processing/page"));
-const ProcessPayments = lazy(() => import("@/pages/orders/payment-pending/page"));
 const OrderDetail = lazy(() => import("@/pages/orders/[orderId]/page"));
 const OrderView = lazy(() => import("@/pages/orders/[orderId]/view/page"));
 const OrderLegacyRedirect = () => {
@@ -159,8 +157,8 @@ export default function App() {
           <Route path="orders" element={<Navigate to="/orders/order-list" replace />} />
           <Route path="orders/all" element={<Navigate to="/orders/order-list" replace />} />
           <Route path="orders/order-list" element={<ProtectedRoute permission="view_orders"><Orders /></ProtectedRoute>} />
-          <Route path="orders/processing" element={<ProtectedRoute permission="view_orders"><ProcessOrders /></ProtectedRoute>} />
-          <Route path="orders/payment-pending" element={<ProtectedRoute permission="view_orders"><ProcessPayments /></ProtectedRoute>} />
+          <Route path="orders/processing" element={<Navigate to="/orders/order-list" replace />} />
+          <Route path="orders/payment-pending" element={<Navigate to="/orders/order-list" replace />} />
           <Route path="orders/:orderId" element={<ProtectedRoute permission="view_orders"><OrderDetail /></ProtectedRoute>} />
           <Route path="orders/:orderId/view" element={<ProtectedRoute permission="view_orders"><OrderView /></ProtectedRoute>} />
           <Route path="orders/:orderId/customer" element={<ProtectedRoute permission="view_orders"><OrderLegacyRedirect /></ProtectedRoute>} />

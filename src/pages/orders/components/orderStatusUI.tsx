@@ -1,14 +1,10 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import {
   IconBuildingStore,
   IconWorld,
   IconUser,
   IconShieldCheck,
   IconAlertTriangle,
-  IconListDetails,
-  IconTruck,
-  IconCreditCard,
 } from "@tabler/icons-react";
 import { Order } from "@/model/Order";
 
@@ -170,41 +166,5 @@ export const OrderRiskBadge: React.FC<{
       <IconShieldCheck size={11} />
       Low Risk{score !== undefined ? ` • ${score}/100` : ""}
     </span>
-  );
-};
-
-export const OrderQueueNav: React.FC<{
-  active: "all" | "processing" | "payment-pending";
-}> = ({ active }) => {
-  const tabs = [
-    { key: "all", label: "All Orders", to: "/orders/order-list", icon: IconListDetails },
-    { key: "processing", label: "Processing", to: "/orders/processing", icon: IconTruck },
-    { key: "payment-pending", label: "Pending Payments", to: "/orders/payment-pending", icon: IconCreditCard },
-  ] as const;
-
-  return (
-    <nav
-      aria-label="Order queues"
-      className="flex items-center gap-1 p-1 rounded-xl bg-neutral-100 dark:bg-zinc-900 border border-card-border dark:border-card-border-dark overflow-x-auto no-scrollbar w-full sm:w-auto"
-    >
-      {tabs.map((tab) => {
-        const Icon = tab.icon;
-        const isActive = active === tab.key;
-        return (
-          <Link
-            key={tab.key}
-            to={tab.to}
-            className={`inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold whitespace-nowrap transition-all flex-1 sm:flex-initial ${
-              isActive
-                ? "bg-black text-white dark:bg-white dark:text-black shadow-xs"
-                : "!text-neutral-600 dark:!text-zinc-400 hover:!text-black dark:hover:!text-white"
-            }`}
-          >
-            <Icon size={14} className="shrink-0" />
-            <span>{tab.label}</span>
-          </Link>
-        );
-      })}
-    </nav>
   );
 };
