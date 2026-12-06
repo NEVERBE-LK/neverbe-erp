@@ -393,6 +393,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       onCancel={onClose}
       footer={null}
       width={850}
+      style={{ maxWidth: "calc(100vw - 24px)" }}
       centered
       className="invoice-preview-modal"
       styles={{ body: { padding: 0 } }}
@@ -437,9 +438,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       </div>
 
       {/* Printable Invoice Paper Area */}
-      <div className="max-h-[80vh] overflow-y-auto p-8 md:p-12 bg-white text-slate-900 font-sans" id="printable-invoice">
+      <div className="max-h-[80vh] overflow-y-auto p-4 sm:p-8 md:p-12 bg-white text-slate-900 font-sans" id="printable-invoice">
         {/* Header Branding */}
-        <div className="flex justify-between items-start border-b-2 border-slate-100 pb-8 mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-slate-100 pb-6 sm:pb-8 mb-6 sm:mb-8">
           <div className="flex flex-col gap-3">
             <img src="/logo.png" alt="NeverBe" className="h-10 w-auto object-contain self-start" />
             <div>
@@ -464,7 +465,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         </div>
 
         {/* Customer & Order Metadata Grid */}
-        <div className="grid grid-cols-2 gap-8 mb-10 border-b border-slate-100 pb-8 font-mono">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10 border-b border-slate-100 pb-6 sm:pb-8 font-mono">
           <div className="space-y-4">
             {order.customer && (
               <div>

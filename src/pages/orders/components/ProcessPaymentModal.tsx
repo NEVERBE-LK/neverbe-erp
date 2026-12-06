@@ -113,6 +113,7 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
       okText={markFailed ? "Mark Payment Failed" : "Record Payment"}
       cancelText="Cancel"
       width={620}
+      style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
         <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">

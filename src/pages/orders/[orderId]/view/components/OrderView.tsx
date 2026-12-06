@@ -1,19 +1,19 @@
 import api from "@/lib/api";
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Order } from "@/model/Order";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
-import { Table, Timeline, Button as AntButton, Divider, Image, Steps, Tag } from "antd";
+import { Table, Timeline, Button as AntButton, Divider, Image, Tag, Dropdown, MenuProps } from "antd";
 import Spinner from "@/pages/components/shared/Spinner";
 import {
+  IconArrowLeft,
   IconEdit,
   IconPrinter,
   IconCoin,
   IconPackage,
   IconCreditCard,
   IconTruck,
-  IconBuildingStore,
-  IconShieldCheck,
   IconShieldX,
   IconLock,
   IconUser,
@@ -25,6 +25,11 @@ import {
   IconArrowsExchange,
   IconReceiptRefund,
   IconHistory,
+  IconChevronDown,
+  IconCopy,
+  IconExternalLink,
+  IconMapPin,
+  IconAlertTriangle,
 } from "@tabler/icons-react";
 
 import { OrderExchangeHistory } from "../../components/OrderExchangeHistory";
@@ -39,7 +44,28 @@ import { ProcessCancelModal } from "@/pages/orders/components/ProcessCancelModal
 import { ProcessExchangeModal } from "@/pages/orders/components/ProcessExchangeModal";
 import { EditCustomerModal } from "@/pages/orders/components/EditCustomerModal";
 import { EditOrderItemsModal } from "@/pages/orders/components/EditOrderItemsModal";
-import { confirmOrderAction, deliverOrderAction, completeOrderAction } from "@/actions/ordersActions";
+import {
+  confirmOrderAction,
+  deliverOrderAction,
+  completeOrderAction,
+} from "@/actions/ordersActions";
+import {
+  OrderStatusBadge,
+  PaymentStatusBadge,
+  ChannelBadge,
+  OrderRiskBadge,
+  getOrderRiskTier,
+  isCODOrder,
+  formatLKR,
+} from "@/pages/orders/components/orderStatusUI";
+
+const WEB_LIFECYCLE_STAGES = [
+  { key: "pending", label: "Pending" },
+  { key: "processing", label: "Processing" },
+  { key: "shipped", label: "Shipped" },
+  { key: "delivered", label: "Delivered" },
+  { key: "completed", label: "Completed" },
+] as const;
 
 const OrderView = ({ orderId }: { orderId: string }) => {
   const [order, setOrder] = useState<Order | null>(null);
@@ -114,7 +140,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
   useEffect(() => {
     if (!order?.items?.length) return;
     const uniqueProductIds = Array.from(
-      new Set(order.items.map((item: any) => item.itemId).filter(Boolean))
+      new Set(order.items.map((item: any) => item.itemId).filter(Boolean)),
     );
     const imageMap: Record<string, string> = {};
     Promise.all(
@@ -135,7 +161,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         } catch {
           // ignore missing product
         }
-      })
+      }),
     ).then(() => setItemImages(imageMap));
   }, [order]);
 
@@ -175,8 +201,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
     const isHighRiskUnpaid =
       order.riskStatus === "HIGH_RISK" &&
       !order.deliveryFeePrepaid &&
-      ((order.paymentMethod || "").toLowerCase().includes("cod") ||
-        (order.paymentMethod || "").toLowerCase().includes("cash on delivery"));
+      isCODOrder(order.paymentMethod);
     showConfirmation({
       title: isHighRiskUnpaid ? "Override High-Risk & Confirm Order?" : "Confirm Order for Packing?",
       message: isHighRiskUnpaid
@@ -256,6 +281,15 @@ const OrderView = ({ orderId }: { orderId: string }) => {
     });
   };
 
+  const handleCopyTracking = async (waybill: string) => {
+    try {
+      await navigator.clipboard.writeText(waybill);
+      toast.success("Tracking number copied");
+    } catch {
+      toast.error("Could not copy tracking number");
+    }
+  };
+
   if (loadingOrder) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
@@ -276,7 +310,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
   const promotionDiscount = order?.promotionDiscount || 0;
   const manualDiscount = Math.max(
     0,
-    (order?.discount || 0) - couponDiscount - promotionDiscount - itemDiscountTotal
+    (order?.discount || 0) - couponDiscount - promotionDiscount - itemDiscountTotal,
   );
   const fee = order?.fee || 0;
   const shippingFee = order?.shippingFee || 0;
@@ -284,66 +318,14 @@ const OrderView = ({ orderId }: { orderId: string }) => {
   const refundedAmount = order?.refundedAmount ?? 0;
   const balanceDue = order?.balanceDue ?? Math.max(0, (order?.total || 0) - paidAmount);
   const netTotal = order?.netTotal ?? order?.total ?? 0;
-  const isCOD =
-    (order?.paymentMethod || "").toLowerCase().includes("cod") ||
-    (order?.paymentMethod || "").toLowerCase().includes("cash on delivery");
+  const isCOD = isCODOrder(order?.paymentMethod);
+  const riskTier = getOrderRiskTier(order, isSpammerBlacklisted);
+  const stockLabel =
+    stocks.find((s) => s.id === order?.stockId)?.label || order?.stockId || "Online Stock";
 
-  const getPaymentStatusBadge = (status?: string) => {
-    const st = (status || "").toLowerCase();
-    const map: Record<string, string> = {
-      paid: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60",
-      "partially paid": "bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-400 border-cyan-200/60",
-      pending: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60",
-      failed: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200/60",
-      "partially refunded": "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200/60",
-      refunded: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200/60",
-      voided: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300",
-      cancelled: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300",
-    };
-    const cls = map[st] || "bg-slate-100 text-slate-600 border-slate-200";
-    return (
-      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border font-mono ${cls}`}>
-        {(status || "UNKNOWN").toUpperCase()}
-      </span>
-    );
-  };
-
-  const getOrderStatusBadge = (status?: string) => {
-    const st = (status || "").toLowerCase();
-    const map: Record<string, string> = {
-      completed: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60",
-      delivered: "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-400 border-teal-200/60",
-      shipped: "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 border-indigo-200/60",
-      processing: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200/60",
-      pending: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60",
-      cancelled: "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300",
-      returned: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200/60",
-      "refused (rto)": "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200/60",
-    };
-    const cls = map[st] || "bg-amber-50 text-amber-700 border-amber-200";
-    return (
-      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border font-mono ${cls}`}>
-        {(status || "PENDING").toUpperCase()}
-      </span>
-    );
-  };
-
-  const webStepIndex = (() => {
-    switch ((order?.status || "").toLowerCase()) {
-      case "pending":
-        return 0;
-      case "processing":
-        return 1;
-      case "shipped":
-        return 2;
-      case "delivered":
-        return 3;
-      case "completed":
-        return 4;
-      default:
-        return -1;
-    }
-  })();
+  const webStepIndex = WEB_LIFECYCLE_STAGES.findIndex(
+    (s) => s.key === (order?.status || "").toLowerCase(),
+  );
 
   const getInitials = (name?: string) => {
     if (!name) return "C";
@@ -355,27 +337,163 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       .toUpperCase();
   };
 
+  // Primary CTA resolution (1 clear primary lifecycle button)
+  const primaryAction = (() => {
+    if (canDo("confirm")) {
+      return {
+        label: "Confirm Order",
+        icon: <IconCheck size={15} />,
+        onClick: handleQuickConfirm,
+        loading: actionBusy,
+        className: "bg-blue-600 hover:bg-blue-700",
+      };
+    }
+    if (canDo("ship")) {
+      return {
+        label: "Dispatch / Ship",
+        icon: <IconTruck size={15} />,
+        onClick: () => setIsProcessOrderOpen(true),
+        loading: false,
+        className: "bg-emerald-600 hover:bg-emerald-700",
+      };
+    }
+    if (canDo("deliver")) {
+      return {
+        label: "Mark Delivered",
+        icon: <IconPackage size={15} />,
+        onClick: handleMarkDelivered,
+        loading: actionBusy,
+        className: "bg-teal-600 hover:bg-teal-700",
+      };
+    }
+    if (canDo("complete")) {
+      return {
+        label: "Complete Order",
+        icon: <IconCheck size={15} />,
+        onClick: handleMarkCompleted,
+        loading: actionBusy,
+        className: "bg-emerald-700 hover:bg-emerald-800",
+      };
+    }
+    if (canDo("record_payment")) {
+      return {
+        label: "Record Payment",
+        icon: <IconCreditCard size={15} />,
+        onClick: () => setIsProcessPaymentOpen(true),
+        loading: false,
+        className: "bg-blue-600 hover:bg-blue-700",
+      };
+    }
+    return null;
+  })();
+
+  const secondaryMenuItems: MenuProps["items"] = [
+    ...(canDo("record_payment") && primaryAction?.label !== "Record Payment"
+      ? [
+          {
+            key: "record-payment",
+            icon: <IconCreditCard size={14} className="text-blue-600" />,
+            label: <span className="font-semibold text-blue-600">Record Payment</span>,
+            onClick: () => setIsProcessPaymentOpen(true),
+          },
+        ]
+      : []),
+    ...(canDo("return") || canDo("rto")
+      ? [
+          {
+            key: "return",
+            icon: <IconRotate size={14} className="text-amber-600" />,
+            label: (
+              <span className="font-semibold text-amber-600">
+                {canDo("rto") ? "Record RTO" : "Process Return"}
+              </span>
+            ),
+            onClick: () => setIsProcessReturnOpen(true),
+          },
+        ]
+      : []),
+    ...(canDo("exchange")
+      ? [
+          {
+            key: "exchange",
+            icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
+            label: <span className="font-semibold text-indigo-600">Process Exchange</span>,
+            onClick: () => setIsProcessExchangeOpen(true),
+          },
+        ]
+      : []),
+    ...(canDo("edit_customer")
+      ? [
+          {
+            key: "edit-customer",
+            icon: <IconUser size={14} />,
+            label: "Edit Customer",
+            onClick: () => setIsEditCustomerOpen(true),
+          },
+        ]
+      : []),
+    ...(canDo("edit_items")
+      ? [
+          {
+            key: "edit-items",
+            icon: <IconEdit size={14} />,
+            label: "Edit Items",
+            onClick: () => setIsEditItemsOpen(true),
+          },
+        ]
+      : []),
+    ...((canDo("cancel") || canDo("void") || !isSpammerBlacklisted)
+      ? [{ type: "divider" as const }]
+      : []),
+    ...(canDo("cancel") || canDo("void")
+      ? [
+          {
+            key: "cancel",
+            icon: <IconCircleX size={14} className="text-rose-600" />,
+            label: (
+              <span className="font-semibold text-rose-600">
+                {canDo("void") ? "Same-Day Void" : "Cancel Order"}
+              </span>
+            ),
+            onClick: () => setIsProcessCancelOpen(true),
+          },
+        ]
+      : []),
+    ...(!isSpammerBlacklisted
+      ? [
+          {
+            key: "flag-spammer",
+            icon: <IconShieldX size={14} className="text-rose-600" />,
+            label: <span className="font-semibold text-rose-600">Flag as Spammer</span>,
+            onClick: handleFlagAsSpammer,
+          },
+        ]
+      : []),
+  ];
+
   const columns = [
     {
-      title: "Product Item",
+      title: "Product",
       dataIndex: "name",
       key: "name",
       render: (text: string, record: Record<string, any>) => {
         const key = `${record.itemId}_${record.variantId}`;
         const imageUrl = itemImages[key] || itemImages[`${record.itemId}_fallback`] || "";
         return (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 min-w-0">
             {imageUrl ? (
-              <div className="w-11 h-11 rounded-lg overflow-hidden border border-card-border dark:border-card-border-dark flex-shrink-0 flex items-center justify-center bg-slate-50 dark:bg-slate-800">
+              <div className="w-11 h-11 rounded-lg overflow-hidden border border-card-border dark:border-card-border-dark shrink-0 flex items-center justify-center bg-slate-50 dark:bg-slate-800">
                 <Image src={imageUrl} alt={text} width={44} height={44} className="object-cover rounded-lg" />
               </div>
             ) : (
-              <div className="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-text-sub flex-shrink-0 border border-card-border dark:border-card-border-dark">
+              <div className="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-text-sub shrink-0 border border-card-border dark:border-card-border-dark">
                 <IconPackage size={18} />
               </div>
             )}
-            <div>
-              <span className="font-bold text-xs text-text-main dark:text-text-main-dark block">{text}</span>
+            <div className="min-w-0">
+              <span className="font-bold text-xs text-text-main dark:text-text-main-dark block truncate">
+                {text}
+              </span>
               {record.isComboItem && (
                 <span className="inline-block text-[9px] font-bold text-purple-700 bg-purple-50 border border-purple-200/60 rounded px-1.5 py-0.5 mt-1 uppercase font-mono">
                   BIN: {record.comboName}
@@ -412,13 +530,13 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       render: (qty: number) => <span className="font-bold text-xs font-mono">{qty}</span>,
     },
     {
-      title: "Price",
+      title: "Unit Price",
       dataIndex: "price",
       key: "price",
       align: "right" as const,
       render: (price: number, record: Record<string, any>) => (
         <span className="font-mono text-xs font-bold">
-          Rs {(price - (record.discount || 0)).toLocaleString()}
+          {formatLKR((price || 0) - (record.discount || 0))}
         </span>
       ),
     },
@@ -428,494 +546,746 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       align: "right" as const,
       render: (_: unknown, record: Record<string, any>) => (
         <span className="font-mono text-xs font-bold">
-          Rs {((record.quantity || 0) * ((record.price || 0) - (record.discount || 0))).toLocaleString()}
+          {formatLKR((record.quantity || 0) * ((record.price || 0) - (record.discount || 0)))}
         </span>
       ),
     },
   ];
 
   return (
-    <div className="w-full space-y-6 flex flex-col">
-      {/* CARD 1: Lifecycle Stepper, Guided Actions & Order Metadata */}
-      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-6">
-        {/* Visual Lifecycle Stepper */}
-        {!isStore && webStepIndex >= 0 && (
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-card-border dark:border-card-border-dark">
-            <Steps
-              size="small"
-              current={webStepIndex}
-              items={[
-                { title: "Pending" },
-                { title: "Processing" },
-                { title: "Shipped" },
-                { title: "Delivered" },
-                { title: "Completed" },
-              ]}
-            />
-          </div>
-        )}
+    <div className="w-full space-y-4 sm:space-y-6 flex flex-col min-w-0">
+      {/* HEADER CARD: Order Identity, Status Pills, Guided Actions & Lifecycle Stepper */}
+      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+          {/* Identity & Badges */}
+          <div className="space-y-2 min-w-0">
+            <Link
+              to="/orders/order-list"
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-text-sub hover:text-text-main transition-colors font-mono"
+            >
+              <IconArrowLeft size={14} /> Back to Orders
+            </Link>
 
-        {/* High Risk Banner */}
-        {(order?.riskStatus === "HIGH_RISK" || order?.ipqsFraudScore !== undefined) && (
-          <div className="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/40 rounded-xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-black uppercase tracking-wider text-rose-700 dark:text-rose-400">
-                Fraud Risk Score: {order.ipqsFraudScore ?? 85} / 100 ({order.ipqsRiskLevel || "HIGH"})
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-lg sm:text-2xl font-extrabold text-text-main dark:text-text-main-dark tracking-tight font-mono m-0 break-all">
+                #{order?.orderId}
+              </h1>
+              <ChannelBadge source={order?.from} />
+              {order?.invoiceLocked && (
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold font-mono border border-slate-200 dark:border-slate-700 whitespace-nowrap">
+                  <IconLock size={11} /> Invoice Locked
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <OrderStatusBadge status={order?.status} />
+              <PaymentStatusBadge status={order?.paymentStatus} />
+              {riskTier === "LOW" && (
+                <OrderRiskBadge order={order} isSpammerBlacklisted={isSpammerBlacklisted} />
+              )}
+              {isCOD && riskTier === "LOW" && (
+                <span
+                  className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border whitespace-nowrap font-mono ${
+                    order?.deliveryFeePrepaid
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                      : "bg-slate-50 text-slate-600 border-slate-200"
+                  }`}
+                >
+                  {order?.deliveryFeePrepaid
+                    ? `COD Fee Prepaid (${formatLKR(shippingFee)})`
+                    : `COD Shipping (${formatLKR(shippingFee)})`}
+                </span>
+              )}
+            </div>
+
+            <p className="text-[11px] sm:text-xs text-text-sub font-mono m-0">
+              Placed {formatSLDateTime(order?.createdAt) || "N/A"} • {stockLabel}
+            </p>
+          </div>
+
+          {/* Action Bar */}
+          <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 shrink-0">
+            {primaryAction && (
+              <AntButton
+                type="primary"
+                loading={primaryAction.loading}
+                icon={primaryAction.icon}
+                onClick={primaryAction.onClick}
+                className={`h-10 sm:h-9 px-4 rounded-xl text-white font-bold text-xs border-none w-full sm:w-auto ${primaryAction.className}`}
+              >
+                {primaryAction.label}
+              </AntButton>
+            )}
+
+            {canDo("record_payment") && primaryAction?.label !== "Record Payment" && (
+              <AntButton
+                icon={<IconCreditCard size={15} />}
+                onClick={() => setIsProcessPaymentOpen(true)}
+                className="hidden lg:inline-flex h-9 px-3.5 rounded-xl border-blue-300 bg-blue-50 text-blue-700 font-bold text-xs"
+              >
+                Record Payment
+              </AntButton>
+            )}
+
+            <div className="grid grid-cols-2 sm:flex items-center gap-2">
+              <AntButton
+                icon={<IconPrinter size={15} />}
+                onClick={() => setIsInvoiceModalOpen(true)}
+                className="h-10 sm:h-9 px-3.5 rounded-xl font-bold text-xs w-full sm:w-auto"
+              >
+                Print PDF
+              </AntButton>
+
+              {secondaryMenuItems.length > 0 && (
+                <Dropdown menu={{ items: secondaryMenuItems }} trigger={["click"]} placement="bottomRight">
+                  <AntButton className="h-10 sm:h-9 px-3.5 rounded-xl font-bold text-xs w-full sm:w-auto inline-flex items-center justify-center gap-1.5">
+                    <span>Actions</span>
+                    <IconChevronDown size={14} />
+                  </AntButton>
+                </Dropdown>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Conditional High/Medium Risk Alert Banner (Hidden for LOW risk!) */}
+        {(riskTier === "HIGH" || riskTier === "MEDIUM") && (
+          <div
+            className={`rounded-xl p-3.5 sm:p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
+              riskTier === "HIGH"
+                ? "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/40"
+                : "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/40"
+            }`}
+          >
+            <div className="min-w-0 space-y-1">
+              <div
+                className={`flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider font-mono ${
+                  riskTier === "HIGH"
+                    ? "text-rose-700 dark:text-rose-400"
+                    : "text-amber-700 dark:text-amber-400"
+                }`}
+              >
+                <IconAlertTriangle size={15} className="shrink-0" />
+                <span>
+                  {isSpammerBlacklisted
+                    ? "Blacklisted Spammer Detected"
+                    : `Fraud Risk Score: ${order?.ipqsFraudScore ?? 85} / 100 (${order?.ipqsRiskLevel || riskTier})`}
+                </span>
               </div>
-              {order.ipqsReasons && order.ipqsReasons.length > 0 && (
-                <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{order.ipqsReasons.join(" • ")}</p>
+              {order?.ipqsReasons && order.ipqsReasons.length > 0 && (
+                <p
+                  className={`text-xs m-0 break-words ${
+                    riskTier === "HIGH"
+                      ? "text-rose-600 dark:text-rose-400"
+                      : "text-amber-700 dark:text-amber-300"
+                  }`}
+                >
+                  {order.ipqsReasons.join(" • ")}
+                </p>
               )}
             </div>
             {isCOD && (
-              <Tag color={order.deliveryFeePrepaid ? "green" : "red"} className="font-mono font-bold">
-                {order.deliveryFeePrepaid
-                  ? `Delivery Fee Prepaid (Rs. ${shippingFee})`
-                  : `Delivery Fee Pending (Rs. ${shippingFee})`}
+              <Tag
+                color={order?.deliveryFeePrepaid ? "green" : "red"}
+                className="m-0 font-mono font-bold whitespace-nowrap"
+              >
+                {order?.deliveryFeePrepaid
+                  ? `Delivery Fee Prepaid (${formatLKR(shippingFee)})`
+                  : `Delivery Fee Pending (${formatLKR(shippingFee)})`}
               </Tag>
             )}
           </div>
         )}
 
-        {/* Guided Lifecycle Action Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-card-border dark:border-card-border-dark">
-          <div className="flex items-center gap-2">
-            <IconShieldCheck size={18} className="text-brand dark:text-brand-dark" />
-            <h3 className="text-sm font-bold text-text-main dark:text-text-main-dark uppercase tracking-wider font-mono">
-              Order #{order?.orderId} ({order?.from})
-            </h3>
-            {order?.invoiceLocked && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold font-mono border border-slate-200 dark:border-slate-700">
-                <IconLock size={12} /> Invoice Locked
-              </span>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {canDo("confirm") && (
-              <AntButton
-                type="primary"
-                loading={actionBusy}
-                icon={<IconCheck size={15} />}
-                onClick={handleQuickConfirm}
-                className="h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs border-none"
-              >
-                Confirm Order
-              </AntButton>
-            )}
-            {canDo("ship") && (
-              <AntButton
-                type="primary"
-                icon={<IconTruck size={15} />}
-                onClick={() => setIsProcessOrderOpen(true)}
-                className="h-9 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs border-none"
-              >
-                Dispatch / Ship
-              </AntButton>
-            )}
-            {canDo("deliver") && (
-              <AntButton
-                type="primary"
-                loading={actionBusy}
-                icon={<IconPackage size={15} />}
-                onClick={handleMarkDelivered}
-                className="h-9 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs border-none"
-              >
-                Mark Delivered
-              </AntButton>
-            )}
-            {canDo("complete") && (
-              <AntButton
-                type="primary"
-                loading={actionBusy}
-                icon={<IconCheck size={15} />}
-                onClick={handleMarkCompleted}
-                className="h-9 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs border-none"
-              >
-                Complete Order
-              </AntButton>
-            )}
-            {canDo("record_payment") && (
-              <AntButton
-                icon={<IconCreditCard size={15} />}
-                onClick={() => setIsProcessPaymentOpen(true)}
-                className="h-9 rounded-xl border-blue-300 bg-blue-50 text-blue-700 font-bold text-xs"
-              >
-                Record Payment
-              </AntButton>
-            )}
-            {(canDo("return") || canDo("rto")) && (
-              <AntButton
-                icon={<IconRotate size={15} />}
-                onClick={() => setIsProcessReturnOpen(true)}
-                className="h-9 rounded-xl border-amber-300 bg-amber-50 text-amber-700 font-bold text-xs"
-              >
-                {canDo("rto") ? "Record RTO" : "Process Return"}
-              </AntButton>
-            )}
-            {canDo("exchange") && (
-              <AntButton
-                icon={<IconArrowsExchange size={15} />}
-                onClick={() => setIsProcessExchangeOpen(true)}
-                className="h-9 rounded-xl border-indigo-300 bg-indigo-50 text-indigo-700 font-bold text-xs"
-              >
-                Process Exchange
-              </AntButton>
-            )}
-            {(canDo("cancel") || canDo("void")) && (
-              <AntButton
-                danger
-                icon={<IconCircleX size={15} />}
-                onClick={() => setIsProcessCancelOpen(true)}
-                className="h-9 rounded-xl font-bold text-xs"
-              >
-                {canDo("void") ? "Same-Day Void" : "Cancel Order"}
-              </AntButton>
-            )}
-            {canDo("edit_customer") && (
-              <AntButton
-                icon={<IconUser size={15} />}
-                onClick={() => setIsEditCustomerOpen(true)}
-                className="h-9 rounded-xl font-bold text-xs"
-              >
-                Edit Customer
-              </AntButton>
-            )}
-            {canDo("edit_items") && (
-              <AntButton
-                icon={<IconEdit size={15} />}
-                onClick={() => setIsEditItemsOpen(true)}
-                className="h-9 rounded-xl font-bold text-xs"
-              >
-                Edit Items
-              </AntButton>
-            )}
-            <AntButton
-              icon={<IconPrinter size={15} />}
-              onClick={() => setIsInvoiceModalOpen(true)}
-              className="h-9 rounded-xl font-bold text-xs"
-            >
-              Print PDF
-            </AntButton>
-            {isSpammerBlacklisted ? (
-              <span className="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold font-mono">
-                ✓ Blacklisted Spammer
-              </span>
-            ) : (
-              <AntButton danger icon={<IconShieldX size={15} />} onClick={handleFlagAsSpammer} className="h-9 rounded-xl font-bold text-xs">
-                Flag Spammer
-              </AntButton>
-            )}
-          </div>
-        </div>
-
-        {/* Metadata Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-xs">
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Fulfillment Status</span>
-            {getOrderStatusBadge(order?.status)}
-          </div>
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Payment Status</span>
-            {getPaymentStatusBadge(order?.paymentStatus)}
-          </div>
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Placed At</span>
-            <span className="font-bold">{formatSLDateTime(order?.createdAt) || "N/A"}</span>
-          </div>
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Source & Stock</span>
-            <span className="font-bold uppercase">
-              {order?.from || "Store"} • {stocks.find((s) => s.id === order?.stockId)?.label || order?.stockId || "Online Stock"}
-            </span>
-          </div>
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Shipping Courier</span>
-            <span className="font-bold">{order?.courier || "Not Dispatched"}</span>
-          </div>
-          <div>
-            <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Waybill / Tracking #</span>
-            <span className="font-bold">{order?.trackingNumber || "—"}</span>
-          </div>
-          {order?.shippedAt && (
-            <div>
-              <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Shipped At</span>
-              <span className="font-bold">{formatSLDateTime(order.shippedAt)}</span>
+        {/* Responsive Lifecycle Progress Tracker (Website Orders) */}
+        {!isStore && webStepIndex >= 0 && (
+          <div className="p-3 sm:p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-card-border dark:border-card-border-dark">
+            {/* Desktop / Tablet Horizontal Stepper */}
+            <div className="hidden sm:grid grid-cols-5 gap-2">
+              {WEB_LIFECYCLE_STAGES.map((stage, idx) => {
+                const isDone = idx < webStepIndex;
+                const isCurrent = idx === webStepIndex;
+                return (
+                  <div key={stage.key} className="flex flex-col gap-1.5">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`w-6 h-6 rounded-full text-[11px] font-bold font-mono flex items-center justify-center shrink-0 transition-colors ${
+                          isDone
+                            ? "bg-emerald-600 text-white"
+                            : isCurrent
+                              ? "bg-black text-white dark:bg-white dark:text-black"
+                              : "bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                        }`}
+                      >
+                        {isDone ? <IconCheck size={13} /> : idx + 1}
+                      </span>
+                      <div
+                        className={`h-0.5 flex-1 rounded-full ${
+                          idx === WEB_LIFECYCLE_STAGES.length - 1
+                            ? "bg-transparent"
+                            : isDone
+                              ? "bg-emerald-500"
+                              : "bg-slate-200 dark:bg-slate-700"
+                        }`}
+                      />
+                    </div>
+                    <span
+                      className={`text-[11px] font-mono uppercase tracking-wider ${
+                        isCurrent
+                          ? "font-extrabold text-text-main dark:text-text-main-dark"
+                          : isDone
+                            ? "font-bold text-emerald-700 dark:text-emerald-400"
+                            : "font-medium text-text-sub"
+                      }`}
+                    >
+                      {stage.label}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
-          )}
-          {order?.deliveredAt && (
-            <div>
-              <span className="block text-[10px] font-bold text-text-sub uppercase mb-1">Delivered At</span>
-              <span className="font-bold">{formatSLDateTime(order.deliveredAt)}</span>
-            </div>
-          )}
-        </div>
 
-        {/* Customer Info */}
-        {order?.customer && (
-          <div className="pt-6 border-t border-card-border dark:border-card-border-dark grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs font-mono">
-                  {getInitials(order.customer.name)}
-                </div>
-                <div>
-                  <span className="block font-bold">{order.customer.name}</span>
-                  <span className="block text-[10px] text-text-sub font-mono">User: {order.userId || "GUEST"}</span>
-                </div>
+            {/* Mobile Compact Progress Bar (< 640px) */}
+            <div className="sm:hidden space-y-2">
+              <div className="flex items-center justify-between text-[11px] font-mono">
+                <span className="font-bold uppercase tracking-wider text-text-sub">
+                  Stage {webStepIndex + 1} of {WEB_LIFECYCLE_STAGES.length}
+                </span>
+                <span className="font-extrabold uppercase text-text-main dark:text-text-main-dark">
+                  {WEB_LIFECYCLE_STAGES[webStepIndex]?.label}
+                </span>
               </div>
-              {order.customer.email && (
-                <div className="flex items-center gap-2 text-text-sub">
-                  <IconMail size={14} /> <span>{order.customer.email}</span>
-                </div>
-              )}
-              {order.customer.phone && (
-                <div className="flex items-center gap-2 text-text-sub font-mono">
-                  <IconPhone size={14} /> <span>{order.customer.phone}</span>
-                </div>
-              )}
-            </div>
-            <div>
-              <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">Billing Address</span>
-              <p>
-                {order.customer.address || "—"}
-                {order.customer.city && `, ${order.customer.city}`}
-              </p>
-            </div>
-            <div>
-              <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">Shipping Destination</span>
-              <p className="font-bold">{order.customer.shippingName || order.customer.name}</p>
-              <p className="text-text-sub">
-                {order.customer.shippingAddress || "Same as billing"}
-                {order.customer.shippingCity && `, ${order.customer.shippingCity}`}
-              </p>
-              {order.deliveryInstructions && (
-                <p className="mt-1 text-amber-700 font-semibold">Note: {order.deliveryInstructions}</p>
-              )}
+              <div className="grid grid-cols-5 gap-1.5">
+                {WEB_LIFECYCLE_STAGES.map((stage, idx) => (
+                  <div
+                    key={stage.key}
+                    className={`h-1.5 rounded-full ${
+                      idx < webStepIndex
+                        ? "bg-emerald-600"
+                        : idx === webStepIndex
+                          ? "bg-black dark:bg-white"
+                          : "bg-slate-200 dark:bg-slate-700"
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
           </div>
         )}
       </div>
 
-      {/* CARD 2: Original Invoice Items */}
-      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-card-border dark:border-card-border-dark">
-          <div className="flex items-center gap-2">
-            <IconPackage size={18} className="text-brand" />
-            <h3 className="text-sm font-bold uppercase tracking-wider font-mono">
-              Order Items ({order?.items?.length || 0})
-            </h3>
-          </div>
-        </div>
-        <Table
-          scroll={{ x: 600 }}
-          dataSource={order?.items || []}
-          columns={columns}
-          pagination={false}
-          rowKey={(record, index) => `${record.itemId}_${index}`}
-          size="small"
-        />
-      </div>
-
-      {/* CARD 3: Finance Summary & Payments Ledger */}
-      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-          <IconCoin size={18} className="text-brand" />
-          <h3 className="text-sm font-bold uppercase tracking-wider font-mono">Finance Summary & Payments Ledger</h3>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 font-mono text-xs">
-          <div className="space-y-2.5">
-            <div className="flex justify-between">
-              <span className="text-text-sub">Subtotal</span>
-              <span className="font-bold">Rs {subtotal.toLocaleString()}</span>
-            </div>
-            {manualDiscount + itemDiscountTotal + couponDiscount + promotionDiscount > 0 && (
-              <div className="flex justify-between text-rose-500">
-                <span>Discounts</span>
-                <span className="font-bold">-Rs {(order?.discount || 0).toLocaleString()}</span>
+      {/* MAIN 2-COLUMN WORKSPACE (8/4 on xl+, stacked cleanly on mobile/tablet) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6 items-start">
+        {/* LEFT / MAIN COLUMN */}
+        <div className="xl:col-span-8 space-y-4 sm:space-y-6 min-w-0">
+          {/* Order Items Card */}
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+              <div className="flex items-center gap-2 min-w-0">
+                <IconPackage size={18} className="text-brand shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                  Order Items ({order?.items?.length || 0})
+                </h3>
               </div>
-            )}
-            <div className="flex justify-between">
-              <span className="text-text-sub">Shipping Fee</span>
-              <span>Rs {shippingFee.toLocaleString()}</span>
+              {canDo("edit_items") && (
+                <AntButton
+                  size="small"
+                  icon={<IconEdit size={13} />}
+                  onClick={() => setIsEditItemsOpen(true)}
+                  className="rounded-lg font-bold text-[11px] font-mono"
+                >
+                  Edit Items
+                </AntButton>
+              )}
             </div>
-            <div className="flex justify-between">
-              <span className="text-text-sub">Handling Fee</span>
-              <span>Rs {fee.toLocaleString()}</span>
-            </div>
-            <Divider className="my-2" />
-            <div className="flex justify-between font-bold text-sm">
-              <span>Original Invoice Total</span>
-              <span>Rs {(order?.total || 0).toLocaleString()}</span>
-            </div>
-            <div className="flex justify-between text-blue-600 font-bold">
-              <span>Paid Amount</span>
-              <span>Rs {paidAmount.toLocaleString()}</span>
-            </div>
-            {refundedAmount > 0 && (
-              <div className="flex justify-between text-purple-600 font-bold">
-                <span>Refunded Amount</span>
-                <span>-Rs {refundedAmount.toLocaleString()}</span>
-              </div>
-            )}
-            <div className="flex justify-between text-amber-700 font-bold">
-              <span>Balance Due</span>
-              <span>Rs {balanceDue.toLocaleString()}</span>
-            </div>
-            <div className="bg-slate-900 text-white p-3 rounded-xl flex justify-between items-center font-bold">
-              <span>Net Adjusted Total</span>
-              <span className="text-emerald-400">Rs {netTotal.toLocaleString()}</span>
-            </div>
-          </div>
 
-          <div className="space-y-2">
-            <div className="font-bold uppercase text-[11px] text-text-sub">Payment Ledger Entries</div>
-            {order?.paymentReceived && order.paymentReceived.length > 0 ? (
-              <div className="divide-y divide-card-border border border-card-border rounded-xl">
-                {order.paymentReceived.map((p, idx) => (
-                  <div key={idx} className="p-3 flex justify-between items-center">
-                    <div>
-                      <div className="font-bold">{p.paymentType || "SALE"} • {p.paymentMethod}</div>
-                      <div className="text-[10px] text-text-sub">
-                        {p.referenceId ? `Ref: ${p.referenceId} • ` : ""}
-                        {p.createdAt ? formatSLDateTime(p.createdAt) : ""}
+            {/* Desktop Table */}
+            <div className="hidden md:block">
+              <Table
+                scroll={{ x: 560 }}
+                dataSource={order?.items || []}
+                columns={columns}
+                pagination={false}
+                rowKey={(record, index) => `${record.itemId}_${index}`}
+                size="small"
+              />
+            </div>
+
+            {/* Mobile Item Cards (< md) */}
+            <div className="md:hidden divide-y divide-card-border dark:divide-card-border-dark">
+              {(order?.items || []).map((record: Record<string, any>, index: number) => {
+                const key = `${record.itemId}_${record.variantId}`;
+                const imageUrl = itemImages[key] || itemImages[`${record.itemId}_fallback`] || "";
+                const unitPrice = (record.price || 0) - (record.discount || 0);
+                const lineTotal = (record.quantity || 0) * unitPrice;
+
+                return (
+                  <div
+                    key={`${record.itemId}_${index}`}
+                    className="py-3 first:pt-0 last:pb-0 flex items-start gap-3"
+                  >
+                    {imageUrl ? (
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-card-border shrink-0 bg-slate-50">
+                        <Image
+                          src={imageUrl}
+                          alt={record.name}
+                          width={48}
+                          height={48}
+                          className="object-cover"
+                        />
                       </div>
+                    ) : (
+                      <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-text-sub shrink-0 border border-card-border">
+                        <IconPackage size={18} />
+                      </div>
+                    )}
+
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark leading-snug break-words">
+                          {record.name}
+                        </span>
+                        <span className="font-mono text-xs font-extrabold text-text-main dark:text-text-main-dark shrink-0">
+                          {formatLKR(lineTotal)}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-text-sub font-mono">
+                        {record.variantName && <span>{record.variantName}</span>}
+                        {record.size && (
+                          <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-card-border text-[10px] font-bold uppercase">
+                            {record.size}
+                          </span>
+                        )}
+                        <span>
+                          {record.quantity} × {formatLKR(unitPrice)}
+                        </span>
+                      </div>
+
+                      {record.isComboItem && (
+                        <span className="inline-block text-[9px] font-bold text-purple-700 bg-purple-50 border border-purple-200/60 rounded px-1.5 py-0.5 uppercase font-mono">
+                          BIN: {record.comboName}
+                        </span>
+                      )}
                     </div>
-                    <span className="font-bold text-emerald-600">Rs {(p.amount || 0).toLocaleString()}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Finance Summary & Payments Ledger Card */}
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+              <div className="flex items-center gap-2">
+                <IconCoin size={18} className="text-brand shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                  Finance & Payment Ledger
+                </h3>
+              </div>
+              {canDo("record_payment") && (
+                <AntButton
+                  size="small"
+                  icon={<IconCreditCard size={13} />}
+                  onClick={() => setIsProcessPaymentOpen(true)}
+                  className="rounded-lg font-bold text-[11px] font-mono border-blue-200 bg-blue-50 text-blue-700"
+                >
+                  Record Payment
+                </AntButton>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6 font-mono text-xs">
+              <div className="space-y-2.5">
+                <div className="flex justify-between gap-2">
+                  <span className="text-text-sub">Subtotal</span>
+                  <span className="font-bold">{formatLKR(subtotal)}</span>
+                </div>
+                {manualDiscount + itemDiscountTotal + couponDiscount + promotionDiscount > 0 && (
+                  <div className="flex justify-between gap-2 text-rose-500">
+                    <span>Discounts</span>
+                    <span className="font-bold">-{formatLKR(order?.discount || 0)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between gap-2">
+                  <span className="text-text-sub">Shipping Fee</span>
+                  <span>{formatLKR(shippingFee)}</span>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <span className="text-text-sub">Handling Fee</span>
+                  <span>{formatLKR(fee)}</span>
+                </div>
+                <Divider className="my-2" />
+                <div className="flex justify-between gap-2 font-bold text-sm">
+                  <span>Original Invoice Total</span>
+                  <span>{formatLKR(order?.total || 0)}</span>
+                </div>
+                <div className="flex justify-between gap-2 text-blue-600 font-bold">
+                  <span>Paid Amount</span>
+                  <span>{formatLKR(paidAmount)}</span>
+                </div>
+                {refundedAmount > 0 && (
+                  <div className="flex justify-between gap-2 text-purple-600 font-bold">
+                    <span>Refunded Amount</span>
+                    <span>-{formatLKR(refundedAmount)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between gap-2 text-amber-700 font-bold">
+                  <span>Balance Due</span>
+                  <span>{formatLKR(balanceDue)}</span>
+                </div>
+                <div className="bg-slate-900 text-white p-3 rounded-xl flex justify-between items-center gap-2 font-bold">
+                  <span>Net Adjusted Total</span>
+                  <span className="text-emerald-400">{formatLKR(netTotal)}</span>
+                </div>
+              </div>
+
+              <div className="space-y-2 min-w-0">
+                <div className="font-bold uppercase text-[11px] text-text-sub">
+                  Payment Ledger Entries
+                </div>
+                {order?.paymentReceived && order.paymentReceived.length > 0 ? (
+                  <div className="divide-y divide-card-border border border-card-border rounded-xl overflow-hidden">
+                    {order.paymentReceived.map((p, idx) => (
+                      <div
+                        key={idx}
+                        className="p-3 flex flex-wrap justify-between items-center gap-2"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-bold break-words">
+                            {p.paymentType || "SALE"} • {p.paymentMethod}
+                          </div>
+                          <div className="text-[10px] text-text-sub break-all">
+                            {p.referenceId ? `Ref: ${p.referenceId} • ` : ""}
+                            {p.createdAt ? formatSLDateTime(p.createdAt) : ""}
+                          </div>
+                        </div>
+                        <span className="font-bold text-emerald-600 shrink-0">
+                          {formatLKR(p.amount || 0)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="p-4 border border-dashed border-card-border rounded-xl text-text-sub text-center">
+                    No payment ledger entries recorded yet.
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Returns & Credit Notes Card */}
+          {((order?.returns && order.returns.length > 0) ||
+            (order?.creditNotes && order.creditNotes.length > 0)) && (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+                <IconReceiptRefund size={18} className="text-purple-600 shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                  Returns & Credit Notes
+                </h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-xs">
+                {(order.returns || []).map((ret) => (
+                  <div
+                    key={ret.id}
+                    className="p-3.5 sm:p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2 min-w-0"
+                  >
+                    <div className="flex justify-between gap-2 font-bold">
+                      <span className="break-all">
+                        {ret.id} ({ret.returnType})
+                      </span>
+                      <span className="shrink-0">{formatLKR(ret.returnTotal)}</span>
+                    </div>
+                    <div className="text-[11px] text-text-sub break-words">
+                      Restocked: {ret.restockedQty} • Damaged: {ret.damagedQty} • Reason:{" "}
+                      {ret.reason || "—"}
+                    </div>
+                    <div className="space-y-1 pt-1 border-t border-amber-200/60">
+                      {ret.items.map((it, idx) => (
+                        <div key={idx} className="flex justify-between gap-2 text-[11px]">
+                          <span className="break-words">
+                            {it.name} ({it.size}) × {it.quantity} [{it.condition}]
+                          </span>
+                          <span className="shrink-0">{formatLKR(it.lineTotal)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                {(order.creditNotes || []).map((cn) => (
+                  <div
+                    key={cn.id}
+                    className="p-3.5 sm:p-4 rounded-xl border border-purple-200 bg-purple-50/40 space-y-1.5 min-w-0"
+                  >
+                    <div className="flex justify-between gap-2 font-bold text-purple-800">
+                      <span className="break-all">
+                        {cn.id} ({cn.type})
+                      </span>
+                      <span className="shrink-0">{formatLKR(cn.amount)}</span>
+                    </div>
+                    <div className="text-[11px] text-text-sub break-words">
+                      Method: <strong>{cn.refundMethod}</strong>{" "}
+                      {cn.referenceNo ? `• Ref: ${cn.referenceNo}` : ""}
+                    </div>
+                    <div className="text-[11px] text-text-sub">
+                      Status: {cn.status} • Issued: {formatSLDateTime(cn.createdAt)}
+                    </div>
                   </div>
                 ))}
               </div>
-            ) : (
-              <div className="p-4 border border-dashed border-card-border rounded-xl text-text-sub text-center">
-                No payment ledger entries recorded yet.
+            </div>
+          )}
+
+          <OrderExchangeHistory orderId={orderId} />
+          <CommunicationHub orderId={orderId} customerName={order?.customer?.name} />
+        </div>
+
+        {/* RIGHT / SIDEBAR COLUMN */}
+        <div className="xl:col-span-4 space-y-4 sm:space-y-6 min-w-0">
+          {/* Customer Card */}
+          {order?.customer && (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+                <div className="flex items-center gap-2">
+                  <IconUser size={17} className="text-brand shrink-0" />
+                  <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                    Customer
+                  </h3>
+                </div>
+                {canDo("edit_customer") && (
+                  <AntButton
+                    size="small"
+                    icon={<IconEdit size={13} />}
+                    onClick={() => setIsEditCustomerOpen(true)}
+                    className="rounded-lg font-bold text-[11px] font-mono"
+                  >
+                    Edit
+                  </AntButton>
+                )}
+              </div>
+
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs font-mono shrink-0">
+                  {getInitials(order.customer.name)}
+                </div>
+                <div className="min-w-0">
+                  <span className="block font-bold text-sm text-text-main dark:text-text-main-dark truncate">
+                    {order.customer.name}
+                  </span>
+                  <span className="block text-[11px] text-text-sub font-mono truncate">
+                    User: {order.userId || "GUEST"}
+                  </span>
+                </div>
+              </div>
+
+              <div className="space-y-2 text-xs">
+                {order.customer.phone && (
+                  <a
+                    href={`tel:${order.customer.phone}`}
+                    className="flex items-center gap-2 text-text-sub hover:text-text-main font-mono break-all"
+                  >
+                    <IconPhone size={14} className="shrink-0" />
+                    <span>{order.customer.phone}</span>
+                  </a>
+                )}
+                {order.customer.email && (
+                  <a
+                    href={`mailto:${order.customer.email}`}
+                    className="flex items-center gap-2 text-text-sub hover:text-text-main break-all"
+                  >
+                    <IconMail size={14} className="shrink-0" />
+                    <span>{order.customer.email}</span>
+                  </a>
+                )}
+              </div>
+
+              {isSpammerBlacklisted && (
+                <div className="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-bold font-mono flex items-center gap-1.5">
+                  <IconShieldX size={14} className="shrink-0" />
+                  <span>Blacklisted Spammer</span>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Shipping & Logistics Card */}
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 text-xs">
+            <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+              <IconMapPin size={17} className="text-brand shrink-0" />
+              <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                Shipping & Logistics
+              </h3>
+            </div>
+
+            {order?.customer && (
+              <div className="space-y-3">
+                <div>
+                  <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
+                    Shipping Destination
+                  </span>
+                  <p className="font-bold m-0 break-words">
+                    {order.customer.shippingName || order.customer.name}
+                  </p>
+                  <p className="text-text-sub m-0 mt-0.5 break-words">
+                    {order.customer.shippingAddress || "Same as billing"}
+                    {order.customer.shippingCity && `, ${order.customer.shippingCity}`}
+                  </p>
+                  {order.deliveryInstructions && (
+                    <p className="mt-1.5 mb-0 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-semibold break-words">
+                      Note: {order.deliveryInstructions}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
+                    Billing Address
+                  </span>
+                  <p className="text-text-sub m-0 break-words">
+                    {order.customer.address || "—"}
+                    {order.customer.city && `, ${order.customer.city}`}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            <Divider className="my-2" />
+
+            <div className="grid grid-cols-2 gap-3 font-mono">
+              <div>
+                <span className="block text-[10px] font-bold text-text-sub uppercase mb-0.5">
+                  Courier
+                </span>
+                <span className="font-bold">{order?.courier || "Not Dispatched"}</span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-bold text-text-sub uppercase mb-0.5">
+                  Waybill #
+                </span>
+                {order?.trackingNumber ? (
+                  <div className="flex items-center gap-1 min-w-0">
+                    <span className="font-bold truncate">{order.trackingNumber}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyTracking(order.trackingNumber!)}
+                      className="p-1 rounded hover:bg-slate-100 text-text-sub border-none bg-transparent cursor-pointer shrink-0"
+                      title="Copy waybill"
+                    >
+                      <IconCopy size={13} />
+                    </button>
+                  </div>
+                ) : (
+                  <span className="font-bold">—</span>
+                )}
+              </div>
+              {order?.shippedAt && (
+                <div>
+                  <span className="block text-[10px] font-bold text-text-sub uppercase mb-0.5">
+                    Shipped At
+                  </span>
+                  <span className="font-bold text-[11px]">{formatSLDateTime(order.shippedAt)}</span>
+                </div>
+              )}
+              {order?.deliveredAt && (
+                <div>
+                  <span className="block text-[10px] font-bold text-text-sub uppercase mb-0.5">
+                    Delivered At
+                  </span>
+                  <span className="font-bold text-[11px]">
+                    {formatSLDateTime(order.deliveredAt)}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            {order?.trackingNumber && (
+              <div className="pt-3 border-t border-card-border dark:border-card-border-dark space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider font-mono text-text-sub">
+                    Live Tracking ({order.courier || "Domex"})
+                  </span>
+                  <AntButton
+                    href={`https://domex.lk/Order-Details.php?wbno=${order.trackingNumber}`}
+                    target="_blank"
+                    size="small"
+                    icon={<IconExternalLink size={12} />}
+                    className="text-[10px] uppercase font-bold rounded-lg h-7 px-2.5 font-mono"
+                  >
+                    Domex Site
+                  </AntButton>
+                </div>
+                <Spinner spinning={loadingTracking}>
+                  {trackingHistory.length > 0 ? (
+                    <Timeline
+                      items={[...trackingHistory].reverse().map((event) => ({
+                        children: (
+                          <div className="flex flex-col font-mono text-xs">
+                            <span className="font-bold">{event.status}</span>
+                            <span className="text-[10px] text-text-sub">{event.date}</span>
+                          </div>
+                        ),
+                        color: event.status.toLowerCase().includes("delivered") ? "green" : "blue",
+                      }))}
+                    />
+                  ) : (
+                    <div className="text-center py-3 text-text-sub text-[11px] italic">
+                      No live tracking updates for #{order.trackingNumber} yet.
+                    </div>
+                  )}
+                </Spinner>
               </div>
             )}
           </div>
+
+          {/* Order Audit Timeline Card */}
+          {order?.statusHistory && order.statusHistory.length > 0 && (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+                <IconHistory size={17} className="text-brand shrink-0" />
+                <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
+                  Audit Timeline
+                </h3>
+              </div>
+              <Timeline
+                items={order.statusHistory.map((ev) => ({
+                  color:
+                    ev.status.toLowerCase().includes("cancel") ||
+                    ev.status.toLowerCase().includes("rto")
+                      ? "red"
+                      : "blue",
+                  children: (
+                    <div className="font-mono text-xs space-y-0.5 break-words">
+                      <div className="font-bold">
+                        {ev.actionType || "UPDATE"}: {ev.fromStatus ? `${ev.fromStatus} → ` : ""}
+                        {ev.status} {ev.paymentStatus ? `(${ev.paymentStatus})` : ""}
+                      </div>
+                      {(ev.reason || ev.notes) && (
+                        <div className="text-[11px] text-text-sub">
+                          {ev.reason ? `Reason: ${ev.reason}` : ""}{" "}
+                          {ev.notes ? `• ${ev.notes}` : ""}
+                        </div>
+                      )}
+                      <div className="text-[10px] text-text-sub">
+                        {ev.actorName || ev.actorRef || "System"}{" "}
+                        {ev.actorRole ? `(${ev.actorRole})` : ""} • {formatSLDateTime(ev.date)}
+                      </div>
+                    </div>
+                  ),
+                }))}
+              />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* CARD 4: Returns & Credit Notes */}
-      {((order?.returns && order.returns.length > 0) || (order?.creditNotes && order.creditNotes.length > 0)) && (
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-            <IconReceiptRefund size={18} className="text-purple-600" />
-            <h3 className="text-sm font-bold uppercase tracking-wider font-mono">Returns & Credit Notes</h3>
-          </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 font-mono text-xs">
-            {(order.returns || []).map((ret) => (
-              <div key={ret.id} className="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2">
-                <div className="flex justify-between font-bold">
-                  <span>{ret.id} ({ret.returnType})</span>
-                  <span>Rs {ret.returnTotal.toLocaleString()}</span>
-                </div>
-                <div className="text-[11px] text-text-sub">
-                  Restocked: {ret.restockedQty} • Damaged: {ret.damagedQty} • Reason: {ret.reason || "—"}
-                </div>
-                <div className="space-y-1 pt-1 border-t border-amber-200/60">
-                  {ret.items.map((it, idx) => (
-                    <div key={idx} className="flex justify-between text-[11px]">
-                      <span>{it.name} ({it.size}) × {it.quantity} [{it.condition}]</span>
-                      <span>Rs {it.lineTotal.toLocaleString()}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-            {(order.creditNotes || []).map((cn) => (
-              <div key={cn.id} className="p-4 rounded-xl border border-purple-200 bg-purple-50/40 space-y-1.5">
-                <div className="flex justify-between font-bold text-purple-800">
-                  <span>{cn.id} ({cn.type})</span>
-                  <span>Rs {cn.amount.toLocaleString()}</span>
-                </div>
-                <div className="text-[11px] text-text-sub">
-                  Method: <strong>{cn.refundMethod}</strong> {cn.referenceNo ? `• Ref: ${cn.referenceNo}` : ""}
-                </div>
-                <div className="text-[11px] text-text-sub">
-                  Status: {cn.status} • Issued: {formatSLDateTime(cn.createdAt)}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* CARD 5: Order Audit Timeline */}
-      {order?.statusHistory && order.statusHistory.length > 0 && (
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-            <IconHistory size={18} className="text-brand" />
-            <h3 className="text-sm font-bold uppercase tracking-wider font-mono">Order Audit Timeline</h3>
-          </div>
-          <Timeline
-            items={order.statusHistory.map((ev) => ({
-              color: ev.status.toLowerCase().includes("cancel") || ev.status.toLowerCase().includes("rto") ? "red" : "blue",
-              children: (
-                <div className="font-mono text-xs space-y-0.5">
-                  <div className="font-bold">
-                    {ev.actionType || "UPDATE"}: {ev.fromStatus ? `${ev.fromStatus} → ` : ""}
-                    {ev.status} {ev.paymentStatus ? `(${ev.paymentStatus})` : ""}
-                  </div>
-                  {(ev.reason || ev.notes) && (
-                    <div className="text-[11px] text-text-sub">
-                      {ev.reason ? `Reason: ${ev.reason}` : ""} {ev.notes ? `• ${ev.notes}` : ""}
-                    </div>
-                  )}
-                  <div className="text-[10px] text-text-sub">
-                    {ev.actorName || ev.actorRef || "System"} {ev.actorRole ? `(${ev.actorRole})` : ""} •{" "}
-                    {formatSLDateTime(ev.date)}
-                  </div>
-                </div>
-              ),
-            }))}
-          />
-        </div>
-      )}
-
-      {/* Live Courier History + Comms + Exchange History */}
-      {order?.trackingNumber && (
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-card-border dark:border-card-border-dark">
-            <div className="flex items-center gap-2">
-              <IconTruck size={18} className="text-brand" />
-              <h3 className="text-sm font-bold uppercase tracking-wider font-mono">
-                Live Courier Notifications ({order.courier || "Domex"})
-              </h3>
-            </div>
-            <AntButton
-              href={`https://domex.lk/Order-Details.php?wbno=${order.trackingNumber}`}
-              target="_blank"
-              size="small"
-              className="text-[10px] uppercase font-bold rounded-lg h-7 px-3 font-mono"
-            >
-              Domex Site
-            </AntButton>
-          </div>
-          <Spinner spinning={loadingTracking}>
-            {trackingHistory.length > 0 ? (
-              <Timeline
-                items={[...trackingHistory].reverse().map((event) => ({
-                  children: (
-                    <div className="flex flex-col font-mono text-xs">
-                      <span className="font-bold">{event.status}</span>
-                      <span className="text-[10px] text-text-sub">{event.date}</span>
-                    </div>
-                  ),
-                  color: event.status.toLowerCase().includes("delivered") ? "green" : "blue",
-                }))}
-              />
-            ) : (
-              <div className="text-center py-4 text-text-sub text-xs italic">
-                No live tracking notifications available for waybill #{order.trackingNumber} yet.
-              </div>
-            )}
-          </Spinner>
-        </div>
-      )}
-
-      <CommunicationHub orderId={orderId} customerName={order?.customer?.name} />
-      <OrderExchangeHistory orderId={orderId} />
-
-      {/* Modals (no window.location.reload() — clean state re-fetch!) */}
-      <InvoicePreviewModal open={isInvoiceModalOpen} onClose={() => setIsInvoiceModalOpen(false)} order={order} />
+      {/* Modals */}
+      <InvoicePreviewModal
+        open={isInvoiceModalOpen}
+        onClose={() => setIsInvoiceModalOpen(false)}
+        order={order}
+      />
       <ProcessOrderModal
         open={isProcessOrderOpen}
         order={order}

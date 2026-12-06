@@ -227,6 +227,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
       okText="Complete Immutable Exchange"
       cancelText="Cancel"
       width={820}
+      style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
         <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
           <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">

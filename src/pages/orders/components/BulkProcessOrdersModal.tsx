@@ -164,6 +164,7 @@ export const BulkProcessOrdersModal: React.FC<BulkProcessOrdersModalProps> = ({
       }}
       cancelButtonProps={{ className: "rounded-xl h-10 px-4 text-xs font-semibold" }}
       width={720}
+      style={{ maxWidth: "calc(100vw - 24px)" }}
       destroyOnClose
     >
       <div className="py-4 space-y-5">

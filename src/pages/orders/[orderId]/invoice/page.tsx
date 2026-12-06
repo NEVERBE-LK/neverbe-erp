@@ -60,29 +60,29 @@ const OrderInvoice = () => {
       </style>
 
       {/* Nav - Hidden on print */}
-      <div className="flex justify-between items-center mb-8 no-print pb-6 border-b border-card-border dark:border-card-border-dark">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 sm:mb-6 no-print pb-4 border-b border-card-border dark:border-card-border-dark">
         <div className="flex items-center gap-3">
-          <div className="w-1 h-8 bg-brand dark:bg-brand-dark rounded-full" />
+          <div className="w-1 h-8 bg-brand dark:bg-brand-dark rounded-full shrink-0" />
           <div className="flex flex-col">
             <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono">
               Official Document
             </span>
-            <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono">
+            <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0 break-all">
               Invoice #{order.orderId}
             </h2>
           </div>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <Link
-            to="/orders"
-            className="flex items-center gap-1.5 text-xs font-bold text-text-sub dark:text-slate-400 hover:text-text-main dark:hover:text-white transition-colors uppercase tracking-wider px-3 py-2"
+            to={`/orders/${order.orderId}/view`}
+            className="flex items-center gap-1.5 text-xs font-bold text-text-sub dark:text-slate-400 hover:text-text-main dark:hover:text-white transition-colors uppercase tracking-wider px-2.5 py-2"
           >
-            <IconChevronLeft size={16} /> Back to Orders
+            <IconChevronLeft size={16} /> Back
           </Link>
           <Button
             type="primary"
             icon={<IconPrinter size={16} />}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 border-none font-bold text-xs rounded-xl h-10 px-5 flex items-center gap-1.5 cursor-pointer shadow-xs"
+            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 border-none font-bold text-xs rounded-xl h-10 px-4 sm:px-5 flex items-center justify-center gap-1.5 cursor-pointer shadow-xs flex-1 sm:flex-initial"
             onClick={handlePrint}
           >
             Print Document
@@ -90,23 +90,23 @@ const OrderInvoice = () => {
         </div>
       </div>
 
-      <div className="min-h-screen bg-gray-50/50 pb-20 pt-4 print:bg-white print:py-0 rounded-3xl border border-gray-100">
-        <div className="max-w-[850px] mx-auto">
+      <div className="bg-gray-50/50 pb-10 sm:pb-16 pt-2 sm:pt-4 print:bg-white print:py-0 rounded-2xl sm:rounded-3xl border border-gray-100">
+        <div className="max-w-[850px] mx-auto px-2 sm:px-4 print:px-0">
           {/* Invoice Paper */}
           <div
             id="printable-area"
-            className="bg-white p-12 md:p-16 shadow-2xl rounded-2xl min-h-[1100px] relative text-black print:shadow-none print:p-0"
+            className="bg-white p-4 sm:p-8 md:p-12 shadow-xl rounded-2xl min-h-0 md:min-h-[1000px] flex flex-col relative text-black print:shadow-none print:p-0"
           >
             {/* Header */}
-            <div className="flex justify-between items-start border-b-4 border-gray-100 pb-10 mb-10">
-              <div className="flex flex-col gap-4">
+            <div className="flex flex-col sm:flex-row print:flex-row justify-between items-start gap-4 border-b-4 border-gray-100 pb-6 sm:pb-8 mb-6 sm:mb-8">
+              <div className="flex flex-col gap-3">
                 <img
                   src="/logo.png"
                   alt="NeverBe"
-                  className="h-12 w-auto object-contain"
+                  className="h-10 sm:h-12 w-auto object-contain self-start"
                 />
                 <div>
-                  <h1 className="text-5xl font-bold tracking-tighter text-black leading-none mb-1">
+                  <h1 className="text-3xl sm:text-5xl font-bold tracking-tighter text-black leading-none mb-1">
                     Invoice
                   </h1>
                   <span className="text-xs font-bold text-gray-400">
@@ -115,11 +115,11 @@ const OrderInvoice = () => {
                 </div>
               </div>
 
-              <div className="text-right">
-                <h2 className="text-xl font-bold  tracking-tight mb-1">
+              <div className="text-left sm:text-right print:text-right">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight mb-1">
                   NeverBe.
                 </h2>
-                <p className="text-xs font-medium text-gray-500  tracking-wide">
+                <p className="text-xs font-medium text-gray-500 tracking-wide">
                   330/4/10 New Kandy Road
                   <br />
                   Delgoda, Sri Lanka
@@ -131,8 +131,8 @@ const OrderInvoice = () => {
             </div>
 
             {/* Meta Data Grid */}
-            <div className="grid grid-cols-2 gap-10 mb-14 border-b border-gray-50 pb-10">
-              <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-6 sm:gap-10 mb-8 sm:mb-12 border-b border-gray-50 pb-6 sm:pb-8">
+              <div className="space-y-4 sm:space-y-6">
                 {order.customer?.address && (
                   <div>
                     <span className="block text-xs font-bold text-gray-400 mb-1">
@@ -141,7 +141,7 @@ const OrderInvoice = () => {
                     <p className="text-sm font-bold">
                       {order.customer?.name || "Guest"}
                     </p>
-                    <p className="text-xs text-gray-600 mt-1 max-w-[200px] leading-relaxed">
+                    <p className="text-xs text-gray-600 mt-1 max-w-[240px] leading-relaxed">
                       {order.customer?.address}
                       <br />
                       {order.customer?.city} {order.customer?.zip}
@@ -156,7 +156,7 @@ const OrderInvoice = () => {
                     <p className="text-sm font-bold">
                       {order.customer?.shippingName || order.customer?.name}
                     </p>
-                    <p className="text-xs text-gray-600 mt-1 max-w-[200px] leading-relaxed">
+                    <p className="text-xs text-gray-600 mt-1 max-w-[240px] leading-relaxed">
                       {order.customer?.shippingAddress}
                       <br />
                       {order.customer?.shippingCity}{" "}
@@ -165,7 +165,7 @@ const OrderInvoice = () => {
                   </div>
                 )}
               </div>
-              <div className="text-right space-y-6">
+              <div className="text-left sm:text-right print:text-right space-y-4 sm:space-y-6">
                 <div>
                   <span className="block text-xs font-bold text-gray-400   mb-1">
                     Order No.
@@ -194,8 +194,8 @@ const OrderInvoice = () => {
             </div>
 
             {/* Items Table */}
-            <div className="mb-14">
-              <table className="w-full text-sm">
+            <div className="mb-8 sm:mb-12 overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[460px] text-sm">
                 <thead>
                   <tr className="border-b-2 border-gray-200">
                     <th className="text-left font-bold   text-xs py-3 pr-4">
@@ -339,7 +339,7 @@ const OrderInvoice = () => {
 
             {/* Financial Summary */}
             <div className="flex justify-end">
-              <div className="w-72 space-y-3">
+              <div className="w-full sm:w-72 space-y-3">
                 <div className="flex justify-between text-xs font-bold text-gray-500 ">
                   <span>Subtotal</span>
                   <span className="font-mono text-black">
@@ -465,11 +465,11 @@ const OrderInvoice = () => {
             </div>
 
             {/* Footer */}
-            <div className="absolute bottom-12 left-12 right-12 border-t border-gray-100 pt-6 flex justify-between items-end">
-              <div className="text-xs font-bold text-gray-400  ">
+            <div className="mt-auto pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-2">
+              <div className="text-xs font-bold text-gray-400">
                 Thank you for your purchase.
               </div>
-              <div className="text-xs font-bold text-black  ">Neverbe.lk</div>
+              <div className="text-xs font-bold text-black">Neverbe.lk</div>
             </div>
           </div>
         </div>

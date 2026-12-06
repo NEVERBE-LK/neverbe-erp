@@ -8,7 +8,7 @@ import { RootState } from "@/lib/store";
 const { Text } = Typography;
 
 // Parent route prefixes that don't have an explicit page component
-const UNLINKABLE_PARENTS = new Set(["/master", "/campaign", "/orders"]);
+const UNLINKABLE_PARENTS = new Set(["/master", "/campaign"]);
 
 export default function AppBreadcrumb() {
   const location = useLocation();
@@ -195,6 +195,7 @@ export default function AppBreadcrumb() {
     const isId =
       !isKnownRoute &&
       (segment.length > 15 ||
+        /^\d{8,}$/.test(segment) ||
         !!segment.match(/^[a-z0-9]+-[a-zA-Z0-9_-]{3,}$/i));
     const isView = segment === "view";
 
@@ -207,7 +208,7 @@ export default function AppBreadcrumb() {
       } else if (rawPathnames.includes("grn")) {
         detailLabel = "GRN Details";
       } else if (rawPathnames.includes("orders")) {
-        detailLabel = "Order Details";
+        detailLabel = isId ? `#${segment}` : "Order Details";
       }
 
       const nextSegment = rawPathnames[i + 1];
@@ -225,10 +226,11 @@ export default function AppBreadcrumb() {
       break;
     } else {
       currentPath += `/${segment}`;
+      const resolvedPath = currentPath === "/orders" ? "/orders/order-list" : currentPath;
       const label = getLabelForPath(currentPath, segment);
       const isUnlinkable = UNLINKABLE_PARENTS.has(currentPath);
       items.push({
-        to: currentPath,
+        to: resolvedPath,
         label,
         isLinkable: !isUnlinkable,
       });
@@ -236,16 +238,16 @@ export default function AppBreadcrumb() {
   }
 
   return (
-    <div className="flex items-center gap-2 text-zinc-500 text-xs mb-6 px-4 sm:px-8 lg:px-12 pt-4 font-mono uppercase tracking-wider print:hidden">
+    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs mb-3 sm:mb-5 px-3 sm:px-4 xl:px-8 pt-3 sm:pt-4 text-zinc-500 font-mono uppercase tracking-wider print:hidden">
       {hasPermission("view_dashboard") ? (
         <Link
           to="/dashboard"
-          className="!text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
+          className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
         >
           Dashboard
         </Link>
       ) : (
-        <span className="text-zinc-400 font-medium cursor-not-allowed">
+        <span className="whitespace-nowrap text-zinc-400 font-medium cursor-not-allowed">
           Dashboard
         </span>
       )}
@@ -257,14 +259,14 @@ export default function AppBreadcrumb() {
         if (last || !item.isLinkable) {
           if (last) {
             return (
-              <Text key={item.to} strong className="!text-zinc-900 dark:!text-zinc-100 font-bold">
+              <Text key={item.to} strong className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 font-bold">
                 {item.label}
               </Text>
             );
           }
           return (
             <React.Fragment key={item.to}>
-              <span className="text-zinc-500 dark:text-zinc-400 font-medium">
+              <span className="whitespace-nowrap text-zinc-500 dark:text-zinc-400 font-medium">
                 {item.label}
               </span>
               <span className="text-zinc-300 dark:text-zinc-700">/</span>
@@ -279,7 +281,7 @@ export default function AppBreadcrumb() {
           return (
             <React.Fragment key={item.to}>
               <span
-                className="text-zinc-400 font-medium cursor-not-allowed"
+                className="whitespace-nowrap text-zinc-400 font-medium cursor-not-allowed"
                 title="You do not have permission to access this page"
               >
                 {item.label}
@@ -293,7 +295,7 @@ export default function AppBreadcrumb() {
           <React.Fragment key={item.to}>
             <Link
               to={item.to}
-              className="!text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
+              className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
             >
               {item.label}
             </Link>

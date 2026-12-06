@@ -9,8 +9,6 @@ import {
   IconPackageExport,
   IconDeviceFloppy,
   IconCalendar,
-  IconBuildingStore,
-  IconWorld,
   IconUser,
   IconShieldCheck,
   IconCamera,
@@ -39,6 +37,8 @@ import {
   Modal,
   Dropdown,
   MenuProps,
+  Pagination,
+  Checkbox,
 } from "antd";
 import type { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { Html5Qrcode } from "html5-qrcode";
@@ -51,7 +51,16 @@ import { ProcessCancelModal } from "./components/ProcessCancelModal";
 import { ProcessExchangeModal } from "./components/ProcessExchangeModal";
 import { EditCustomerModal } from "./components/EditCustomerModal";
 import { EditOrderItemsModal } from "./components/EditOrderItemsModal";
+import {
+  OrderStatusBadge,
+  PaymentStatusBadge,
+  ChannelBadge,
+  OrderQueueNav,
+  isCODOrder,
+  formatLKR,
+} from "./components/orderStatusUI";
 import { COURIER_OPTIONS, orderStatusList, paymentStatusList } from "@/constant";
+import { formatSLDateTime } from "@/utils/dateUtils";
 import {
   confirmOrderAction,
   shipOrderAction,
@@ -142,13 +151,12 @@ const OrdersPage = () => {
   };
 
   const safeStopScanner = async () => {
-    if (isStoppingRef.current) return; // Already stopping — skip
+    if (isStoppingRef.current) return;
     isStoppingRef.current = true;
     try {
       const instance = scannerRef.current;
       if (instance) {
         const state = instance.getState?.();
-        // Only call stop if actually scanning (state 2 = SCANNING)
         if (state === 2 || state === undefined) {
           await instance.stop().catch(() => {});
         }
@@ -166,7 +174,6 @@ const OrdersPage = () => {
 
   useEffect(() => {
     if (!scannerActive || !scanningOrderId) return;
-
     let cancelled = false;
 
     const timer = setTimeout(async () => {
@@ -181,10 +188,10 @@ const OrdersPage = () => {
           (decodedText) => {
             const cleanText = decodedText.trim().replace(/\s+/g, "");
             toast.success(`Scanned: ${cleanText}`);
-            setTrackingEdits(prev => ({ ...prev, [scanningOrderId!]: cleanText }));
+            setTrackingEdits((prev) => ({ ...prev, [scanningOrderId!]: cleanText }));
             safeStopScanner();
           },
-          () => {} // Silence per-frame scan misses
+          () => {},
         );
       } catch (err) {
         if (!cancelled) {
@@ -199,7 +206,6 @@ const OrdersPage = () => {
     return () => {
       cancelled = true;
       clearTimeout(timer);
-      // Cleanup: stop if still running (e.g. effect re-fires)
       const instance = scannerRef.current;
       if (instance) {
         instance.stop().catch(() => {});
@@ -235,16 +241,11 @@ const OrdersPage = () => {
           ? "Processing"
           : (filters.status as string) || "all";
 
-        if (effectivePayment !== "all")
-          params.append("payment", effectivePayment);
-        if (effectiveStatus !== "all")
-          params.append("status", effectiveStatus);
+        if (effectivePayment !== "all") params.append("payment", effectivePayment);
+        if (effectiveStatus !== "all") params.append("status", effectiveStatus);
 
-        const hasSearch = Boolean(
-          filters.search && String(filters.search).trim(),
-        );
-        if (hasSearch)
-          params.append("search", String(filters.search).trim());
+        const hasSearch = Boolean(filters.search && String(filters.search).trim());
+        if (hasSearch) params.append("search", String(filters.search).trim());
 
         if (Array.isArray(filters.dateRange) && filters.dateRange.length === 2) {
           const range = filters.dateRange as [
@@ -254,8 +255,9 @@ const OrdersPage = () => {
           if (range[0]) params.append("startDate", range[0].format("YYYY-MM-DD"));
           if (range[1]) params.append("endDate", range[1].format("YYYY-MM-DD"));
         }
-        if (filters.from && filters.from !== "all")
+        if (filters.from && filters.from !== "all") {
           params.append("from", String(filters.from));
+        }
 
         const { data } = await api.get(`/api/v1/erp/orders?${params.toString()}`);
         setOrders(Array.isArray(data?.dataList) ? data.dataList : []);
@@ -275,7 +277,6 @@ const OrdersPage = () => {
     [form, isPaymentPendingView, isProcessingView],
   );
 
-  // --- Initialize view filters and load paginated orders ---
   useEffect(() => {
     if (!currentUser) return;
     const defaultFilters = {
@@ -295,7 +296,7 @@ const OrdersPage = () => {
   const handleTableChange = (newPagination: TablePaginationConfig) => {
     const nextSize = newPagination.pageSize || pagination.pageSize;
     const sizeChanged = nextSize !== pagination.pageSize;
-    const nextPage = sizeChanged ? 1 : (newPagination.current || 1);
+    const nextPage = sizeChanged ? 1 : newPagination.current || 1;
     setSearchParams((prev) => {
       prev.set("page", String(nextPage));
       return prev;
@@ -358,7 +359,7 @@ const OrdersPage = () => {
     }
   };
 
-  const handleBulkUpdate = async (type: "STATUS" | "PAYMENT", targetValue: string) => {
+  const handleBulkUpdate = async (type: "STATUS" | "PAYMENT") => {
     try {
       setIsBulkLoading(true);
       const ordersToUpdate = orders.filter((o) => selectedRowKeys.includes(o.orderId));
@@ -391,7 +392,7 @@ const OrdersPage = () => {
       toast.success(
         type === "STATUS"
           ? `Successfully shipped ${selectedRowKeys.length} orders`
-          : `Successfully settled payment for ${selectedRowKeys.length} orders`
+          : `Successfully settled payment for ${selectedRowKeys.length} orders`,
       );
       setSelectedRowKeys([]);
       fetchOrders();
@@ -402,114 +403,323 @@ const OrdersPage = () => {
     }
   };
 
-  // Helper for Date Formatting
-  const formatDate = (dateValue: any) => {
-    return dateValue || "-";
-  };
+  const getOrderActionMenu = (order: Order): MenuProps["items"] => {
+    const allowed = order.allowedActions || [];
+    const canDo = (act: string) => allowed.includes(act);
 
-  const getSourceBadge = (source: string | undefined) => {
-    if (!source) return null;
-    const src = source.toLowerCase();
-    if (src === "website") {
-      return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 bg-blue-50 border border-blue-100 rounded-full px-2 py-0.5 uppercase">
-          <IconWorld size={10} /> Website
-        </span>
-      );
-    }
-    if (src === "store") {
-      return (
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-purple-600 bg-purple-50 border border-purple-100 rounded-full px-2 py-0.5 uppercase">
-          <IconBuildingStore size={10} /> Store
-        </span>
-      );
-    }
-    return (
-      <span className="inline-flex items-center gap-1 text-[10px] font-bold text-gray-600 bg-gray-50 border border-gray-100 rounded-full px-2 py-0.5 uppercase">
-        <IconUser size={10} /> Admin
-      </span>
-    );
+    return [
+      {
+        key: "view",
+        icon: <IconEye size={14} />,
+        label: "View Details",
+        onClick: () => navigate(`/orders/${order.orderId}/view`),
+      },
+      {
+        key: "invoice",
+        icon: <IconPrinter size={14} />,
+        label: "Print PDF",
+        onClick: () => {
+          setPreviewOrderForInvoice(order);
+          setIsInvoiceModalOpen(true);
+        },
+      },
+      ...(order.riskStatus === "HIGH_RISK" &&
+      !order.deliveryFeePrepaid &&
+      isCODOrder(order.paymentMethod)
+        ? [
+            {
+              key: "mark-fee-paid",
+              icon: <IconShieldCheck size={14} className="text-blue-600" />,
+              label: <span className="font-bold text-blue-600">Mark Prepaid Fee Paid</span>,
+              onClick: async () => {
+                try {
+                  await recordOrderPaymentAction(order.orderId, {
+                    amount: order.shippingFee || 450,
+                    paymentMethod: "PayHere",
+                    paymentType: "DELIVERY_FEE",
+                    markDeliveryPrepaid: true,
+                    autoAdvanceStatus: true,
+                    sendNotification: true,
+                  });
+                  toast.success(`Prepaid Delivery Fee recorded for #${order.orderId}`);
+                  fetchOrders();
+                } catch (e: any) {
+                  toast.error(e?.message || "Failed to record prepaid fee");
+                }
+              },
+            },
+          ]
+        : []),
+      ...(canDo("confirm")
+        ? [
+            {
+              key: "confirm-order",
+              icon: <IconCheck size={14} className="text-blue-600" />,
+              label: <span className="font-bold text-blue-600">Confirm Order</span>,
+              onClick: async () => {
+                try {
+                  await confirmOrderAction(order.orderId, {
+                    overrideHighRisk: order.riskStatus === "HIGH_RISK" && !order.deliveryFeePrepaid,
+                    reason: "Confirmed from orders list",
+                    sendNotification: true,
+                  });
+                  toast.success(`Order #${order.orderId} confirmed!`);
+                  fetchOrders();
+                } catch (e: any) {
+                  toast.error(e?.message || "Failed to confirm order");
+                }
+              },
+            },
+          ]
+        : []),
+      ...(canDo("ship")
+        ? [
+            {
+              key: "ship-order",
+              icon: <IconTruck size={14} className="text-emerald-600" />,
+              label: <span className="font-bold text-emerald-600">Dispatch / Ship</span>,
+              onClick: () => {
+                setSelectedOrderForAction(order);
+                setIsProcessOrderOpen(true);
+              },
+            },
+          ]
+        : []),
+      ...(canDo("deliver")
+        ? [
+            {
+              key: "deliver-order",
+              icon: <IconPackage size={14} className="text-teal-600" />,
+              label: <span className="font-bold text-teal-600">Mark Delivered</span>,
+              onClick: async () => {
+                try {
+                  await deliverOrderAction(order.orderId, {
+                    autoCompleteIfPaid: true,
+                    sendNotification: true,
+                  });
+                  toast.success(`Order #${order.orderId} marked Delivered!`);
+                  fetchOrders();
+                } catch (e: any) {
+                  toast.error(e?.message || "Failed to mark delivered");
+                }
+              },
+            },
+          ]
+        : []),
+      ...(canDo("complete")
+        ? [
+            {
+              key: "complete-order",
+              icon: <IconCheck size={14} className="text-emerald-700" />,
+              label: <span className="font-bold text-emerald-700">Complete Order</span>,
+              onClick: async () => {
+                try {
+                  await completeOrderAction(order.orderId, { sendNotification: true });
+                  toast.success(`Order #${order.orderId} marked Completed!`);
+                  fetchOrders();
+                } catch (e: any) {
+                  toast.error(e?.message || "Failed to complete order");
+                }
+              },
+            },
+          ]
+        : []),
+      ...(canDo("record_payment")
+        ? [
+            {
+              key: "process-payment",
+              icon: <IconCreditCard size={14} className="text-blue-600" />,
+              label: <span className="font-bold text-blue-600">Record Payment</span>,
+              onClick: () => {
+                setSelectedOrderForPayment(order);
+                setIsProcessPaymentOpen(true);
+              },
+            },
+          ]
+        : []),
+      ...(canDo("return") || canDo("rto")
+        ? [
+            {
+              key: "process-return",
+              icon: <IconRotate size={14} className="text-amber-600" />,
+              label: (
+                <span className="font-bold text-amber-600">
+                  {canDo("rto") ? "Record RTO" : "Process Return"}
+                </span>
+              ),
+              onClick: () => {
+                setSelectedOrderForAction(order);
+                setIsProcessReturnOpen(true);
+              },
+            },
+          ]
+        : []),
+      ...(canDo("exchange")
+        ? [
+            {
+              key: "process-exchange",
+              icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
+              label: <span className="font-bold text-indigo-600">Process Exchange</span>,
+              onClick: () => {
+                setSelectedOrderForAction(order);
+                setIsProcessExchangeOpen(true);
+              },
+            },
+          ]
+        : []),
+      ...(canDo("cancel") || canDo("void")
+        ? [
+            {
+              key: "process-cancel",
+              icon: <IconCircleX size={14} className="text-rose-600" />,
+              label: (
+                <span className="font-bold text-rose-600">
+                  {canDo("void") ? "Same-Day Void" : "Cancel Order"}
+                </span>
+              ),
+              onClick: () => {
+                setSelectedOrderForAction(order);
+                setIsProcessCancelOpen(true);
+              },
+            },
+          ]
+        : []),
+      ...(canDo("edit_customer") || canDo("edit_items")
+        ? [
+            { type: "divider" as const },
+            ...(canDo("edit_customer")
+              ? [
+                  {
+                    key: "edit-customer",
+                    icon: <IconUser size={14} className="text-blue-600" />,
+                    label: <span className="font-semibold">Edit Customer</span>,
+                    onClick: () => {
+                      setSelectedOrderForEditCustomer(order);
+                      setIsEditCustomerOpen(true);
+                    },
+                  },
+                ]
+              : []),
+            ...(canDo("edit_items")
+              ? [
+                  {
+                    key: "edit-items",
+                    icon: <IconPackage size={14} className="text-indigo-600" />,
+                    label: <span className="font-semibold">Edit Items</span>,
+                    onClick: () => {
+                      setSelectedOrderForEditItems(order);
+                      setIsEditItemsOpen(true);
+                    },
+                  },
+                ]
+              : []),
+          ]
+        : []),
+    ];
   };
 
   const columns: ColumnsType<Order> = [
-    // Delivery Column (Only for Processing View)
-    ...(isProcessingView ? [{
-      title: "Delivery Info",
-      key: "delivery",
-      width: 350,
-      render: (_: any, order: Order) => (
-        <Space.Compact className="w-full">
-          <Select
-            defaultValue={order.courier || "Domex"}
-            style={{ width: 120, height: 38 }}
-            onChange={(val) => setCourierEdits((prev) => ({ ...prev, [order.orderId]: val }))}
-            options={COURIER_OPTIONS}
-          />
-          <Input
-            placeholder="Tracking #"
-            value={trackingEdits[order.orderId] !== undefined ? trackingEdits[order.orderId] : (order.trackingNumber || "")}
-            style={{ height: 38 }}
-            className="flex-1"
-            onChange={(e) => setTrackingEdits((prev) => ({ ...prev, [order.orderId]: e.target.value }))}
-          />
-          <Tooltip title="Scan Code via Camera">
-            <Button
-              icon={<IconCamera size={16} />}
-              style={{ height: 38, width: 42 }}
-              className="bg-gray-50 border-gray-200 hover:bg-gray-100 text-gray-600 flex items-center justify-center md:!hidden"
-              onClick={() => startScanner(order.orderId)}
-            />
-          </Tooltip>
-          <Tooltip title="Dispatch & Mark Shipped">
-            <Button
-              icon={<IconDeviceFloppy size={16} />}
-              type="primary"
-              style={{ height: 38, width: 42 }}
-              className="bg-emerald-600 border-none flex items-center justify-center"
-              onClick={() => handleSingleRowUpdate(order.orderId)}
-            />
-          </Tooltip>
-        </Space.Compact>
-      )
-    }] : []),
+    ...(isProcessingView
+      ? [
+          {
+            title: "Delivery Info",
+            key: "delivery",
+            width: 340,
+            render: (_: any, order: Order) => (
+              <Space.Compact className="w-full">
+                <Select
+                  defaultValue={order.courier || "Domex"}
+                  style={{ width: 115, height: 38 }}
+                  onChange={(val) =>
+                    setCourierEdits((prev) => ({ ...prev, [order.orderId]: val }))
+                  }
+                  options={COURIER_OPTIONS}
+                />
+                <Input
+                  placeholder="Tracking #"
+                  value={
+                    trackingEdits[order.orderId] !== undefined
+                      ? trackingEdits[order.orderId]
+                      : order.trackingNumber || ""
+                  }
+                  style={{ height: 38 }}
+                  className="flex-1"
+                  onChange={(e) =>
+                    setTrackingEdits((prev) => ({ ...prev, [order.orderId]: e.target.value }))
+                  }
+                />
+                <Tooltip title="Scan Code via Camera">
+                  <Button
+                    icon={<IconCamera size={16} />}
+                    style={{ height: 38, width: 42 }}
+                    className="bg-gray-50 border-gray-200 hover:bg-gray-100 text-gray-600 flex items-center justify-center md:!hidden"
+                    onClick={() => startScanner(order.orderId)}
+                  />
+                </Tooltip>
+                <Tooltip title="Dispatch & Mark Shipped">
+                  <Button
+                    icon={<IconDeviceFloppy size={16} />}
+                    type="primary"
+                    style={{ height: 38, width: 42 }}
+                    className="bg-emerald-600 border-none flex items-center justify-center"
+                    onClick={() => handleSingleRowUpdate(order.orderId)}
+                  />
+                </Tooltip>
+              </Space.Compact>
+            ),
+          },
+        ]
+      : []),
     {
       title: "Order Details",
       key: "details",
-      render: (_, order) => (
-        <div className="flex flex-col gap-1 py-1">
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono font-bold text-gray-900 text-xs">#{order.orderId}</span>
-            {(() => {
-              const isCOD =
-                (order.paymentMethod || "").toLowerCase().includes("cod") ||
-                (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
-              if (!isCOD || order.riskStatus !== "HIGH_RISK") return null;
-              const shippingFee = order.shippingFee || 450;
-              return (
-                <span className={`inline-flex items-center gap-1 text-[9px] font-black rounded-full px-2 py-0.5 uppercase tracking-wider border ${
-                  order.deliveryFeePrepaid 
-                    ? "text-emerald-700 bg-emerald-50 border-emerald-200" 
-                    : "text-rose-700 bg-rose-50 border-rose-200/80"
-                }`}>
-                  ⚠️ HIGH RISK {order.deliveryFeePrepaid ? `• PREPAID FEE PAID (LKR ${shippingFee})` : `• PREPAID FEE PENDING (LKR ${shippingFee})`}
+      render: (_, order) => {
+        const isCOD = isCODOrder(order.paymentMethod);
+        const shippingFee = order.shippingFee || 450;
+        return (
+          <div className="flex flex-col gap-1 py-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => navigate(`/orders/${order.orderId}/view`)}
+                className="font-mono font-bold text-gray-900 dark:text-white hover:text-blue-600 text-xs bg-transparent border-none p-0 cursor-pointer text-left"
+              >
+                #{order.orderId}
+              </button>
+              {isCOD && order.riskStatus === "HIGH_RISK" && (
+                <span
+                  className={`inline-flex items-center gap-1 text-[9px] font-black rounded-full px-2 py-0.5 uppercase tracking-wider border ${
+                    order.deliveryFeePrepaid
+                      ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                      : "text-rose-700 bg-rose-50 border-rose-200/80"
+                  }`}
+                >
+                  HIGH RISK{" "}
+                  {order.deliveryFeePrepaid
+                    ? `• FEE PAID (${formatLKR(shippingFee)})`
+                    : `• FEE PENDING (${formatLKR(shippingFee)})`}
                 </span>
-              );
-            })()}
+              )}
+            </div>
+            <span className="text-[10px] text-gray-400 font-bold flex items-center gap-1 font-mono">
+              <IconCalendar size={12} /> {formatSLDateTime(order.createdAt) || "-"}
+            </span>
+            <div>
+              <ChannelBadge source={order.from} />
+            </div>
           </div>
-          <span className="text-[10px] text-gray-400 font-bold flex items-center gap-1">
-            <IconCalendar size={12} /> {formatDate(order.createdAt)}
-          </span>
-          <div>{getSourceBadge(order.from)}</div>
-        </div>
-      ),
+        );
+      },
     },
     {
       title: "Customer",
       key: "customer",
       render: (_, order) => (
         <div className="flex flex-col py-1">
-          <span className="font-bold text-xs text-gray-800">{order.customer?.name || "N/A"}</span>
-          <span className="text-[10px] text-gray-400 font-bold">
+          <span className="font-bold text-xs text-gray-800 dark:text-slate-200">
+            {order.customer?.name || "N/A"}
+          </span>
+          <span className="text-[10px] text-gray-400 font-bold font-mono">
             {order.items?.length || 0} items ordered
           </span>
         </div>
@@ -519,57 +729,31 @@ const OrdersPage = () => {
       title: "Payment",
       key: "payment",
       align: "center" as const,
-      render: (_: any, order: Order) => {
-        const status = (order.paymentStatus || "Pending").toLowerCase();
-        let color = "bg-gray-100 text-gray-700 border-gray-200";
-        let dotColor = "bg-gray-400";
-        if (status === "paid") {
-          color = "bg-emerald-50 text-emerald-700 border-emerald-200";
-          dotColor = "bg-emerald-500";
-        } else if (status === "pending") {
-          color = "bg-blue-50 text-blue-700 border-blue-200";
-          dotColor = "bg-blue-500";
-        } else if (status === "failed") {
-          color = "bg-rose-50 text-rose-700 border-rose-200";
-          dotColor = "bg-rose-500";
-        } else if (status === "refunded") {
-          color = "bg-amber-50 text-amber-700 border-amber-200";
-          dotColor = "bg-amber-500";
-        }
-
-        return (
-          <div className="flex flex-col items-center gap-1.5 py-1">
-            <span className={`inline-flex items-center gap-1 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${color}`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
-              {order.paymentStatus || "PENDING"}
-            </span>
-            <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
-              {order.paymentMethod || "—"}
-            </span>
-          </div>
-        );
-      },
+      render: (_: any, order: Order) => (
+        <div className="flex flex-col items-center gap-1.5 py-1">
+          <PaymentStatusBadge status={order.paymentStatus} />
+          <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider font-mono">
+            {order.paymentMethod || "—"}
+          </span>
+        </div>
+      ),
     },
     {
       title: "Order Total",
       key: "total",
       align: "right" as const,
       render: (_: any, order: Order) => {
-        const isCOD =
-          (order.paymentMethod || "").toLowerCase().includes("cod") ||
-          (order.paymentMethod || "").toLowerCase().includes("cash on delivery");
-        const isFeePrepaid = isCOD && order.deliveryFeePrepaid;
+        const isFeePrepaid = isCODOrder(order.paymentMethod) && order.deliveryFeePrepaid;
         const shippingFee = order.shippingFee || 450;
         const codBalance = Math.max(0, (order.total || 0) - shippingFee);
-
         return (
           <div className="flex flex-col items-end py-1">
             <span className="font-black text-xs text-emerald-700 font-mono">
-              Rs {(order.total || 0).toLocaleString()}
+              {formatLKR(order.total)}
             </span>
             {isFeePrepaid && (
               <span className="text-[10px] font-extrabold text-amber-700 font-mono">
-                COD Due: Rs {codBalance.toLocaleString()}
+                COD Due: {formatLKR(codBalance)}
               </span>
             )}
           </div>
@@ -577,305 +761,72 @@ const OrdersPage = () => {
       },
     },
     {
-      title: "Fullfilment Status",
+      title: "Fulfillment",
       key: "status",
       align: "center" as const,
-      render: (_: any, order: Order) => {
-        const state = (order.status || "Pending").toLowerCase();
-        let color = "bg-gray-50 text-gray-700 border-gray-200";
-        let dotColor = "bg-gray-400";
-        if (state === "completed") {
-          color = "bg-emerald-50 text-emerald-700 border-emerald-200";
-          dotColor = "bg-emerald-500";
-        } else if (state === "delivered") {
-          color = "bg-teal-50 text-teal-700 border-teal-200";
-          dotColor = "bg-teal-500";
-        } else if (state === "shipped") {
-          color = "bg-indigo-50 text-indigo-700 border-indigo-200";
-          dotColor = "bg-indigo-500";
-        } else if (state === "processing") {
-          color = "bg-blue-50 text-blue-700 border-blue-200";
-          dotColor = "bg-blue-500";
-        } else if (state === "pending") {
-          color = "bg-amber-50 text-amber-700 border-amber-200";
-          dotColor = "bg-amber-500";
-        } else if (state === "returned") {
-          color = "bg-purple-50 text-purple-700 border-purple-200";
-          dotColor = "bg-purple-500";
-        } else if (state === "cancelled" || state === "refused (rto)") {
-          color = "bg-rose-50 text-rose-700 border-rose-200";
-          dotColor = "bg-rose-500";
-        }
-
-        return (
-          <span className={`inline-flex items-center gap-1 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${color}`}>
-            <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
-            {order.status}
-          </span>
-        );
-      },
+      render: (_: any, order: Order) => <OrderStatusBadge status={order.status} />,
     },
     {
       title: "Actions",
       key: "actions",
       width: 80,
       align: "right",
-      render: (_, order) => {
-        const allowed = order.allowedActions || [];
-        const canDo = (act: string) => allowed.includes(act);
-
-        const items: MenuProps["items"] = [
-          {
-            key: "view",
-            icon: <IconEye size={14} />,
-            label: "View Details",
-            onClick: () => navigate(`/orders/${order.orderId}/view`),
-          },
-          {
-            key: "invoice",
-            icon: <IconPrinter size={14} />,
-            label: "Print PDF",
-            onClick: () => {
-              setPreviewOrderForInvoice(order);
-              setIsInvoiceModalOpen(true);
-            },
-          },
-          ...(order.riskStatus === "HIGH_RISK" &&
-          !order.deliveryFeePrepaid &&
-          ((order.paymentMethod || "").toLowerCase().includes("cod") ||
-            (order.paymentMethod || "").toLowerCase().includes("cash on delivery"))
-            ? [
-                {
-                  key: "mark-fee-paid",
-                  icon: <IconShieldCheck size={14} className="text-blue-600" />,
-                  label: <span className="font-bold text-blue-600">Mark Prepaid Fee Paid</span>,
-                  onClick: async () => {
-                    try {
-                      await recordOrderPaymentAction(order.orderId, {
-                        amount: order.shippingFee || 450,
-                        paymentMethod: "PayHere",
-                        paymentType: "DELIVERY_FEE",
-                        markDeliveryPrepaid: true,
-                        autoAdvanceStatus: true,
-                        sendNotification: true,
-                      });
-                      toast.success(`Prepaid Delivery Fee recorded for #${order.orderId}`);
-                      fetchOrders();
-                    } catch (e: any) {
-                      toast.error(e?.message || "Failed to record prepaid fee");
-                    }
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("confirm")
-            ? [
-                {
-                  key: "confirm-order",
-                  icon: <IconCheck size={14} className="text-blue-600" />,
-                  label: <span className="font-bold text-blue-600">Confirm Order</span>,
-                  onClick: async () => {
-                    try {
-                      await confirmOrderAction(order.orderId, {
-                        overrideHighRisk: order.riskStatus === "HIGH_RISK" && !order.deliveryFeePrepaid,
-                        reason: "Confirmed from orders list",
-                        sendNotification: true,
-                      });
-                      toast.success(`Order #${order.orderId} confirmed!`);
-                      fetchOrders();
-                    } catch (e: any) {
-                      toast.error(e?.message || "Failed to confirm order");
-                    }
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("ship")
-            ? [
-                {
-                  key: "ship-order",
-                  icon: <IconTruck size={14} className="text-emerald-600" />,
-                  label: <span className="font-bold text-emerald-600">Dispatch / Ship</span>,
-                  onClick: () => {
-                    setSelectedOrderForAction(order);
-                    setIsProcessOrderOpen(true);
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("deliver")
-            ? [
-                {
-                  key: "deliver-order",
-                  icon: <IconPackage size={14} className="text-teal-600" />,
-                  label: <span className="font-bold text-teal-600">Mark Delivered</span>,
-                  onClick: async () => {
-                    try {
-                      await deliverOrderAction(order.orderId, {
-                        autoCompleteIfPaid: true,
-                        sendNotification: true,
-                      });
-                      toast.success(`Order #${order.orderId} marked Delivered!`);
-                      fetchOrders();
-                    } catch (e: any) {
-                      toast.error(e?.message || "Failed to mark delivered");
-                    }
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("complete")
-            ? [
-                {
-                  key: "complete-order",
-                  icon: <IconCheck size={14} className="text-emerald-700" />,
-                  label: <span className="font-bold text-emerald-700">Complete Order</span>,
-                  onClick: async () => {
-                    try {
-                      await completeOrderAction(order.orderId, { sendNotification: true });
-                      toast.success(`Order #${order.orderId} marked Completed!`);
-                      fetchOrders();
-                    } catch (e: any) {
-                      toast.error(e?.message || "Failed to complete order");
-                    }
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("record_payment")
-            ? [
-                {
-                  key: "process-payment",
-                  icon: <IconCreditCard size={14} className="text-blue-600" />,
-                  label: <span className="font-bold text-blue-600">Record Payment</span>,
-                  onClick: () => {
-                    setSelectedOrderForPayment(order);
-                    setIsProcessPaymentOpen(true);
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("return") || canDo("rto")
-            ? [
-                {
-                  key: "process-return",
-                  icon: <IconRotate size={14} className="text-amber-600" />,
-                  label: <span className="font-bold text-amber-600">{canDo("rto") ? "Record RTO" : "Process Return"}</span>,
-                  onClick: () => {
-                    setSelectedOrderForAction(order);
-                    setIsProcessReturnOpen(true);
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("exchange")
-            ? [
-                {
-                  key: "process-exchange",
-                  icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
-                  label: <span className="font-bold text-indigo-600">Process Exchange</span>,
-                  onClick: () => {
-                    setSelectedOrderForAction(order);
-                    setIsProcessExchangeOpen(true);
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("cancel") || canDo("void")
-            ? [
-                {
-                  key: "process-cancel",
-                  icon: <IconCircleX size={14} className="text-rose-600" />,
-                  label: <span className="font-bold text-rose-600">{canDo("void") ? "Same-Day Void" : "Cancel Order"}</span>,
-                  onClick: () => {
-                    setSelectedOrderForAction(order);
-                    setIsProcessCancelOpen(true);
-                  },
-                },
-              ]
-            : []),
-          ...(canDo("edit_customer") || canDo("edit_items")
-            ? [
-                { type: "divider" as const },
-                ...(canDo("edit_customer")
-                  ? [
-                      {
-                        key: "edit-customer",
-                        icon: <IconUser size={14} className="text-blue-600" />,
-                        label: <span className="font-semibold">Edit Customer</span>,
-                        onClick: () => {
-                          setSelectedOrderForEditCustomer(order);
-                          setIsEditCustomerOpen(true);
-                        },
-                      },
-                    ]
-                  : []),
-                ...(canDo("edit_items")
-                  ? [
-                      {
-                        key: "edit-items",
-                        icon: <IconPackage size={14} className="text-indigo-600" />,
-                        label: <span className="font-semibold">Edit Items</span>,
-                        onClick: () => {
-                          setSelectedOrderForEditItems(order);
-                          setIsEditItemsOpen(true);
-                        },
-                      },
-                    ]
-                  : []),
-              ]
-            : []),
-        ];
-
-        return (
-          <div className="flex justify-end">
-            <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
-              <button
-                type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
-              >
-                <IconDotsVertical size={16} />
-              </button>
-            </Dropdown>
-          </div>
-        );
-      },
+      render: (_, order) => (
+        <div className="flex justify-end">
+          <Dropdown menu={{ items: getOrderActionMenu(order) }} trigger={["click"]} placement="bottomRight">
+            <button
+              type="button"
+              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+            >
+              <IconDotsVertical size={16} />
+            </button>
+          </Dropdown>
+        </div>
+      ),
     },
   ];
 
-  const viewTitle = isProcessingView ? "Processing Orders" : isPaymentPendingView ? "Pending Payments" : "Order List";
+  const viewTitle = isProcessingView
+    ? "Processing Orders"
+    : isPaymentPendingView
+      ? "Pending Payments"
+      : "Order List";
 
   return (
     <PageContainer title="Order List" description={`Manage ${viewTitle}`}>
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-4 sm:space-y-6">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-card-border dark:border-card-border-dark">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-card-border dark:border-card-border-dark">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-brand dark:bg-brand-dark rounded-full" />
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono">
-                  {viewTitle}
-                </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
-                  {pagination.total} Orders
-                </span>
-              </div>
+            <div className="w-1 h-7 bg-brand dark:bg-brand-dark rounded-full shrink-0" />
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+                {viewTitle}
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+                {pagination.total} Orders
+              </span>
             </div>
           </div>
+
+          <OrderQueueNav
+            active={
+              isProcessingView ? "processing" : isPaymentPendingView ? "payment-pending" : "all"
+            }
+          />
         </div>
 
-        {/* Filter Panel */}
-        <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
+        {/* Responsive Filter Panel */}
+        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 shadow-xs">
           <Form
             form={form}
             onFinish={(vals) => handleFilterSubmit(vals)}
-            className="flex flex-wrap items-center gap-3 w-full"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2.5 sm:gap-3 w-full"
           >
-            <Form.Item name="search" className="!mb-0 flex-1 min-w-[240px]">
+            <Form.Item name="search" className="!mb-0 sm:col-span-2 lg:flex-1 lg:min-w-[220px]">
               <Input
                 prefix={<IconSearch size={16} className="text-text-sub shrink-0" />}
-                placeholder="Search order #, tracking #, or customer name..."
+                placeholder="Search order #, tracking #, or customer..."
                 allowClear
                 onPressEnter={() => handleFilterSubmit(form.getFieldsValue())}
                 onChange={(e) => {
@@ -883,14 +834,14 @@ const OrdersPage = () => {
                     handleFilterSubmit({ ...form.getFieldsValue(), search: "" });
                   }
                 }}
-                className="rounded-xl h-10 border-card-border bg-background text-xs"
+                className="rounded-xl h-10 border-card-border bg-background text-xs w-full"
               />
             </Form.Item>
 
             {!isPaymentPendingView && (
-              <Form.Item name="payment" className="!mb-0">
+              <Form.Item name="payment" className="!mb-0 w-full lg:w-auto">
                 <Select
-                  className="h-10 min-w-[145px] rounded-xl text-xs"
+                  className="h-10 w-full lg:min-w-[145px] rounded-xl text-xs"
                   onChange={(value) =>
                     handleFilterSubmit({ ...form.getFieldsValue(), payment: value })
                   }
@@ -907,9 +858,9 @@ const OrdersPage = () => {
             )}
 
             {!isProcessingView && (
-              <Form.Item name="status" className="!mb-0">
+              <Form.Item name="status" className="!mb-0 w-full lg:w-auto">
                 <Select
-                  className="h-10 min-w-[145px] rounded-xl text-xs"
+                  className="h-10 w-full lg:min-w-[145px] rounded-xl text-xs"
                   onChange={(value) =>
                     handleFilterSubmit({ ...form.getFieldsValue(), status: value })
                   }
@@ -925,9 +876,9 @@ const OrdersPage = () => {
               </Form.Item>
             )}
 
-            <Form.Item name="from" className="!mb-0">
+            <Form.Item name="from" className="!mb-0 w-full lg:w-auto">
               <Select
-                className="h-10 min-w-[135px] rounded-xl text-xs"
+                className="h-10 w-full lg:min-w-[135px] rounded-xl text-xs"
                 onChange={(value) =>
                   handleFilterSubmit({ ...form.getFieldsValue(), from: value })
                 }
@@ -940,14 +891,14 @@ const OrdersPage = () => {
               </Select>
             </Form.Item>
 
-            <Form.Item name="dateRange" className="!mb-0">
+            <Form.Item name="dateRange" className="!mb-0 w-full lg:w-auto">
               <RangePicker
                 allowClear
                 placeholder={["Start Date", "End Date"]}
                 onChange={(val) =>
                   handleFilterSubmit({ ...form.getFieldsValue(), dateRange: val || undefined })
                 }
-                className="h-10 w-56 sm:w-60 rounded-xl border-card-border text-xs"
+                className="h-10 w-full lg:w-60 rounded-xl border-card-border text-xs"
               />
             </Form.Item>
 
@@ -955,7 +906,7 @@ const OrdersPage = () => {
               <Button
                 icon={<IconX size={14} />}
                 onClick={handleClearFilters}
-                className="border border-card-border text-text-sub hover:text-rose-600 text-xs font-semibold h-10 px-3.5 rounded-xl cursor-pointer inline-flex items-center gap-1 bg-transparent"
+                className="border border-card-border text-text-sub hover:text-rose-600 text-xs font-semibold h-10 px-3.5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1 bg-transparent w-full sm:w-auto"
               >
                 Reset
               </Button>
@@ -965,58 +916,58 @@ const OrdersPage = () => {
 
         {/* Bulk Action Alert Panel */}
         {selectedRowKeys.length > 0 && (
-          <div className="animate-in slide-in-from-top-4 duration-300">
-            <div className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-6 py-3 rounded-2xl shadow-xs flex items-center justify-between">
-              <div className="flex items-center gap-6">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  {selectedRowKeys.length} Order{selectedRowKeys.length > 1 ? "s" : ""} Selected
-                </span>
-                <div className="bg-slate-700 dark:bg-slate-300 w-[1px] h-5" />
-                <Space size="middle">
-                  {isProcessingView && (
-                    <Button 
-                      type="primary" 
-                      size="middle" 
-                      icon={<IconPackageExport size={16} />}
-                      className="bg-emerald-600 hover:bg-emerald-700 border-none font-bold rounded-xl h-9 text-xs flex items-center cursor-pointer"
-                      onClick={() => handleBulkUpdate("STATUS", "Completed")}
-                      loading={isBulkLoading}
-                    >
-                      Mark as Completed & Notify
-                    </Button>
-                  )}
-                  {isPaymentPendingView && (
-                    <Button 
-                      type="primary" 
-                      size="middle" 
-                      icon={<IconCreditCard size={16} />}
-                      className="bg-emerald-600 hover:bg-emerald-700 border-none font-bold rounded-xl h-9 text-xs flex items-center cursor-pointer"
-                      onClick={() => handleBulkUpdate("PAYMENT", "Paid")}
-                      loading={isBulkLoading}
-                    >
-                      Mark as Paid
-                    </Button>
-                  )}
-                </Space>
-              </div>
-              <Button 
-                type="text" 
-                icon={<IconX size={18} />} 
-                className="text-slate-400 hover:text-white dark:hover:text-slate-900 cursor-pointer" 
-                onClick={() => setSelectedRowKeys([])} 
-              />
+          <div className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-3.5 sm:px-5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider">
+                {selectedRowKeys.length} Order{selectedRowKeys.length > 1 ? "s" : ""} Selected
+              </span>
+              {isProcessingView && (
+                <Button
+                  type="primary"
+                  size="middle"
+                  icon={<IconPackageExport size={16} />}
+                  className="bg-emerald-600 hover:bg-emerald-700 border-none font-bold rounded-xl h-9 text-xs flex items-center cursor-pointer"
+                  onClick={() => handleBulkUpdate("STATUS")}
+                  loading={isBulkLoading}
+                >
+                  Mark as Completed & Notify
+                </Button>
+              )}
+              {isPaymentPendingView && (
+                <Button
+                  type="primary"
+                  size="middle"
+                  icon={<IconCreditCard size={16} />}
+                  className="bg-emerald-600 hover:bg-emerald-700 border-none font-bold rounded-xl h-9 text-xs flex items-center cursor-pointer"
+                  onClick={() => handleBulkUpdate("PAYMENT")}
+                  loading={isBulkLoading}
+                >
+                  Mark as Paid
+                </Button>
+              )}
             </div>
+            <Button
+              type="text"
+              icon={<IconX size={18} />}
+              className="text-slate-400 hover:text-white dark:hover:text-slate-900 cursor-pointer self-end sm:self-auto"
+              onClick={() => setSelectedRowKeys([])}
+            />
           </div>
         )}
 
-        {/* Table UI */}
+        {/* Dual-Mode Order List: Desktop Table (lg+) + Mobile Cards (< lg) */}
         <Spinner spinning={isLoading || isBulkLoading}>
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+          {/* Desktop Table */}
+          <div className="hidden lg:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
-              rowSelection={(isProcessingView || isPaymentPendingView) ? {
-                selectedRowKeys,
-                onChange: (keys) => setSelectedRowKeys(keys),
-              } : undefined}
+              rowSelection={
+                isProcessingView || isPaymentPendingView
+                  ? {
+                      selectedRowKeys,
+                      onChange: (keys) => setSelectedRowKeys(keys),
+                    }
+                  : undefined
+              }
               columns={columns}
               dataSource={orders}
               rowKey="orderId"
@@ -1028,9 +979,196 @@ const OrdersPage = () => {
                 showTotal: (total, range) => `${range[0]}-${range[1]} of ${total} orders`,
               }}
               onChange={handleTableChange}
-              scroll={{ x: 1200 }}
+              scroll={{ x: 960 }}
               className="ant-table-fluid"
             />
+          </div>
+
+          {/* Mobile / Tablet Order Cards */}
+          <div className="lg:hidden space-y-3">
+            {orders.length === 0 ? (
+              <div className="bg-card dark:bg-card-dark border border-card-border rounded-2xl p-8 text-center text-xs text-text-sub font-mono">
+                No orders found matching your filters.
+              </div>
+            ) : (
+              orders.map((order) => {
+                const isCOD = isCODOrder(order.paymentMethod);
+                const isFeePrepaid = isCOD && order.deliveryFeePrepaid;
+                const shippingFee = order.shippingFee || 450;
+                const codBalance = Math.max(0, (order.total || 0) - shippingFee);
+                const isSelected = selectedRowKeys.includes(order.orderId);
+
+                return (
+                  <div
+                    key={order.orderId}
+                    className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2 min-w-0">
+                        {(isProcessingView || isPaymentPendingView) && (
+                          <Checkbox
+                            checked={isSelected}
+                            onChange={(e) => {
+                              setSelectedRowKeys((prev) =>
+                                e.target.checked
+                                  ? [...prev, order.orderId]
+                                  : prev.filter((k) => k !== order.orderId),
+                              );
+                            }}
+                            className="mt-0.5"
+                          />
+                        )}
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => navigate(`/orders/${order.orderId}/view`)}
+                              className="font-mono font-extrabold text-sm text-text-main dark:text-white hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer"
+                            >
+                              #{order.orderId}
+                            </button>
+                            <ChannelBadge source={order.from} />
+                          </div>
+                          <div className="text-[11px] text-text-sub font-mono flex items-center gap-1">
+                            <IconCalendar size={12} />
+                            <span>{formatSLDateTime(order.createdAt) || "-"}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Dropdown
+                        menu={{ items: getOrderActionMenu(order) }}
+                        trigger={["click"]}
+                        placement="bottomRight"
+                      >
+                        <button
+                          type="button"
+                          aria-label="Order actions"
+                          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 border border-card-border bg-transparent cursor-pointer shrink-0"
+                        >
+                          <IconDotsVertical size={16} />
+                        </button>
+                      </Dropdown>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="min-w-0">
+                        <span className="font-bold text-text-main dark:text-white block truncate">
+                          {order.customer?.name || "N/A"}
+                        </span>
+                        <span className="text-[11px] text-text-sub font-mono">
+                          {order.items?.length || 0} item{(order.items?.length || 0) === 1 ? "" : "s"} •{" "}
+                          {order.paymentMethod || "—"}
+                        </span>
+                      </div>
+                      <div className="text-right font-mono shrink-0">
+                        <span className="font-extrabold text-sm text-emerald-700 block">
+                          {formatLKR(order.total)}
+                        </span>
+                        {isFeePrepaid && (
+                          <span className="text-[10px] font-bold text-amber-700 block">
+                            COD Due: {formatLKR(codBalance)}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <OrderStatusBadge status={order.status} />
+                      <PaymentStatusBadge status={order.paymentStatus} />
+                      {isCOD && order.riskStatus === "HIGH_RISK" && (
+                        <span className="inline-flex items-center gap-1 text-[9px] font-black rounded-full px-2 py-0.5 uppercase tracking-wider border text-rose-700 bg-rose-50 border-rose-200">
+                          HIGH RISK
+                        </span>
+                      )}
+                    </div>
+
+                    {isProcessingView && (
+                      <div className="pt-2 border-t border-card-border space-y-2">
+                        <div className="grid grid-cols-2 gap-2">
+                          <Select
+                            defaultValue={order.courier || "Domex"}
+                            className="w-full"
+                            onChange={(val) =>
+                              setCourierEdits((prev) => ({ ...prev, [order.orderId]: val }))
+                            }
+                            options={COURIER_OPTIONS}
+                          />
+                          <Input
+                            placeholder="Tracking #"
+                            value={
+                              trackingEdits[order.orderId] !== undefined
+                                ? trackingEdits[order.orderId]
+                                : order.trackingNumber || ""
+                            }
+                            onChange={(e) =>
+                              setTrackingEdits((prev) => ({
+                                ...prev,
+                                [order.orderId]: e.target.value,
+                              }))
+                            }
+                          />
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            icon={<IconCamera size={15} />}
+                            onClick={() => startScanner(order.orderId)}
+                            className="flex-1 rounded-xl h-9 text-xs font-bold"
+                          >
+                            Scan
+                          </Button>
+                          <Button
+                            type="primary"
+                            icon={<IconDeviceFloppy size={15} />}
+                            onClick={() => handleSingleRowUpdate(order.orderId)}
+                            className="flex-1 bg-emerald-600 border-none rounded-xl h-9 text-xs font-bold"
+                          >
+                            Dispatch
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="pt-2 border-t border-card-border flex items-center justify-between gap-2">
+                      <Button
+                        size="small"
+                        icon={<IconEye size={14} />}
+                        onClick={() => navigate(`/orders/${order.orderId}/view`)}
+                        className="flex-1 rounded-xl h-9 text-xs font-bold"
+                      >
+                        View Details
+                      </Button>
+                      <Button
+                        size="small"
+                        icon={<IconPrinter size={14} />}
+                        onClick={() => {
+                          setPreviewOrderForInvoice(order);
+                          setIsInvoiceModalOpen(true);
+                        }}
+                        className="rounded-xl h-9 px-3 text-xs font-bold"
+                      >
+                        PDF
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+
+            {pagination.total > 0 && (
+              <div className="flex justify-center pt-2">
+                <Pagination
+                  size="small"
+                  current={pagination.current}
+                  pageSize={pagination.pageSize}
+                  total={pagination.total}
+                  showSizeChanger={false}
+                  onChange={(page, pageSize) =>
+                    handleTableChange({ current: page, pageSize })
+                  }
+                />
+              </div>
+            )}
           </div>
         </Spinner>
       </div>
@@ -1049,6 +1187,7 @@ const OrdersPage = () => {
         onCancel={() => safeStopScanner()}
         footer={null}
         width={450}
+        style={{ maxWidth: "calc(100vw - 24px)" }}
         styles={{ body: { padding: "20px" } }}
         className="rounded-2xl"
         maskClosable={false}
@@ -1057,26 +1196,18 @@ const OrdersPage = () => {
           <div className="text-xs text-gray-500 font-semibold text-center mb-1">
             Position the shipping label barcode within the viewfinder below.
           </div>
-          
+
           <div className="relative w-full aspect-[4/3] bg-black rounded-xl overflow-hidden border border-gray-100 shadow-inner flex items-center justify-center">
             <div id="scanner-container" className="w-full h-full object-cover" />
-            
-            {/* Red scanning laser simulation line */}
             <div className="absolute inset-x-8 top-1/2 h-0.5 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse pointer-events-none" />
-            
-            {/* viewbox targeting overlay */}
             <div className="absolute inset-x-12 inset-y-16 border-2 border-dashed border-emerald-500 rounded pointer-events-none" />
           </div>
-          
+
           <div className="text-[10px] font-bold text-gray-400 text-center uppercase tracking-wide">
             Supports standard 1D Barcodes (Code 128, Code 39) & QR Codes.
           </div>
 
-          <Button 
-            onClick={() => safeStopScanner()} 
-            block 
-            className="mt-2 h-10 font-bold rounded-xl"
-          >
+          <Button onClick={() => safeStopScanner()} block className="mt-2 h-10 font-bold rounded-xl">
             Cancel Scan
           </Button>
         </div>

@@ -106,11 +106,11 @@ export default function AppLayout() {
           </div>
         </Drawer>
 
-        <Content className="grow flex flex-col pt-8 lg:pt-12 print:pt-0">
+        <Content className="grow flex flex-col pt-2 sm:pt-6 lg:pt-8 print:pt-0">
           {/* Global Padding Container matched to old ERP */}
           <div className="w-full mx-auto pb-12 print:pb-0 flex-1 flex flex-col">
             <AppBreadcrumb />
-            <div className="px-4 xl:px-8 print:px-0 flex-1 flex flex-col">
+            <div className="px-3 sm:px-4 xl:px-8 print:px-0 flex-1 flex flex-col">
               <ErrorBoundary>
                 <Suspense 
                   fallback={
