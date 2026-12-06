@@ -20,6 +20,8 @@ import {
   IconTruck,
   IconRotate,
   IconCircleX,
+  IconCheck,
+  IconArrowsExchange,
 } from "@tabler/icons-react";
 import PageContainer from "../components/container/PageContainer";
 import toast from "react-hot-toast";
@@ -46,8 +48,17 @@ import { ProcessOrderModal } from "./components/ProcessOrderModal";
 import { ProcessPaymentModal } from "./components/ProcessPaymentModal";
 import { ProcessReturnModal } from "./components/ProcessReturnModal";
 import { ProcessCancelModal } from "./components/ProcessCancelModal";
+import { ProcessExchangeModal } from "./components/ProcessExchangeModal";
 import { EditCustomerModal } from "./components/EditCustomerModal";
 import { EditOrderItemsModal } from "./components/EditOrderItemsModal";
+import { COURIER_OPTIONS, orderStatusList, paymentStatusList } from "@/constant";
+import {
+  confirmOrderAction,
+  shipOrderAction,
+  deliverOrderAction,
+  completeOrderAction,
+  recordOrderPaymentAction,
+} from "@/actions/ordersActions";
 
 const { Option } = Select;
 const { RangePicker } = DatePicker;
@@ -119,6 +130,7 @@ const OrdersPage = () => {
   const [isProcessOrderOpen, setIsProcessOrderOpen] = useState(false);
   const [isProcessReturnOpen, setIsProcessReturnOpen] = useState(false);
   const [isProcessCancelOpen, setIsProcessCancelOpen] = useState(false);
+  const [isProcessExchangeOpen, setIsProcessExchangeOpen] = useState(false);
   const [selectedOrderForEditCustomer, setSelectedOrderForEditCustomer] = useState<Order | null>(null);
   const [isEditCustomerOpen, setIsEditCustomerOpen] = useState(false);
   const [selectedOrderForEditItems, setSelectedOrderForEditItems] = useState<Order | null>(null);
@@ -311,35 +323,10 @@ const OrdersPage = () => {
     handleFilterSubmit(cleared);
   };
 
-  const handleInlineUpdate = async (orderId: string, field: "status" | "paymentStatus", value: string) => {
-    try {
-      setIsBulkLoading(true);
-      const payload: any = { [field]: value };
-      
-      // If updating status, default notification logic applies
-      if (field === "status") {
-        payload.sendNotification = true;
-      } else {
-        payload.sendNotification = false; // No notification for payment updates
-      }
-
-      const fd = new FormData();
-      fd.append("data", JSON.stringify(payload));
-      await api.put(`/api/v1/erp/orders/${orderId}`, fd);
-      
-      toast.success(`${field.toUpperCase()} updated for #${orderId}`);
-      fetchOrders();
-    } catch (error) {
-      toast.error("Failed to update status");
-    } finally {
-      setIsBulkLoading(false);
-    }
-  };
-
   const handleSingleRowUpdate = async (orderId: string) => {
     try {
       setIsBulkLoading(true);
-      const trackingNumber = trackingEdits[orderId];
+      const trackingNumber = trackingEdits[orderId]?.trim();
       const courier = courierEdits[orderId] || "Domex";
 
       if (!trackingNumber) {
@@ -347,31 +334,25 @@ const OrdersPage = () => {
         return;
       }
 
-      const payload = {
-        trackingNumber,
+      await shipOrderAction(orderId, {
         courier,
-        status: "Completed",
-        sendNotification: true
-      };
+        trackingNumber,
+        sendNotification: true,
+      });
 
-      const fd = new FormData();
-      fd.append("data", JSON.stringify(payload));
-      await api.put(`/api/v1/erp/orders/${orderId}`, fd);
-      
-      toast.success(`Order #${orderId} updated to Completed`);
-      
-      // Clean up local edits
+      toast.success(`Order #${orderId} dispatched & marked Shipped`);
+
       const newTracking = { ...trackingEdits };
       delete newTracking[orderId];
       setTrackingEdits(newTracking);
-      
+
       const newCourier = { ...courierEdits };
       delete newCourier[orderId];
       setCourierEdits(newCourier);
 
       fetchOrders();
-    } catch (error) {
-      toast.error("Failed to update order");
+    } catch (error: any) {
+      toast.error(error?.message || "Failed to ship order");
     } finally {
       setIsBulkLoading(false);
     }
@@ -380,39 +361,42 @@ const OrdersPage = () => {
   const handleBulkUpdate = async (type: "STATUS" | "PAYMENT", targetValue: string) => {
     try {
       setIsBulkLoading(true);
-      const ordersToUpdate = orders.filter(o => selectedRowKeys.includes(o.orderId));
-      
-      for (const o of ordersToUpdate) {
-        const payload: any = {};
-        if (type === "STATUS") {
-          payload.status = targetValue;
-          payload.sendNotification = true;
-          
-          if (targetValue === "Completed") {
-            const track = trackingEdits[o.orderId] || o.trackingNumber;
-            if (!track) {
-              toast.error(`Please enter tracking number for order #${o.orderId}`);
-              setIsBulkLoading(false);
-              return;
-            }
-            payload.trackingNumber = track;
-            payload.courier = courierEdits[o.orderId] || o.courier || "Domex";
-          }
-        } else {
-          payload.paymentStatus = targetValue;
-          payload.sendNotification = false;
-        }
+      const ordersToUpdate = orders.filter((o) => selectedRowKeys.includes(o.orderId));
 
-        const fd = new FormData();
-        fd.append("data", JSON.stringify(payload));
-        await api.put(`/api/v1/erp/orders/${o.orderId}`, fd);
+      for (const o of ordersToUpdate) {
+        if (type === "STATUS") {
+          const track = (trackingEdits[o.orderId] || o.trackingNumber || "").trim();
+          if (!track) {
+            toast.error(`Please enter tracking number for order #${o.orderId}`);
+            setIsBulkLoading(false);
+            return;
+          }
+          await shipOrderAction(o.orderId, {
+            courier: courierEdits[o.orderId] || o.courier || "Domex",
+            trackingNumber: track,
+            sendNotification: true,
+          });
+        } else {
+          const balance = Math.max(0, (o.total || 0) - (o.paidAmount ?? 0));
+          await recordOrderPaymentAction(o.orderId, {
+            amount: balance > 0 ? balance : o.total || 0,
+            paymentMethod: o.paymentMethod || "COD",
+            paymentType: "COD_SETTLEMENT",
+            autoAdvanceStatus: true,
+            sendNotification: false,
+          });
+        }
       }
 
-      toast.success(`Successfully updated ${selectedRowKeys.length} orders to ${targetValue}`);
+      toast.success(
+        type === "STATUS"
+          ? `Successfully shipped ${selectedRowKeys.length} orders`
+          : `Successfully settled payment for ${selectedRowKeys.length} orders`
+      );
       setSelectedRowKeys([]);
       fetchOrders();
-    } catch (error) {
-      toast.error("Failed to update some orders");
+    } catch (error: any) {
+      toast.error(error?.message || "Failed to update some orders");
     } finally {
       setIsBulkLoading(false);
     }
@@ -455,34 +439,30 @@ const OrdersPage = () => {
       width: 350,
       render: (_: any, order: Order) => (
         <Space.Compact className="w-full">
-          <Select 
-            defaultValue={order.courier || "Domex"} 
-            style={{ width: 110, height: 38 }}
-            onChange={(val) => setCourierEdits(prev => ({ ...prev, [order.orderId]: val }))}
-          >
-            <Option value="Domex">Domex</Option>
-            <Option value="Certis">Certis</Option>
-            <Option value="Prompt">Prompt</Option>
-            <Option value="Koombiyo">Koombiyo</Option>
-          </Select>
-          <Input 
-            placeholder="Tracking #" 
+          <Select
+            defaultValue={order.courier || "Domex"}
+            style={{ width: 120, height: 38 }}
+            onChange={(val) => setCourierEdits((prev) => ({ ...prev, [order.orderId]: val }))}
+            options={COURIER_OPTIONS}
+          />
+          <Input
+            placeholder="Tracking #"
             value={trackingEdits[order.orderId] !== undefined ? trackingEdits[order.orderId] : (order.trackingNumber || "")}
             style={{ height: 38 }}
             className="flex-1"
-            onChange={(e) => setTrackingEdits(prev => ({ ...prev, [order.orderId]: e.target.value }))}
+            onChange={(e) => setTrackingEdits((prev) => ({ ...prev, [order.orderId]: e.target.value }))}
           />
           <Tooltip title="Scan Code via Camera">
-            <Button 
-              icon={<IconCamera size={16} />} 
+            <Button
+              icon={<IconCamera size={16} />}
               style={{ height: 38, width: 42 }}
               className="bg-gray-50 border-gray-200 hover:bg-gray-100 text-gray-600 flex items-center justify-center md:!hidden"
               onClick={() => startScanner(order.orderId)}
             />
           </Tooltip>
-          <Tooltip title="Update to Completed">
-            <Button 
-              icon={<IconDeviceFloppy size={16} />} 
+          <Tooltip title="Dispatch & Mark Shipped">
+            <Button
+              icon={<IconDeviceFloppy size={16} />}
               type="primary"
               style={{ height: 38, width: 42 }}
               className="bg-emerald-600 border-none flex items-center justify-center"
@@ -605,17 +585,26 @@ const OrdersPage = () => {
         let color = "bg-gray-50 text-gray-700 border-gray-200";
         let dotColor = "bg-gray-400";
         if (state === "completed") {
-          color = "bg-green-50 text-green-700 border-green-200";
-          dotColor = "bg-green-500";
+          color = "bg-emerald-50 text-emerald-700 border-emerald-200";
+          dotColor = "bg-emerald-500";
+        } else if (state === "delivered") {
+          color = "bg-teal-50 text-teal-700 border-teal-200";
+          dotColor = "bg-teal-500";
+        } else if (state === "shipped") {
+          color = "bg-indigo-50 text-indigo-700 border-indigo-200";
+          dotColor = "bg-indigo-500";
         } else if (state === "processing") {
-          color = "bg-amber-50 text-amber-700 border-amber-200";
-          dotColor = "bg-amber-500";
-        } else if (state === "pending") {
           color = "bg-blue-50 text-blue-700 border-blue-200";
           dotColor = "bg-blue-500";
-        } else if (state === "cancelled") {
-          color = "bg-red-50 text-red-700 border-red-200";
-          dotColor = "bg-red-500";
+        } else if (state === "pending") {
+          color = "bg-amber-50 text-amber-700 border-amber-200";
+          dotColor = "bg-amber-500";
+        } else if (state === "returned") {
+          color = "bg-purple-50 text-purple-700 border-purple-200";
+          dotColor = "bg-purple-500";
+        } else if (state === "cancelled" || state === "refused (rto)") {
+          color = "bg-rose-50 text-rose-700 border-rose-200";
+          dotColor = "bg-rose-500";
         }
 
         return (
@@ -632,8 +621,8 @@ const OrdersPage = () => {
       width: 80,
       align: "right",
       render: (_, order) => {
-        const statusLower = (order.status || "").toLowerCase();
-        const isEditable = ["pending", "processing"].includes(statusLower);
+        const allowed = order.allowedActions || [];
+        const canDo = (act: string) => allowed.includes(act);
 
         const items: MenuProps["items"] = [
           {
@@ -658,29 +647,55 @@ const OrdersPage = () => {
             ? [
                 {
                   key: "mark-fee-paid",
-                  icon: <IconShieldCheck size={14} className="text-blue-600 dark:text-blue-400" />,
-                  label: <span className="font-bold text-blue-600 dark:text-blue-400">Mark Prepaid Fee Paid</span>,
+                  icon: <IconShieldCheck size={14} className="text-blue-600" />,
+                  label: <span className="font-bold text-blue-600">Mark Prepaid Fee Paid</span>,
                   onClick: async () => {
                     try {
-                      await api.put(`/api/v1/erp/orders/${order.orderId}`, {
-                        deliveryFeePrepaid: true,
-                        prepaidDeliveryFeeStatus: "PAID",
+                      await recordOrderPaymentAction(order.orderId, {
+                        amount: order.shippingFee || 450,
+                        paymentMethod: "PayHere",
+                        paymentType: "DELIVERY_FEE",
+                        markDeliveryPrepaid: true,
+                        autoAdvanceStatus: true,
+                        sendNotification: true,
                       });
-                      toast.success(`Prepaid Delivery Fee marked as PAID for #${order.orderId}`);
+                      toast.success(`Prepaid Delivery Fee recorded for #${order.orderId}`);
                       fetchOrders();
                     } catch (e: any) {
-                      toast.error(e?.response?.data?.message || "Failed to mark prepaid fee as paid");
+                      toast.error(e?.message || "Failed to record prepaid fee");
                     }
                   },
                 },
               ]
             : []),
-          ...(statusLower === "pending" || statusLower === "processing"
+          ...(canDo("confirm")
             ? [
                 {
-                  key: "process-order",
-                  icon: <IconTruck size={14} className="text-emerald-600 dark:text-emerald-400" />,
-                  label: <span className="font-bold text-emerald-600 dark:text-emerald-400">Process Order</span>,
+                  key: "confirm-order",
+                  icon: <IconCheck size={14} className="text-blue-600" />,
+                  label: <span className="font-bold text-blue-600">Confirm Order</span>,
+                  onClick: async () => {
+                    try {
+                      await confirmOrderAction(order.orderId, {
+                        overrideHighRisk: order.riskStatus === "HIGH_RISK" && !order.deliveryFeePrepaid,
+                        reason: "Confirmed from orders list",
+                        sendNotification: true,
+                      });
+                      toast.success(`Order #${order.orderId} confirmed!`);
+                      fetchOrders();
+                    } catch (e: any) {
+                      toast.error(e?.message || "Failed to confirm order");
+                    }
+                  },
+                },
+              ]
+            : []),
+          ...(canDo("ship")
+            ? [
+                {
+                  key: "ship-order",
+                  icon: <IconTruck size={14} className="text-emerald-600" />,
+                  label: <span className="font-bold text-emerald-600">Dispatch / Ship</span>,
                   onClick: () => {
                     setSelectedOrderForAction(order);
                     setIsProcessOrderOpen(true);
@@ -688,13 +703,51 @@ const OrdersPage = () => {
                 },
               ]
             : []),
-          ...((order.paymentStatus || "").toLowerCase() !== "paid" &&
-            !["cancelled", "returned", "refused (rto)", "refused"].includes(statusLower)
+          ...(canDo("deliver")
+            ? [
+                {
+                  key: "deliver-order",
+                  icon: <IconPackage size={14} className="text-teal-600" />,
+                  label: <span className="font-bold text-teal-600">Mark Delivered</span>,
+                  onClick: async () => {
+                    try {
+                      await deliverOrderAction(order.orderId, {
+                        autoCompleteIfPaid: true,
+                        sendNotification: true,
+                      });
+                      toast.success(`Order #${order.orderId} marked Delivered!`);
+                      fetchOrders();
+                    } catch (e: any) {
+                      toast.error(e?.message || "Failed to mark delivered");
+                    }
+                  },
+                },
+              ]
+            : []),
+          ...(canDo("complete")
+            ? [
+                {
+                  key: "complete-order",
+                  icon: <IconCheck size={14} className="text-emerald-700" />,
+                  label: <span className="font-bold text-emerald-700">Complete Order</span>,
+                  onClick: async () => {
+                    try {
+                      await completeOrderAction(order.orderId, { sendNotification: true });
+                      toast.success(`Order #${order.orderId} marked Completed!`);
+                      fetchOrders();
+                    } catch (e: any) {
+                      toast.error(e?.message || "Failed to complete order");
+                    }
+                  },
+                },
+              ]
+            : []),
+          ...(canDo("record_payment")
             ? [
                 {
                   key: "process-payment",
-                  icon: <IconCreditCard size={14} className="text-blue-600 dark:text-blue-400" />,
-                  label: <span className="font-bold text-blue-600 dark:text-blue-400">Process Payment</span>,
+                  icon: <IconCreditCard size={14} className="text-blue-600" />,
+                  label: <span className="font-bold text-blue-600">Record Payment</span>,
                   onClick: () => {
                     setSelectedOrderForPayment(order);
                     setIsProcessPaymentOpen(true);
@@ -702,12 +755,12 @@ const OrdersPage = () => {
                 },
               ]
             : []),
-          ...(statusLower === "completed" || statusLower === "shipped"
+          ...(canDo("return") || canDo("rto")
             ? [
                 {
                   key: "process-return",
-                  icon: <IconRotate size={14} className="text-amber-600 dark:text-amber-400" />,
-                  label: <span className="font-bold text-amber-600 dark:text-amber-400">Process Return</span>,
+                  icon: <IconRotate size={14} className="text-amber-600" />,
+                  label: <span className="font-bold text-amber-600">{canDo("rto") ? "Record RTO" : "Process Return"}</span>,
                   onClick: () => {
                     setSelectedOrderForAction(order);
                     setIsProcessReturnOpen(true);
@@ -715,12 +768,25 @@ const OrdersPage = () => {
                 },
               ]
             : []),
-          ...(!["cancelled", "returned", "refused (rto)", "refused"].includes(statusLower)
+          ...(canDo("exchange")
+            ? [
+                {
+                  key: "process-exchange",
+                  icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
+                  label: <span className="font-bold text-indigo-600">Process Exchange</span>,
+                  onClick: () => {
+                    setSelectedOrderForAction(order);
+                    setIsProcessExchangeOpen(true);
+                  },
+                },
+              ]
+            : []),
+          ...(canDo("cancel") || canDo("void")
             ? [
                 {
                   key: "process-cancel",
-                  icon: <IconCircleX size={14} className="text-rose-600 dark:text-rose-400" />,
-                  label: <span className="font-bold text-rose-600 dark:text-rose-400">Process Cancel</span>,
+                  icon: <IconCircleX size={14} className="text-rose-600" />,
+                  label: <span className="font-bold text-rose-600">{canDo("void") ? "Same-Day Void" : "Cancel Order"}</span>,
                   onClick: () => {
                     setSelectedOrderForAction(order);
                     setIsProcessCancelOpen(true);
@@ -728,27 +794,35 @@ const OrdersPage = () => {
                 },
               ]
             : []),
-          ...(isEditable
+          ...(canDo("edit_customer") || canDo("edit_items")
             ? [
                 { type: "divider" as const },
-                {
-                  key: "edit-customer",
-                  icon: <IconUser size={14} className="text-blue-600 dark:text-blue-400" />,
-                  label: <span className="font-semibold text-slate-700 dark:text-slate-200">Edit Customer</span>,
-                  onClick: () => {
-                    setSelectedOrderForEditCustomer(order);
-                    setIsEditCustomerOpen(true);
-                  },
-                },
-                {
-                  key: "edit-items",
-                  icon: <IconPackage size={14} className="text-indigo-600 dark:text-indigo-400" />,
-                  label: <span className="font-semibold text-slate-700 dark:text-slate-200">Edit Items</span>,
-                  onClick: () => {
-                    setSelectedOrderForEditItems(order);
-                    setIsEditItemsOpen(true);
-                  },
-                },
+                ...(canDo("edit_customer")
+                  ? [
+                      {
+                        key: "edit-customer",
+                        icon: <IconUser size={14} className="text-blue-600" />,
+                        label: <span className="font-semibold">Edit Customer</span>,
+                        onClick: () => {
+                          setSelectedOrderForEditCustomer(order);
+                          setIsEditCustomerOpen(true);
+                        },
+                      },
+                    ]
+                  : []),
+                ...(canDo("edit_items")
+                  ? [
+                      {
+                        key: "edit-items",
+                        icon: <IconPackage size={14} className="text-indigo-600" />,
+                        label: <span className="font-semibold">Edit Items</span>,
+                        onClick: () => {
+                          setSelectedOrderForEditItems(order);
+                          setIsEditItemsOpen(true);
+                        },
+                      },
+                    ]
+                  : []),
               ]
             : []),
         ];
@@ -823,10 +897,11 @@ const OrdersPage = () => {
                   popupMatchSelectWidth={false}
                 >
                   <Option value="all">Payment: All</Option>
-                  <Option value="Paid">Payment: Paid</Option>
-                  <Option value="Pending">Payment: Pending</Option>
-                  <Option value="Failed">Payment: Failed</Option>
-                  <Option value="Refunded">Payment: Refunded</Option>
+                  {paymentStatusList.map((ps) => (
+                    <Option key={ps.id} value={ps.value}>
+                      Payment: {ps.name}
+                    </Option>
+                  ))}
                 </Select>
               </Form.Item>
             )}
@@ -841,10 +916,11 @@ const OrdersPage = () => {
                   popupMatchSelectWidth={false}
                 >
                   <Option value="all">Status: All</Option>
-                  <Option value="Pending">Status: Pending</Option>
-                  <Option value="Processing">Status: Processing</Option>
-                  <Option value="Completed">Status: Completed</Option>
-                  <Option value="Cancelled">Status: Cancelled</Option>
+                  {orderStatusList.map((st) => (
+                    <Option key={st.id} value={st.value}>
+                      Status: {st.name}
+                    </Option>
+                  ))}
                 </Select>
               </Form.Item>
             )}
@@ -1053,6 +1129,18 @@ const OrdersPage = () => {
         order={selectedOrderForAction}
         onClose={() => {
           setIsProcessCancelOpen(false);
+          setSelectedOrderForAction(null);
+        }}
+        onSuccess={() => {
+          fetchOrders(pagination.current, pagination.pageSize);
+        }}
+      />
+
+      <ProcessExchangeModal
+        open={isProcessExchangeOpen}
+        order={selectedOrderForAction}
+        onClose={() => {
+          setIsProcessExchangeOpen(false);
           setSelectedOrderForAction(null);
         }}
         onSuccess={() => {

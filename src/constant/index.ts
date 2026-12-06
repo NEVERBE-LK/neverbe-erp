@@ -94,42 +94,69 @@ export const accessoriesSizesList = [
 export enum orderStatus {
   PENDING = "Pending",
   PROCESSING = "Processing",
+  SHIPPED = "Shipped",
+  DELIVERED = "Delivered",
   COMPLETED = "Completed",
   CANCELLED = "Cancelled",
+  RETURNED = "Returned",
+  REFUSED_RTO = "Refused (RTO)",
 }
+
+export const orderStatusList = [
+  { id: 1, name: "Pending", value: orderStatus.PENDING },
+  { id: 2, name: "Processing", value: orderStatus.PROCESSING },
+  { id: 3, name: "Shipped", value: orderStatus.SHIPPED },
+  { id: 4, name: "Delivered", value: orderStatus.DELIVERED },
+  { id: 5, name: "Completed", value: orderStatus.COMPLETED },
+  { id: 6, name: "Cancelled", value: orderStatus.CANCELLED },
+  { id: 7, name: "Returned", value: orderStatus.RETURNED },
+  { id: 8, name: "Refused (RTO)", value: orderStatus.REFUSED_RTO },
+];
 
 export enum paymentStatus {
   PENDING = "Pending",
+  PARTIALLY_PAID = "Partially Paid",
   PAID = "Paid",
-  FAILED = "Failed",
+  PARTIALLY_REFUNDED = "Partially Refunded",
   REFUNDED = "Refunded",
+  FAILED = "Failed",
+  VOIDED = "Voided",
+  CANCELLED = "Cancelled",
 }
+
 export enum paymentMethods {
   PAYHERE = "PAYHERE",
   COD = "COD",
 }
 
 export const paymentStatusList = [
-  {
-    id: 1,
-    name: "Paid",
-    value: paymentStatus.PAID,
-  },
-  {
-    id: 2,
-    name: "Pending",
-    value: paymentStatus.PENDING,
-  },
-  {
-    id: 3,
-    name: "Failed",
-    value: paymentStatus.FAILED,
-  },
-  {
-    id: 4,
-    name: "Refunded",
-    value: paymentStatus.REFUNDED,
-  },
+  { id: 1, name: "Paid", value: paymentStatus.PAID },
+  { id: 2, name: "Pending", value: paymentStatus.PENDING },
+  { id: 3, name: "Partially Paid", value: paymentStatus.PARTIALLY_PAID },
+  { id: 4, name: "Partially Refunded", value: paymentStatus.PARTIALLY_REFUNDED },
+  { id: 5, name: "Refunded", value: paymentStatus.REFUNDED },
+  { id: 6, name: "Failed", value: paymentStatus.FAILED },
+  { id: 7, name: "Voided", value: paymentStatus.VOIDED },
+  { id: 8, name: "Cancelled", value: paymentStatus.CANCELLED },
+];
+
+export const COURIER_OPTIONS = [
+  { value: "Domex", label: "Domex Courier" },
+  { value: "Pronto", label: "Pronto Lanka" },
+  { value: "Prompt Express", label: "Prompt Express" },
+  { value: "Certis", label: "Certis Lanka" },
+  { value: "Koombiyo", label: "Koombiyo" },
+  { value: "Grasshoppers", label: "Grasshoppers" },
+  { value: "Fulfill", label: "Fulfill.lk" },
+  { value: "Self Delivery", label: "Self Hand Delivery" },
+  { value: "Other", label: "Other Courier Service" },
+];
+
+export const REFUND_METHOD_OPTIONS = [
+  { value: "CASH", label: "Cash Refund" },
+  { value: "BANK_TRANSFER", label: "Bank Transfer" },
+  { value: "CARD_IPG", label: "Card / IPG Reversal" },
+  { value: "STORE_CREDIT", label: "Store Credit" },
 ];
 export const genders = [
   {

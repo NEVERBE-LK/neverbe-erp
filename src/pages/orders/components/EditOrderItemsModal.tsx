@@ -218,17 +218,16 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
     });
   };
 
-  // Financial Computations
+  // Financial Computations (never double-subtract item discounts)
   const subtotal = useMemo(() => {
     return items.reduce((acc, item) => {
-      const linePrice = item.price - (item.discount || 0);
-      return acc + Math.max(0, linePrice) * (item.quantity || 1);
+      return acc + Math.max(0, item.price || 0) * (item.quantity || 1);
     }, 0);
   }, [items]);
 
   const grandTotal = useMemo(() => {
-    const calc = subtotal + Number(shippingFee || 0) + Number(fee || 0) - Number(discount || 0);
-    return Math.max(0, calc);
+    const netItems = Math.max(0, subtotal - Number(discount || 0));
+    return Math.max(0, netItems + Number(shippingFee || 0) + Number(fee || 0));
   }, [subtotal, shippingFee, fee, discount]);
 
   const handleSubmit = async () => {

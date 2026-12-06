@@ -4,6 +4,7 @@ import { IconCreditCard, IconCheck, IconCoin } from "@tabler/icons-react";
 import toast from "react-hot-toast";
 import api from "@/lib/api";
 import { Order } from "@/model/Order";
+import { recordOrderPaymentAction } from "@/actions/ordersActions";
 
 interface BulkProcessPaymentsModalProps {
   open: boolean;
@@ -31,7 +32,7 @@ export const BulkProcessPaymentsModal: React.FC<BulkProcessPaymentsModalProps> =
     if (open) {
       form.setFieldsValue({
         paymentStatus: "Paid",
-        status: "Processing",
+        autoAdvanceStatus: true,
         sendNotification: true,
       });
       setProgress(0);
@@ -51,14 +52,23 @@ export const BulkProcessPaymentsModal: React.FC<BulkProcessPaymentsModalProps> =
       let successCount = 0;
 
       for (const order of selectedOrders) {
-        const payload = {
-          paymentStatus: values.paymentStatus,
-          status: values.status,
-          sendNotification: values.sendNotification,
-        };
-
+        const balance = Math.max(0, (order.total || 0) - (order.paidAmount ?? 0));
         try {
-          await api.patch(`/api/v1/erp/orders/${order.orderId}/tracking`, payload);
+          if (values.paymentStatus === "Failed") {
+            await recordOrderPaymentAction(order.orderId, {
+              markPaymentFailed: true,
+              notes: "Bulk marked payment failed",
+              sendNotification: values.sendNotification,
+            });
+          } else {
+            await recordOrderPaymentAction(order.orderId, {
+              amount: balance > 0 ? balance : order.total || 0,
+              paymentMethod: order.paymentMethod || "COD",
+              paymentType: "COD_SETTLEMENT",
+              autoAdvanceStatus: !!values.autoAdvanceStatus,
+              sendNotification: values.sendNotification,
+            });
+          }
           successCount++;
         } catch (err: any) {
           console.error(`Failed to bulk process payment for order #${order.orderId}:`, err);
@@ -181,20 +191,17 @@ export const BulkProcessPaymentsModal: React.FC<BulkProcessPaymentsModalProps> =
         {/* Batch Payment Settings Form */}
         <Form form={form} layout="vertical" disabled={processing}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Form.Item label={<span className="text-xs font-bold text-text-sub">New Payment Status</span>} name="paymentStatus" rules={[{ required: true }]}>
+            <Form.Item label={<span className="text-xs font-bold text-text-sub">Settlement Action</span>} name="paymentStatus" rules={[{ required: true }]}>
               <Select className="h-10 rounded-xl">
-                <Select.Option value="Paid">Paid (Payment Verified & Settled)</Select.Option>
-                <Select.Option value="Failed">Failed (Payment Unsuccessful)</Select.Option>
-                <Select.Option value="Cancelled">Cancelled</Select.Option>
+                <Select.Option value="Paid">Settle Full Balance (Paid)</Select.Option>
+                <Select.Option value="Failed">Mark Payment Failed</Select.Option>
               </Select>
             </Form.Item>
 
-            <Form.Item label={<span className="text-xs font-bold text-text-sub">Fulfillment Order Status</span>} name="status" rules={[{ required: true }]}>
-              <Select className="h-10 rounded-xl">
-                <Select.Option value="Processing">Processing (Move to Courier Dispatch)</Select.Option>
-                <Select.Option value="Completed">Completed</Select.Option>
-                <Select.Option value="Pending">Keep Pending</Select.Option>
-              </Select>
+            <Form.Item label={<span className="text-xs font-bold text-text-sub">Auto-Advance Lifecycle</span>} name="autoAdvanceStatus" valuePropName="checked">
+              <Checkbox className="text-xs font-semibold text-text-main dark:text-text-main-dark pt-2">
+                Advance Pending → Processing / Delivered → Completed
+              </Checkbox>
             </Form.Item>
           </div>
 

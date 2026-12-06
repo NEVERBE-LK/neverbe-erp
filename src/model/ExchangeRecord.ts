@@ -10,25 +10,29 @@ export interface ExchangeItem {
   price: number;
   discount: number;
   bPrice?: number; // Buying price for profit tracking
+  condition?: "RESTOCKABLE" | "DAMAGED" | string;
+  restocked?: boolean;
 }
 
 export interface ExchangeRecord {
   id: string;
-  originalOrderId: string; // Display order ID (e.g., "ORD-001")
-  originalOrderDocId: string; // Firestore document ID
+  originalOrderId: string;
+  originalOrderDocId?: string;
   stockId: string;
   returnedItems: ExchangeItem[];
   replacementItems: ExchangeItem[];
-  returnTotal: number; // Total value of returned items
-  replacementTotal: number; // Total value of replacement items
-  priceDifference: number; // + = customer pays more, - = credit issued to customer
-  creditIssued?: number; // Credit amount issued for store credit
+  returnTotal: number;
+  replacementTotal: number;
+  priceDifference: number; // + = customer pays more, - = credit/refund issued
+  creditIssued?: number;
+  creditNoteId?: string;
   paymentMethod?: string;
-  paymentReceived?: number; // Actual payment received (for customer pays more)
-  refundGiven?: number; // Actual refund given (for customer gets refund)
-  status: "pending" | "completed" | "cancelled";
-  processedBy: string; // User ID who processed the exchange
-  processedByName?: string; // Display name
+  paymentReceived?: number;
+  refundGiven?: number;
+  refundMethod?: string;
+  status: "pending" | "completed" | "cancelled" | string;
+  processedBy: string;
+  processedByName?: string;
   notes?: string;
   createdAt: Timestamp | string;
   updatedAt: Timestamp | string;

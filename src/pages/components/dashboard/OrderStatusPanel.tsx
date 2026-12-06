@@ -19,8 +19,12 @@ const Chart = lazy(() => import("react-apexcharts"));
 interface StatusData {
   pending: number;
   processing: number;
+  shipped?: number;
+  delivered?: number;
   completed: number;
   cancelled: number;
+  returned?: number;
+  refusedRto?: number;
 }
 
 const OrderStatusPanel = () => {
@@ -69,8 +73,8 @@ const OrderStatusPanel = () => {
 
   const chartOptions: ApexCharts.ApexOptions = {
     chart: { type: "donut", fontFamily: "inherit" },
-    labels: ["Pending", "Processing", "Completed", "Cancelled"],
-    colors: ["#f59e0b", "#3b82f6", "#10b981", "#64748b"],
+    labels: ["Pending", "Processing", "Shipped", "Delivered", "Completed", "Cancelled", "Returned", "Refused (RTO)"],
+    colors: ["#f59e0b", "#3b82f6", "#6366f1", "#14b8a6", "#10b981", "#64748b", "#a855f7", "#ef4444"],
     legend: { show: false },
     dataLabels: { enabled: false },
     stroke: { width: 0 },
@@ -119,10 +123,14 @@ const OrderStatusPanel = () => {
 
   const series = statusData
     ? [
-        statusData.pending,
-        statusData.processing,
-        statusData.completed,
-        statusData.cancelled,
+        statusData.pending || 0,
+        statusData.processing || 0,
+        statusData.shipped || 0,
+        statusData.delivered || 0,
+        statusData.completed || 0,
+        statusData.cancelled || 0,
+        statusData.returned || 0,
+        statusData.refusedRto || 0,
       ]
     : [];
 
@@ -158,8 +166,12 @@ const OrderStatusPanel = () => {
               {[
                 { label: "Pending", count: statusData?.pending || 0, color: "bg-amber-500" },
                 { label: "Processing", count: statusData?.processing || 0, color: "bg-blue-500" },
+                { label: "Shipped", count: statusData?.shipped || 0, color: "bg-indigo-500" },
+                { label: "Delivered", count: statusData?.delivered || 0, color: "bg-teal-500" },
                 { label: "Completed", count: statusData?.completed || 0, color: "bg-emerald-500" },
                 { label: "Cancelled", count: statusData?.cancelled || 0, color: "bg-slate-400" },
+                { label: "Returned", count: statusData?.returned || 0, color: "bg-purple-500" },
+                { label: "Refused (RTO)", count: statusData?.refusedRto || 0, color: "bg-rose-500" },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">

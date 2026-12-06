@@ -5,6 +5,8 @@ import toast from "react-hot-toast";
 import dayjs from "dayjs";
 import api from "@/lib/api";
 import { Order } from "@/model/Order";
+import { COURIER_OPTIONS } from "@/constant";
+import { shipOrderAction } from "@/actions/ordersActions";
 
 interface BulkProcessOrdersModalProps {
   open: boolean;
@@ -31,7 +33,6 @@ export const BulkProcessOrdersModal: React.FC<BulkProcessOrdersModalProps> = ({
   useEffect(() => {
     if (open) {
       form.setFieldsValue({
-        status: "Completed",
         courier: "Domex",
         estimatedDelivery: dayjs().add(3, "day"),
         sendNotification: true,
@@ -55,24 +56,30 @@ export const BulkProcessOrdersModal: React.FC<BulkProcessOrdersModalProps> = ({
       setProgress(0);
       setProcessedCount(0);
 
+      for (const order of selectedOrders) {
+        const tn = waybillMap[order.orderId]?.trim() || order.trackingNumber || "";
+        if (!tn) {
+          toast.error(`Waybill / Tracking Number is required for order #${order.orderId}`);
+          setProcessing(false);
+          return;
+        }
+      }
+
       const total = selectedOrders.length;
       let completed = 0;
       let successCount = 0;
 
       for (const order of selectedOrders) {
-        const payload = {
-          status: values.status,
-          courier: values.courier,
-          trackingNumber: waybillMap[order.orderId]?.trim() || order.trackingNumber || "",
-          estimatedDelivery: values.estimatedDelivery ? values.estimatedDelivery.format("YYYY-MM-DD") : null,
-          sendNotification: values.sendNotification,
-        };
-
         try {
-          await api.patch(`/api/v1/erp/orders/${order.orderId}/tracking`, payload);
+          await shipOrderAction(order.orderId, {
+            courier: values.courier,
+            trackingNumber: waybillMap[order.orderId]?.trim() || order.trackingNumber || "",
+            estimatedDelivery: values.estimatedDelivery ? values.estimatedDelivery.format("YYYY-MM-DD") : undefined,
+            sendNotification: values.sendNotification,
+          });
           successCount++;
         } catch (err: any) {
-          console.error(`Failed to bulk process order #${order.orderId}:`, err);
+          console.error(`Failed to bulk ship order #${order.orderId}:`, err);
         }
 
         completed++;
@@ -172,24 +179,13 @@ export const BulkProcessOrdersModal: React.FC<BulkProcessOrdersModalProps> = ({
 
         {/* Batch Logistics Common Controls */}
         <Form form={form} layout="vertical" disabled={processing}>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Form.Item label={<span className="text-xs font-bold text-text-sub">Courier Partner</span>} name="courier" rules={[{ required: true }]}>
-              <Select className="h-10 rounded-xl">
-                <Select.Option value="Domex">Domex</Select.Option>
-                <Select.Option value="Pronto">Pronto</Select.Option>
-                <Select.Option value="Grasshoppers">Grasshoppers</Select.Option>
-              </Select>
+              <Select className="h-10 rounded-xl" options={COURIER_OPTIONS} />
             </Form.Item>
 
             <Form.Item label={<span className="text-xs font-bold text-text-sub">Estimated Delivery Date</span>} name="estimatedDelivery">
               <DatePicker className="w-full h-10 rounded-xl" format="YYYY-MM-DD" />
-            </Form.Item>
-
-            <Form.Item label={<span className="text-xs font-bold text-text-sub">Order Fulfillment Status</span>} name="status" rules={[{ required: true }]}>
-              <Select className="h-10 rounded-xl">
-                <Select.Option value="Completed">Completed / Dispatched</Select.Option>
-                <Select.Option value="Processing">Keep as Processing</Select.Option>
-              </Select>
             </Form.Item>
           </div>
 

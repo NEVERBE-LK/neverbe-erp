@@ -36,6 +36,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
         shippingCity: order.customer?.shippingCity || order.customer?.city || "",
         shippingZip: order.customer?.shippingZip || order.customer?.zip || "",
         shippingPhone: order.customer?.shippingPhone || order.customer?.phone || "",
+        deliveryInstructions: order.deliveryInstructions || "",
       });
     }
   }, [order, open, form]);
@@ -61,6 +62,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
 
       const payload = {
         userId: values.userId || null,
+        deliveryInstructions: values.deliveryInstructions ?? "",
         customer: {
           name: values.customerName,
           email: values.customerEmail,
@@ -270,6 +272,14 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
                 </Form.Item>
               </Col>
             </Row>
+
+            <Form.Item
+              label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Delivery Instructions</span>}
+              name="deliveryInstructions"
+              className="!mb-0"
+            >
+              <Input.TextArea rows={2} placeholder="Special courier instructions (gate code, landmark, etc.)" className="rounded-xl" />
+            </Form.Item>
           </div>
         </Form>
       </div>

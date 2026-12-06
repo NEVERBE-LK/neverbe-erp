@@ -609,8 +609,47 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                 <span>Rs {codBalance.toLocaleString()}</span>
               </div>
             )}
+
+            {(order.paidAmount ?? 0) > 0 && (
+              <div className="pt-1 flex justify-between text-xs font-bold text-blue-700">
+                <span className="uppercase">Paid Amount</span>
+                <span>Rs {(order.paidAmount || 0).toLocaleString()}</span>
+              </div>
+            )}
+
+            {(order.refundedAmount ?? 0) > 0 && (
+              <div className="pt-1 flex justify-between text-xs font-bold text-purple-700">
+                <span className="uppercase">Refunded Amount</span>
+                <span>-Rs {(order.refundedAmount || 0).toLocaleString()}</span>
+              </div>
+            )}
+
+            {order.netTotal !== undefined && order.netTotal !== order.total && (
+              <div className="pt-1.5 border-t border-slate-300 flex justify-between text-xs font-black text-slate-900">
+                <span className="uppercase">Net Adjusted Total</span>
+                <span>Rs {order.netTotal.toLocaleString()}</span>
+              </div>
+            )}
           </div>
         </div>
+
+        {((order.creditNotes && order.creditNotes.length > 0) || (order.exchanges && order.exchanges.length > 0)) && (
+          <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs space-y-2">
+            <div className="font-bold uppercase text-slate-700">Linked Adjustments (Credit Notes & Exchanges)</div>
+            {(order.creditNotes || []).map((cn) => (
+              <div key={cn.id} className="flex justify-between text-purple-700">
+                <span>Credit Note {cn.id} ({cn.refundMethod})</span>
+                <span>-Rs {cn.amount.toLocaleString()}</span>
+              </div>
+            ))}
+            {(order.exchanges || []).map((ex) => (
+              <div key={ex.id} className="flex justify-between text-indigo-700">
+                <span>Exchange {ex.id}</span>
+                <span>{ex.priceDifference >= 0 ? `+Rs ${ex.priceDifference.toLocaleString()}` : `-Rs ${Math.abs(ex.priceDifference).toLocaleString()}`}</span>
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Footer Notice */}
         <div className="pt-6 border-t border-slate-100 text-center font-mono text-[10px] text-slate-400">
