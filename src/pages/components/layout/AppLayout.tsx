@@ -129,7 +129,7 @@ export default function AppLayout() {
         {/* Footer */}
         <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5] print:hidden">
           <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest m-0 font-mono">
-            &copy; {new Date().getFullYear()} NEVERBE &middot; Enterprise Platform
+            &copy; {new Date().getFullYear()} NEVERBE &middot; Enterprise Platform &middot; v{__APP_VERSION__}
           </p>
         </footer>
       </Layout>

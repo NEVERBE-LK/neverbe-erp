@@ -82,8 +82,10 @@ const POLL_INTERVAL_MS = 15000;
 export const useNotifications = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const { currentUser } = useAppSelector((state) => state.authSlice);
+  const userId = currentUser?.userId || "";
   const initialLoadRef = useRef(true);
   const seenIdsRef = useRef<Set<string>>(new Set());
+  const inFlightRef = useRef(false);
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   const requestPermission = useCallback(async () => {
@@ -98,7 +100,8 @@ export const useNotifications = () => {
   }, []);
 
   const fetchFromApi = useCallback(async () => {
-    if (!currentUser) return;
+    if (!userId || inFlightRef.current) return;
+    inFlightRef.current = true;
     try {
       const res = await api.get("/api/v1/erp/notifications");
       const list: Notification[] = Array.isArray(res.data) ? res.data : [];
@@ -136,8 +139,10 @@ export const useNotifications = () => {
       setNotifications(valid);
     } catch (err) {
       console.error("[useNotifications] Failed to fetch notifications via API:", err);
+    } finally {
+      inFlightRef.current = false;
     }
-  }, [currentUser]);
+  }, [userId]);
 
   const markAsRead = useCallback(
     async (id: string) => {
@@ -195,7 +200,7 @@ export const useNotifications = () => {
   }, [fetchFromApi]);
 
   useEffect(() => {
-    if (!currentUser) {
+    if (!userId) {
       setNotifications([]);
       initialLoadRef.current = true;
       seenIdsRef.current.clear();
@@ -210,7 +215,7 @@ export const useNotifications = () => {
     }, POLL_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [currentUser, fetchFromApi]);
+  }, [userId, fetchFromApi]);
 
   return {
     notifications,
