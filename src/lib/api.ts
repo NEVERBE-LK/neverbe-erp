@@ -44,13 +44,29 @@ api.interceptors.response.use(
       isLoggingOut = false;
     }
 
-    const message =
+    const retryAfterRaw = error.response?.headers?.["retry-after"];
+    const retryAfterSec = retryAfterRaw ? parseInt(String(retryAfterRaw), 10) : NaN;
+    const baseMessage =
       error.response?.data?.message ||
       error.response?.data?.error ||
       error.message ||
       "Network error";
-    console.error("[API Error]", message);
-    return Promise.reject(new Error(message));
+    const message =
+      status === 429 && Number.isFinite(retryAfterSec) && retryAfterSec > 0
+        ? `${baseMessage} (Retry in ${retryAfterSec}s)`
+        : baseMessage;
+    console.error(`[API Error${status ? ` ${status}` : ""}]`, message);
+    const enhancedError = new Error(message) as Error & {
+      status?: number;
+      retryAfter?: number;
+      response?: unknown;
+    };
+    enhancedError.status = status;
+    enhancedError.response = error.response;
+    if (Number.isFinite(retryAfterSec) && retryAfterSec > 0) {
+      enhancedError.retryAfter = retryAfterSec;
+    }
+    return Promise.reject(enhancedError);
   },
 );
 
