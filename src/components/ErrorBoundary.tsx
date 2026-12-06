@@ -1,5 +1,6 @@
 import React, { Component, ErrorInfo, ReactNode } from "react";
 import { Button, Result, Space } from "antd";
+import { isChunkLoadError, reloadOnceForChunkError } from "@/utils/chunkRetry";
 
 interface Props {
   children?: ReactNode;
@@ -21,16 +22,24 @@ class ErrorBoundary extends Component<Props, State> {
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error("Uncaught error:", error, errorInfo);
+    if (isChunkLoadError(error)) {
+      reloadOnceForChunkError();
+    }
   }
 
   public render() {
     if (this.state.hasError) {
+      const isChunkError = isChunkLoadError(this.state.error);
       return (
         <div className="flex items-center justify-center min-h-[400px] p-8">
           <Result
-            status="error"
-            title="Something went wrong"
-            subTitle={this.state.error?.message || "An unexpected error occurred while rendering this page."}
+            status={isChunkError ? "info" : "error"}
+            title={isChunkError ? "App update available" : "Something went wrong"}
+            subTitle={
+              isChunkError
+                ? "A newer version of NEVERBE ERP was deployed. Refresh to load the latest page."
+                : this.state.error?.message || "An unexpected error occurred while rendering this page."
+            }
             extra={
               <Space orientation="vertical" className="w-full" size="small">
                 <Button

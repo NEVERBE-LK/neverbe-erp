@@ -11,6 +11,14 @@ import App from "./App";
 import "./index.css";
 
 import { SettingsProvider } from "@/contexts/SettingsContext";
+import { reloadOnceForChunkError } from "@/utils/chunkRetry";
+
+if (typeof window !== "undefined") {
+  window.addEventListener("vite:preloadError", (event) => {
+    event.preventDefault();
+    reloadOnceForChunkError();
+  });
+}
 
 if (typeof document !== "undefined") {
   document.documentElement.classList.remove("dark");

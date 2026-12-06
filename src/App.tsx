@@ -1,7 +1,8 @@
-import { lazy, Suspense } from "react";
+import { Suspense } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import Spinner from "@/pages/components/shared/Spinner";
+import { lazyWithRetry as lazy } from "@/utils/chunkRetry";
 
 import AppLayout from "@/pages/components/layout/AppLayout";
 
