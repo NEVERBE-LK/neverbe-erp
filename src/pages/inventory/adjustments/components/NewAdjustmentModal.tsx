@@ -472,7 +472,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
           <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
-              Stock Adjustment Builder
+              Stock Adjustment
             </span>
             <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none m-0">
               New Inventory Adjustment
@@ -500,16 +500,11 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
             <div className="lg:col-span-7 space-y-5">
               {/* Item Builder Box */}
               <div className="bg-slate-50/70 dark:bg-slate-800/40 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-4">
-                <div className="flex items-center justify-between gap-2 border-b border-slate-200/60 dark:border-slate-800 pb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
-                      Item Builder
-                    </h4>
-                  </div>
-                  <span className="text-[10px] text-text-sub font-mono">
-                    Mix types per item
-                  </span>
+                <div className="flex items-center gap-2 border-b border-slate-200/60 dark:border-slate-800 pb-2.5">
+                  <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
+                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
+                    Add Item
+                  </h4>
                 </div>
 
                 {/* Per-Item Adjustment Type Pills */}
