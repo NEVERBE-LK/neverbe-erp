@@ -311,7 +311,7 @@ const UsersPage = () => {
         role: nextFilters.role,
         status: nextFilters.status,
       },
-      { page: 1, size: 20, role: "all", status: "all" },
+      { size: 20, role: "all", status: "all" },
     );
   };
 

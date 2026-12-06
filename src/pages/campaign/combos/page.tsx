@@ -156,7 +156,7 @@ const CombosPage = () => {
               <button
                 onClick={() => {
                   const next = Math.max(1, pagination.page - 1);
-                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { page: 1, size: 20 });
+                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { size: 20 });
                   setPagination((prev) => ({ ...prev, page: next }));
                 }}
                 disabled={pagination.page === 1 || loading}
@@ -170,7 +170,7 @@ const CombosPage = () => {
               <button
                 onClick={() => {
                   const next = pagination.page + 1;
-                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { page: 1, size: 20 });
+                  syncUrlParams(setSearchParams, { page: next, size: pagination.size }, { size: 20 });
                   setPagination((prev) => ({ ...prev, page: next }));
                 }}
                 disabled={loading || combos.length < pagination.size}

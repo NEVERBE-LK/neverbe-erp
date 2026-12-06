@@ -246,7 +246,7 @@ const AdjustmentsPage = () => {
         type: values?.type,
         status: values?.status,
       },
-      { page: 1, size: 15 },
+      { size: 15 },
     );
   };
 

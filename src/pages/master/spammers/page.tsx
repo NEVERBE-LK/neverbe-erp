@@ -1,7 +1,7 @@
 import api from "@/lib/api";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Table, Input, Modal, Form, Select, Button as AntButton, Tooltip } from "antd";
 import toast from "react-hot-toast";
 import Spinner from "@/pages/components/shared/Spinner";
@@ -31,6 +31,10 @@ const SpammersPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchText, setSearchText] = useState(() => getUrlString(searchParams, "search", ""));
   const [searchInput, setSearchInput] = useState(() => getUrlString(searchParams, "search", ""));
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 15),
+  });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -57,13 +61,15 @@ const SpammersPage = () => {
   const handleFilterSubmit = () => {
     const trimmed = searchInput.trim();
     setSearchText(trimmed);
-    syncUrlParams(setSearchParams, { search: trimmed });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: trimmed }, { size: 15 });
   };
 
   const handleClearFilters = () => {
     setSearchInput("");
     setSearchText("");
-    syncUrlParams(setSearchParams, { search: "" });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: "" }, { size: 15 });
   };
 
   const handleOpenModal = () => {
@@ -313,7 +319,20 @@ const SpammersPage = () => {
               dataSource={filteredSpammers}
               columns={columns}
               rowKey="id"
-              pagination={{ pageSize: 15 }}
+              pagination={{
+                current: pagination.current,
+                pageSize: pagination.pageSize,
+                showSizeChanger: true,
+                onChange: (page, size) => {
+                  const nextSize = size || pagination.pageSize;
+                  setPagination({ current: page, pageSize: nextSize });
+                  syncUrlParams(
+                    setSearchParams,
+                    { page, size: nextSize, search: searchText.trim() },
+                    { size: 15 },
+                  );
+                },
+              }}
               className="[&_.ant-table]:bg-card [&_.ant-table]:dark:bg-card-dark [&_.ant-table-thead>tr>th]:bg-slate-50 [&_.ant-table-thead>tr>th]:dark:bg-slate-800/50 [&_.ant-table-thead>tr>th]:text-[11px] [&_.ant-table-thead>tr>th]:font-bold [&_.ant-table-thead>tr>th]:uppercase [&_.ant-table-thead>tr>th]:tracking-wider [&_.ant-table-thead>tr>th]:text-text-sub"
             />
           )}

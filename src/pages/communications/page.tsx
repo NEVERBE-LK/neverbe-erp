@@ -62,7 +62,7 @@ const CommunicationsPage = () => {
     syncUrlParams(
       setSearchParams,
       { page, size: pageSize, search: search.trim() },
-      { page: 1, size: 20 },
+      { size: 20 },
     );
   };
 

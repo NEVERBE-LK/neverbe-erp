@@ -76,7 +76,7 @@ const PromotionsPage = () => {
         search: values?.search ? String(values.search).trim() : "",
         status: values?.status,
       },
-      { page: 1, size: 20 },
+      { size: 20 },
     );
   };
 

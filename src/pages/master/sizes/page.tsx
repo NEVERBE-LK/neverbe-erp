@@ -159,7 +159,7 @@ const SizePage: React.FC = () => {
     syncUrlParams(
       setSearchParams,
       { page: nextPage, size: nextSize, search: nextSearch.trim(), status: nextStatus },
-      { page: 1, size: 10, status: "all" },
+      { size: 10, status: "all" },
     );
   };
 

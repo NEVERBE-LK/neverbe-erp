@@ -154,7 +154,7 @@ const ProductPage = () => {
         status: values?.status,
         listing: values?.listing,
       },
-      { page: 1, size: 10, brand: "all", category: "all", status: "all", listing: "all" },
+      { size: 10, brand: "all", category: "all", status: "all", listing: "all" },
     );
   };
 

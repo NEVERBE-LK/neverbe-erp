@@ -1,7 +1,7 @@
 import type { ColumnsType } from "antd/es/table";
 import React, { useState, useEffect, useMemo } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import { Form, Input, Button, Space, Table, Select, Col, Row, Dropdown, MenuProps } from "antd";
 import {
   IconEye,
@@ -73,6 +73,10 @@ const GRNListPage = () => {
   const [grns, setGRNs] = useState<GRN[]>([]);
   const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
   const [status, setStatus] = useState(() => getUrlString(searchParams, "status", ""));
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 15),
+  });
   const [form] = Form.useForm();
 
   useEffect(() => {
@@ -88,14 +92,16 @@ const GRNListPage = () => {
     const nextStatus = values.status || "";
     setSearch(nextSearch);
     setStatus(nextStatus);
-    syncUrlParams(setSearchParams, { search: nextSearch.trim(), status: nextStatus });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: nextSearch.trim(), status: nextStatus }, { size: 15 });
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
     setStatus("");
-    syncUrlParams(setSearchParams, { search: "", status: "" });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: "", status: "" }, { size: 15 });
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
@@ -362,7 +368,21 @@ const GRNListPage = () => {
               columns={columns}
               dataSource={filteredGRNs}
               rowKey={(r: GRN) => r.id}
-              pagination={{ pageSize: 15, position: ["bottomRight"] }}
+              pagination={{
+                current: pagination.current,
+                pageSize: pagination.pageSize,
+                showSizeChanger: true,
+                onChange: (page, size) => {
+                  const nextSize = size || pagination.pageSize;
+                  setPagination({ current: page, pageSize: nextSize });
+                  syncUrlParams(
+                    setSearchParams,
+                    { page, size: nextSize, search: search.trim(), status },
+                    { size: 15 },
+                  );
+                },
+                position: ["bottomRight"],
+              }}
               size="middle"
               className="rounded-2xl overflow-hidden ant-table-fluid"
             />

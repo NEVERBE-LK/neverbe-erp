@@ -138,7 +138,7 @@ export default function PettyCashList() {
         fromDate: f.fromDate,
         toDate: f.toDate,
       },
-      { page: 1, size: 10, status: "ALL", type: "ALL", category: "ALL" },
+      { size: 10, status: "ALL", type: "ALL", category: "ALL" },
     );
   };
 

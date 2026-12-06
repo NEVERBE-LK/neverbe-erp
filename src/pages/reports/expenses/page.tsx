@@ -3,7 +3,7 @@ import { DatePicker, Form, Table, Button, Input, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlDateRange, getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlDateRange, getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -53,11 +53,18 @@ const ExpenseReportPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ExpenseReport | null>(null);
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 25),
+  });
 
-  const handleGenerate = async (values?: {
-    dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
-    category?: string;
-  }) => {
+  const handleGenerate = async (
+    values?: {
+      dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
+      category?: string;
+    },
+    preservePage = false,
+  ) => {
     const vals = values || form.getFieldsValue();
     const range = vals.dateRange;
     if (!range?.[0] || !range?.[1]) {
@@ -66,11 +73,21 @@ const ExpenseReportPage: React.FC = () => {
     }
     const from = range[0].format("YYYY-MM-DD");
     const to = range[1].format("YYYY-MM-DD");
-    syncUrlParams(setSearchParams, {
-      from,
-      to,
-      category: vals.category ? String(vals.category).trim() : "",
-    });
+    const nextPage = preservePage ? pagination.current : 1;
+    syncUrlParams(
+      setSearchParams,
+      {
+        page: nextPage,
+        size: pagination.pageSize,
+        from,
+        to,
+        category: vals.category ? String(vals.category).trim() : "",
+      },
+      { size: 25 },
+    );
+    if (!preservePage) {
+      setPagination((prev) => ({ ...prev, current: 1 }));
+    }
 
     setLoading(true);
     try {
@@ -97,10 +114,13 @@ const ExpenseReportPage: React.FC = () => {
       category: urlCategory,
     });
     if (urlRange || urlCategory) {
-      handleGenerate({
-        dateRange: urlRange || [dayjs().startOf("month"), dayjs()],
-        category: urlCategory,
-      });
+      handleGenerate(
+        {
+          dateRange: urlRange || [dayjs().startOf("month"), dayjs()],
+          category: urlCategory,
+        },
+        true,
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -256,7 +276,16 @@ const ExpenseReportPage: React.FC = () => {
                 rowKey="ref"
                 loading={loading}
                 scroll={{ x: "max-content" }}
-                pagination={{ pageSize: 25, showSizeChanger: true }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(setSearchParams, { page, size: nextSize }, { size: 25 });
+                  },
+                }}
               />
             </div>
           </div>

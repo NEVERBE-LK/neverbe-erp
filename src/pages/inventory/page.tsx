@@ -174,7 +174,7 @@ const InventoryPage = () => {
         sizeFilter: values.size,
         stockId: values.stockId,
       },
-      { page: 1, size: 10, variantId: "all", sizeFilter: "all", stockId: "all" },
+      { size: 10, variantId: "all", sizeFilter: "all", stockId: "all" },
     );
   };
 

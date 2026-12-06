@@ -4,7 +4,7 @@ import type { MenuProps } from "antd";
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -39,6 +39,10 @@ const ExpenseCategoriesPage = () => {
   }>({
     type: (getUrlString(searchParams, "type", "all") as "all" | "expense" | "income"),
     search: getUrlString(searchParams, "search", ""),
+  });
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 15),
   });
 
   const [showModal, setShowModal] = useState(false);
@@ -90,17 +94,23 @@ const ExpenseCategoriesPage = () => {
       type: (values.type || "all") as "all" | "expense" | "income",
       search: values.search || "",
     };
+    setPagination((prev) => ({ ...prev, current: 1 }));
     syncUrlParams(
       setSearchParams,
-      { type: next.type, search: next.search.trim() },
-      { type: "all" },
+      { page: 1, size: pagination.pageSize, type: next.type, search: next.search.trim() },
+      { size: 15, type: "all" },
     );
     setFilters(next);
   };
 
   const handleClearFilters = () => {
     form.resetFields();
-    syncUrlParams(setSearchParams, { type: "all", search: "" }, { type: "all" });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(
+      setSearchParams,
+      { page: 1, size: pagination.pageSize, type: "all", search: "" },
+      { size: 15, type: "all" },
+    );
     setFilters({
       type: "all",
       search: "",
@@ -371,7 +381,21 @@ const ExpenseCategoriesPage = () => {
                 columns={columns}
                 dataSource={filteredCategories}
                 rowKey={(r: ExpenseCategory) => r.id || Math.random().toString()}
-                pagination={{ pageSize: 15, position: ["bottomRight"] }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(
+                      setSearchParams,
+                      { page, size: nextSize, type: filters.type, search: filters.search.trim() },
+                      { size: 15, type: "all" },
+                    );
+                  },
+                  position: ["bottomRight"],
+                }}
               />
             </div>
           </div>

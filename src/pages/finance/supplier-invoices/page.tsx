@@ -10,7 +10,7 @@ import {
 import type { MenuProps } from "antd";
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -46,6 +46,10 @@ const SupplierInvoicesPage = () => {
   });
 
   const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 10),
+  });
   const [showModal, setShowModal] = useState(false);
   const [showPaymentModal, setShowPaymentModal] = useState(false);
   const [editingInvoice, setEditingInvoice] = useState<SupplierInvoice | null>(null);
@@ -60,13 +64,15 @@ const SupplierInvoicesPage = () => {
   const handleFilterSubmit = (values: any) => {
     const nextSearch = values.search || "";
     setSearch(nextSearch);
-    syncUrlParams(setSearchParams, { search: nextSearch.trim() });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: nextSearch.trim() }, { size: 10 });
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
-    syncUrlParams(setSearchParams, { search: "" });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(setSearchParams, { page: 1, size: pagination.pageSize, search: "" }, { size: 10 });
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
@@ -408,7 +414,21 @@ const SupplierInvoicesPage = () => {
                 columns={columns}
                 dataSource={filteredInvoices}
                 rowKey="id"
-                pagination={{ pageSize: 10, position: ["bottomRight"] }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(
+                      setSearchParams,
+                      { page, size: nextSize, search: search.trim() },
+                      { size: 10 },
+                    );
+                  },
+                  position: ["bottomRight"],
+                }}
               />
             </div>
           </div>

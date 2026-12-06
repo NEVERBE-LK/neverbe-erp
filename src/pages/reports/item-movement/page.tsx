@@ -3,7 +3,7 @@ import { DatePicker, Form, Table, Button, Input, Select, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlDateRange, getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlDateRange, getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -53,12 +53,19 @@ const ItemMovementPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ItemMovementReport | null>(null);
   const [stocks, setStocks] = useState<StockOption[]>([]);
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 25),
+  });
 
-  const handleGenerate = async (values?: {
-    dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
-    stockId?: string;
-    search?: string;
-  }) => {
+  const handleGenerate = async (
+    values?: {
+      dateRange?: [dayjs.Dayjs, dayjs.Dayjs];
+      stockId?: string;
+      search?: string;
+    },
+    preservePage = false,
+  ) => {
     const vals = values || form.getFieldsValue();
     const range = vals.dateRange;
     if (!range?.[0] || !range?.[1]) {
@@ -67,12 +74,22 @@ const ItemMovementPage: React.FC = () => {
     }
     const from = range[0].format("YYYY-MM-DD");
     const to = range[1].format("YYYY-MM-DD");
-    syncUrlParams(setSearchParams, {
-      from,
-      to,
-      stockId: vals.stockId || "",
-      search: vals.search ? String(vals.search).trim() : "",
-    });
+    const nextPage = preservePage ? pagination.current : 1;
+    syncUrlParams(
+      setSearchParams,
+      {
+        page: nextPage,
+        size: pagination.pageSize,
+        from,
+        to,
+        stockId: vals.stockId || "",
+        search: vals.search ? String(vals.search).trim() : "",
+      },
+      { size: 25 },
+    );
+    if (!preservePage) {
+      setPagination((prev) => ({ ...prev, current: 1 }));
+    }
 
     setLoading(true);
     try {
@@ -110,11 +127,14 @@ const ItemMovementPage: React.FC = () => {
       })
       .catch(() => {});
     if (urlRange || urlStockId || urlSearch) {
-      handleGenerate({
-        dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
-        stockId: urlStockId,
-        search: urlSearch,
-      });
+      handleGenerate(
+        {
+          dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
+          stockId: urlStockId,
+          search: urlSearch,
+        },
+        true,
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -306,7 +326,16 @@ const ItemMovementPage: React.FC = () => {
                 rowKey={(r) => `${r.productRef}-${r.variantRef}-${r.size}`}
                 loading={loading}
                 scroll={{ x: "max-content" }}
-                pagination={{ pageSize: 25, showSizeChanger: true }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(setSearchParams, { page, size: nextSize }, { size: 25 });
+                  },
+                }}
               />
             </div>
           </div>

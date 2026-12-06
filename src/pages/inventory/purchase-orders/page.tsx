@@ -82,6 +82,7 @@ const PurchaseOrdersPage = () => {
   const [orders, setOrders] = useState<PurchaseOrder[]>([]);
   const [search, setSearch] = useState(() => getUrlString(searchParams, "search", ""));
   const [statusFilter, setStatusFilter] = useState<string>(() => getUrlString(searchParams, "status", ""));
+  const [page, setPage] = useState(() => getUrlInt(searchParams, "page", 1));
   const [pageSize, setPageSize] = useState(() => getUrlInt(searchParams, "size", 15));
   const [form] = Form.useForm();
 
@@ -98,14 +99,24 @@ const PurchaseOrdersPage = () => {
     const nextStatus = values.status || "";
     setSearch(nextSearch);
     setStatusFilter(nextStatus);
-    syncUrlParams(setSearchParams, { search: nextSearch.trim(), status: nextStatus });
+    setPage(1);
+    syncUrlParams(
+      setSearchParams,
+      { page: 1, size: pageSize, search: nextSearch.trim(), status: nextStatus },
+      { size: 15 },
+    );
   };
 
   const handleClearFilters = () => {
     form.resetFields();
     setSearch("");
     setStatusFilter("");
-    syncUrlParams(setSearchParams, { search: "", status: "" });
+    setPage(1);
+    syncUrlParams(
+      setSearchParams,
+      { page: 1, size: pageSize, search: "", status: "" },
+      { size: 15 },
+    );
   };
 
   const { currentUser } = useAppSelector((state: RootState) => state.authSlice);
@@ -478,8 +489,18 @@ const PurchaseOrdersPage = () => {
             loading={{ spinning: loading, indicator: <Spinner size="small" /> }}
             rowKey="id"
             pagination={{
+              current: page,
               pageSize: pageSize,
-              onShowSizeChange: (_current, size) => setPageSize(size),
+              onChange: (nextPage, nextSize) => {
+                const resolvedSize = nextSize || pageSize;
+                setPage(nextPage);
+                setPageSize(resolvedSize);
+                syncUrlParams(
+                  setSearchParams,
+                  { page: nextPage, size: resolvedSize, search: search.trim(), status: statusFilter },
+                  { size: 15 },
+                );
+              },
               showSizeChanger: true,
               pageSizeOptions: ["10", "15", "25", "50", "100"],
               position: ["bottomRight"],

@@ -3,7 +3,7 @@ import { DatePicker, Form, Table, Button, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlDateRange, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlDateRange, getUrlInt, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import dayjs from "dayjs";
 import {
@@ -57,8 +57,15 @@ const CashFlowPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<CashFlowReport | null>(null);
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 20),
+  });
 
-  const handleGenerate = async (values?: { dateRange?: [dayjs.Dayjs, dayjs.Dayjs] }) => {
+  const handleGenerate = async (
+    values?: { dateRange?: [dayjs.Dayjs, dayjs.Dayjs] },
+    preservePage = false,
+  ) => {
     const range = values?.dateRange || form.getFieldValue("dateRange");
     if (!range?.[0] || !range?.[1]) {
       toast.error("Please select a date range");
@@ -66,7 +73,11 @@ const CashFlowPage: React.FC = () => {
     }
     const from = range[0].format("YYYY-MM-DD");
     const to = range[1].format("YYYY-MM-DD");
-    syncUrlParams(setSearchParams, { from, to });
+    const nextPage = preservePage ? pagination.current : 1;
+    syncUrlParams(setSearchParams, { page: nextPage, size: pagination.pageSize, from, to }, { size: 20 });
+    if (!preservePage) {
+      setPagination((prev) => ({ ...prev, current: 1 }));
+    }
 
     setLoading(true);
     try {
@@ -87,7 +98,7 @@ const CashFlowPage: React.FC = () => {
       dateRange: urlRange || [dayjs().subtract(30, "day"), dayjs()],
     });
     if (urlRange) {
-      handleGenerate({ dateRange: urlRange });
+      handleGenerate({ dateRange: urlRange }, true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -278,7 +289,16 @@ const CashFlowPage: React.FC = () => {
                 rowKey="date"
                 loading={loading}
                 scroll={{ x: "max-content" }}
-                pagination={{ pageSize: 20, showSizeChanger: true }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(setSearchParams, { page, size: nextSize }, { size: 20 });
+                  },
+                }}
               />
             </div>
           </div>

@@ -3,7 +3,7 @@ import type { MenuProps } from "antd";
 import { Table, Input, Select, Modal, Form, Dropdown } from "antd";
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import {
   IconPlus,
   IconEdit,
@@ -38,6 +38,10 @@ const SuppliersPage = () => {
   const [form] = Form.useForm();
   const [searchParams, setSearchParams] = useSearchParams();
   const [loading, setLoading] = useState(true);
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 15),
+  });
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSupplier, setEditingSupplier] = useState<Supplier | null>(null);
@@ -86,20 +90,28 @@ const SuppliersPage = () => {
   }, [currentUser]);
 
   const handleFilterSubmit = (values: any) => {
+    setPagination((prev) => ({ ...prev, current: 1 }));
     syncUrlParams(
       setSearchParams,
       {
+        page: 1,
+        size: pagination.pageSize,
         search: values?.search ? String(values.search).trim() : "",
         status: values?.status,
       },
-      { status: "all" },
+      { size: 15, status: "all" },
     );
     fetchSuppliers(values);
   };
 
   const handleClearFilters = () => {
     form.resetFields();
-    syncUrlParams(setSearchParams, { search: "", status: "all" }, { status: "all" });
+    setPagination((prev) => ({ ...prev, current: 1 }));
+    syncUrlParams(
+      setSearchParams,
+      { page: 1, size: pagination.pageSize, search: "", status: "all" },
+      { size: 15, status: "all" },
+    );
     fetchSuppliers({});
   };
 
@@ -343,7 +355,27 @@ const SuppliersPage = () => {
             dataSource={suppliers}
             loading={{ spinning: loading, indicator: <Spinner size="small" /> }}
             rowKey={(r) => r.id || Math.random().toString()}
-            pagination={{ pageSize: 15, position: ["bottomRight"] }}
+            pagination={{
+              current: pagination.current,
+              pageSize: pagination.pageSize,
+              showSizeChanger: true,
+              onChange: (page, size) => {
+                const nextSize = size || pagination.pageSize;
+                const vals = form.getFieldsValue();
+                setPagination({ current: page, pageSize: nextSize });
+                syncUrlParams(
+                  setSearchParams,
+                  {
+                    page,
+                    size: nextSize,
+                    search: vals?.search ? String(vals.search).trim() : "",
+                    status: vals?.status,
+                  },
+                  { size: 15, status: "all" },
+                );
+              },
+              position: ["bottomRight"],
+            }}
             size="small"
             className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
           />

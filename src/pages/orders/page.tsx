@@ -308,7 +308,7 @@ const OrdersPage = () => {
         startDate: range?.[0]?.format("YYYY-MM-DD"),
         endDate: range?.[1]?.format("YYYY-MM-DD"),
       },
-      { page: 1, size: 20, payment: "all", status: "all", from: "all" },
+      { size: 20, payment: "all", status: "all", from: "all" },
     );
   };
 

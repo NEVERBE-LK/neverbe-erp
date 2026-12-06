@@ -3,7 +3,7 @@ import { Form, Table, Button, Input, Select, Empty } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { getUrlString, syncUrlParams } from "@/lib/urlFilters";
+import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import * as XLSX from "xlsx";
 import {
   IconFilter,
@@ -65,13 +65,30 @@ const InventoryValuationPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<InventoryValuationReport | null>(null);
   const [stocks, setStocks] = useState<StockOption[]>([]);
+  const [pagination, setPagination] = useState({
+    current: getUrlInt(searchParams, "page", 1),
+    pageSize: getUrlInt(searchParams, "size", 25),
+  });
 
-  const handleGenerate = async (values?: { stockId?: string; search?: string }) => {
+  const handleGenerate = async (
+    values?: { stockId?: string; search?: string },
+    preservePage = false,
+  ) => {
     const vals = values || form.getFieldsValue();
-    syncUrlParams(setSearchParams, {
-      stockId: vals.stockId || "",
-      search: vals.search ? String(vals.search).trim() : "",
-    });
+    const nextPage = preservePage ? pagination.current : 1;
+    syncUrlParams(
+      setSearchParams,
+      {
+        page: nextPage,
+        size: pagination.pageSize,
+        stockId: vals.stockId || "",
+        search: vals.search ? String(vals.search).trim() : "",
+      },
+      { size: 25 },
+    );
+    if (!preservePage) {
+      setPagination((prev) => ({ ...prev, current: 1 }));
+    }
     setLoading(true);
     try {
       const res = await api.get<InventoryValuationReport>(
@@ -104,7 +121,7 @@ const InventoryValuationPage: React.FC = () => {
       })
       .catch(() => {});
     if (urlStockId || urlSearch) {
-      handleGenerate({ stockId: urlStockId, search: urlSearch });
+      handleGenerate({ stockId: urlStockId, search: urlSearch }, true);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -270,7 +287,16 @@ const InventoryValuationPage: React.FC = () => {
                 rowKey={(r) => `${r.productRef}-${r.variantName}-${r.size}-${r.stockName}`}
                 loading={loading}
                 scroll={{ x: "max-content" }}
-                pagination={{ pageSize: 25, showSizeChanger: true }}
+                pagination={{
+                  current: pagination.current,
+                  pageSize: pagination.pageSize,
+                  showSizeChanger: true,
+                  onChange: (page, size) => {
+                    const nextSize = size || pagination.pageSize;
+                    setPagination({ current: page, pageSize: nextSize });
+                    syncUrlParams(setSearchParams, { page, size: nextSize }, { size: 25 });
+                  },
+                }}
               />
             </div>
           </div>
