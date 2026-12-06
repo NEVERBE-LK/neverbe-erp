@@ -116,10 +116,6 @@ const DailySummaryPage = () => {
         dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
         status: "Paid",
       });
-      fetchReport({
-        dateRange: [dayjs(initialRange[0]), dayjs(initialRange[1])],
-        status: "Paid",
-      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);

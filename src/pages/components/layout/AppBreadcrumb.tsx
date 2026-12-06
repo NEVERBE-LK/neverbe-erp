@@ -124,6 +124,10 @@ export default function AppBreadcrumb() {
       "/inventory/adjustments": "Stock Adjustments",
       "/inventory/adjustments/create": "Create Stock Adjustment",
       "/website/shipping": "Shipping & Delivery",
+      "/reports/cashflow": "Cash Flow Statement",
+      "/reports/item-movement": "Item Movement",
+      "/reports/expenses": "Expense Breakdown",
+      "/reports/inventory-valuation": "Inventory Valuation",
     };
 
     if (pathLabelMap[toPath]) return pathLabelMap[toPath];

@@ -126,7 +126,6 @@ interface PnLFilterValues {
         dayjs(),
       ];
       form.setFieldsValue({ dateRange: defaultRange });
-      fetchReport({ dateRange: defaultRange });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser]);

@@ -91,6 +91,10 @@ const DailySummary = lazy(
   () => import("@/pages/reports/sales/daily-summary/page"),
 );
 const PnL = lazy(() => import("@/pages/reports/pnl/page"));
+const CashFlowReport = lazy(() => import("@/pages/reports/cashflow/page"));
+const ItemMovementReport = lazy(() => import("@/pages/reports/item-movement/page"));
+const ExpenseReport = lazy(() => import("@/pages/reports/expenses/page"));
+const InventoryValuationReport = lazy(() => import("@/pages/reports/inventory-valuation/page"));
 
 // Settings
 const Settings = lazy(() => import("@/pages/settings/page"));
@@ -247,6 +251,10 @@ export default function App() {
             element={<ProtectedRoute permission="view_reports"><DailySummary /></ProtectedRoute>}
           />
           <Route path="reports/pnl" element={<ProtectedRoute permission="view_reports"><PnL /></ProtectedRoute>} />
+          <Route path="reports/cashflow" element={<ProtectedRoute permission="view_reports"><CashFlowReport /></ProtectedRoute>} />
+          <Route path="reports/item-movement" element={<ProtectedRoute permission="view_reports"><ItemMovementReport /></ProtectedRoute>} />
+          <Route path="reports/expenses" element={<ProtectedRoute permission="view_reports"><ExpenseReport /></ProtectedRoute>} />
+          <Route path="reports/inventory-valuation" element={<ProtectedRoute permission="view_reports"><InventoryValuationReport /></ProtectedRoute>} />
 
           {/* Settings */}
           <Route path="settings" element={<ProtectedRoute permission="view_settings"><Settings /></ProtectedRoute>} />
