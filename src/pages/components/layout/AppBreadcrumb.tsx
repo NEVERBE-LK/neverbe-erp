@@ -8,7 +8,7 @@ import { RootState } from "@/lib/store";
 const { Text } = Typography;
 
 // Parent route prefixes that don't have an explicit page component
-const UNLINKABLE_PARENTS = new Set(["/master", "/campaign"]);
+const UNLINKABLE_PARENTS = new Set(["/master", "/campaign", "/reports/sales"]);
 
 export default function AppBreadcrumb() {
   const location = useLocation();
@@ -107,6 +107,8 @@ export default function AppBreadcrumb() {
     "bank-accounts",
     "payment-methods",
     "daily-summary",
+    "item-movement",
+    "inventory-valuation",
     "pnl",
     "reset-password",
   ]);
@@ -222,6 +224,26 @@ export default function AppBreadcrumb() {
       if (nextSegment === "view") {
         i++;
         currentPath += "/view";
+        items.push({
+          to: currentPath,
+          label: detailLabel,
+          isLinkable: false,
+        });
+        break;
+      }
+
+      if (nextSegment === "invoice") {
+        items.push({
+          to: `${currentPath}/view`,
+          label: detailLabel,
+          isLinkable: true,
+        });
+        items.push({
+          to: `${currentPath}/invoice`,
+          label: "Invoice",
+          isLinkable: false,
+        });
+        break;
       }
 
       items.push({
@@ -232,6 +254,9 @@ export default function AppBreadcrumb() {
       break;
     } else {
       currentPath += `/${segment}`;
+      if (currentPath === "/orders/order-list") {
+        continue;
+      }
       const resolvedPath = currentPath === "/orders" ? "/orders/order-list" : currentPath;
       const label = getLabelForPath(currentPath, segment);
       const isUnlinkable = UNLINKABLE_PARENTS.has(currentPath);
@@ -244,7 +269,10 @@ export default function AppBreadcrumb() {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs mb-3 sm:mb-5 px-3 sm:px-4 xl:px-8 pt-3 sm:pt-4 text-zinc-500 font-mono uppercase tracking-wider print:hidden">
+    <div
+      key={location.pathname}
+      className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs mb-3 sm:mb-5 px-3 sm:px-4 xl:px-8 pt-3 sm:pt-4 text-zinc-500 font-mono uppercase tracking-wider print:hidden"
+    >
       {hasPermission("view_dashboard") ? (
         <Link
           to="/dashboard"
@@ -261,17 +289,18 @@ export default function AppBreadcrumb() {
 
       {items.map((item, index) => {
         const last = index === items.length - 1;
+        const itemKey = `${index}-${item.to}-${item.label}`;
 
         if (last || !item.isLinkable) {
           if (last) {
             return (
-              <Text key={item.to} strong className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 font-bold">
+              <Text key={itemKey} strong className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 font-bold">
                 {item.label}
               </Text>
             );
           }
           return (
-            <React.Fragment key={item.to}>
+            <React.Fragment key={itemKey}>
               <span className="whitespace-nowrap text-zinc-500 dark:text-zinc-400 font-medium">
                 {item.label}
               </span>
@@ -285,7 +314,7 @@ export default function AppBreadcrumb() {
 
         if (!permitted) {
           return (
-            <React.Fragment key={item.to}>
+            <React.Fragment key={itemKey}>
               <span
                 className="whitespace-nowrap text-zinc-400 font-medium cursor-not-allowed"
                 title="You do not have permission to access this page"
@@ -298,7 +327,7 @@ export default function AppBreadcrumb() {
         }
 
         return (
-          <React.Fragment key={item.to}>
+          <React.Fragment key={itemKey}>
             <Link
               to={item.to}
               className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
