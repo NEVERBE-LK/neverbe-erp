@@ -25,7 +25,8 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 
-type AdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
+type ItemAdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
+type AdjustmentType = ItemAdjustmentType | "mixed";
 
 interface Product {
   id: string;
@@ -41,6 +42,7 @@ interface Product {
 }
 
 interface AdjustmentItem {
+  type?: ItemAdjustmentType;
   productId: string;
   productName: string;
   variantId?: string;
@@ -78,6 +80,7 @@ const TYPE_LABELS: Record<AdjustmentType, string> = {
   damage: "Damaged Goods",
   return: "Customer Return",
   transfer: "Stock Transfer",
+  mixed: "Mixed Types",
 };
 
 const TYPE_COLORS: Record<AdjustmentType, string> = {
@@ -86,6 +89,7 @@ const TYPE_COLORS: Record<AdjustmentType, string> = {
   damage: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40",
   return: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/40",
   transfer: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-200/60 dark:border-purple-800/40",
+  mixed: "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700",
 };
 
 const renderStatusPill = (status: AdjustmentStatus) => {
@@ -373,6 +377,18 @@ export default function AdjustmentDetailPage() {
       },
     },
     {
+      title: "Type",
+      key: "type",
+      render: (_, item) => {
+        const effType = (item.type || adjustment.type || "add") as AdjustmentType;
+        return (
+          <span className={`inline-flex items-center px-2.5 py-0.5 text-[10px] font-bold rounded-full ${TYPE_COLORS[effType] || TYPE_COLORS.add}`}>
+            {TYPE_LABELS[effType] || effType}
+          </span>
+        );
+      },
+    },
+    {
       title: "Size",
       key: "size",
       render: (_, item) => <span className="text-slate-700 dark:text-slate-300 text-xs font-medium">{item.size}</span>,
@@ -380,20 +396,25 @@ export default function AdjustmentDetailPage() {
     {
       title: "Quantity",
       key: "quantity",
-      render: (_, item) => (
-        <span
-          className={`font-bold text-xs ${
-            adjustment.type === "add" || adjustment.type === "return"
-              ? "text-emerald-600 dark:text-emerald-400"
-              : "text-rose-600 dark:text-rose-400"
-          }`}
-        >
-          {adjustment.type === "add" || adjustment.type === "return"
-            ? "+"
-            : "-"}
-          {item.quantity}
-        </span>
-      ),
+      render: (_, item) => {
+        const effType = item.type || adjustment.type;
+        const isPositive = effType === "add" || effType === "return";
+        const isTransfer = effType === "transfer";
+        return (
+          <span
+            className={`font-bold text-xs font-mono ${
+              isTransfer
+                ? "text-purple-600 dark:text-purple-400"
+                : isPositive
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-rose-600 dark:text-rose-400"
+            }`}
+          >
+            {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
+            {item.quantity}
+          </span>
+        );
+      },
     },
     {
       title: "Stock Location",
@@ -673,6 +694,9 @@ export default function AdjustmentDetailPage() {
               const prod = products.find((p) => p.id === item.productId);
               const variant = prod?.variants.find((v) => v.variantId === item.variantId);
               const imageUrl = variant?.images?.[0]?.url || prod?.thumbnail?.url;
+              const effType = (item.type || adjustment.type || "add") as AdjustmentType;
+              const isPositive = effType === "add" || effType === "return";
+              const isTransfer = effType === "transfer";
 
               return (
                 <div key={idx} className="p-4 flex flex-col gap-3">
@@ -698,24 +722,27 @@ export default function AdjustmentDetailPage() {
                             {item.variantName}
                           </span>
                         )}
-                        <div className="mt-1 flex items-center gap-2">
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          <span className={`px-2 py-0.5 text-[10px] font-bold rounded-full ${TYPE_COLORS[effType] || TYPE_COLORS.add}`}>
+                            {TYPE_LABELS[effType] || effType}
+                          </span>
                           <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
                             SIZE: {item.size}
                           </span>
                         </div>
                       </div>
                     </div>
-                    <div className="text-right">
+                    <div className="text-right shrink-0">
                       <span
-                        className={`text-base font-bold ${
-                          adjustment.type === "add" || adjustment.type === "return"
-                            ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-rose-600 dark:text-rose-400"
+                        className={`text-base font-bold font-mono ${
+                          isTransfer
+                            ? "text-purple-600 dark:text-purple-400"
+                            : isPositive
+                              ? "text-emerald-600 dark:text-emerald-400"
+                              : "text-rose-600 dark:text-rose-400"
                         }`}
                       >
-                        {adjustment.type === "add" || adjustment.type === "return"
-                          ? "+"
-                          : "-"}
+                        {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
                         {item.quantity}
                       </span>
                     </div>
@@ -730,7 +757,7 @@ export default function AdjustmentDetailPage() {
                         {item.stockName || item.stockId}
                       </span>
                     </div>
-                    {adjustment.type === "transfer" && (
+                    {isTransfer && (
                       <>
                         <div className="w-5 h-5 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center shadow-xs text-slate-400">
                           →

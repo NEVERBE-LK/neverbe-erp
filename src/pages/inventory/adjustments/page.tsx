@@ -21,6 +21,7 @@ import {
   IconDotsVertical,
   IconChecklist,
   IconTrash,
+  IconAdjustments,
 } from "@tabler/icons-react";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import PageContainer from "@/pages/components/container/PageContainer";
@@ -35,13 +36,13 @@ import {
 } from "@/model/InventoryAdjustment";
 import NewAdjustmentModal from "./components/NewAdjustmentModal";
 
-type AdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
+type AdjustmentType = "add" | "remove" | "damage" | "return" | "transfer" | "mixed";
 
 interface Adjustment {
   id: string;
   type: AdjustmentType;
   reason: string;
-  items: { productName: string; quantity: number }[];
+  items: { type?: AdjustmentType; productName: string; quantity: number }[];
   status: AdjustmentStatus;
   createdAt: string;
   adjustedByName?: string;
@@ -53,6 +54,7 @@ const TYPE_LABELS: Record<AdjustmentType, string> = {
   damage: "Damaged Goods",
   return: "Customer Return",
   transfer: "Stock Transfer",
+  mixed: "Mixed Types",
 };
 
 const TYPE_COLORS: Record<AdjustmentType, string> = {
@@ -61,6 +63,7 @@ const TYPE_COLORS: Record<AdjustmentType, string> = {
   damage: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40",
   return: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/40",
   transfer: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-200/60 dark:border-purple-800/40",
+  mixed: "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700",
 };
 
 const TYPE_ICONS: Record<AdjustmentType, React.ReactNode> = {
@@ -69,6 +72,7 @@ const TYPE_ICONS: Record<AdjustmentType, React.ReactNode> = {
   damage: <IconAlertTriangle size={14} className="text-amber-600 dark:text-amber-400" />,
   return: <IconRotateDot size={14} className="text-blue-600 dark:text-blue-400" />,
   transfer: <IconArrowsExchange size={14} className="text-purple-600 dark:text-purple-400" />,
+  mixed: <IconAdjustments size={14} className="text-slate-700 dark:text-slate-300" />,
 };
 
 const renderStatusPill = (status: any) => {
@@ -403,28 +407,24 @@ const AdjustmentsPage = () => {
 
   return (
     <PageContainer title="Inventory Adjustments">
-      <div className="w-full space-y-6">
+      <div className="w-full space-y-5">
         {/* Header */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-card-border dark:border-card-border-dark">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
-            <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
-                Inventory Control
+            <div className="w-1 h-7 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+                Inventory Adjustments
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+                {pagination.total} entries
               </span>
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
-                  Inventory Adjustments
-                </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
-                  {pagination.total} items
-                </span>
-              </div>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => setIsModalOpen(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs hover:shadow transition-all cursor-pointer self-start md:self-auto"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs transition-all cursor-pointer border-none"
           >
             <IconPlus size={16} />
             New Adjustment
@@ -441,7 +441,7 @@ const AdjustmentsPage = () => {
         />
 
         {/* Filters */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 shadow-xs">
           <Form
             form={form}
             layout="vertical"
@@ -449,8 +449,8 @@ const AdjustmentsPage = () => {
             initialValues={{ search: "", type: "" }}
             className="w-full"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 items-end">
-              <Form.Item name="search" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Search</span>} className="!mb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+              <Form.Item name="search" label={<span className="text-xs font-semibold text-text-sub">Search</span>} className="!mb-0">
                 <Input
                   prefix={<IconSearch size={15} className="text-slate-400" />}
                   placeholder="Search by Ref or reason..."
@@ -458,7 +458,7 @@ const AdjustmentsPage = () => {
                   className="rounded-xl h-10 w-full"
                 />
               </Form.Item>
-              <Form.Item name="type" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Type</span>} className="!mb-0">
+              <Form.Item name="type" label={<span className="text-xs font-semibold text-text-sub">Type</span>} className="!mb-0">
                 <Select
                   className="h-10 rounded-xl w-full"
                   placeholder="Select Type"
@@ -469,9 +469,10 @@ const AdjustmentsPage = () => {
                   <Select.Option value="damage">Damaged Goods</Select.Option>
                   <Select.Option value="return">Customer Return</Select.Option>
                   <Select.Option value="transfer">Stock Transfer</Select.Option>
+                  <Select.Option value="mixed">Mixed Types</Select.Option>
                 </Select>
               </Form.Item>
-              <Form.Item name="status" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Status</span>} className="!mb-0">
+              <Form.Item name="status" label={<span className="text-xs font-semibold text-text-sub">Status</span>} className="!mb-0">
                 <Select
                   className="h-10 rounded-xl w-full"
                   placeholder="Select Status"
@@ -490,7 +491,7 @@ const AdjustmentsPage = () => {
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl px-4 py-2.5 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all flex-1 h-10"
+                    className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl px-4 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all flex-1 h-10 border-none"
                   >
                     <IconFilter size={15} />
                     Filter
@@ -498,7 +499,7 @@ const AdjustmentsPage = () => {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 rounded-xl px-4 py-2.5 font-semibold text-xs cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors flex items-center justify-center gap-1.5 flex-1 h-10"
+                    className="bg-transparent text-text-sub border border-card-border dark:border-card-border-dark rounded-xl px-4 font-semibold text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 flex-1 h-10"
                   >
                     <IconX size={15} />
                     Clear
@@ -509,10 +510,102 @@ const AdjustmentsPage = () => {
           </Form>
         </div>
 
-        {/* Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        {/* Mobile Adjustment Cards */}
+        <div className="md:hidden space-y-3">
+          {loading ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-8 flex justify-center">
+              <Spinner size="small" />
+            </div>
+          ) : adjustments.length === 0 ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              No adjustments found
+            </div>
+          ) : (
+            adjustments.map((adj) => {
+              const adjId = adj.id || (adj as any)._id;
+              const normStatus = String(adj.status || "").toUpperCase();
+              const isPending = normStatus === "SUBMITTED";
+              const isDraft = !adj.status || normStatus === "DRAFT";
+              return (
+                <div
+                  key={adjId}
+                  onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
+                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-mono font-bold text-sm text-text-main dark:text-text-main-dark">
+                        {adjId}
+                      </div>
+                      <div className="text-[11px] text-text-sub font-mono mt-0.5">
+                        {formatDate(adj.createdAt)} · {adj.items?.length || 0} items
+                      </div>
+                    </div>
+                    {renderStatusPill(adj.status)}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold rounded-full ${
+                        TYPE_COLORS[adj.type] || "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {TYPE_ICONS[adj.type]}
+                      <span>{TYPE_LABELS[adj.type] || adj.type}</span>
+                    </span>
+                  </div>
+
+                  {adj.reason && (
+                    <div className="text-xs text-text-sub truncate">
+                      {adj.reason}
+                    </div>
+                  )}
+
+                  <div
+                    className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="text-[11px] text-text-sub truncate">
+                      By {adj.adjustedByName || "-"}
+                    </span>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      {isPending && canApprove && (
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold border-none cursor-pointer"
+                        >
+                          <IconChecklist size={13} /> Review
+                        </button>
+                      )}
+                      {isDraft && (
+                        <button
+                          type="button"
+                          onClick={() => handleDelete(adjId)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 text-[11px] font-semibold cursor-pointer"
+                        >
+                          <IconTrash size={13} /> Delete
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border-none text-[11px] font-semibold cursor-pointer"
+                      >
+                        <IconEye size={13} /> View
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Desktop Table Container */}
+        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
           <Table
-            scroll={{ x: 1000 }}
+            scroll={{ x: "max-content" }}
             columns={columns}
             dataSource={adjustments}
             loading={{ spinning: loading, indicator: <Spinner size="medium" /> }}

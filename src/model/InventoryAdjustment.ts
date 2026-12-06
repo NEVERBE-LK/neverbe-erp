@@ -1,13 +1,16 @@
 import type { Timestamp } from "./Timestamp";
 
-export type AdjustmentType =
+export type ItemAdjustmentType =
   | "add"
   | "remove"
   | "damage"
   | "return"
   | "transfer";
 
+export type AdjustmentType = ItemAdjustmentType | "mixed";
+
 export interface AdjustmentItem {
+  type?: ItemAdjustmentType;
   productId: string;
   productName: string;
   variantId?: string;
@@ -45,14 +48,16 @@ export const ADJUSTMENT_TYPE_LABELS: Record<AdjustmentType, string> = {
   damage: "Damaged Goods",
   return: "Customer Return",
   transfer: "Stock Transfer",
+  mixed: "Mixed Types",
 };
 
 export const ADJUSTMENT_TYPE_COLORS: Record<AdjustmentType, string> = {
-  add: "bg-green-100 text-green-800",
-  remove: "bg-red-100 text-red-800",
-  damage: "bg-orange-100 text-orange-800",
-  return: "bg-blue-100 text-blue-800",
-  transfer: "bg-purple-100 text-purple-800",
+  add: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  remove: "bg-rose-50 text-rose-700 border-rose-200",
+  damage: "bg-amber-50 text-amber-700 border-amber-200",
+  return: "bg-blue-50 text-blue-700 border-blue-200",
+  transfer: "bg-purple-50 text-purple-700 border-purple-200",
+  mixed: "bg-slate-100 text-slate-800 border-slate-300",
 };
 
 export type AdjustmentStatus =

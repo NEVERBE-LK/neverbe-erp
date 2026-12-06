@@ -307,31 +307,66 @@ const InventoryPage = () => {
     },
   ];
 
+  const visibleUnits = inventoryItems.reduce((sum, i) => sum + Number(i.quantity || 0), 0);
+  const lowStockCount = inventoryItems.filter((i) => i.quantity > 0 && i.quantity <= 5).length;
+  const outOfStockCount = inventoryItems.filter((i) => i.quantity === 0).length;
+
   return (
     <PageContainer title="Stock Overview" description="Physical Stock & Inventory Overview">
-      <Space direction="vertical" size="large" className="w-full">
+      <div className="w-full space-y-5">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-2 gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-card-border dark:border-card-border-dark">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
-            <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
-                Inventory Control
+            <div className="w-1 h-7 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+                Stock Overview
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+                {pagination.total} items
               </span>
-              <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
-                  Stock Overview
-                </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
-                  {pagination.total} items
-                </span>
-              </div>
             </div>
           </div>
         </div>
 
+        {/* Summary KPI Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub font-mono block">
+              Total SKUs
+            </span>
+            <span className="text-lg sm:text-xl font-bold text-text-main dark:text-text-main-dark font-mono mt-1 block">
+              {pagination.total.toLocaleString()}
+            </span>
+          </div>
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub font-mono block">
+              Units (This Page)
+            </span>
+            <span className="text-lg sm:text-xl font-bold text-emerald-700 dark:text-emerald-400 font-mono mt-1 block">
+              {visibleUnits.toLocaleString()}
+            </span>
+          </div>
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub font-mono block">
+              Low Stock (≤5)
+            </span>
+            <span className="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400 font-mono mt-1 block">
+              {lowStockCount}
+            </span>
+          </div>
+          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub font-mono block">
+              Out of Stock
+            </span>
+            <span className="text-lg sm:text-xl font-bold text-rose-600 dark:text-rose-400 font-mono mt-1 block">
+              {outOfStockCount}
+            </span>
+          </div>
+        </div>
+
         {/* Filters Card */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 shadow-xs">
           <Form
             form={form}
             layout="vertical"
@@ -339,16 +374,16 @@ const InventoryPage = () => {
             initialValues={{ search: "", productId: undefined, variantId: undefined, size: undefined, stockId: undefined }}
             className="w-full"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3 items-end">
-              <Form.Item name="search" label="Search" className="!mb-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 items-end">
+              <Form.Item name="search" label={<span className="text-xs font-semibold text-text-sub">Search</span>} className="!mb-0">
                 <Input
                   prefix={<IconSearch size={15} className="text-slate-400" />}
                   placeholder="Search item name..."
                   allowClear
-                  className="rounded-xl w-full"
+                  className="rounded-xl w-full h-10"
                 />
               </Form.Item>
-              <Form.Item name="productId" label="Product" className="!mb-0">
+              <Form.Item name="productId" label={<span className="text-xs font-semibold text-text-sub">Product</span>} className="!mb-0">
                 <Select
                   showSearch
                   optionFilterProp="label"
@@ -358,14 +393,14 @@ const InventoryPage = () => {
                       .toLowerCase()
                       .includes(input.toLowerCase())
                   }
-                  className="rounded-xl w-full"
+                  className="rounded-xl w-full h-10"
                   placeholder="Select Product"
                   onChange={handleProductChange}
                   allowClear
                   options={products.map((p) => ({ value: p.id, label: p.label }))}
                 />
               </Form.Item>
-              <Form.Item name="variantId" label="Variant" className="!mb-0">
+              <Form.Item name="variantId" label={<span className="text-xs font-semibold text-text-sub">Variant</span>} className="!mb-0">
                 <Select
                   showSearch
                   optionFilterProp="label"
@@ -375,7 +410,7 @@ const InventoryPage = () => {
                       .toLowerCase()
                       .includes(input.toLowerCase())
                   }
-                  className="rounded-xl w-full"
+                  className="rounded-xl w-full h-10"
                   placeholder="Select Variant"
                   loading={variantLoading}
                   disabled={!variants.length}
@@ -383,7 +418,7 @@ const InventoryPage = () => {
                   options={variants.map((v) => ({ value: v.id, label: v.label }))}
                 />
               </Form.Item>
-              <Form.Item name="size" label="Size" className="!mb-0">
+              <Form.Item name="size" label={<span className="text-xs font-semibold text-text-sub">Size</span>} className="!mb-0">
                 <Select
                   showSearch
                   optionFilterProp="label"
@@ -393,13 +428,13 @@ const InventoryPage = () => {
                       .toLowerCase()
                       .includes(input.toLowerCase())
                   }
-                  className="rounded-xl w-full"
+                  className="rounded-xl w-full h-10"
                   placeholder="Select Size"
                   allowClear
                   options={sizes.map((s) => ({ value: s.id, label: s.label }))}
                 />
               </Form.Item>
-              <Form.Item name="stockId" label="Location" className="!mb-0">
+              <Form.Item name="stockId" label={<span className="text-xs font-semibold text-text-sub">Location</span>} className="!mb-0">
                 <Select
                   showSearch
                   optionFilterProp="label"
@@ -409,7 +444,7 @@ const InventoryPage = () => {
                       .toLowerCase()
                       .includes(input.toLowerCase())
                   }
-                  className="rounded-xl w-full"
+                  className="rounded-xl w-full h-10"
                   placeholder="Select Location"
                   allowClear
                   options={stockLocations.map((s) => ({ value: s.id, label: s.label }))}
@@ -419,7 +454,7 @@ const InventoryPage = () => {
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer"
+                    className="flex-1 h-10 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer border-none"
                   >
                     <IconFilter size={14} />
                     Filter
@@ -427,7 +462,7 @@ const InventoryPage = () => {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all cursor-pointer"
+                    className="flex-1 h-10 inline-flex items-center justify-center gap-1.5 px-3 rounded-xl border border-card-border dark:border-card-border-dark bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-text-sub text-xs font-medium transition-all cursor-pointer"
                   >
                     <IconX size={14} />
                     Clear
@@ -438,10 +473,77 @@ const InventoryPage = () => {
           </Form>
         </div>
 
-        {/* Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        {/* Mobile Cards */}
+        <div className="md:hidden space-y-3">
+          {loading ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-8 flex justify-center">
+              <Spinner size="small" />
+            </div>
+          ) : inventoryItems.length === 0 ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              No stock records found
+            </div>
+          ) : (
+            inventoryItems.map((record) => {
+              const imageUrl = (record as any).thumbnail;
+              const productName = (record as any).productName;
+              const variantName = (record as any).variantName || "";
+              return (
+                <div
+                  key={record.id}
+                  onClick={() => {
+                    setSelectedItem(record);
+                    setIsViewModalOpen(true);
+                  }}
+                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 shadow-xs space-y-2.5 cursor-pointer"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="w-11 h-11 rounded-xl overflow-hidden border border-card-border bg-slate-50 shrink-0 flex items-center justify-center">
+                      {imageUrl ? (
+                        <img src={imageUrl} alt={productName} className="w-full h-full object-cover" />
+                      ) : (
+                        <IconStack2 size={18} className="text-slate-400" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-bold text-text-main dark:text-text-main-dark truncate">
+                        {productName}
+                      </div>
+                      <div className="text-[11px] text-text-sub truncate">
+                        {variantName || "Standard"} · Size {record.size}
+                      </div>
+                    </div>
+                    <span
+                      className={`shrink-0 px-2 py-0.5 rounded-lg text-[10px] font-bold font-mono ${
+                        record.quantity === 0
+                          ? "bg-rose-50 text-rose-700"
+                          : record.quantity <= 5
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-emerald-50 text-emerald-700"
+                      }`}
+                    >
+                      {record.quantity === 0 ? "Out" : `${record.quantity} Units`}
+                    </span>
+                  </div>
+                  <div className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between text-[11px] text-text-sub">
+                    <span className="inline-flex items-center gap-1 truncate">
+                      <IconMapPin size={13} className="shrink-0" />
+                      {record.stockName}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-text-main dark:text-text-main-dark shrink-0">
+                      <IconEye size={13} /> View
+                    </span>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Desktop Table Container */}
+        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
           <Table
-            scroll={{ x: 1000 }}
+            scroll={{ x: "max-content" }}
             columns={columns}
             dataSource={inventoryItems}
             rowKey="id"
@@ -452,7 +554,7 @@ const InventoryPage = () => {
             className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
           />
         </div>
-      </Space>
+      </div>
 
       {/* View Item Details Modal */}
       <Modal

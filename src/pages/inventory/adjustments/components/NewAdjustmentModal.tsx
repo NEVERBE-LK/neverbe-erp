@@ -24,7 +24,8 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 const labelClass =
   "block text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 ml-0.5";
 
-type AdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
+type ItemAdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
+type AdjustmentDocType = ItemAdjustmentType | "mixed";
 
 interface Product {
   id: string;
@@ -49,6 +50,7 @@ interface Stock {
 }
 
 interface AdjustmentItem {
+  type: ItemAdjustmentType;
   productId: string;
   productName: string;
   variantId?: string;
@@ -62,45 +64,54 @@ interface AdjustmentItem {
 }
 
 const TYPE_CONFIG: Record<
-  AdjustmentType,
-  { label: string; icon: React.ReactNode; color: string; activeClass: string }
+  AdjustmentDocType,
+  { label: string; shortLabel: string; icon: React.ReactNode; badgeClass: string; activeClass: string }
 > = {
   add: {
     label: "Stock Addition",
-    icon: <IconTrendingUp size={16} />,
-    color: "emerald",
-    activeClass:
-      "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-700 shadow-xs",
+    shortLabel: "Add",
+    icon: <IconTrendingUp size={15} />,
+    badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    activeClass: "bg-emerald-50 text-emerald-700 border-emerald-300 shadow-xs",
   },
   remove: {
     label: "Stock Removal",
-    icon: <IconTrendingDown size={16} />,
-    color: "rose",
-    activeClass:
-      "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-400 border-rose-300 dark:border-rose-700 shadow-xs",
+    shortLabel: "Remove",
+    icon: <IconTrendingDown size={15} />,
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+    activeClass: "bg-rose-50 text-rose-700 border-rose-300 shadow-xs",
   },
   damage: {
     label: "Damaged Goods",
-    icon: <IconAlertTriangle size={16} />,
-    color: "amber",
-    activeClass:
-      "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-700 shadow-xs",
+    shortLabel: "Damage",
+    icon: <IconAlertTriangle size={15} />,
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+    activeClass: "bg-amber-50 text-amber-700 border-amber-300 shadow-xs",
   },
   return: {
     label: "Customer Return",
-    icon: <IconRotateDot size={16} />,
-    color: "blue",
-    activeClass:
-      "bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-400 border-blue-300 dark:border-blue-700 shadow-xs",
+    shortLabel: "Return",
+    icon: <IconRotateDot size={15} />,
+    badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+    activeClass: "bg-blue-50 text-blue-700 border-blue-300 shadow-xs",
   },
   transfer: {
     label: "Stock Transfer",
-    icon: <IconArrowsExchange size={16} />,
-    color: "purple",
-    activeClass:
-      "bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-400 border-purple-300 dark:border-purple-700 shadow-xs",
+    shortLabel: "Transfer",
+    icon: <IconArrowsExchange size={15} />,
+    badgeClass: "bg-purple-50 text-purple-700 border-purple-200",
+    activeClass: "bg-purple-50 text-purple-700 border-purple-300 shadow-xs",
+  },
+  mixed: {
+    label: "Mixed Types",
+    shortLabel: "Mixed",
+    icon: <IconAdjustments size={15} />,
+    badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
+    activeClass: "bg-slate-100 text-slate-900 border-slate-300 shadow-xs",
   },
 };
+
+const ITEM_TYPE_KEYS: ItemAdjustmentType[] = ["add", "remove", "damage", "return", "transfer"];
 
 interface NewAdjustmentModalProps {
   open: boolean;
@@ -122,7 +133,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
   const [stocks, setStocks] = useState<Stock[]>([]);
 
   // Form State
-  const [type, setType] = useState<AdjustmentType>("add");
+  const [itemType, setItemType] = useState<ItemAdjustmentType>("add");
   const [reason, setReason] = useState("");
   const [notes, setNotes] = useState("");
   const [items, setItems] = useState<AdjustmentItem[]>([]);
@@ -190,7 +201,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
   // Reset form when modal closes
   useEffect(() => {
     if (!open) {
-      setType("add");
+      setItemType("add");
       setReason("");
       setNotes("");
       setItems([]);
@@ -205,13 +216,19 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
     }
   }, [open]);
 
+  const docType: AdjustmentDocType = useMemo(() => {
+    if (items.length === 0) return itemType;
+    const unique = new Set(items.map((i) => i.type));
+    return unique.size > 1 ? "mixed" : items[0].type;
+  }, [items, itemType]);
+
   const handleAddItem = () => {
     if (!selectedProduct || !size || quantity <= 0 || !stockId) {
       toast.error("Please fill all item fields");
       return;
     }
 
-    if (type === "transfer" && !destinationStockId) {
+    if (itemType === "transfer" && !destinationStockId) {
       toast.error("Please select destination stock location for transfer");
       return;
     }
@@ -229,6 +246,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
     if (!product || !stock) return;
 
     const newItem: AdjustmentItem = {
+      type: itemType,
       productId: product.id,
       productName: product.label,
       variantId: selectedVariant || undefined,
@@ -237,7 +255,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
       quantity,
       stockId: stock.id,
       stockName: stock.label,
-      ...(type === "transfer" && destStock
+      ...(itemType === "transfer" && destStock
         ? {
             destinationStockId: destStock.id,
             destinationStockName: destStock.label,
@@ -284,7 +302,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
           fd.append(
             "data",
             JSON.stringify({
-              type,
+              type: docType,
               reason,
               notes,
               items,
@@ -372,16 +390,38 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
       },
     },
     {
+      title: "Type",
+      key: "type",
+      render: (_, item) => {
+        const conf = TYPE_CONFIG[item.type] || TYPE_CONFIG.add;
+        return (
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${conf.badgeClass}`}>
+            {conf.shortLabel}
+          </span>
+        );
+      },
+    },
+    {
       title: "Qty",
       key: "qty",
-      render: (_, item) => (
-        <span
-          className={`font-bold text-xs ${type === "add" || type === "return" ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}
-        >
-          {type === "add" || type === "return" ? "+" : "-"}
-          {item.quantity}
-        </span>
-      ),
+      render: (_, item) => {
+        const isPositive = item.type === "add" || item.type === "return";
+        const isTransfer = item.type === "transfer";
+        return (
+          <span
+            className={`font-bold text-xs font-mono ${
+              isTransfer
+                ? "text-purple-600 dark:text-purple-400"
+                : isPositive
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-rose-600 dark:text-rose-400"
+            }`}
+          >
+            {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
+            {item.quantity}
+          </span>
+        );
+      },
     },
     {
       title: "Location",
@@ -391,7 +431,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
           <span className="text-[10px] font-bold text-slate-900 dark:text-slate-100">
             {item.stockName}
           </span>
-          {type === "transfer" && (
+          {item.type === "transfer" && (
             <span className="text-[10px] text-purple-600 dark:text-purple-400">
               → {item.destinationStockName}
             </span>
@@ -454,46 +494,51 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
           <Spinner size="large" />
         </div>
       ) : (
-        <div className="p-6 space-y-6 max-h-[80vh] overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-          {/* Top Segment: Adjustment Type Selector */}
-          <div>
-            <label className={labelClass}>Select Adjustment Type</label>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-              {(Object.keys(TYPE_CONFIG) as AdjustmentType[]).map((tKey) => {
-                const conf = TYPE_CONFIG[tKey];
-                const isSelected = type === tKey;
-                return (
-                  <button
-                    key={tKey}
-                    type="button"
-                    onClick={() => {
-                      setType(tKey);
-                      setItems([]);
-                    }}
-                    className={`flex items-center gap-2.5 p-3 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-                      isSelected
-                        ? conf.activeClass
-                        : "bg-slate-50 dark:bg-slate-800/40 text-slate-600 dark:text-slate-400 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
-                    }`}
-                  >
-                    <span>{conf.icon}</span>
-                    <span className="truncate">{conf.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Left Panel: Item Builder & Item List Table */}
-            <div className="lg:col-span-7 space-y-6">
+        <div className="p-4 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto no-scrollbar">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Left Panel: Item Builder & Item List */}
+            <div className="lg:col-span-7 space-y-5">
               {/* Item Builder Box */}
-              <div className="bg-slate-50/50 dark:bg-slate-800/40 p-5 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-4">
-                <div className="flex items-center gap-2 border-b border-slate-200/60 dark:border-slate-800 pb-2.5 mb-2">
-                  <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
-                    Item Builder
-                  </h4>
+              <div className="bg-slate-50/70 dark:bg-slate-800/40 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-4">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-200/60 dark:border-slate-800 pb-2.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
+                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
+                      Item Builder
+                    </h4>
+                  </div>
+                  <span className="text-[10px] text-text-sub font-mono">
+                    Mix types per item
+                  </span>
+                </div>
+
+                {/* Per-Item Adjustment Type Pills */}
+                <div>
+                  <label className={labelClass}>Item Action Type</label>
+                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                    {ITEM_TYPE_KEYS.map((tKey) => {
+                      const conf = TYPE_CONFIG[tKey];
+                      const isSelected = itemType === tKey;
+                      return (
+                        <button
+                          key={tKey}
+                          type="button"
+                          onClick={() => {
+                            setItemType(tKey);
+                            if (tKey !== "transfer") setDestinationStockId("");
+                          }}
+                          className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer ${
+                            isSelected
+                              ? conf.activeClass
+                              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                          }`}
+                        >
+                          {conf.icon}
+                          <span className="truncate">{conf.shortLabel}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 {/* Product Live Preview Header */}
@@ -645,7 +690,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                       }))}
                     />
                   </div>
-                  {type === "transfer" && (
+                  {itemType === "transfer" && (
                     <div>
                       <label className={labelClass}>
                         Destination Location
@@ -683,24 +728,77 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                 </div>
               </div>
 
-              {/* Items Table Box */}
+              {/* Items Table / Mobile List Box */}
               <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
-                <div className="px-5 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-between items-center">
+                <div className="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-between items-center">
                   <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 font-mono">
                     Items List ({items.length})
                   </span>
                 </div>
 
-                <Table
-                  bordered={false}
-                  scroll={{ y: 220, x: 500 }}
-                  columns={columns}
-                  dataSource={items}
-                  size="small"
-                  rowKey={(_, idx) => idx as number}
-                  pagination={false}
-                  className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:dark:!text-slate-400 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3"
-                />
+                {/* Mobile Items Cards */}
+                <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-[260px] overflow-y-auto">
+                  {items.length === 0 ? (
+                    <div className="p-6 text-center text-xs text-text-sub font-mono">
+                      No items added yet
+                    </div>
+                  ) : (
+                    items.map((item, idx) => {
+                      const conf = TYPE_CONFIG[item.type] || TYPE_CONFIG.add;
+                      const isPositive = item.type === "add" || item.type === "return";
+                      const isTransfer = item.type === "transfer";
+                      return (
+                        <div key={idx} className="p-3.5 flex items-start justify-between gap-2">
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <div className="flex items-center gap-1.5 flex-wrap">
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${conf.badgeClass}`}>
+                                {conf.shortLabel}
+                              </span>
+                              <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                                {item.productName}
+                              </span>
+                            </div>
+                            <div className="text-[11px] text-slate-500 font-mono">
+                              {item.variantName ? `${item.variantName} · ` : ""}{item.size} · {item.stockName}
+                              {item.type === "transfer" && item.destinationStockName ? ` → ${item.destinationStockName}` : ""}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2 shrink-0">
+                            <span
+                              className={`text-xs font-bold font-mono ${
+                                isTransfer ? "text-purple-600" : isPositive ? "text-emerald-600" : "text-rose-600"
+                              }`}
+                            >
+                              {isTransfer ? "⇄" : isPositive ? "+" : "-"}
+                              {item.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveItem(idx)}
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border-none bg-transparent cursor-pointer"
+                            >
+                              <IconTrash size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+
+                {/* Desktop Table */}
+                <div className="hidden md:block">
+                  <Table
+                    bordered={false}
+                    scroll={{ y: 220, x: 520 }}
+                    columns={columns}
+                    dataSource={items}
+                    size="small"
+                    rowKey={(_, idx) => idx as number}
+                    pagination={false}
+                    className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:dark:!text-slate-400 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3"
+                  />
+                </div>
               </div>
             </div>
 
@@ -739,13 +837,13 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                 </div>
 
                 {/* Summary Card */}
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 rounded-2xl shadow-xs flex justify-between items-center">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 rounded-2xl shadow-xs flex justify-between items-center gap-3">
                   <div className="flex flex-col">
                     <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest font-mono">
-                      Selected Type
+                      Adjustment Summary
                     </span>
                     <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
-                      {TYPE_CONFIG[type].label}
+                      {TYPE_CONFIG[docType].label}
                     </span>
                   </div>
                   <div className="flex flex-col text-right">
@@ -753,7 +851,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                       Items Count
                     </span>
                     <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">
-                      {items.length} SKUs
+                      {items.length} Lines
                     </span>
                   </div>
                 </div>
