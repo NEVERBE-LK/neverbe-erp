@@ -9,6 +9,7 @@ import {
 } from "@/lib/urlFilters";
 import {
   IconEye,
+  IconFilter,
   IconSearch,
   IconX,
   IconCreditCard,
@@ -108,19 +109,6 @@ const OrdersPage = () => {
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
   // --- Active Filter Watchers ---
-  const searchVal = Form.useWatch("search", form);
-  const paymentVal = Form.useWatch("payment", form);
-  const statusVal = Form.useWatch("status", form);
-  const fromVal = Form.useWatch("from", form);
-  const dateRangeVal = Form.useWatch("dateRange", form);
-
-  const hasActiveFilters = Boolean(
-    (searchVal && String(searchVal).trim()) ||
-      (!isPaymentPendingView && paymentVal && paymentVal !== "all") ||
-      (!isProcessingView && statusVal && statusVal !== "all") ||
-      (fromVal && fromVal !== "all") ||
-      (Array.isArray(dateRangeVal) && dateRangeVal.length === 2),
-  );
 
   // --- Bulk Action State ---
   const [isBulkLoading, setIsBulkLoading] = useState(false);
@@ -846,12 +834,6 @@ const OrdersPage = () => {
                 prefix={<IconSearch size={16} className="text-text-sub shrink-0" />}
                 placeholder="Search order #, tracking #, or customer..."
                 allowClear
-                onPressEnter={() => handleFilterSubmit(form.getFieldsValue())}
-                onChange={(e) => {
-                  if (!e.target.value) {
-                    handleFilterSubmit({ ...form.getFieldsValue(), search: "" });
-                  }
-                }}
                 className="rounded-xl h-10 border-card-border bg-background text-xs w-full"
               />
             </Form.Item>
@@ -860,9 +842,6 @@ const OrdersPage = () => {
               <Form.Item name="payment" className="!mb-0 w-full lg:w-auto">
                 <Select
                   className="h-10 w-full lg:min-w-[145px] rounded-xl text-xs"
-                  onChange={(value) =>
-                    handleFilterSubmit({ ...form.getFieldsValue(), payment: value })
-                  }
                   popupMatchSelectWidth={false}
                 >
                   <Option value="all">Payment: All</Option>
@@ -879,9 +858,6 @@ const OrdersPage = () => {
               <Form.Item name="status" className="!mb-0 w-full lg:w-auto">
                 <Select
                   className="h-10 w-full lg:min-w-[145px] rounded-xl text-xs"
-                  onChange={(value) =>
-                    handleFilterSubmit({ ...form.getFieldsValue(), status: value })
-                  }
                   popupMatchSelectWidth={false}
                 >
                   <Option value="all">Status: All</Option>
@@ -897,9 +873,6 @@ const OrdersPage = () => {
             <Form.Item name="from" className="!mb-0 w-full lg:w-auto">
               <Select
                 className="h-10 w-full lg:min-w-[135px] rounded-xl text-xs"
-                onChange={(value) =>
-                  handleFilterSubmit({ ...form.getFieldsValue(), from: value })
-                }
                 popupMatchSelectWidth={false}
               >
                 <Option value="all">Channel: All</Option>
@@ -913,22 +886,27 @@ const OrdersPage = () => {
               <RangePicker
                 allowClear
                 placeholder={["Start Date", "End Date"]}
-                onChange={(val) =>
-                  handleFilterSubmit({ ...form.getFieldsValue(), dateRange: val || undefined })
-                }
                 className="h-10 w-full lg:w-60 rounded-xl border-card-border text-xs"
               />
             </Form.Item>
 
-            {hasActiveFilters && (
+            <div className="flex items-center gap-2 sm:col-span-2 lg:col-span-1 w-full lg:w-auto">
+              <Button
+                type="primary"
+                htmlType="submit"
+                icon={<IconFilter size={15} />}
+                className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer flex-1 lg:flex-none"
+              >
+                Filter
+              </Button>
               <Button
                 icon={<IconX size={14} />}
                 onClick={handleClearFilters}
-                className="border border-card-border text-text-sub hover:text-rose-600 text-xs font-semibold h-10 px-3.5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1 bg-transparent w-full sm:w-auto"
+                className="border border-card-border text-text-sub hover:text-rose-600 text-xs font-semibold h-10 px-3.5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-1 bg-transparent flex-1 lg:flex-none"
               >
-                Reset
+                Clear
               </Button>
-            )}
+            </div>
           </Form>
         </div>
 

@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import Spinner from "@/pages/components/shared/Spinner";
 import { SpammerRecord } from "@/model/SpammerRecord";
 import {
+  IconFilter,
   IconSearch,
   IconPlus,
   IconTrash,
@@ -16,6 +17,7 @@ import {
   IconMail,
   IconMapPin,
   IconReload,
+  IconX,
 } from "@tabler/icons-react";
 import PageContainer from "../../components/container/PageContainer";
 import { formatSLDateTime } from "@/utils/dateUtils";
@@ -28,6 +30,7 @@ const SpammersPage = () => {
   const [spammers, setSpammers] = useState<SpammerRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchText, setSearchText] = useState(() => getUrlString(searchParams, "search", ""));
+  const [searchInput, setSearchInput] = useState(() => getUrlString(searchParams, "search", ""));
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
@@ -51,9 +54,17 @@ const SpammersPage = () => {
     fetchSpammers();
   }, []);
 
-  useEffect(() => {
-    syncUrlParams(setSearchParams, { search: searchText.trim() });
-  }, [searchText, setSearchParams]);
+  const handleFilterSubmit = () => {
+    const trimmed = searchInput.trim();
+    setSearchText(trimmed);
+    syncUrlParams(setSearchParams, { search: trimmed });
+  };
+
+  const handleClearFilters = () => {
+    setSearchInput("");
+    setSearchText("");
+    syncUrlParams(setSearchParams, { search: "" });
+  };
 
   const handleOpenModal = () => {
     form.resetFields();
@@ -261,15 +272,33 @@ const SpammersPage = () => {
         </div>
 
         {/* Search Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-4 flex items-center gap-4">
+        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <Input
             placeholder="Search by phone, email, name, or reason..."
             prefix={<IconSearch size={16} className="text-text-sub mr-2" />}
-            value={searchText}
-            onChange={(e) => setSearchText(e.target.value)}
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            onPressEnter={handleFilterSubmit}
             allowClear
-            className="h-10 rounded-lg text-xs"
+            className="h-10 rounded-lg text-xs flex-1"
           />
+          <div className="flex items-center gap-2 shrink-0">
+            <AntButton
+              type="primary"
+              icon={<IconFilter size={15} />}
+              onClick={handleFilterSubmit}
+              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
+            >
+              Filter
+            </AntButton>
+            <AntButton
+              icon={<IconX size={15} />}
+              onClick={handleClearFilters}
+              className="h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
+            >
+              Clear
+            </AntButton>
+          </div>
         </div>
 
         {/* Spammers Table */}

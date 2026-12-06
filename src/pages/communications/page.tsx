@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Table, Input, Button, Modal, Descriptions, Form, Select, Row, Col, Dropdown } from "antd";
 import type { MenuProps } from "antd";
-import { IconSearch, IconEye, IconRefresh, IconMessage2, IconPlus, IconDotsVertical } from "@tabler/icons-react";
+import { IconSearch, IconEye, IconFilter, IconX, IconMessage2, IconPlus, IconDotsVertical } from "@tabler/icons-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { getUrlInt, getUrlString, syncUrlParams } from "@/lib/urlFilters";
 import api from "@/lib/api";
@@ -262,18 +262,22 @@ const CommunicationsPage = () => {
             />
             <Button 
               type="primary" 
+              icon={<IconFilter size={15} />}
               onClick={() => fetchLogs(1, pagination.pageSize, searchText)}
               className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer shrink-0"
             >
-              Search
+              Filter
             </Button>
           </div>
           <Button 
-            icon={<IconRefresh size={16} />} 
-            onClick={() => fetchLogs(1, pagination.pageSize, "")}
+            icon={<IconX size={15} />} 
+            onClick={() => {
+              setSearchText("");
+              fetchLogs(1, pagination.pageSize, "");
+            }}
             className="w-full sm:w-auto justify-center h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
           >
-            Refresh
+            Clear
           </Button>
         </div>
 
