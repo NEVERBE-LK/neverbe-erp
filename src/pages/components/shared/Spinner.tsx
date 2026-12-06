@@ -45,7 +45,7 @@ const Spinner = ({
 
   if (fullscreen) {
     return (
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/60 dark:bg-slate-950/60 backdrop-blur-md transition-all duration-300">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/60 backdrop-blur-xl saturate-150 transition-all duration-300">
         {spinnerElement}
       </div>
     );
@@ -80,7 +80,7 @@ export const PageLoader = ({
   <div
     className={
       fullScreen
-        ? "flex items-center justify-center min-h-screen bg-canvas dark:bg-canvas-dark"
+        ? "fixed inset-0 z-[9999] flex items-center justify-center bg-white/60 backdrop-blur-xl saturate-150 transition-all duration-300"
         : "flex-1 flex items-center justify-center min-h-[55vh]"
     }
   >
