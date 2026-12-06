@@ -101,7 +101,7 @@ const DailyEarnings = () => {
           </div>
 
           {/* Grid of other metrics */}
-          <div className="grid grid-cols-2 gap-4 flex-[2]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-[2]">
             {/* Gross Sales */}
             <div className="border border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 rounded-lg p-4 transition-all hover:border-slate-200/60">
               <span className="text-[11px] font-medium text-slate-400 block mb-1">

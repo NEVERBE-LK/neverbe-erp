@@ -252,7 +252,7 @@ export default function App() {
           {/* Settings */}
           <Route path="settings" element={<ProtectedRoute permission="view_settings"><Settings /></ProtectedRoute>} />
           <Route path="settings/payment-methods" element={<ProtectedRoute permission="view_payment_methods"><PaymentMethods /></ProtectedRoute>} />
-          <Route path="settings/shipping" element={<ProtectedRoute permission="view_shipping"><Shipping /></ProtectedRoute>} />
+          <Route path="settings/shipping" element={<Navigate to="/website/shipping" replace />} />
           <Route path="settings/tax" element={<ProtectedRoute permission="view_tax_settings"><TaxSettings /></ProtectedRoute>} />
 
           {/* Users & Roles */}
@@ -266,6 +266,7 @@ export default function App() {
           <Route path="website/banner" element={<ProtectedRoute permission="view_website"><Banner /></ProtectedRoute>} />
           <Route path="website/navigation" element={<ProtectedRoute permission="view_website"><Navigation /></ProtectedRoute>} />
           <Route path="website/collections" element={<ProtectedRoute permission="view_website"><Collections /></ProtectedRoute>} />
+          <Route path="website/shipping" element={<ProtectedRoute permission="view_shipping"><Shipping /></ProtectedRoute>} />
 
 
           {/* Profile */}

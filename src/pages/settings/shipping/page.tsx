@@ -238,15 +238,15 @@ const ShippingSettingsPage = () => {
     <PageContainer title="Shipping Rates">
       <div className="w-full space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
-                System Administration
+                Storefront CMS
               </span>
-              <div className="flex items-center gap-2 font-mono">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+              <div className="flex flex-wrap items-center gap-2 font-mono">
+                <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none m-0">
                   Shipping Rates & Logistics
                 </h2>
                 <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark">
@@ -259,17 +259,96 @@ const ShippingSettingsPage = () => {
             type="primary"
             icon={<IconPlus size={16} />}
             onClick={() => handleOpenDialog()}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+            className="w-full sm:w-auto justify-center bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
           >
             New Rule
           </Button>
         </div>
 
-        {/* Table Container */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
+        {/* Mobile Rule Cards */}
+        <div className="md:hidden space-y-3">
+          {loading ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              Loading shipping rules...
+            </div>
+          ) : rules.length === 0 ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              No Active Rules
+            </div>
+          ) : (
+            rules.map((record) => (
+              <div
+                key={record.id}
+                className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-3"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-sm text-text-main dark:text-text-main-dark truncate">
+                      {record.name}
+                    </div>
+                    <div className="text-[11px] text-text-sub font-mono mt-0.5">
+                      {record.isIncremental ? "Incremental Rate" : "Flat Rate"} &middot; {record.minWeight}kg – {record.maxWeight}kg
+                    </div>
+                  </div>
+                  <span
+                    className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
+                      record.isActive
+                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+                    }`}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        record.isActive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                      }`}
+                    />
+                    {record.isActive ? "ACTIVE" : "INACTIVE"}
+                  </span>
+                </div>
+
+                <div className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2">
+                  <div className="font-mono text-xs text-text-main dark:text-text-main-dark">
+                    {record.isIncremental ? (
+                      <div>
+                        <span className="font-bold">Base: Rs {record.rate.toLocaleString()}</span>
+                        <span className="block text-[10px] text-text-sub">
+                          up to {record.baseWeight}kg (+Rs {record.perKgRate}/kg extra)
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="font-bold text-sm">Rs {record.rate.toLocaleString()}</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <Button
+                      size="small"
+                      icon={<IconEdit size={14} />}
+                      onClick={() => handleOpenDialog(record)}
+                      className="rounded-lg text-xs font-semibold flex items-center"
+                    >
+                      Edit
+                    </Button>
+                    <Button
+                      size="small"
+                      danger
+                      loading={deletingId === record.id}
+                      icon={<IconTrash size={14} />}
+                      onClick={() => handleDelete(record.id!)}
+                      className="rounded-lg text-xs font-semibold flex items-center"
+                      aria-label={`Delete ${record.name}`}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table Container */}
+        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
           <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
-              scroll={{ x: 800 }}
+              scroll={{ x: "max-content" }}
               columns={columns}
               dataSource={rules}
               rowKey="id"
@@ -321,7 +400,7 @@ const ShippingSettingsPage = () => {
               <Checkbox>Incremental Calculation (Base + Per Kg)</Checkbox>
             </Form.Item>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <Form.Item
                 name="minWeight"
                 label="Min Weight (kg)"

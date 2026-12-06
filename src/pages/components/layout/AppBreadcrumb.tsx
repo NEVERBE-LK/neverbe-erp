@@ -123,6 +123,7 @@ export default function AppBreadcrumb() {
       "/inventory/grn/approvals": "GRN Approvals",
       "/inventory/adjustments": "Stock Adjustments",
       "/inventory/adjustments/create": "Create Stock Adjustment",
+      "/website/shipping": "Shipping & Delivery",
     };
 
     if (pathLabelMap[toPath]) return pathLabelMap[toPath];
@@ -153,7 +154,8 @@ export default function AppBreadcrumb() {
       orders: "Orders",
       users: "Users",
       roles: "Roles",
-      website: "Website",
+      website: "Storefront CMS",
+      shipping: "Shipping & Delivery",
       products: "Products",
       categories: "Categories",
       brands: "Brands",

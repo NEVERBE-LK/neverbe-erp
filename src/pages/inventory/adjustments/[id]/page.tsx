@@ -652,6 +652,7 @@ export default function AdjustmentDetailPage() {
           {/* Desktop Table */}
           <div className="hidden md:block overflow-x-auto">
             <Table
+              scroll={{ x: "max-content" }}
               columns={columns}
               dataSource={adjustment.items}
               rowKey={(r: any) =>

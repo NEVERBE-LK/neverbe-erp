@@ -238,12 +238,12 @@ const CommunicationsPage = () => {
         </div>
 
         {/* Search Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 flex-1 min-w-[240px]">
+        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[220px]">
             <Input
               placeholder="Search Order, Phone or Email..."
               prefix={<IconSearch size={15} className="text-text-sub" />}
-              className="h-10 rounded-xl"
+              className="h-10 rounded-xl flex-1"
               value={searchText}
               onChange={e => setSearchText(e.target.value)}
               onPressEnter={() => fetchLogs(1, pagination.pageSize, searchText)}
@@ -252,7 +252,7 @@ const CommunicationsPage = () => {
             <Button 
               type="primary" 
               onClick={() => fetchLogs(1, pagination.pageSize, searchText)}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
+              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer shrink-0"
             >
               Search
             </Button>
@@ -260,14 +260,73 @@ const CommunicationsPage = () => {
           <Button 
             icon={<IconRefresh size={16} />} 
             onClick={() => fetchLogs(1, pagination.pageSize, "")}
-            className="h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
+            className="w-full sm:w-auto justify-center h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
           >
             Refresh
           </Button>
         </div>
 
-        {/* Table Container */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
+        {/* Mobile Communication Cards */}
+        <div className="md:hidden space-y-3">
+          {loading ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              Loading communication logs...
+            </div>
+          ) : logs.length === 0 ? (
+            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+              No communication logs found
+            </div>
+          ) : (
+            logs.map((record) => {
+              const status = record.status || "DISPATCHED";
+              const isSuccess = ["COMPLETED", "SENT", "SUCCESS"].includes(status.toUpperCase());
+              return (
+                <div
+                  key={record.id}
+                  onClick={() => setSelectedLog(record)}
+                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-text-main dark:text-text-main-dark font-mono">
+                      {record.type?.replace("_", " ").toUpperCase() || "LOG"}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
+                        isSuccess
+                          ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+                      }`}
+                    >
+                      {status}
+                    </span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-bold font-mono text-text-main dark:text-text-main-dark truncate">
+                      {record.to}
+                    </div>
+                    {record.orderId && record.orderId !== "CUSTOM" && (
+                      <div className="text-[11px] font-mono text-text-sub mt-0.5">
+                        Order #{record.orderId.toUpperCase()}
+                      </div>
+                    )}
+                  </div>
+                  <div className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2 text-[11px] text-text-sub font-mono">
+                    <span>
+                      {record.createdAt ? dayjs(record.createdAt).format("DD MMM YYYY, hh:mm A") : "—"}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-bold text-text-main dark:text-text-main-dark">
+                      <IconEye size={13} />
+                      View
+                    </span>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Desktop Table Container */}
+        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
           <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               columns={columns}
@@ -315,7 +374,7 @@ const CommunicationsPage = () => {
         <Form form={form} layout="vertical" onFinish={handleSend} className="py-4">
           <div className="space-y-3">
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item label="Channel" required className="!mb-3">
                   <Select
                     value={msgType}
@@ -331,7 +390,7 @@ const CommunicationsPage = () => {
                   </Select>
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item name="orderId" label="Link to Order (Optional)" className="!mb-3">
                   <Input placeholder="e.g. 261204663854" className="h-10 rounded-xl font-mono text-xs" />
                 </Form.Item>

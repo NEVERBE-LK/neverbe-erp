@@ -140,9 +140,9 @@ const OrderStatusPanel = () => {
       subtitle="This Month"
     >
       <Spinner spinning={loading}>
-        <div className="flex flex-col md:flex-row items-center gap-6 justify-between">
+        <div className="flex flex-col md:flex-row items-center gap-5 sm:gap-6 justify-between">
           {/* Donut Chart */}
-          <div className="flex-1 flex justify-center items-center">
+          <div className="w-full flex-1 flex justify-center items-center max-w-full overflow-hidden">
             {statusData && series.some((v) => v > 0) ? (
               <Chart
                 options={chartOptions}

@@ -204,6 +204,12 @@ const Menuitems = [
         href: "/website/navigation",
         permission: "view_website",
       },
+      {
+        id: uniqueId(),
+        title: "Shipping & Delivery",
+        href: "/website/shipping",
+        permission: "view_shipping",
+      },
     ],
   },
   {
@@ -253,12 +259,6 @@ const Menuitems = [
         title: "ERP Configuration",
         href: "/settings",
         permission: "view_settings",
-      },
-      {
-        id: uniqueId(),
-        title: "Shipping & Delivery",
-        href: "/settings/shipping",
-        permission: "view_shipping",
       },
       {
         id: uniqueId(),

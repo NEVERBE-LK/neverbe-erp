@@ -251,12 +251,6 @@ const SettingPage = () => {
 
   const subModuleLaunchers = [
     {
-      title: "Shipping & Delivery",
-      description: "Courier zones, rates, & weight rules",
-      icon: <IconTruckDelivery size={20} />,
-      path: "/settings/shipping",
-    },
-    {
       title: "Payment Gateways",
       description: "Cards, Koko, PayHere & COD fees",
       icon: <IconCreditCard size={20} />,
@@ -296,7 +290,7 @@ const SettingPage = () => {
               </h2>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Button
               onClick={() => form.resetFields()}
               className="h-10 px-4 rounded-xl text-xs font-semibold border-card-border dark:border-card-border-dark text-text-sub cursor-pointer"
@@ -308,7 +302,7 @@ const SettingPage = () => {
               icon={<IconDeviceFloppy size={16} />}
               loading={saving}
               onClick={handleSave}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+              className="flex-1 sm:flex-none justify-center bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
             >
               Save Configuration
             </Button>
@@ -320,7 +314,7 @@ const SettingPage = () => {
           <span className="text-[10px] font-bold uppercase tracking-widest text-text-sub font-mono block px-1">
             Dedicated Settings Sub-modules
           </span>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono">
             {subModuleLaunchers.map((launcher) => (
               <div
                 key={launcher.path}
@@ -348,43 +342,45 @@ const SettingPage = () => {
 
         {/* Main Settings Form Workspace */}
         <Form form={form} layout="vertical">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start font-mono">
-            {/* LEFT TAB NAVIGATION SIDEBAR */}
-            <div className="lg:col-span-3 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 shadow-xs space-y-1">
-              <div className="px-3 py-2 border-b border-card-border dark:border-card-border-dark mb-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start font-mono">
+            {/* LEFT TAB NAVIGATION SIDEBAR (horizontal pills on mobile, vertical on desktop) */}
+            <div className="lg:col-span-3 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-2.5 sm:p-3 shadow-xs">
+              <div className="hidden lg:block px-3 py-2 border-b border-card-border dark:border-card-border-dark mb-2">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-text-sub">
                   Configuration Categories
                 </span>
               </div>
 
-              {settingsTabs.map((tab) => {
-                const isActive = activeTab === tab.id;
+              <div className="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0">
+                {settingsTabs.map((tab) => {
+                  const isActive = activeTab === tab.id;
 
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`w-full text-left p-3 rounded-xl transition-all cursor-pointer flex items-center justify-between border ${
-                      isActive
-                        ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 border-transparent shadow-xs"
-                        : "bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 text-text-main dark:text-text-main-dark border-transparent"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {tab.icon}
-                      <span className="font-bold text-xs truncate font-sans">
-                        {tab.label}
-                      </span>
-                    </div>
-                    <IconArrowRight size={14} className={isActive ? "opacity-100" : "opacity-0"} />
-                  </button>
-                );
-              })}
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`shrink-0 lg:w-full text-left px-3 py-2.5 lg:p-3 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 border whitespace-nowrap ${
+                        isActive
+                          ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 border-transparent shadow-xs"
+                          : "bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 text-text-main dark:text-text-main-dark border-transparent"
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 lg:gap-2.5 min-w-0">
+                        <span className="shrink-0">{tab.icon}</span>
+                        <span className="font-bold text-xs truncate font-sans">
+                          {tab.label}
+                        </span>
+                      </div>
+                      <IconArrowRight size={14} className={`hidden lg:block shrink-0 ${isActive ? "opacity-100" : "opacity-0"}`} />
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             {/* RIGHT CONFIGURATION MATRIX PANEL */}
-            <div className="lg:col-span-9 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-6">
+            <div className="lg:col-span-9 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-6">
               {/* TAB 1: GENERAL & COMPANY PROFILE */}
               {activeTab === "general" && (
                 <div className="space-y-6">
@@ -529,8 +525,8 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                        <div>
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
                           <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                             Auto-Approve Paid Online Orders
                           </span>
@@ -602,8 +598,8 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                        <div>
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
                           <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                             Auto-Reserve Inventory
                           </span>
@@ -618,8 +614,8 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                        <div>
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
                           <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                             Allow Negative Stock Sales
                           </span>
@@ -634,8 +630,8 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                        <div>
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                        <div className="min-w-0 flex-1">
                           <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                             Barcode Scanner Auto-Add
                           </span>
@@ -740,8 +736,8 @@ const SettingPage = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                      <div>
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
                         <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                           Send Manager Email Alert on Low Stock
                         </span>
@@ -754,8 +750,8 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                      <div>
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
                         <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                           Send Staff SMS Notification on New Web Order
                         </span>
@@ -768,8 +764,8 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                      <div>
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
                         <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                           Send Customer Order Confirmation Email
                         </span>
@@ -782,8 +778,8 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
-                      <div>
+                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="min-w-0 flex-1">
                         <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                           Send Customer Courier Dispatch SMS
                         </span>
@@ -905,8 +901,8 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between mb-3">
-                        <div>
+                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3 mb-3">
+                        <div className="min-w-0 flex-1">
                           <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
                             Enable Detailed Security Audit Logging
                           </span>
@@ -919,12 +915,12 @@ const SettingPage = () => {
                         </Form.Item>
                       </div>
 
-                      <div className="p-4 bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200/60 dark:border-amber-800/40 flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="p-2.5 bg-amber-600 text-white rounded-xl">
+                      <div className="p-4 bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200/60 dark:border-amber-800/40 flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3 min-w-0 flex-1">
+                          <div className="p-2.5 bg-amber-600 text-white rounded-xl shrink-0">
                             <IconLock size={20} />
                           </div>
-                          <div>
+                          <div className="min-w-0 flex-1">
                             <span className="font-bold text-xs text-amber-900 dark:text-amber-300 block font-sans">
                               System Maintenance Mode
                             </span>

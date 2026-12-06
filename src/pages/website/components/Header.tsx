@@ -5,29 +5,28 @@ const Header = ({
   setFormType,
 }: {
   formType: string;
-  setFormType: any;
+  setFormType: (tab: string) => void;
 }) => {
   const tabs = [
-    { id: "banner", label: "Banner Rotator" },
-    { id: "navigation", label: "Site Navigation" },
+    { id: "banner", label: "Banners" },
+    { id: "navigation", label: "Navigation" },
+    { id: "shipping", label: "Shipping & Delivery" },
   ];
 
   return (
-    <div className="flex justify-start border-b border-gray-200 overflow-x-auto w-full">
+    <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar w-full">
       {tabs.map((tab) => (
         <button
           key={tab.id}
+          type="button"
           onClick={() => setFormType(tab.id)}
-          className={`px-8 py-4 text-xs font-bold   transition-all relative ${
+          className={`shrink-0 whitespace-nowrap px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer border-none ${
             formType === tab.id
-              ? "text-black bg-gray-50"
-              : "text-gray-400 hover:text-black hover:bg-gray-50/50"
+              ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 shadow-xs"
+              : "bg-transparent text-text-sub hover:text-text-main hover:bg-slate-100 dark:hover:bg-slate-800/60"
           }`}
         >
           {tab.label}
-          {formType === tab.id && (
-            <div className="absolute bottom-0 left-0 w-full h-[2px] bg-green-600" />
-          )}
         </button>
       ))}
     </div>

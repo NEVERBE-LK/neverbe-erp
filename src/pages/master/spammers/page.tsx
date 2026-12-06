@@ -273,6 +273,7 @@ const SpammersPage = () => {
             </div>
           ) : (
             <Table
+              scroll={{ x: "max-content" }}
               dataSource={filteredSpammers}
               columns={columns}
               rowKey="id"

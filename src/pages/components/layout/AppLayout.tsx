@@ -52,13 +52,13 @@ export default function AppLayout() {
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
-          <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-bold font-mono flex items-center justify-center gap-2 z-50 shadow-xs print:hidden">
-            <IconAlertTriangle size={16} />
+          <div className="bg-amber-500 text-slate-950 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold font-mono flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 z-50 shadow-xs print:hidden">
+            <IconAlertTriangle size={15} className="shrink-0" />
             <span>SYSTEM MAINTENANCE MODE IS ACTIVE — Storefront checkout is locked.</span>
           </div>
         )}
 
-        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-16 flex items-center justify-between px-4 sm:px-6 z-40 print:hidden">
+        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 z-40 print:hidden">
           <div className="flex items-center gap-3">
             <Button
               type="text"
@@ -97,8 +97,8 @@ export default function AppLayout() {
           placement="left"
           onClose={() => setMenuOpen(false)}
           open={menuOpen}
-          styles={{ body: { padding: 0 } }}
-          width={260}
+          styles={{ body: { padding: 0 }, wrapper: { maxWidth: "85vw" } }}
+          width={264}
           closable={false}
         >
           <div className="h-full">

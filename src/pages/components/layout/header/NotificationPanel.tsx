@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Drawer, List, Badge, Button, Space, Typography, Tag, Empty, Tooltip, Popconfirm } from "antd";
-import { IconBell, IconCheck, IconExternalLink, IconTrash } from "@tabler/icons-react";
+import { IconBell, IconCheck, IconExternalLink, IconTrash, IconX } from "@tabler/icons-react";
 import { Notification } from "@/hooks/useNotifications";
 import { parseToDayjs } from "@/utils/dateUtils";
 import { useNavigate } from "react-router-dom";
@@ -84,19 +84,36 @@ export default function NotificationPanel({
 
     return (
       <Drawer
+        className="erp-drawer"
+        closable={false}
         title={
-          <div className="flex flex-col gap-4 w-full py-2">
-            <div className="flex items-center justify-between">
-              <Space size="middle">
-                <div className="w-8 h-8 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold">
-                   <IconBell size={18} />
+          <div className="flex flex-col gap-3 w-full">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold shrink-0">
+                  <IconBell size={17} />
                 </div>
-                <div className="flex flex-col">
-                   <Title level={5} style={{ margin: 0 }} className="font-extrabold tracking-tight uppercase text-xs text-zinc-900 dark:text-white">Notifications</Title>
-                   <Text className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono">{unreadCount} UNREAD UPDATES</Text>
+                <div className="flex flex-col min-w-0">
+                  <Title level={5} style={{ margin: 0 }} className="font-extrabold tracking-tight uppercase text-xs text-zinc-900 dark:text-white truncate">
+                    Notifications
+                  </Title>
+                  <Text className="text-[9px] font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest font-mono truncate">
+                    {unreadCount} UNREAD UPDATES
+                  </Text>
                 </div>
-              </Space>
-              <Space size={4}>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close notifications"
+                className="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors border-none bg-transparent cursor-pointer shrink-0"
+              >
+                <IconX size={18} />
+              </button>
+            </div>
+
+            {(unreadCount > 0 || notifications.length > 0) && (
+              <div className="flex flex-wrap items-center justify-end gap-1.5">
                 {unreadCount > 0 && (
                   <Button
                     type="text"
@@ -105,7 +122,7 @@ export default function NotificationPanel({
                     onClick={onMarkAllAsRead}
                     className="text-zinc-900 dark:text-zinc-100 font-bold text-[9px] uppercase tracking-widest hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg px-2.5 font-mono"
                   >
-                    Mark all
+                    Mark all read
                   </Button>
                 )}
                 {notifications.length > 0 && (
@@ -127,28 +144,28 @@ export default function NotificationPanel({
                     </Button>
                   </Popconfirm>
                 )}
-              </Space>
-            </div>
+              </div>
+            )}
 
-            <div className="flex items-center gap-1 bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
-               {["ALL", "ORDER", "STOCK", "SYSTEM"].map((t) => (
-                 <Button 
-                   key={t}
-                   type="text"
-                   size="small"
-                   onClick={() => setFilter(t)}
-                   className={`flex-1 text-[9px] font-bold uppercase tracking-widest h-8 rounded-lg border-none transition-all font-mono ${filter === t ? 'bg-black text-white dark:bg-white dark:text-black shadow-xs' : 'text-zinc-500 hover:text-black dark:hover:text-white'}`}
-                 >
-                   {t}
-                 </Button>
-               ))}
+            <div className="grid grid-cols-4 gap-1 bg-zinc-100 dark:bg-zinc-900 p-1 rounded-xl">
+              {["ALL", "ORDER", "STOCK", "SYSTEM"].map((t) => (
+                <Button
+                  key={t}
+                  type="text"
+                  size="small"
+                  onClick={() => setFilter(t)}
+                  className={`w-full text-[9px] font-bold uppercase tracking-wider h-8 rounded-lg border-none transition-all font-mono px-1 ${filter === t ? "bg-black text-white dark:bg-white dark:text-black shadow-xs" : "text-zinc-500 hover:text-black dark:hover:text-white"}`}
+                >
+                  {t}
+                </Button>
+              ))}
             </div>
           </div>
         }
         placement="right"
         onClose={onClose}
         open={open}
-        width={window.innerWidth < 640 ? '90%' : 460}
+        width={460}
         styles={{ body: { padding: 0 } }}
       >
         {filteredNotifications.length === 0 ? (
@@ -198,7 +215,7 @@ export default function NotificationPanel({
                       {isExpanded && item.metadata && (
                          <div className="mt-3 p-3.5 bg-zinc-50 dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800">
                             <span className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest mb-2.5 block font-mono">Technical Details</span>
-                            <div className="grid grid-cols-2 gap-3">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                {item.metadata.orderId && (
                                   <div className="flex flex-col">
                                      <span className="text-[8px] font-bold text-zinc-400 uppercase tracking-widest font-mono">Order ID</span>
