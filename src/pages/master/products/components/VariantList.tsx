@@ -23,7 +23,7 @@ const VariantList: React.FC<VariantListProps> = ({
       dataIndex: "variantName",
       key: "variantName",
       render: (text) => (
-        <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+        <span className="text-sm font-semibold text-text-main">
           {text}
         </span>
       ),
@@ -38,13 +38,13 @@ const VariantList: React.FC<VariantListProps> = ({
             sizes.map((size) => (
               <span
                 key={size}
-                className="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 rounded-md text-[11px] font-mono font-medium text-slate-600 dark:text-slate-300"
+                className="px-2 py-0.5 bg-panel border border-card-border/80 rounded-md text-[11px] font-mono font-medium text-text-sub"
               >
                 {size}
               </span>
             ))
           ) : (
-            <span className="text-slate-400 text-xs italic">No sizes</span>
+            <span className="text-text-muted text-xs italic">No sizes</span>
           )}
         </div>
       ),
@@ -58,10 +58,10 @@ const VariantList: React.FC<VariantListProps> = ({
       render: (status: boolean) => (
         <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
           status
-            ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40"
-            : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700"
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200/60"
+            : "bg-panel text-text-muted border-card-border"
         }`}>
-          <span className={`w-1.5 h-1.5 rounded-full ${status ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
+          <span className={`w-1.5 h-1.5 rounded-full ${status ? "bg-emerald-500 animate-pulse" : "bg-text-muted"}`} />
           {status ? "ACTIVE" : "INACTIVE"}
         </span>
       ),
@@ -76,14 +76,14 @@ const VariantList: React.FC<VariantListProps> = ({
           <button
             type="button"
             onClick={() => onEditVariant(index)}
-            className="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer"
           >
             <IconEdit size={15} />
           </button>
           <button
             type="button"
             onClick={() => onDeleteVariant(index)}
-            className="p-1.5 rounded-md hover:bg-red-50 dark:hover:bg-red-950/30 text-slate-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
+            className="p-1.5 rounded-md hover:bg-red-50 text-text-muted hover:text-red-600 transition-colors cursor-pointer"
           >
             <IconTrash size={15} />
           </button>
@@ -95,20 +95,20 @@ const VariantList: React.FC<VariantListProps> = ({
   return (
     <div className="mt-4 space-y-3">
       <div className="flex justify-between items-center">
-        <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider m-0 font-mono">
+        <h4 className="text-xs font-bold text-text-sub uppercase tracking-wider m-0 font-mono">
           Product Variants
         </h4>
         <button
           type="button"
           onClick={onAddVariant}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
         >
           <IconPlus size={14} />
           Add Variant
         </button>
       </div>
 
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+      <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
         <Table
           scroll={{ x: 'max-content' }}
           dataSource={variants}
@@ -120,11 +120,11 @@ const VariantList: React.FC<VariantListProps> = ({
             emptyText: (
               <Empty
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
-                description={<span className="text-slate-400 text-xs">No variants added yet</span>}
+                description={<span className="text-text-muted text-xs">No variants added yet</span>}
               />
             ),
           }}
-          className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3"
+          className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3"
         />
       </div>
     </div>

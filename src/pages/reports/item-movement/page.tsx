@@ -400,7 +400,7 @@ const ItemMovementPage: React.FC = () => {
       <div className="w-full space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-7 bg-slate-900 rounded-full shrink-0" />
+            <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
             <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight font-mono m-0">
               Item Movement
             </h2>
@@ -543,7 +543,7 @@ const ItemMovementPage: React.FC = () => {
                 scroll={{ x: "max-content" }}
                 pagination={false}
                 summary={() => (
-                  <Table.Summary.Row className="bg-slate-50 font-bold font-mono text-xs">
+                  <Table.Summary.Row className="bg-surface font-bold font-mono text-xs">
                     <Table.Summary.Cell index={0} colSpan={2}>
                       TOTAL ({report.items.length} items)
                     </Table.Summary.Cell>

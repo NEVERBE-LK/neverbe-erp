@@ -212,15 +212,15 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
     <Modal
       open={open}
       title={
-        <div className="flex items-center gap-2.5 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-          <div className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-900 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700">
+        <div className="flex items-center gap-2.5 pb-3 border-b border-card-border/80">
+          <div className="w-8 h-8 rounded-xl bg-panel flex items-center justify-center text-text-main border border-card-border/80">
             <IconStack2 size={18} />
           </div>
           <div>
-            <div className="text-base font-bold text-slate-900 dark:text-slate-100 leading-tight">
+            <div className="text-base font-bold text-text-main leading-tight">
               Bulk Stock Entry
             </div>
-            <div className="text-[9px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider font-mono">
+            <div className="text-[9px] text-text-muted font-bold uppercase tracking-wider font-mono">
               Inventory Distribution Form
             </div>
           </div>
@@ -232,9 +232,9 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
       okText={`Save Updates (${changedCount})`}
       okButtonProps={{
         disabled: changedCount === 0,
-        className: "bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 border-none h-10 px-5 rounded-xl text-xs font-semibold shadow-xs",
+        className: "bg-brand hover:bg-brand-hover text-white border-none h-10 px-5 rounded-xl text-xs font-semibold shadow-xs",
       }}
-      cancelButtonProps={{ className: "h-10 rounded-xl text-xs font-semibold border-slate-200 dark:border-slate-700" }}
+      cancelButtonProps={{ className: "h-10 rounded-xl text-xs font-semibold border-card-border" }}
       width={800}
       maskClosable={false}
       centered
@@ -242,8 +242,8 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
     >
       <div className="space-y-4">
         {selectedProduct && (
-          <div className="mb-4 bg-slate-50/50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 flex gap-4 items-center relative overflow-hidden transition-all duration-300">
-            <div className="w-16 h-16 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 flex-shrink-0 flex items-center justify-center relative group">
+          <div className="mb-4 bg-surface/50 border border-card-border/80 rounded-2xl p-4 flex gap-4 items-center relative overflow-hidden transition-all duration-300">
+            <div className="w-16 h-16 rounded-xl overflow-hidden border border-card-border bg-white flex-shrink-0 flex items-center justify-center relative group">
               {selectedVariant?.images?.[0]?.url || selectedProduct?.thumbnail?.url ? (
                 <img
                   src={selectedVariant?.images?.[0]?.url || selectedProduct?.thumbnail?.url}
@@ -251,10 +251,10 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               ) : (
-                <IconPackage className="text-slate-300 dark:text-slate-600" size={28} />
+                <IconPackage className="text-text-muted" size={28} />
               )}
               {selectedVariant?.images?.[0]?.url && (
-                <span className="absolute bottom-1 right-1 bg-slate-900/80 text-[8px] font-bold text-white px-1 py-0.5 rounded uppercase tracking-wider">
+                <span className="absolute bottom-1 right-1 bg-ink/85 text-[8px] font-bold text-white px-1 py-0.5 rounded uppercase tracking-wider">
                   Variant
                 </span>
               )}
@@ -263,37 +263,37 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap gap-1.5 items-center mb-1">
                 {selectedProduct.brand && (
-                  <span className="bg-slate-100 dark:bg-slate-800 text-[9px] font-bold uppercase text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full border border-slate-200/80 dark:border-slate-700 font-mono">
+                  <span className="bg-panel text-[9px] font-bold uppercase text-text-sub px-2 py-0.5 rounded-full border border-card-border/80 font-mono">
                     {selectedProduct.brand}
                   </span>
                 )}
                 {selectedProduct.category && (
-                  <span className="bg-emerald-50 dark:bg-emerald-950/40 text-[9px] font-bold uppercase text-emerald-700 dark:text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-200/60 dark:border-emerald-800/40 font-mono">
+                  <span className="bg-emerald-50 text-[9px] font-bold uppercase text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200/60 font-mono">
                     {selectedProduct.category}
                   </span>
                 )}
               </div>
               
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-snug truncate">
+              <h3 className="text-sm font-bold text-text-main leading-snug truncate">
                 {selectedProduct.label}
               </h3>
               
               <div className="flex items-baseline gap-4 mt-2">
                 <div>
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase tracking-wider font-mono">Buying Price</span>
-                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 font-mono">LKR {selectedProduct.buyingPrice?.toLocaleString() || "0"}</span>
+                  <span className="block text-[8px] font-bold text-text-muted uppercase tracking-wider font-mono">Buying Price</span>
+                  <span className="text-xs font-semibold text-text-muted font-mono">LKR {selectedProduct.buyingPrice?.toLocaleString() || "0"}</span>
                 </div>
-                <div className="h-5 w-px bg-slate-200 dark:bg-slate-700 self-center" />
+                <div className="h-5 w-px bg-panel self-center" />
                 <div>
-                  <span className="block text-[8px] font-bold text-slate-400 uppercase tracking-wider font-mono">Selling Price</span>
-                  <span className="text-xs font-bold text-slate-900 dark:text-slate-100 font-mono">LKR {selectedProduct.sellingPrice?.toLocaleString() || "0"}</span>
+                  <span className="block text-[8px] font-bold text-text-muted uppercase tracking-wider font-mono">Selling Price</span>
+                  <span className="text-xs font-bold text-text-main font-mono">LKR {selectedProduct.sellingPrice?.toLocaleString() || "0"}</span>
                 </div>
                 {selectedVariant && (
                   <>
-                    <div className="h-5 w-px bg-slate-200 dark:bg-slate-700 self-center" />
+                    <div className="h-5 w-px bg-panel self-center" />
                     <div>
-                      <span className="block text-[8px] font-bold text-slate-400 uppercase tracking-wider font-mono">Active Variant</span>
-                      <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 truncate max-w-[120px] block font-mono">
+                      <span className="block text-[8px] font-bold text-text-muted uppercase tracking-wider font-mono">Active Variant</span>
+                      <span className="text-xs font-bold text-indigo-600 truncate max-w-[120px] block font-mono">
                         {selectedVariant.label}
                       </span>
                     </div>
@@ -305,7 +305,7 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
         )}
         <Row gutter={[16, 16]}>
           <Col span={24}>
-            <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Product</span>
+            <span className="block text-xs font-semibold text-text-sub mb-1.5">Product</span>
             <Select
               className="w-full rounded-xl"
               placeholder="Select Product..."
@@ -324,7 +324,7 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
           </Col>
 
           <Col xs={24} sm={12}>
-            <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Variant</span>
+            <span className="block text-xs font-semibold text-text-sub mb-1.5">Variant</span>
             <Select
               className="w-full rounded-xl"
               placeholder="Select Variant..."
@@ -341,7 +341,7 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
             </Select>
           </Col>
           <Col xs={24} sm={12}>
-            <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Stock Location</span>
+            <span className="block text-xs font-semibold text-text-sub mb-1.5">Stock Location</span>
             <Select
               className="w-full rounded-xl"
               placeholder="Select Stock Location..."
@@ -358,7 +358,7 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
           </Col>
         </Row>
 
-        <div className="pt-4 border-t border-gray-100">
+        <div className="pt-4 border-t border-card-border">
           {loadingStock ? (
             <div className="text-center py-10">
               <Spinner />
@@ -366,7 +366,7 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
           ) : selectedVariant && stockId ? (
             <div>
               <div className="mb-4 flex justify-between items-center">
-                <Text className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                <Text className="text-xs font-bold text-text-muted uppercase tracking-wider">
                   Size Distribution Grid
                 </Text>
                 <Tag color="cyan" className="rounded-full px-2.5 font-bold">
@@ -388,11 +388,11 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
                         className={`rounded-2xl border ${
                           isChanged
                             ? "border-green-200 bg-green-50/50 shadow-sm"
-                            : "border-gray-100 bg-gray-50/50"
+                            : "border-card-border bg-surface/50"
                         } transition-all duration-200`}
                       >
                         <div className="flex justify-between items-center mb-2">
-                          <Text className="text-xs font-bold text-gray-700">{size}</Text>
+                          <Text className="text-xs font-bold text-text-sub">{size}</Text>
                           <Text type="secondary" className="text-[10px] font-bold">
                             Current: {current}
                           </Text>
@@ -408,14 +408,14 @@ const BulkInventoryFormModal: React.FC<BulkInventoryFormModalProps> = ({
                   })}
                 </div>
               ) : (
-                <div className="text-center py-8 text-gray-400 font-semibold text-xs bg-gray-50 rounded-2xl border border-gray-100">
+                <div className="text-center py-8 text-text-muted font-semibold text-xs bg-surface rounded-2xl border border-card-border">
                   No sizes defined for this variant.
                 </div>
               )}
             </div>
           ) : (
-            <div className="text-center py-12 text-gray-400 font-bold text-xs border border-dashed border-gray-200 rounded-2xl bg-gray-50/50 flex flex-col items-center justify-center gap-2">
-              <IconAlertCircle size={24} className="text-gray-300" />
+            <div className="text-center py-12 text-text-muted font-bold text-xs border border-dashed border-card-border rounded-2xl bg-surface/50 flex flex-col items-center justify-center gap-2">
+              <IconAlertCircle size={24} className="text-text-muted" />
               <span>SELECT PRODUCT, VARIANT AND STOCK LOCATION TO CONFIGURE SIZES</span>
             </div>
           )}

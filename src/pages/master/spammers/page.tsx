@@ -152,18 +152,18 @@ const SpammersPage = () => {
       key: "customer",
       render: (_: any, record: SpammerRecord) => (
         <div className="flex flex-col gap-1 py-1">
-          <span className="font-bold text-xs text-text-main dark:text-text-main-dark flex items-center gap-1.5">
+          <span className="font-bold text-xs text-text-main flex items-center gap-1.5">
             <IconUser size={14} className="text-text-sub shrink-0" />
             {record.name || "Unknown Customer"}
           </span>
           {record.phone && (
-            <span className="text-xs font-mono text-text-sub dark:text-slate-400 flex items-center gap-1.5">
+            <span className="text-xs font-mono text-text-sub flex items-center gap-1.5">
               <IconPhone size={13} className="text-emerald-500 shrink-0" />
               {record.phone}
             </span>
           )}
           {record.email && (
-            <span className="text-xs text-text-sub dark:text-slate-400 flex items-center gap-1.5">
+            <span className="text-xs text-text-sub flex items-center gap-1.5">
               <IconMail size={13} className="text-blue-500 shrink-0" />
               {record.email}
             </span>
@@ -175,14 +175,14 @@ const SpammersPage = () => {
       title: "Address & City",
       key: "address",
       render: (_: any, record: SpammerRecord) => (
-        <div className="flex flex-col gap-0.5 text-xs text-text-sub dark:text-slate-400">
+        <div className="flex flex-col gap-0.5 text-xs text-text-sub">
           {record.address || record.city ? (
             <span className="flex items-center gap-1">
               <IconMapPin size={14} className="text-rose-500 shrink-0" />
               {record.address ? `${record.address}, ` : ""}{record.city || ""}
             </span>
           ) : (
-            <span className="text-slate-400">—</span>
+            <span className="text-text-muted">—</span>
           )}
         </div>
       ),
@@ -192,7 +192,7 @@ const SpammersPage = () => {
       dataIndex: "reason",
       key: "reason",
       render: (reason: string) => (
-        <span className="text-xs font-medium text-rose-700 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/40 px-2.5 py-1 rounded-lg border border-rose-200/60 dark:border-rose-800/40">
+        <span className="text-xs font-medium text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200/60">
           {reason || "Manual Anti-Spam Blacklist"}
         </span>
       ),
@@ -208,8 +208,8 @@ const SpammersPage = () => {
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider font-mono ${
               isCritical
-                ? "bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 border border-rose-300 dark:border-rose-700"
-                : "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/40"
+                ? "bg-rose-100 text-rose-800 border border-rose-300"
+                : "bg-amber-50 text-amber-700 border border-amber-200/60"
             }`}
           >
             {severity || "HIGH"}
@@ -234,7 +234,7 @@ const SpammersPage = () => {
           <Tooltip title="Remove from Blacklist">
             <button
               onClick={() => handleDelete(record.id!)}
-              className="p-1.5 rounded-md hover:bg-rose-50 dark:hover:bg-rose-950/30 text-slate-400 hover:text-rose-600 transition-colors cursor-pointer"
+              className="p-1.5 rounded-md hover:bg-rose-50 text-text-muted hover:text-rose-600 transition-colors cursor-pointer"
             >
               <IconTrash size={16} />
             </button>
@@ -250,12 +250,12 @@ const SpammersPage = () => {
         {/* Page Header Accent */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-8 bg-brand dark:bg-brand-dark rounded-full"></div>
+            <div className="w-1.5 h-8 bg-brand rounded-full"></div>
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Security & Fraud Control
               </span>
-              <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+              <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                 Spammer Blacklist
               </h2>
             </div>
@@ -264,13 +264,13 @@ const SpammersPage = () => {
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={fetchSpammers}
-              className="p-2.5 rounded-xl border border-card-border dark:border-card-border-dark hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl border border-card-border hover:bg-panel text-text-sub transition-colors cursor-pointer"
             >
               <IconReload size={16} />
             </button>
             <button
               onClick={handleOpenModal}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs flex items-center gap-2 text-white cursor-pointer"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs flex items-center gap-2 text-white cursor-pointer"
             >
               <IconPlus size={16} /> Add Spammer
             </button>
@@ -278,7 +278,7 @@ const SpammersPage = () => {
         </div>
 
         {/* Search Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="bg-card border border-card-border rounded-xl p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <Input
             placeholder="Search by phone, email, name, or reason..."
             prefix={<IconSearch size={16} className="text-text-sub mr-2" />}
@@ -293,14 +293,14 @@ const SpammersPage = () => {
               type="primary"
               icon={<IconFilter size={15} />}
               onClick={handleFilterSubmit}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
             >
               Filter
             </AntButton>
             <AntButton
               icon={<IconX size={15} />}
               onClick={handleClearFilters}
-              className="h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
+              className="h-10 px-4 rounded-xl border-card-border text-text-sub text-xs font-medium cursor-pointer"
             >
               Clear
             </AntButton>
@@ -308,7 +308,7 @@ const SpammersPage = () => {
         </div>
 
         {/* Spammers Table */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl overflow-hidden shadow-xs">
+        <div className="bg-card border border-card-border rounded-2xl overflow-hidden shadow-xs">
           {loading ? (
             <div className="py-12 flex justify-center items-center">
               <Spinner />
@@ -333,7 +333,7 @@ const SpammersPage = () => {
                   );
                 },
               }}
-              className="[&_.ant-table]:bg-card [&_.ant-table]:dark:bg-card-dark [&_.ant-table-thead>tr>th]:bg-slate-50 [&_.ant-table-thead>tr>th]:dark:bg-slate-800/50 [&_.ant-table-thead>tr>th]:text-[11px] [&_.ant-table-thead>tr>th]:font-bold [&_.ant-table-thead>tr>th]:uppercase [&_.ant-table-thead>tr>th]:tracking-wider [&_.ant-table-thead>tr>th]:text-text-sub"
+              className="[&_.ant-table]:bg-card [&_.ant-table]:[&_.ant-table-thead>tr>th]:bg-surface [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:text-[11px] [&_.ant-table-thead>tr>th]:font-bold [&_.ant-table-thead>tr>th]:uppercase [&_.ant-table-thead>tr>th]:tracking-wider [&_.ant-table-thead>tr>th]:text-text-sub"
             />
           )}
         </div>
@@ -386,7 +386,7 @@ const SpammersPage = () => {
               </Select>
             </Form.Item>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-card-border dark:border-card-border-dark">
+            <div className="flex justify-end gap-3 pt-4 border-t border-card-border">
               <AntButton onClick={() => setIsModalOpen(false)} className="h-10 px-5 rounded-lg">
                 Cancel
               </AntButton>

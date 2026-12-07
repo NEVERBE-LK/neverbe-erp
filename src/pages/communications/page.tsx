@@ -120,7 +120,7 @@ const CommunicationsPage = () => {
       dataIndex: "createdAt",
       key: "createdAt",
       render: (date: any) => (
-        <span className="font-mono text-xs text-text-sub dark:text-slate-400">
+        <span className="font-mono text-xs text-text-sub">
           {date ? dayjs(date).format("DD MMM YYYY, hh:mm A") : "—"}
         </span>
       ),
@@ -130,9 +130,9 @@ const CommunicationsPage = () => {
       dataIndex: "orderId",
       key: "orderId",
       render: (id: string) => {
-        if (id === "CUSTOM" || !id) return <span className="text-text-sub dark:text-slate-500 text-xs font-mono">—</span>;
+        if (id === "CUSTOM" || !id) return <span className="text-text-sub text-xs font-mono">—</span>;
         return (
-          <Link to={`/orders/${id.toLowerCase()}`} className="text-text-main dark:text-text-main-dark font-bold hover:underline font-mono text-xs">
+          <Link to={`/orders/${id.toLowerCase()}`} className="text-text-main font-bold hover:underline font-mono text-xs">
             #{id?.toUpperCase()}
           </Link>
         );
@@ -147,7 +147,7 @@ const CommunicationsPage = () => {
         if (type === "ebill_sms") label = "DIGITAL RECEIPT";
         
         return (
-          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-card-border dark:border-card-border-dark font-mono">
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-panel text-text-sub border border-card-border font-mono">
             {label}
           </span>
         );
@@ -157,7 +157,7 @@ const CommunicationsPage = () => {
       title: "Recipient",
       dataIndex: "to",
       key: "to",
-      render: (to: string) => <span className="text-xs font-mono text-text-main dark:text-text-main-dark">{to}</span>,
+      render: (to: string) => <span className="text-xs font-mono text-text-main">{to}</span>,
     },
     {
       title: "Status",
@@ -170,13 +170,13 @@ const CommunicationsPage = () => {
           <span
             className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
               isSuccess
-                ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                : "bg-panel text-text-muted border border-card-border"
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isSuccess ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                isSuccess ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
               }`}
             />
             {status || "DISPATCHED"}
@@ -204,7 +204,7 @@ const CommunicationsPage = () => {
             <Dropdown menu={{ items: menuItems }} trigger={["click"]} placement="bottomRight">
               <button
                 type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
               >
                 <IconDotsVertical size={16} />
               </button>
@@ -221,16 +221,16 @@ const CommunicationsPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Marketing & Storefront
               </span>
               <div className="flex items-center gap-2 font-mono">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+                <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                   Communication Logs
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark">
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-panel text-text-sub border border-card-border">
                   {pagination.total} Total
                 </span>
               </div>
@@ -241,7 +241,7 @@ const CommunicationsPage = () => {
               type="primary"
               icon={<IconPlus size={16} />} 
               onClick={() => setIsComposeOpen(true)}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
             >
               Compose
             </Button>
@@ -249,7 +249,7 @@ const CommunicationsPage = () => {
         </div>
 
         {/* Search Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="bg-card border border-card-border rounded-2xl p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[220px]">
             <Input
               placeholder="Search Order, Phone or Email..."
@@ -261,10 +261,9 @@ const CommunicationsPage = () => {
               allowClear
             />
             <Button 
-              type="primary" 
-              icon={<IconFilter size={15} />}
+              type="primary"              icon={<IconFilter size={15} />}
               onClick={() => fetchLogs(1, pagination.pageSize, searchText)}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer shrink-0"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer shrink-0"
             >
               Filter
             </Button>
@@ -275,7 +274,7 @@ const CommunicationsPage = () => {
               setSearchText("");
               fetchLogs(1, pagination.pageSize, "");
             }}
-            className="w-full sm:w-auto justify-center h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
+            className="w-full sm:w-auto justify-center h-10 px-4 rounded-xl border-card-border text-text-sub text-xs font-medium cursor-pointer"
           >
             Clear
           </Button>
@@ -284,11 +283,11 @@ const CommunicationsPage = () => {
         {/* Mobile Communication Cards */}
         <div className="md:hidden space-y-3">
           {loading ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+            <div className="bg-card border border-card-border rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
               Loading communication logs...
             </div>
           ) : logs.length === 0 ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+            <div className="bg-card border border-card-border rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
               No communication logs found
             </div>
           ) : (
@@ -299,24 +298,24 @@ const CommunicationsPage = () => {
                 <div
                   key={record.id}
                   onClick={() => setSelectedLog(record)}
-                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
+                  className="bg-card border border-card-border rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-text-main dark:text-text-main-dark font-mono">
+                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-panel text-text-main font-mono">
                       {record.type?.replace("_", " ").toUpperCase() || "LOG"}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
                         isSuccess
-                          ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                          : "bg-panel text-text-muted border border-card-border"
                       }`}
                     >
                       {status}
                     </span>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold font-mono text-text-main dark:text-text-main-dark truncate">
+                    <div className="text-xs font-bold font-mono text-text-main truncate">
                       {record.to}
                     </div>
                     {record.orderId && record.orderId !== "CUSTOM" && (
@@ -325,11 +324,11 @@ const CommunicationsPage = () => {
                       </div>
                     )}
                   </div>
-                  <div className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2 text-[11px] text-text-sub font-mono">
+                  <div className="pt-2 border-t border-card-border flex items-center justify-between gap-2 text-[11px] text-text-sub font-mono">
                     <span>
                       {record.createdAt ? dayjs(record.createdAt).format("DD MMM YYYY, hh:mm A") : "—"}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-bold text-text-main dark:text-text-main-dark">
+                    <span className="inline-flex items-center gap-1 font-bold text-text-main">
                       <IconEye size={13} />
                       View
                     </span>
@@ -341,8 +340,8 @@ const CommunicationsPage = () => {
         </div>
 
         {/* Desktop Table Container */}
-        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
-          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+        <div className="hidden md:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden">
+          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               columns={columns}
               dataSource={logs}
@@ -372,9 +371,9 @@ const CommunicationsPage = () => {
       {/* Compose Modal */}
       <Modal
         title={
-          <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-            <IconMessage2 size={18} className="text-text-main dark:text-text-main-dark" />
-            <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">Compose Custom Message</span>
+          <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+            <IconMessage2 size={18} className="text-text-main" />
+            <span className="font-bold text-sm text-text-main font-mono">Compose Custom Message</span>
           </div>
         }
         open={isComposeOpen}
@@ -382,8 +381,8 @@ const CommunicationsPage = () => {
         onOk={() => form.submit()}
         confirmLoading={sending}
         okText="Send Message"
-        okButtonProps={{ className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 border-none h-10 px-6 rounded-xl font-bold text-xs" }}
-        cancelButtonProps={{ className: "h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-xs font-semibold" }}
+        okButtonProps={{ className: "bg-brand border-none h-10 px-6 rounded-xl font-bold text-xs" }}
+        cancelButtonProps={{ className: "h-10 px-4 rounded-xl border-card-border text-xs font-semibold" }}
         width={560}
       >
         <Form form={form} layout="vertical" onFinish={handleSend} className="py-4">
@@ -460,9 +459,9 @@ const CommunicationsPage = () => {
       {/* Details Modal */}
       <Modal
         title={
-          <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-            <IconEye size={18} className="text-text-main dark:text-text-main-dark" />
-            <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">Message Details</span>
+          <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+            <IconEye size={18} className="text-text-main" />
+            <span className="font-bold text-sm text-text-main font-mono">Message Details</span>
           </div>
         }
         open={!!selectedLog}
@@ -476,9 +475,9 @@ const CommunicationsPage = () => {
       >
         {selectedLog && (
           <div className="py-3 space-y-4 font-mono">
-            <Descriptions bordered size="small" column={1} className="rounded-xl overflow-hidden border-card-border dark:border-card-border-dark">
+            <Descriptions bordered size="small" column={1} className="rounded-xl overflow-hidden border-card-border">
               <Descriptions.Item label="Order ID">
-                <span className="font-bold text-text-main dark:text-text-main-dark">{selectedLog.orderId === "CUSTOM" ? "—" : `#${selectedLog.orderId?.toUpperCase()}`}</span>
+                <span className="font-bold text-text-main">{selectedLog.orderId === "CUSTOM" ? "—" : `#${selectedLog.orderId?.toUpperCase()}`}</span>
               </Descriptions.Item>
               <Descriptions.Item label="Channel">
                 {selectedLog.type?.replace("_", " ").toUpperCase()}
@@ -491,9 +490,9 @@ const CommunicationsPage = () => {
               </Descriptions.Item>
             </Descriptions>
 
-            <div className="bg-slate-50 dark:bg-slate-800/40 p-4 rounded-xl border border-card-border dark:border-card-border-dark flex flex-col gap-2">
+            <div className="bg-surface p-4 rounded-xl border border-card-border flex flex-col gap-2">
               <span className="text-[10px] uppercase font-bold tracking-widest text-text-sub">Payload / Content</span>
-              <div className="whitespace-pre-wrap text-xs text-text-main dark:text-text-main-dark leading-relaxed italic">
+              <div className="whitespace-pre-wrap text-xs text-text-main leading-relaxed italic">
                 {selectedLog.content || "Message content rendered dynamically from template at dispatch time."}
               </div>
             </div>

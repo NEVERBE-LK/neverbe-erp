@@ -51,7 +51,7 @@ export const PO_STATUS_LABELS: Record<PurchaseOrderStatus, string> = {
 };
 
 export const PO_STATUS_COLORS: Record<PurchaseOrderStatus, string> = {
-  DRAFT: "bg-gray-100 text-gray-800",
+  DRAFT: "bg-panel text-text-main",
   SUBMITTED: "bg-blue-100 text-blue-800",
   APPROVED: "bg-green-100 text-green-800",
   REJECTED: "bg-red-100 text-red-800",

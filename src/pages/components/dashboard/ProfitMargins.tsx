@@ -59,8 +59,7 @@ const ProfitMargins = () => {
 
   return (
     <DashboardCard 
-      title="Profit Margins" 
-      subtitle="This Month"
+      title="Profit Margins"      subtitle="This Month"
     >
       <Spinner spinning={loading}>
         {data ? (
@@ -69,25 +68,25 @@ const ProfitMargins = () => {
             <div className="flex-1 flex flex-col justify-center gap-6">
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-semibold text-text-sub dark:text-slate-400">
+                  <span className="text-xs font-semibold text-text-sub">
                     Gross Margin
                   </span>
-                  <span className="text-sm font-bold text-text-main dark:text-text-main-dark">
+                  <span className="text-sm font-bold text-text-main">
                     {data.grossMargin}%
                   </span>
                 </div>
                 <Progress
                   percent={Math.max(0, data.grossMargin)}
                   showInfo={false}
-                  strokeColor="#3b82f6"
-                  trailColor="#f1f5f9"
+                  strokeColor="#183d2b"
+                  trailColor="#eae7df"
                   size="small"
                 />
               </div>
 
               <div>
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs font-semibold text-text-sub dark:text-slate-400">
+                  <span className="text-xs font-semibold text-text-sub">
                     Net Margin
                   </span>
                   <span className={`text-sm font-bold ${data.netMargin >= 0 ? "text-emerald-500" : "text-rose-500"}`}>
@@ -97,8 +96,8 @@ const ProfitMargins = () => {
                 <Progress
                   percent={Math.max(0, data.netMargin)}
                   showInfo={false}
-                  strokeColor={data.netMargin >= 0 ? "#10b981" : "#ef4444"}
-                  trailColor="#f1f5f9"
+                  strokeColor={data.netMargin >= 0 ? "#183d2b" : "#b91c1c"}
+                  trailColor="#eae7df"
                   size="small"
                 />
               </div>
@@ -106,27 +105,27 @@ const ProfitMargins = () => {
 
             {/* Average Order Value Card Column */}
             <div className="w-full md:w-[220px] shrink-0">
-              <div className="h-full p-4 border border-card-border dark:border-card-border-dark bg-panel dark:bg-slate-900/50 rounded-lg flex flex-col justify-between min-h-[140px] transition-all hover:border-slate-200 dark:hover:border-slate-800">
+              <div className="h-full p-4 border border-card-border bg-panel rounded-lg flex flex-col justify-between min-h-[140px] transition-all hover:border-card-border">
                 <div className="flex items-center gap-1.5 mb-1">
-                  <IconCoin size={14} className="text-slate-400" />
-                  <span className="text-[10px] font-semibold text-text-sub dark:text-slate-500 uppercase tracking-wider">
+                  <IconCoin size={14} className="text-text-muted" />
+                  <span className="text-[10px] font-semibold text-text-sub uppercase tracking-wider">
                     Avg. Order Value
                   </span>
                 </div>
                 <div className="my-auto py-2">
-                  <span className="text-xs font-semibold text-text-sub dark:text-slate-500 uppercase block">LKR</span>
-                  <span className="text-lg font-bold text-text-main dark:text-text-main-dark tracking-tight">
+                  <span className="text-xs font-semibold text-text-sub uppercase block">LKR</span>
+                  <span className="text-lg font-bold text-text-main tracking-tight">
                     {data.avgOrderValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </span>
                 </div>
-                <span className="text-[9px] text-text-sub dark:text-slate-500 mt-2 block">
+                <span className="text-[9px] text-text-sub mt-2 block">
                   Calculated from fulfilled sales
                 </span>
               </div>
             </div>
           </div>
         ) : (
-          <div className="text-center text-slate-400 dark:text-slate-500 py-8 text-xs">
+          <div className="text-center text-text-muted py-8 text-xs">
             No data available
           </div>
         )}

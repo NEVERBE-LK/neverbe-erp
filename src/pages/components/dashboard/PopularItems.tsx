@@ -110,25 +110,25 @@ const PopularItems = () => {
 
   return (
     <div className="py-2 flex flex-col h-[350px]">
-      <div className="flex flex-wrap items-center justify-between gap-y-3 mb-4 pb-3 border-b border-card-border dark:border-card-border-dark shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-y-3 mb-4 pb-3 border-b border-card-border shrink-0">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-semibold text-text-sub dark:text-slate-400">
+          <span className="text-xs font-semibold text-text-sub">
             Top Performing Products
           </span>
-          <div className="flex items-center bg-panel dark:bg-slate-800/60 rounded-lg p-0.5 border border-card-border dark:border-card-border-dark">
+          <div className="flex items-center bg-panel rounded-lg p-0.5 border border-card-border">
             <Button
               type="text"
               size="small"
               icon={<IconChevronLeft size={14} />}
               onClick={() => scrollSlider("left")}
-              className="hover:bg-card dark:hover:bg-slate-700 text-text-sub hover:text-brand dark:hover:text-brand-dark"
+              className="hover:bg-card text-text-sub hover:text-brand"
             />
             <Button
               type="text"
               size="small"
               icon={<IconChevronRight size={14} />}
               onClick={() => scrollSlider("right")}
-              className="hover:bg-card dark:hover:bg-slate-700 text-text-sub hover:text-brand dark:hover:text-brand-dark"
+              className="hover:bg-card text-text-sub hover:text-brand"
             />
           </div>
         </div>
@@ -168,7 +168,7 @@ const PopularItems = () => {
             ))}
 
             {!isLoading && items?.length === 0 && (
-              <div className="w-full py-12 flex flex-col items-center justify-center border border-dashed border-card-border dark:border-slate-800 rounded-lg">
+              <div className="w-full py-12 flex flex-col items-center justify-center border border-dashed border-card-border rounded-lg">
                 <p className="text-sm font-semibold text-text-sub m-0">
                   No Data For Selected Month
                 </p>

@@ -281,9 +281,9 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
       key: "item",
       render: (_, record) => (
         <div className="space-y-0.5">
-          <div className="font-semibold text-xs text-slate-800 dark:text-slate-200">{record.name}</div>
+          <div className="font-semibold text-xs text-text-main">{record.name}</div>
           {record.variantName && (
-            <div className="text-[10px] text-slate-500 font-mono">
+            <div className="text-[10px] text-text-muted font-mono">
               Variant: <span className="font-semibold">{record.variantName}</span>
             </div>
           )}
@@ -333,7 +333,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
       align: "right",
       width: 130,
       render: (_, record) => (
-        <span className="font-mono text-xs font-bold text-slate-900 dark:text-white">
+        <span className="font-mono text-xs font-bold text-text-main">
           Rs. {(((record.price - (record.discount || 0))) * record.quantity).toLocaleString()}
         </span>
       ),
@@ -350,7 +350,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
           size="small"
           icon={<IconTrash size={15} />}
           onClick={() => handleRemoveItem(idx)}
-          className="hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg cursor-pointer"
+          className="hover:bg-rose-50 rounded-lg cursor-pointer"
         />
       ),
     },
@@ -367,39 +367,39 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
       width={860}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
             <IconPackage size={20} />
           </div>
           <div>
             <div className="leading-tight">Edit Order Items & Financials</div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               Order #{order.orderId} • Inventory diffs will be reconciled automatically
             </div>
           </div>
         </div>
       }
       okButtonProps={{
-        className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 text-white font-bold text-xs h-10 px-6 rounded-xl border-none shadow-xs cursor-pointer",
+        className: "bg-brand hover:bg-brand-hover text-white font-bold text-xs h-10 px-6 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
       <div className="py-2 space-y-5">
         {/* Section 1: Add New Product Item */}
-        <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
-          <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">
-            <IconPlus size={16} className="text-indigo-600 dark:text-indigo-400" />
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
+        <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
+          <div className="flex items-center gap-2 pb-2 border-b border-card-border/60">
+            <IconPlus size={16} className="text-indigo-600" />
+            <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
               Add Item to Order
             </span>
           </div>
 
           <Row gutter={[12, 12]}>
             <Col xs={24} sm={10}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Select Product</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Select Product</div>
               <Select
                 showSearch
                 placeholder="Search product..."
@@ -418,7 +418,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
             </Col>
 
             <Col xs={24} sm={6}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Variant</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Variant</div>
               {availableVariants.length > 0 ? (
                 <Select
                   placeholder="Select Variant"
@@ -431,14 +431,14 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
                   }))}
                 />
               ) : (
-                <div className="h-10 flex items-center px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-400 font-mono">
+                <div className="h-10 flex items-center px-3 rounded-xl bg-panel text-xs text-text-muted font-mono">
                   Standard
                 </div>
               )}
             </Col>
 
             <Col xs={12} sm={4}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Size</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Size</div>
               <Select
                 placeholder="Size"
                 value={selectedSize}
@@ -449,7 +449,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
             </Col>
 
             <Col xs={12} sm={4}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Quantity</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Quantity</div>
               <InputNumber
                 min={1}
                 value={addQty}
@@ -461,7 +461,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
 
           <Row gutter={[12, 12]} align="bottom" justify="space-between" className="pt-1">
             <Col xs={24} sm={8}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Unit Price (Rs)</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Unit Price (Rs)</div>
               <InputNumber
                 min={0}
                 value={addPrice}
@@ -476,7 +476,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
                 icon={<IconPlus size={16} />}
                 onClick={handleAddItem}
                 disabled={!selectedProductId}
-                className="h-10 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer shadow-xs border-none"
+                className="h-10 px-6 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs cursor-pointer shadow-xs border-none"
               >
                 Add to List
               </Button>
@@ -487,7 +487,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
         {/* Section 2: Items Table */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
               Order Line Items ({items.length})
             </span>
           </div>
@@ -499,22 +499,22 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
             pagination={false}
             scroll={{ x: 600 }}
             size="small"
-            className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden"
+            className="border border-card-border rounded-xl overflow-hidden"
           />
         </div>
 
         {/* Section 3: Financials Summary & Adjustments */}
-        <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
-          <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">
-            <IconCoin size={16} className="text-amber-600 dark:text-amber-400" />
-            <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
+        <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
+          <div className="flex items-center gap-2 pb-2 border-b border-card-border/60">
+            <IconCoin size={16} className="text-amber-600" />
+            <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
               Financial Breakdown & Overrides
             </span>
           </div>
 
           <Row gutter={16}>
             <Col xs={24} sm={8}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Total Discount (Rs)</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Total Discount (Rs)</div>
               <InputNumber
                 min={0}
                 value={discount}
@@ -524,7 +524,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
               />
             </Col>
             <Col xs={24} sm={8}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Shipping Fee (Rs)</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Shipping Fee (Rs)</div>
               <InputNumber
                 min={0}
                 value={shippingFee}
@@ -534,7 +534,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
               />
             </Col>
             <Col xs={24} sm={8}>
-              <div className="text-[10px] font-semibold text-slate-500 mb-1">Handling / COD Fee (Rs)</div>
+              <div className="text-[10px] font-semibold text-text-muted mb-1">Handling / COD Fee (Rs)</div>
               <InputNumber
                 min={0}
                 value={fee}
@@ -545,19 +545,19 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
             </Col>
           </Row>
 
-          <Divider className="my-2 border-slate-200 dark:border-slate-700" />
+          <Divider className="my-2 border-card-border" />
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-1">
-            <div className="text-xs font-mono text-slate-500 space-x-3">
-              <span>Subtotal: <strong className="text-slate-700 dark:text-slate-300">Rs. {subtotal.toLocaleString()}</strong></span>
+            <div className="text-xs font-mono text-text-muted space-x-3">
+              <span>Subtotal: <strong className="text-text-sub">Rs. {subtotal.toLocaleString()}</strong></span>
               <span>•</span>
               <span>Discount: <strong className="text-rose-600">- Rs. {Number(discount || 0).toLocaleString()}</strong></span>
               <span>•</span>
-              <span>Fees: <strong className="text-slate-700 dark:text-slate-300">+ Rs. {(Number(shippingFee || 0) + Number(fee || 0)).toLocaleString()}</strong></span>
+              <span>Fees: <strong className="text-text-sub">+ Rs. {(Number(shippingFee || 0) + Number(fee || 0)).toLocaleString()}</strong></span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Grand Total:</span>
-              <span className="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-text-muted">Grand Total:</span>
+              <span className="text-base font-bold font-mono text-emerald-600">
                 Rs. {grandTotal.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
               </span>
             </div>

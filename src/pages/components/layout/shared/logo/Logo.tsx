@@ -9,7 +9,7 @@ const Logo = ({ className = "h-7 w-auto", variant = "short" }: LogoProps) => {
   return (
     <BrandLogo
       variant={variant}
-      className={`text-black transition-colors ${className}`.trim()}
+      className={`text-text-main transition-colors ${className}`.trim()}
     />
   );
 };

@@ -200,15 +200,15 @@ const EditPromotionPage = () => {
             <button
               type="button"
               onClick={() => navigate("/campaign/promotions")}
-              className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark cursor-pointer"
+              className="p-2 rounded-xl hover:bg-panel text-text-sub border border-card-border cursor-pointer"
             >
               <IconArrowLeft size={18} />
             </button>
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Campaign Management
               </span>
-              <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono">
+              <h2 className="text-2xl font-bold text-text-main tracking-tight leading-none font-mono">
                 Edit Promotion
               </h2>
             </div>
@@ -216,7 +216,7 @@ const EditPromotionPage = () => {
           <div className="flex items-center gap-2">
             <Button
               onClick={() => navigate("/campaign/promotions")}
-              className="h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-xs font-semibold"
+              className="h-10 px-4 rounded-xl border-card-border text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -225,7 +225,7 @@ const EditPromotionPage = () => {
               loading={saving}
               onClick={() => form.submit()}
               icon={<IconDeviceFloppy size={16} />}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
             >
               Update Campaign
             </Button>
@@ -242,10 +242,10 @@ const EditPromotionPage = () => {
             <Col xs={24} lg={14}>
               <div className="space-y-6">
                 {/* General Info Card */}
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-6 rounded-2xl shadow-xs space-y-4">
-                  <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <IconTag size={18} className="text-text-main dark:text-text-main-dark" />
-                    <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">General Campaign Details</span>
+                <div className="bg-card border border-card-border p-6 rounded-2xl shadow-xs space-y-4">
+                  <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+                    <IconTag size={18} className="text-text-main" />
+                    <span className="font-bold text-sm text-text-main font-mono">General Campaign Details</span>
                   </div>
 
                   <Form.Item label="Marketing Banner">
@@ -263,7 +263,7 @@ const EditPromotionPage = () => {
                         <img
                           src={bannerPreview}
                           alt="Banner Preview"
-                          className="w-32 h-16 object-cover rounded-xl border border-card-border dark:border-card-border-dark"
+                          className="w-32 h-16 object-cover rounded-xl border border-card-border"
                         />
                       )}
                     </div>
@@ -326,10 +326,10 @@ const EditPromotionPage = () => {
                       />
                     </Form.Item>
                     <div className="flex flex-col">
-                      <span className="font-bold text-xs text-text-main dark:text-text-main-dark">
+                      <span className="font-bold text-xs text-text-main">
                         Stackable Promotion
                       </span>
-                      <span className="text-xs text-text-sub dark:text-slate-400">
+                      <span className="text-xs text-text-sub">
                         Can be combined with other discount codes at checkout
                       </span>
                     </div>
@@ -337,10 +337,10 @@ const EditPromotionPage = () => {
                 </div>
 
                 {/* Timeline Card */}
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-6 rounded-2xl shadow-xs space-y-4">
-                  <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <IconCalendarEvent size={18} className="text-text-main dark:text-text-main-dark" />
-                    <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">Campaign Schedule & Validity</span>
+                <div className="bg-card border border-card-border p-6 rounded-2xl shadow-xs space-y-4">
+                  <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+                    <IconCalendarEvent size={18} className="text-text-main" />
+                    <span className="font-bold text-sm text-text-main font-mono">Campaign Schedule & Validity</span>
                   </div>
 
                   <Row gutter={16}>
@@ -363,8 +363,8 @@ const EditPromotionPage = () => {
             <Col xs={24} lg={10}>
               <div className="space-y-6">
                 {/* Reward Config Card */}
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-6 rounded-2xl shadow-xs space-y-4">
-                  <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono block pb-3 border-b border-card-border dark:border-card-border-dark">
+                <div className="bg-card border border-card-border p-6 rounded-2xl shadow-xs space-y-4">
+                  <span className="font-bold text-sm text-text-main font-mono block pb-3 border-b border-card-border">
                     Reward Configuration
                   </span>
 
@@ -437,9 +437,9 @@ const EditPromotionPage = () => {
                 </div>
 
                 {/* Rules Card */}
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-6 rounded-2xl shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <div className="flex items-center gap-2 font-bold text-sm text-text-main dark:text-text-main-dark font-mono">
+                <div className="bg-card border border-card-border p-6 rounded-2xl shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-card-border">
+                    <div className="flex items-center gap-2 font-bold text-sm text-text-main font-mono">
                       <IconSettings size={18} /> Eligibility Rules
                     </div>
                     <Button
@@ -464,12 +464,12 @@ const EditPromotionPage = () => {
                         {fields.map(({ key, name, ...restField }) => (
                           <div
                             key={key}
-                            className="p-3.5 bg-slate-50 dark:bg-slate-800/40 border border-card-border dark:border-card-border-dark rounded-xl relative space-y-3"
+                            className="p-3.5 bg-surface border border-card-border rounded-xl relative space-y-3"
                           >
                             <button
                               type="button"
                               onClick={() => remove(name)}
-                              className="absolute right-2 top-2 p-1 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 cursor-pointer border-none bg-transparent"
+                              className="absolute right-2 top-2 p-1 text-text-muted hover:text-rose-600 cursor-pointer border-none bg-transparent"
                             >
                               <IconTrash size={15} />
                             </button>
@@ -538,7 +538,7 @@ const EditPromotionPage = () => {
 
                                 if (type === "SPECIFIC_PRODUCT" && productId) {
                                   return (
-                                    <div className="pt-2 border-t border-card-border dark:border-card-border-dark space-y-2">
+                                    <div className="pt-2 border-t border-card-border space-y-2">
                                       <Form.Item
                                         {...restField}
                                         name={[name, "variantMode"]}
@@ -595,8 +595,8 @@ const EditPromotionPage = () => {
                 </div>
 
                 {/* Usage Limits & Priority Card */}
-                <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-6 rounded-2xl shadow-xs space-y-4">
-                  <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono block pb-3 border-b border-card-border dark:border-card-border-dark">
+                <div className="bg-card border border-card-border p-6 rounded-2xl shadow-xs space-y-4">
+                  <span className="font-bold text-sm text-text-main font-mono block pb-3 border-b border-card-border">
                     Usage Limits & Priority
                   </span>
                   <Row gutter={16}>

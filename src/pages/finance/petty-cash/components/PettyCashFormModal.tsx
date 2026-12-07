@@ -159,7 +159,7 @@ const PettyCashFormModal: React.FC<PettyCashFormModalProps> = ({
     <Modal
       open={open}
       title={
-        <span className="text-sm font-bold text-text-main dark:text-text-main-dark font-mono uppercase">
+        <span className="text-sm font-bold text-text-main font-mono uppercase">
           {isEditing ? "Edit Petty Cash Voucher" : "New Petty Cash Voucher"}
         </span>
       }
@@ -178,7 +178,7 @@ const PettyCashFormModal: React.FC<PettyCashFormModalProps> = ({
               type="primary"
               onClick={() => form.submit()}
               loading={saving}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
+              className="bg-brand hover:bg-brand-hover border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
             >
               {isEditing ? "Save Changes" : "Create Voucher"}
             </Button>
@@ -321,7 +321,7 @@ const PettyCashFormModal: React.FC<PettyCashFormModalProps> = ({
                 href={entry.attachment}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 text-xs hover:underline"
+                className="text-emerald-600 flex items-center gap-1 text-xs hover:underline"
               >
                 <IconPaperclip size={14} /> View Current Receipt Attachment
               </a>

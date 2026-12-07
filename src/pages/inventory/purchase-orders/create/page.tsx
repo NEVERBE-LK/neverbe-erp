@@ -27,7 +27,7 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import dayjs from "dayjs";
 
 const labelClass =
-  "block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 font-mono";
+  "block text-xs font-bold text-text-muted uppercase tracking-wider mb-2 font-mono";
 
 interface Supplier {
   id: string;
@@ -302,7 +302,7 @@ const CreatePurchaseOrderPage = () => {
       key: "product",
       render: (_, item) => (
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0 flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg overflow-hidden border border-card-border bg-white flex-shrink-0 flex items-center justify-center">
             {item.productImage ? (
               <img
                 src={item.productImage}
@@ -310,15 +310,15 @@ const CreatePurchaseOrderPage = () => {
                 className="w-full h-full object-cover"
               />
             ) : (
-              <IconPackage className="text-slate-400 dark:text-slate-600" size={16} />
+              <IconPackage className="text-text-muted" size={16} />
             )}
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-slate-900 dark:text-slate-100 text-xs">
+            <span className="font-semibold text-text-main text-xs">
               {item.productName}
             </span>
             {item.variantName && (
-              <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-normal">
+              <span className="block text-[10px] text-text-muted font-normal">
                 {item.variantName}
               </span>
             )}
@@ -332,7 +332,7 @@ const CreatePurchaseOrderPage = () => {
       key: "size",
       align: "center",
       render: (size: string) => (
-        <span className="font-semibold text-slate-700 dark:text-slate-300 text-xs">
+        <span className="font-semibold text-text-sub text-xs">
           {size || "—"}
         </span>
       ),
@@ -343,7 +343,7 @@ const CreatePurchaseOrderPage = () => {
       key: "unitCost",
       align: "right",
       render: (cost: number) => (
-        <span className="font-semibold text-xs text-slate-700 dark:text-slate-300 font-mono">
+        <span className="font-semibold text-xs text-text-sub font-mono">
           Rs {(cost || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
         </span>
       ),
@@ -354,7 +354,7 @@ const CreatePurchaseOrderPage = () => {
       key: "quantity",
       align: "center",
       render: (qty: number) => (
-        <span className="font-bold text-xs text-slate-900 dark:text-slate-100 font-mono bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full border border-slate-200/60 dark:border-slate-700/60">
+        <span className="font-bold text-xs text-text-main font-mono bg-panel px-2 py-0.5 rounded-full border border-card-border/60">
           {qty}
         </span>
       ),
@@ -365,7 +365,7 @@ const CreatePurchaseOrderPage = () => {
       key: "totalCost",
       align: "right",
       render: (total: number) => (
-        <span className="font-bold text-xs text-slate-900 dark:text-slate-100 font-mono">
+        <span className="font-bold text-xs text-text-main font-mono">
           Rs {(total || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
         </span>
       ),
@@ -378,7 +378,7 @@ const CreatePurchaseOrderPage = () => {
         <button
           type="button"
           onClick={() => handleRemoveItem(idx as number)}
-          className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 rounded-lg transition-colors cursor-pointer border-none bg-transparent"
+          className="p-1 hover:bg-rose-50 text-rose-500 rounded-lg transition-colors cursor-pointer border-none bg-transparent"
           title="Remove line item"
         >
           <IconTrash size={15} />
@@ -391,13 +391,13 @@ const CreatePurchaseOrderPage = () => {
     <PageContainer title="New Purchase Order">
       <div className="w-full space-y-6">
         {/* Header Bar */}
-        <div className="flex items-center gap-3 pb-4 border-b border-slate-200/80 dark:border-slate-800">
-          <div className="w-1.5 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+        <div className="flex items-center gap-3 pb-4 border-b border-card-border/80">
+          <div className="w-1.5 h-8 bg-brand rounded-full" />
           <div className="flex flex-col">
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-text-muted leading-none mb-1 font-mono">
               Procurement
             </span>
-            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none font-mono">
+            <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight leading-none font-mono">
               Create Purchase Order
             </h2>
           </div>
@@ -412,10 +412,10 @@ const CreatePurchaseOrderPage = () => {
             {/* LEFT COLUMN: Data Entry Cards */}
             <div className="lg:col-span-6 space-y-6">
               {/* 1. Supplier & Logistics Card */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <IconTruck size={16} className="text-slate-400 dark:text-slate-500" />
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+              <div className="bg-white border border-card-border/80 rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+                  <IconTruck size={16} className="text-text-muted" />
+                  <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                     Supplier & Logistics
                   </span>
                 </div>
@@ -487,18 +487,18 @@ const CreatePurchaseOrderPage = () => {
               </div>
 
               {/* 2. Add Line Item Entry Card */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <IconSearch size={16} className="text-slate-400 dark:text-slate-500" />
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+              <div className="bg-white border border-card-border/80 rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center gap-2 pb-3 border-b border-card-border">
+                  <IconSearch size={16} className="text-text-muted" />
+                  <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                     Product Search & Item Entry
                   </span>
                 </div>
                 <div className="space-y-4">
                   {selectedProductObj && (
-                    <div className="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 rounded-xl flex items-center justify-between gap-4">
+                    <div className="p-3.5 bg-surface border border-card-border/80 rounded-xl flex items-center justify-between gap-4">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shrink-0 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-lg overflow-hidden border border-card-border bg-white shrink-0 flex items-center justify-center">
                           {previewImage ? (
                             <img
                               src={previewImage}
@@ -506,21 +506,21 @@ const CreatePurchaseOrderPage = () => {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <IconPackage className="text-slate-400 dark:text-slate-500" size={22} />
+                            <IconPackage className="text-text-muted" size={22} />
                           )}
                         </div>
                         <div className="flex flex-col min-w-0">
-                          <span className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate">
+                          <span className="text-xs font-bold text-text-main truncate">
                             {selectedProductObj.label || selectedProductObj.name}
                           </span>
                           <div className="flex items-center gap-2 mt-0.5">
                             {selectedVariantObj && (
-                              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                              <span className="text-[10px] font-medium text-text-muted truncate">
                                 {selectedVariantObj.label || selectedVariantObj.name}
                               </span>
                             )}
                             {selectedSize && (
-                              <span className="text-[10px] font-bold font-mono px-1.5 py-0.2 rounded bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 shrink-0">
+                              <span className="text-[10px] font-bold font-mono px-1.5 py-0.2 rounded bg-panel text-text-sub shrink-0">
                                 Size: {selectedSize}
                               </span>
                             )}
@@ -528,10 +528,10 @@ const CreatePurchaseOrderPage = () => {
                         </div>
                       </div>
                       <div className="flex flex-col items-end shrink-0">
-                        <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase font-bold">
+                        <span className="text-[10px] font-mono text-text-muted uppercase font-bold">
                           Item Subtotal
                         </span>
-                        <span className="text-xs font-bold text-slate-900 dark:text-slate-100 font-mono">
+                        <span className="text-xs font-bold text-text-main font-mono">
                           Rs. {(quantity * unitCost).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                         </span>
                       </div>
@@ -625,7 +625,7 @@ const CreatePurchaseOrderPage = () => {
                   <button
                     type="button"
                     onClick={handleAddItem}
-                    className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl py-2.5 shadow-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2 border-none"
+                    className="w-full bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl py-2.5 shadow-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2 border-none"
                   >
                     <IconPlus size={16} />
                     Add Line Item
@@ -637,12 +637,12 @@ const CreatePurchaseOrderPage = () => {
             {/* RIGHT COLUMN: Table Summary & Primary Actions */}
             <div className="lg:col-span-6 space-y-6">
               {/* Order Line Items Table Card */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
-                <div className="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 flex justify-between items-center">
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+              <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
+                <div className="px-5 py-3.5 border-b border-card-border bg-surface/80 flex justify-between items-center">
+                  <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                     Order Line Items ({items.length})
                   </span>
-                  <span className="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-mono font-semibold text-text-muted">
                     Total: Rs. {totalAmount.toLocaleString("en-US", { minimumFractionDigits: 2 })}
                   </span>
                 </div>
@@ -659,32 +659,32 @@ const CreatePurchaseOrderPage = () => {
                     pageSizeOptions: ["5", "10", "20", "50"],
                     position: ["bottomRight"],
                   }}
-                  className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+                  className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
                 />
               </div>
 
               {/* Total Order Amount Banner & Action Card */}
               <div className="space-y-4">
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs flex flex-col justify-between">
+                <div className="bg-white border border-card-border/80 p-5 rounded-2xl shadow-xs flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 font-mono">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted font-mono">
                       Total Order Amount
                     </span>
-                    <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
+                    <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200/60">
                       <IconShoppingCart size={18} />
                     </span>
                   </div>
-                  <div className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono tracking-tight">
+                  <div className="text-3xl font-extrabold text-emerald-600 font-mono tracking-tight">
                     Rs. {(totalAmount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 space-y-3 rounded-2xl shadow-xs">
+                <div className="bg-white border border-card-border/80 p-5 space-y-3 rounded-2xl shadow-xs">
                   <button
                     type="button"
                     onClick={() => handleSave("SUBMITTED")}
                     disabled={saving}
-                    className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl h-11 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 border-none disabled:opacity-50"
+                    className="w-full bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl h-11 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 border-none disabled:opacity-50"
                   >
                     {saving ? <Spinner size="small" /> : <IconSend size={16} />}
                     Submit Order
@@ -693,7 +693,7 @@ const CreatePurchaseOrderPage = () => {
                     type="button"
                     onClick={() => handleSave("DRAFT")}
                     disabled={saving}
-                    className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl h-11 transition-all cursor-pointer border-none flex items-center justify-center disabled:opacity-50"
+                    className="w-full bg-panel hover:bg-panel text-text-sub font-semibold text-xs rounded-xl h-11 transition-all cursor-pointer border-none flex items-center justify-center disabled:opacity-50"
                   >
                     Save as Draft
                   </button>
@@ -701,7 +701,7 @@ const CreatePurchaseOrderPage = () => {
                     type="button"
                     onClick={() => navigate("/inventory/purchase-orders")}
                     disabled={saving}
-                    className="w-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-semibold transition-all cursor-pointer py-2 text-center bg-transparent border-none"
+                    className="w-full text-text-muted hover:text-text-sub text-xs font-semibold transition-all cursor-pointer py-2 text-center bg-transparent border-none"
                   >
                     Discard & Cancel
                   </button>

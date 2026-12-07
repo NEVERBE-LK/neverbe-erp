@@ -666,7 +666,7 @@ const OrdersPage = () => {
                   <Button
                     icon={<IconCamera size={16} />}
                     style={{ height: 38, width: 42 }}
-                    className="bg-gray-50 border-gray-200 hover:bg-gray-100 text-gray-600 flex items-center justify-center md:!hidden"
+                    className="bg-surface border-card-border hover:bg-panel text-text-sub flex items-center justify-center md:!hidden"
                     onClick={() => startScanner(order.orderId)}
                   />
                 </Tooltip>
@@ -696,7 +696,7 @@ const OrdersPage = () => {
               <button
                 type="button"
                 onClick={() => navigate(`/orders/${order.orderId}/view`)}
-                className="font-mono font-bold text-gray-900 dark:text-white hover:text-blue-600 text-xs bg-transparent border-none p-0 cursor-pointer text-left"
+                className="font-mono font-bold text-text-main hover:text-blue-600 text-xs bg-transparent border-none p-0 cursor-pointer text-left"
               >
                 #{order.orderId}
               </button>
@@ -715,7 +715,7 @@ const OrdersPage = () => {
                 </span>
               )}
             </div>
-            <span className="text-[10px] text-gray-400 font-bold flex items-center gap-1 font-mono">
+            <span className="text-[10px] text-text-muted font-bold flex items-center gap-1 font-mono">
               <IconCalendar size={12} /> {formatSLDateTime(order.createdAt) || "-"}
             </span>
             <div>
@@ -730,10 +730,10 @@ const OrdersPage = () => {
       key: "customer",
       render: (_, order) => (
         <div className="flex flex-col py-1">
-          <span className="font-bold text-xs text-gray-800 dark:text-slate-200">
+          <span className="font-bold text-xs text-text-main">
             {order.customer?.name || "N/A"}
           </span>
-          <span className="text-[10px] text-gray-400 font-bold font-mono">
+          <span className="text-[10px] text-text-muted font-bold font-mono">
             {order.items?.length || 0} items ordered
           </span>
         </div>
@@ -746,7 +746,7 @@ const OrdersPage = () => {
       render: (_: any, order: Order) => (
         <div className="flex flex-col items-center gap-1.5 py-1">
           <PaymentStatusBadge status={order.paymentStatus} />
-          <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider font-mono">
+          <span className="text-[10px] text-text-muted font-bold uppercase tracking-wider font-mono">
             {order.paymentMethod || "—"}
           </span>
         </div>
@@ -788,7 +788,7 @@ const OrdersPage = () => {
           <Dropdown menu={{ items: getOrderActionMenu(order) }} trigger={["click"]} placement="bottomRight">
             <button
               type="button"
-              className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+              className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
             >
               <IconDotsVertical size={16} />
             </button>
@@ -808,14 +808,14 @@ const OrdersPage = () => {
     <PageContainer title="Order List" description={`Manage ${viewTitle}`}>
       <div className="w-full space-y-4 sm:space-y-6">
         {/* Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-card-border dark:border-card-border-dark">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-7 bg-brand dark:bg-brand-dark rounded-full shrink-0" />
+            <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight leading-none font-mono m-0">
                 {viewTitle}
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-panel text-text-sub border border-card-border font-mono">
                 {pagination.total} Orders
               </span>
             </div>
@@ -823,7 +823,7 @@ const OrdersPage = () => {
         </div>
 
         {/* Responsive Filter Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 shadow-xs">
+        <div className="bg-card border border-card-border rounded-2xl p-3 sm:p-4 shadow-xs">
           <Form
             form={form}
             onFinish={(vals) => handleFilterSubmit(vals)}
@@ -895,7 +895,7 @@ const OrdersPage = () => {
                 type="primary"
                 htmlType="submit"
                 icon={<IconFilter size={15} />}
-                className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer flex-1 lg:flex-none"
+                className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer flex-1 lg:flex-none"
               >
                 Filter
               </Button>
@@ -912,7 +912,7 @@ const OrdersPage = () => {
 
         {/* Bulk Action Alert Panel */}
         {selectedRowKeys.length > 0 && (
-          <div className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-3.5 sm:px-5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-ink text-white p-3.5 sm:px-5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
                 {selectedRowKeys.length} Order{selectedRowKeys.length > 1 ? "s" : ""} Selected
@@ -945,7 +945,7 @@ const OrdersPage = () => {
             <Button
               type="text"
               icon={<IconX size={18} />}
-              className="text-slate-400 hover:text-white dark:hover:text-slate-900 cursor-pointer self-end sm:self-auto"
+              className="text-text-muted hover:text-white cursor-pointer self-end sm:self-auto"
               onClick={() => setSelectedRowKeys([])}
             />
           </div>
@@ -954,7 +954,7 @@ const OrdersPage = () => {
         {/* Dual-Mode Order List: Desktop Table (lg+) + Mobile Cards (< lg) */}
         <Spinner spinning={isLoading || isBulkLoading}>
           {/* Desktop Table */}
-          <div className="hidden lg:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+          <div className="hidden lg:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               rowSelection={
                 isProcessingView || isPaymentPendingView
@@ -983,7 +983,7 @@ const OrdersPage = () => {
           {/* Mobile / Tablet Order Cards */}
           <div className="lg:hidden space-y-3">
             {orders.length === 0 ? (
-              <div className="bg-card dark:bg-card-dark border border-card-border rounded-2xl p-8 text-center text-xs text-text-sub font-mono">
+              <div className="bg-card border border-card-border rounded-2xl p-8 text-center text-xs text-text-sub font-mono">
                 No orders found matching your filters.
               </div>
             ) : (
@@ -994,7 +994,7 @@ const OrdersPage = () => {
                 return (
                   <div
                     key={order.orderId}
-                    className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3"
+                    className="bg-card border border-card-border rounded-2xl p-3.5 sm:p-4 shadow-xs space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-start gap-2 min-w-0">
@@ -1016,7 +1016,7 @@ const OrdersPage = () => {
                             <button
                               type="button"
                               onClick={() => navigate(`/orders/${order.orderId}/view`)}
-                              className="font-mono font-extrabold text-sm text-text-main dark:text-white hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer"
+                              className="font-mono font-extrabold text-sm text-text-main hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer"
                             >
                               #{order.orderId}
                             </button>
@@ -1037,7 +1037,7 @@ const OrdersPage = () => {
                         <button
                           type="button"
                           aria-label="Order actions"
-                          className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 border border-card-border bg-transparent cursor-pointer shrink-0"
+                          className="p-1.5 rounded-lg hover:bg-panel text-text-muted border border-card-border bg-transparent cursor-pointer shrink-0"
                         >
                           <IconDotsVertical size={16} />
                         </button>
@@ -1046,7 +1046,7 @@ const OrdersPage = () => {
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="min-w-0">
-                        <span className="font-bold text-text-main dark:text-white block truncate">
+                        <span className="font-bold text-text-main block truncate">
                           {order.customer?.name || "N/A"}
                         </span>
                         <span className="text-[11px] text-text-sub font-mono">
@@ -1171,7 +1171,7 @@ const OrdersPage = () => {
         title={
           <div className="flex items-center gap-2">
             <IconCamera className="text-emerald-600" size={20} />
-            <span className="font-black text-xs text-gray-800 uppercase tracking-wider">
+            <span className="font-black text-xs text-text-main uppercase tracking-wider">
               Scan Tracking Barcode
             </span>
           </div>
@@ -1186,17 +1186,17 @@ const OrdersPage = () => {
         maskClosable={false}
       >
         <div className="flex flex-col gap-4 items-center">
-          <div className="text-xs text-gray-500 font-semibold text-center mb-1">
+          <div className="text-xs text-text-muted font-semibold text-center mb-1">
             Position the shipping label barcode within the viewfinder below.
           </div>
 
-          <div className="relative w-full aspect-[4/3] bg-black rounded-xl overflow-hidden border border-gray-100 shadow-inner flex items-center justify-center">
+          <div className="relative w-full aspect-[4/3] bg-ink rounded-xl overflow-hidden border border-card-border shadow-inner flex items-center justify-center">
             <div id="scanner-container" className="w-full h-full object-cover" />
             <div className="absolute inset-x-8 top-1/2 h-0.5 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse pointer-events-none" />
             <div className="absolute inset-x-12 inset-y-16 border-2 border-dashed border-emerald-500 rounded pointer-events-none" />
           </div>
 
-          <div className="text-[10px] font-bold text-gray-400 text-center uppercase tracking-wide">
+          <div className="text-[10px] font-bold text-text-muted text-center uppercase tracking-wide">
             Supports standard 1D Barcodes (Code 128, Code 39) & QR Codes.
           </div>
 

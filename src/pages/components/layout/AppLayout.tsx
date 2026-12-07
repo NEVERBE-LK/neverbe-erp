@@ -39,41 +39,41 @@ export default function AppLayout() {
 
   return (
     <Layout
-      className="bg-[#f5f5f5] text-zinc-900 font-sans selection:bg-black selection:text-white flex flex-row overflow-x-hidden"
+      className="bg-canvas text-text-main font-sans selection:bg-brand selection:text-white flex flex-row overflow-x-hidden"
       style={{ minHeight: "100vh" }}
     >
       {/* Main Content Area */}
       <Layout
         hasSider={false}
-        className="bg-[#f5f5f5] print:bg-white flex flex-col flex-1 w-full"
+        className="bg-canvas print:bg-white flex flex-col flex-1 w-full"
         style={{ minHeight: "100vh" }}
       >
         {/* Global Brand Accent */}
-        <div className="w-full h-[2px] bg-black fixed top-0 z-[100] left-0 print:hidden"></div>
+        <div className="w-full h-[2px] bg-brand fixed top-0 z-[100] left-0 print:hidden"></div>
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
-          <div className="bg-amber-500 text-slate-950 px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold font-mono flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 z-50 shadow-xs print:hidden">
+          <div className="bg-amber-500 text-ink px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold font-mono flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 z-50 shadow-xs print:hidden">
             <IconAlertTriangle size={15} className="shrink-0" />
             <span>SYSTEM MAINTENANCE MODE IS ACTIVE — Storefront checkout is locked.</span>
           </div>
         )}
 
-        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 z-40 print:hidden">
+        <header className="sticky top-0 bg-card/92 backdrop-blur-md border-b border-card-border h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 z-40 print:hidden">
           <div className="flex items-center gap-3">
             <Button
               type="text"
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              icon={<IconMenu2 size={22} className="text-zinc-700" />}
+              icon={<IconMenu2 size={22} className="text-text-sub" />}
               onClick={() => setMenuOpen(true)}
             />
             <Link
               to="/dashboard"
-              className="flex items-center text-black hover:opacity-80 transition-opacity"
+              className="flex items-center text-text-main hover:opacity-80 transition-opacity"
               aria-label="neverbe. ERP Dashboard"
             >
-              <BrandLogo variant="short" className="h-5 w-auto text-black" />
+              <BrandLogo variant="short" className="h-5 w-auto text-text-main" />
             </Link>
           </div>
 
@@ -82,11 +82,11 @@ export default function AppLayout() {
             <Tooltip title="Notifications">
               <button 
                 type="button"
-                className="w-10 h-10 flex items-center justify-center hover:bg-zinc-100 rounded-full cursor-pointer transition-colors border-none bg-transparent p-0"
+                className="w-10 h-10 flex items-center justify-center hover:bg-panel rounded-full cursor-pointer transition-colors border-none bg-transparent p-0"
                 onClick={() => setNotificationOpen(true)}
               >
                 <Badge count={unreadCount} size="small" offset={[2, 0]} className="flex items-center justify-center">
-                  <IconBell size={19} className="text-zinc-600" />
+                  <IconBell size={19} className="text-text-sub" />
                 </Badge>
               </button>
             </Tooltip>
@@ -122,8 +122,8 @@ export default function AppLayout() {
         </Content>
 
         {/* Footer */}
-        <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5] print:hidden">
-          <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest m-0 font-mono">
+        <footer className="w-full py-4 text-center border-t border-card-border mt-auto bg-canvas print:hidden">
+          <p className="text-[10px] font-bold text-text-muted uppercase tracking-widest m-0 font-mono">
             &copy; {new Date().getFullYear()} neverbe. &middot; Enterprise Platform &middot; v{__APP_VERSION__}
           </p>
         </footer>

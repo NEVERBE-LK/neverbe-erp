@@ -228,7 +228,7 @@ const CouponFormModal: React.FC<Props> = ({
             <Card
               title="Discount Logic"
               size="small"
-              className="mb-4 bg-gray-50 border-gray-200"
+              className="mb-4 bg-surface border-card-border"
             >
               <Row gutter={16}>
                 <Col span={24}>
@@ -298,7 +298,7 @@ const CouponFormModal: React.FC<Props> = ({
               </Row>
               <Divider />
               <Form.Item name="firstOrderOnly" valuePropName="checked" noStyle>
-                <label className="flex items-center gap-2 cursor-pointer p-2 border border-gray-200 rounded hover:border-gray-200 transition-colors">
+                <label className="flex items-center gap-2 cursor-pointer p-2 border border-card-border rounded hover:border-card-border transition-colors">
                   <Form.Item
                     name="firstOrderOnly"
                     valuePropName="checked"
@@ -310,7 +310,7 @@ const CouponFormModal: React.FC<Props> = ({
                     <span className="font-semibold text-sm">
                       New Customers Only
                     </span>
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-text-muted">
                       Valid for first order
                     </span>
                   </div>

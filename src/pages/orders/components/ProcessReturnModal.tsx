@@ -167,15 +167,15 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
       width={740}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-amber-50 text-amber-600">
             <IconRotate size={20} />
           </div>
           <div>
             <div className="leading-tight">
               {isShippedRTO ? `Record Courier RTO • #${order.orderId}` : `Process Return • #${order.orderId}`}
             </div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               {order.customer?.name || "Customer"} • Paid: Rs. {(order.paidAmount ?? 0).toLocaleString("en-LK")} • Refundable: Rs.{" "}
               {maxRefundable.toLocaleString("en-LK")}
             </div>
@@ -187,7 +187,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
           "bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs h-10 px-5 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
@@ -199,21 +199,21 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
             icon={<IconAlertTriangle size={18} />}
             message={isShippedRTO ? "Courier Return-To-Origin (RTO) Inspection" : "Item-Level Return Inspection & Credit Note"}
             description="Only items marked RESTOCKABLE are added back to inventory. Damaged items stay written off in COGS."
-            className="rounded-2xl text-xs font-medium border-amber-200 dark:border-amber-900/50 bg-amber-50/60 dark:bg-amber-950/30"
+            className="rounded-2xl text-xs font-medium border-amber-200 bg-amber-50/60"
           />
 
           {/* Item-level selector */}
-          <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-            <div className="px-3 py-2 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex justify-between">
+          <div className="border border-card-border rounded-xl overflow-hidden">
+            <div className="px-3 py-2 bg-surface text-[11px] font-bold uppercase tracking-wider text-text-muted flex justify-between">
               <span>Select Items & Inspection Condition</span>
               <span>Return Value: Rs. {computedReturnTotal.toLocaleString("en-LK", { minimumFractionDigits: 2 })}</span>
             </div>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-56 overflow-y-auto">
+            <div className="divide-y divide-card-border max-h-56 overflow-y-auto">
               {rows.map((r, idx) => (
                 <div key={r.key} className="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div className="min-w-0">
-                    <div className="font-bold text-slate-800 dark:text-slate-200 truncate">{r.name}</div>
-                    <div className="text-[11px] text-slate-500 font-mono">
+                    <div className="font-bold text-text-main truncate">{r.name}</div>
+                    <div className="text-[11px] text-text-muted font-mono">
                       {r.variantName || "Standard"} • Size {r.size || "—"} • Rem: {r.remainingQuantity}/{r.originalQuantity} • Rs.{" "}
                       {(r.price - r.discount).toLocaleString()}
                     </div>
@@ -256,7 +256,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                 <Form.Item
                   name="reason"
                   className="!mb-2"
-                  label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Reason</span>}
+                  label={<span className="text-xs font-bold text-text-sub">Reason</span>}
                   rules={[{ required: true }]}
                 >
                   <Select className="h-9 text-xs">
@@ -275,7 +275,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                     name="refundAmount"
                     className="!mb-2"
                     label={
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                      <span className="text-xs font-bold text-text-sub">
                         Refund Amount (Max Rs. {maxRefundable.toLocaleString()})
                       </span>
                     }
@@ -292,7 +292,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                   <Form.Item
                     name="refundMethod"
                     className="!mb-2"
-                    label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Refund Method</span>}
+                    label={<span className="text-xs font-bold text-text-sub">Refund Method</span>}
                   >
                     <Select className="h-9 text-xs" options={REFUND_METHOD_OPTIONS} />
                   </Form.Item>
@@ -301,7 +301,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                   <Form.Item
                     name="bankAccountId"
                     className="!mb-2"
-                    label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Bank Account</span>}
+                    label={<span className="text-xs font-bold text-text-sub">Bank Account</span>}
                   >
                     <Select allowClear placeholder="Optional" className="h-9 text-xs">
                       {bankAccounts.map((b) => (
@@ -316,7 +316,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                   <Form.Item
                     name="referenceNo"
                     className="!mb-2"
-                    label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Refund Ref #</span>}
+                    label={<span className="text-xs font-bold text-text-sub">Refund Ref #</span>}
                   >
                     <Input placeholder="Optional ref" className="h-9 text-xs font-mono rounded-lg" />
                   </Form.Item>
@@ -327,13 +327,13 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
             <Form.Item
               name="notes"
               className="!mb-2"
-              label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Inspection Notes</span>}
+              label={<span className="text-xs font-bold text-text-sub">Inspection Notes</span>}
             >
               <Input.TextArea rows={2} placeholder="Enter inspection details or notes..." className="rounded-xl text-xs" />
             </Form.Item>
 
             <Form.Item name="sendNotification" valuePropName="checked" className="!mb-0">
-              <Checkbox className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <Checkbox className="text-xs font-bold text-text-sub">
                 Send return / credit note notification to customer
               </Checkbox>
             </Form.Item>

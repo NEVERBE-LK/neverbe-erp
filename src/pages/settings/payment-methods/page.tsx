@@ -146,16 +146,16 @@ const PaymentMethodsPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 System Administration
               </span>
               <div className="flex items-center gap-2 font-mono">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+                <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                   Payment Gateway Methods
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark">
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-panel text-text-sub border border-card-border">
                   {methods.length} Total
                 </span>
               </div>
@@ -165,7 +165,7 @@ const PaymentMethodsPage = () => {
             type="primary"
             icon={<IconPlus size={16} />}
             onClick={() => handleOpenDialog()}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+            className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
           >
             Add New Method
           </Button>
@@ -173,21 +173,21 @@ const PaymentMethodsPage = () => {
 
         {/* STATS ROW */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono">
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs">
+          <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
             <span className="text-[10px] font-bold uppercase text-text-sub">Total Methods</span>
-            <p className="text-xl font-bold text-text-main dark:text-text-main-dark mt-1">{methods.length}</p>
+            <p className="text-xl font-bold text-text-main mt-1">{methods.length}</p>
           </div>
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs">
-            <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400">Active</span>
-            <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{methods.filter(m => m.status).length}</p>
+          <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
+            <span className="text-[10px] font-bold uppercase text-emerald-600">Active</span>
+            <p className="text-xl font-bold text-emerald-600 mt-1">{methods.filter(m => m.status).length}</p>
           </div>
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs">
-            <span className="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400">With Merchant Fee</span>
-            <p className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">{methods.filter(m => m.fee > 0).length}</p>
+          <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
+            <span className="text-[10px] font-bold uppercase text-amber-600">With Merchant Fee</span>
+            <p className="text-xl font-bold text-amber-600 mt-1">{methods.filter(m => m.fee > 0).length}</p>
           </div>
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs">
+          <div className="bg-card border border-card-border rounded-2xl p-4 shadow-xs">
             <span className="text-[10px] font-bold uppercase text-text-sub">Online Enabled</span>
-            <p className="text-xl font-bold text-text-main dark:text-text-main-dark mt-1">
+            <p className="text-xl font-bold text-text-main mt-1">
               {methods.filter(m => m.available?.includes("Website")).length}
             </p>
           </div>
@@ -199,7 +199,7 @@ const PaymentMethodsPage = () => {
             <span className="text-xs font-mono font-bold text-text-sub">Loading payment methods...</span>
           </div>
         ) : methods.length === 0 ? (
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-12 text-center rounded-2xl shadow-xs space-y-3">
+          <div className="bg-card border border-card-border p-12 text-center rounded-2xl shadow-xs space-y-3">
             <IconCreditCard size={48} className="mx-auto text-text-sub" />
             <p className="text-xs font-bold text-text-sub">No payment methods configured</p>
           </div>
@@ -218,8 +218,8 @@ const PaymentMethodsPage = () => {
                 },
                 {
                   key: "delete",
-                  icon: <IconTrash size={14} className="text-rose-600 dark:text-rose-400" />,
-                  label: <span className="font-semibold text-rose-600 dark:text-rose-400">Delete Method</span>,
+                  icon: <IconTrash size={14} className="text-rose-600" />,
+                  label: <span className="font-semibold text-rose-600">Delete Method</span>,
                   onClick: () => handleDelete(method.id!),
                 },
               ];
@@ -227,13 +227,13 @@ const PaymentMethodsPage = () => {
               return (
                 <div
                   key={method.id}
-                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs flex flex-col justify-between"
+                  className="bg-card border border-card-border rounded-2xl p-4 shadow-xs flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
                         {method.imageUrl ? (
-                          <div className="w-12 h-12 rounded-xl overflow-hidden border border-card-border dark:border-card-border-dark bg-slate-50 dark:bg-slate-800 flex-shrink-0">
+                          <div className="w-12 h-12 rounded-xl overflow-hidden border border-card-border bg-surface flex-shrink-0">
                             <img
                               src={method.imageUrl}
                               alt={method.name}
@@ -241,13 +241,13 @@ const PaymentMethodsPage = () => {
                             />
                           </div>
                         ) : (
-                          <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center flex-shrink-0 border border-card-border dark:border-card-border-dark text-text-sub">
+                          <div className="w-12 h-12 rounded-xl bg-panel flex items-center justify-center flex-shrink-0 border border-card-border text-text-sub">
                             <IconCreditCard size={20} />
                           </div>
                         )}
 
                         <div className="min-w-0">
-                          <h3 className="font-bold text-xs text-text-main dark:text-text-main-dark truncate">{method.name}</h3>
+                          <h3 className="font-bold text-xs text-text-main truncate">{method.name}</h3>
                           <span className="text-[10px] font-mono text-text-sub block mt-0.5">
                             {method.paymentId || "—"}
                           </span>
@@ -257,7 +257,7 @@ const PaymentMethodsPage = () => {
                       <Dropdown menu={{ items: menuItems }} trigger={["click"]} placement="bottomRight">
                         <button
                           type="button"
-                          className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                          className="p-1 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
                         >
                           <IconDotsVertical size={16} />
                         </button>
@@ -265,29 +265,29 @@ const PaymentMethodsPage = () => {
                     </div>
 
                     {method.description && (
-                      <p className="text-xs text-text-sub dark:text-slate-400 mb-3 line-clamp-2">{method.description}</p>
+                      <p className="text-xs text-text-sub mb-3 line-clamp-2">{method.description}</p>
                     )}
 
                     <div className="flex flex-wrap gap-1.5 mb-3 font-mono">
                       {method.fee > 0 ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200/60">
                           <IconPercentage size={10} />
                           {method.fee}% Merchant Fee
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                           No Fee
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-card-border dark:border-card-border-dark font-mono">
+                  <div className="flex items-center justify-between pt-3 border-t border-card-border font-mono">
                     <div className="flex flex-wrap gap-1">
                       {method.available?.map((ch) => (
                         <span
                           key={ch}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-bold bg-slate-100 dark:bg-slate-800 text-text-sub border border-card-border dark:border-card-border-dark uppercase"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-bold bg-panel text-text-sub border border-card-border uppercase"
                         >
                           {getChannelIcon(ch)} {ch}
                         </span>
@@ -297,11 +297,11 @@ const PaymentMethodsPage = () => {
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 text-[9px] font-bold uppercase rounded-full ${
                         method.status
-                          ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-500"
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-panel text-text-muted"
                       }`}
                     >
-                      <span className={`w-1.5 h-1.5 rounded-full ${method.status ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
+                      <span className={`w-1.5 h-1.5 rounded-full ${method.status ? "bg-emerald-500 animate-pulse" : "bg-text-muted"}`} />
                       {method.status ? "ACTIVE" : "INACTIVE"}
                     </span>
                   </div>
@@ -315,7 +315,7 @@ const PaymentMethodsPage = () => {
         <Modal
           open={open}
           title={
-            <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">
+            <span className="font-bold text-sm text-text-main font-mono">
               {editingMethod ? "Edit Payment Method" : "New Payment Method"}
             </span>
           }
@@ -327,7 +327,7 @@ const PaymentMethodsPage = () => {
           onOk={() => form.submit()}
           confirmLoading={saving}
           okText="Save Method"
-          okButtonProps={{ className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 border-none h-10 px-6 rounded-xl font-bold text-xs" }}
+          okButtonProps={{ className: "bg-brand border-none h-10 px-6 rounded-xl font-bold text-xs" }}
           cancelButtonProps={{ className: "h-10 px-4 rounded-xl text-xs font-semibold" }}
           width={700}
         >
@@ -341,11 +341,11 @@ const PaymentMethodsPage = () => {
             <div className="flex justify-center mb-4">
               <div className="flex flex-col items-center gap-2">
                 {imagePreview ? (
-                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-card-border dark:border-card-border-dark bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden border border-card-border bg-surface flex items-center justify-center">
                     <img src={imagePreview} alt="Preview" className="w-full h-full object-contain" />
                   </div>
                 ) : (
-                  <div className="w-16 h-16 rounded-xl border border-dashed border-card-border dark:border-card-border-dark bg-slate-50 dark:bg-slate-800 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-xl border border-dashed border-card-border bg-surface flex items-center justify-center">
                     <IconPhoto size={24} className="text-text-sub" />
                   </div>
                 )}

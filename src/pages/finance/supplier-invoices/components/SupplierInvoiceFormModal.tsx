@@ -167,7 +167,7 @@ const SupplierInvoiceFormModal: React.FC<SupplierInvoiceFormModalProps> = ({
             type="primary"
             onClick={handleSubmit}
             loading={saving}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
+            className="bg-brand hover:bg-brand-hover border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
           >
             {invoice ? "Save Changes" : "Create Invoice"}
           </Button>
@@ -297,7 +297,7 @@ const SupplierInvoiceFormModal: React.FC<SupplierInvoiceFormModalProps> = ({
           <label className="block text-xs font-bold text-text-sub uppercase font-mono mb-1">
             Attachment
           </label>
-          <label className="flex items-center justify-center w-full px-4 py-3 border-2 border-dashed border-card-border dark:border-card-border-dark hover:border-slate-400 transition-all cursor-pointer text-xs font-bold text-text-sub hover:text-text-main rounded-xl">
+          <label className="flex items-center justify-center w-full px-4 py-3 border-2 border-dashed border-card-border hover:border-border-strong transition-all cursor-pointer text-xs font-bold text-text-sub hover:text-text-main rounded-xl">
             <IconUpload size={16} className="mr-2" />
             {file ? "Change File" : "Upload Invoice PDF / Image"}
             <input
@@ -308,7 +308,7 @@ const SupplierInvoiceFormModal: React.FC<SupplierInvoiceFormModalProps> = ({
             />
           </label>
           {file && (
-            <div className="flex items-center gap-2 mt-2 text-xs font-bold text-text-main dark:text-text-main-dark font-mono">
+            <div className="flex items-center gap-2 mt-2 text-xs font-bold text-text-main font-mono">
               <IconPaperclip size={14} />
               <span className="truncate">{file.name}</span>
             </div>
@@ -318,7 +318,7 @@ const SupplierInvoiceFormModal: React.FC<SupplierInvoiceFormModalProps> = ({
               href={invoice.attachment}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline mt-2 font-mono"
+              className="flex items-center gap-1 text-xs font-bold text-emerald-600 hover:underline mt-2 font-mono"
             >
               <IconPaperclip size={14} /> View Current Attachment
             </a>

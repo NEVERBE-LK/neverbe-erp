@@ -279,12 +279,12 @@ const SettingPage = () => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 System Administration
               </span>
-              <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono">
+              <h2 className="text-2xl font-bold text-text-main tracking-tight leading-none font-mono">
                 Enterprise ERP Configuration
               </h2>
             </div>
@@ -292,7 +292,7 @@ const SettingPage = () => {
           <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Button
               onClick={() => form.resetFields()}
-              className="h-10 px-4 rounded-xl text-xs font-semibold border-card-border dark:border-card-border-dark text-text-sub cursor-pointer"
+              className="h-10 px-4 rounded-xl text-xs font-semibold border-card-border text-text-sub cursor-pointer"
             >
               Reset
             </Button>
@@ -301,7 +301,7 @@ const SettingPage = () => {
               icon={<IconDeviceFloppy size={16} />}
               loading={saving}
               onClick={handleSave}
-              className="flex-1 sm:flex-none justify-center bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+              className="flex-1 sm:flex-none justify-center bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
             >
               Save Configuration
             </Button>
@@ -318,19 +318,19 @@ const SettingPage = () => {
               <div
                 key={launcher.path}
                 onClick={() => navigate(launcher.path)}
-                className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-4 rounded-2xl shadow-xs hover:border-slate-400 dark:hover:border-slate-600 transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
+                className="bg-card border border-card-border p-4 rounded-2xl shadow-xs hover:border-border-strong transition-all cursor-pointer flex flex-col justify-between space-y-3 group"
               >
                 <div className="flex items-center justify-between">
-                  <div className="p-2.5 bg-slate-100 dark:bg-slate-800 text-text-main dark:text-text-main-dark rounded-xl group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-slate-100 dark:group-hover:text-slate-900 transition-colors">
+                  <div className="p-2.5 bg-panel text-text-main rounded-xl group-hover:bg-brand group-hover:text-white transition-colors">
                     {launcher.icon}
                   </div>
                   <IconChevronRight size={16} className="text-text-sub group-hover:translate-x-0.5 transition-transform" />
                 </div>
                 <div>
-                  <h4 className="text-xs font-bold text-text-main dark:text-text-main-dark block truncate font-sans">
+                  <h4 className="text-xs font-bold text-text-main block truncate font-sans">
                     {launcher.title}
                   </h4>
-                  <p className="text-[10px] text-text-sub dark:text-slate-400 mt-0.5 block truncate">
+                  <p className="text-[10px] text-text-sub mt-0.5 block truncate">
                     {launcher.description}
                   </p>
                 </div>
@@ -343,8 +343,8 @@ const SettingPage = () => {
         <Form form={form} layout="vertical">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start font-mono">
             {/* LEFT TAB NAVIGATION SIDEBAR (horizontal pills on mobile, vertical on desktop) */}
-            <div className="lg:col-span-3 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-2.5 sm:p-3 shadow-xs">
-              <div className="hidden lg:block px-3 py-2 border-b border-card-border dark:border-card-border-dark mb-2">
+            <div className="lg:col-span-3 bg-card border border-card-border rounded-2xl p-2.5 sm:p-3 shadow-xs">
+              <div className="hidden lg:block px-3 py-2 border-b border-card-border mb-2">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-text-sub">
                   Configuration Categories
                 </span>
@@ -361,8 +361,8 @@ const SettingPage = () => {
                       onClick={() => setActiveTab(tab.id)}
                       className={`shrink-0 lg:w-full text-left px-3 py-2.5 lg:p-3 rounded-xl transition-all cursor-pointer flex items-center justify-between gap-2 border whitespace-nowrap ${
                         isActive
-                          ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 border-transparent shadow-xs"
-                          : "bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 text-text-main dark:text-text-main-dark border-transparent"
+                          ? "bg-brand text-white border-transparent shadow-xs"
+                          : "bg-transparent hover:bg-panel text-text-main border-transparent"
                       }`}
                     >
                       <div className="flex items-center gap-2 lg:gap-2.5 min-w-0">
@@ -379,12 +379,12 @@ const SettingPage = () => {
             </div>
 
             {/* RIGHT CONFIGURATION MATRIX PANEL */}
-            <div className="lg:col-span-9 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-6">
+            <div className="lg:col-span-9 bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-6">
               {/* TAB 1: GENERAL & COMPANY PROFILE */}
               {activeTab === "general" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Store & Company Legal Profile
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -459,8 +459,8 @@ const SettingPage = () => {
               {/* TAB 2: ORDERS & CHECKOUT RULES */}
               {activeTab === "orders" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Orders & Document Prefixing Rules
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -524,9 +524,9 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Auto-Approve Paid Online Orders
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -545,8 +545,8 @@ const SettingPage = () => {
               {/* TAB 3: WAREHOUSE & INVENTORY ROUTING */}
               {activeTab === "inventory" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Warehouse Allocation & Inventory Control
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -597,9 +597,9 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Auto-Reserve Inventory
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -613,9 +613,9 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Allow Negative Stock Sales
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -629,9 +629,9 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24} md={12}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                      <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Barcode Scanner Auto-Add
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -650,8 +650,8 @@ const SettingPage = () => {
               {/* TAB 4: FINANCIALS & CURRENCY */}
               {activeTab === "financials" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Financials, Currency & Invoice Terms
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -725,8 +725,8 @@ const SettingPage = () => {
               {/* TAB 5: NOTIFICATION TRIGGERS */}
               {activeTab === "notifications" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Automated Notification & Alert Triggers
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -735,9 +735,9 @@ const SettingPage = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                        <span className="font-bold text-xs text-text-main block font-sans">
                           Send Manager Email Alert on Low Stock
                         </span>
                         <span className="text-[10px] text-text-sub font-mono">
@@ -749,9 +749,9 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                        <span className="font-bold text-xs text-text-main block font-sans">
                           Send Staff SMS Notification on New Web Order
                         </span>
                         <span className="text-[10px] text-text-sub font-mono">
@@ -763,9 +763,9 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                        <span className="font-bold text-xs text-text-main block font-sans">
                           Send Customer Order Confirmation Email
                         </span>
                         <span className="text-[10px] text-text-sub font-mono">
@@ -777,9 +777,9 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3">
                       <div className="min-w-0 flex-1">
-                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                        <span className="font-bold text-xs text-text-main block font-sans">
                           Send Customer Courier Dispatch SMS
                         </span>
                         <span className="text-[10px] text-text-sub font-mono">
@@ -797,8 +797,8 @@ const SettingPage = () => {
               {/* TAB 6: MODULE & CHANNEL TOGGLES */}
               {activeTab === "modules" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Platform Modules & Sales Channel Switches
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -807,13 +807,13 @@ const SettingPage = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-xl">
+                        <div className="p-2.5 bg-brand text-white rounded-xl">
                           <IconWorld size={20} />
                         </div>
                         <div>
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             E-Commerce Storefront API Access
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -826,13 +826,13 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-xl">
+                        <div className="p-2.5 bg-brand text-white rounded-xl">
                           <IconDeviceDesktop size={20} />
                         </div>
                         <div>
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Point of Sale (POS) Retail Counter Terminal
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -845,13 +845,13 @@ const SettingPage = () => {
                       </Form.Item>
                     </div>
 
-                    <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between">
+                    <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="p-2.5 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-xl">
+                        <div className="p-2.5 bg-brand text-white rounded-xl">
                           <IconBuildingStore size={20} />
                         </div>
                         <div>
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Allow Guest Checkout
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -870,8 +870,8 @@ const SettingPage = () => {
               {/* TAB 7: SECURITY & POLICY LIMITS */}
               {activeTab === "security" && (
                 <div className="space-y-6">
-                  <div className="pb-3 border-b border-card-border dark:border-card-border-dark">
-                    <h3 className="text-base font-bold text-text-main dark:text-text-main-dark tracking-tight font-sans">
+                  <div className="pb-3 border-b border-card-border">
+                    <h3 className="text-base font-bold text-text-main tracking-tight font-sans">
                       Security & System Audit Policies
                     </h3>
                     <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -900,9 +900,9 @@ const SettingPage = () => {
                     </Col>
 
                     <Col xs={24}>
-                      <div className="p-4 bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-card-border dark:border-card-border-dark flex items-center justify-between gap-3 mb-3">
+                      <div className="p-4 bg-surface rounded-2xl border border-card-border flex items-center justify-between gap-3 mb-3">
                         <div className="min-w-0 flex-1">
-                          <span className="font-bold text-xs text-text-main dark:text-text-main-dark block font-sans">
+                          <span className="font-bold text-xs text-text-main block font-sans">
                             Enable Detailed Security Audit Logging
                           </span>
                           <span className="text-[10px] text-text-sub font-mono">
@@ -914,16 +914,16 @@ const SettingPage = () => {
                         </Form.Item>
                       </div>
 
-                      <div className="p-4 bg-amber-50 dark:bg-amber-950/30 rounded-2xl border border-amber-200/60 dark:border-amber-800/40 flex items-center justify-between gap-3">
+                      <div className="p-4 bg-amber-50 rounded-2xl border border-amber-200/60 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0 flex-1">
                           <div className="p-2.5 bg-amber-600 text-white rounded-xl shrink-0">
                             <IconLock size={20} />
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span className="font-bold text-xs text-amber-900 dark:text-amber-300 block font-sans">
+                            <span className="font-bold text-xs text-amber-900 block font-sans">
                               System Maintenance Mode
                             </span>
-                            <span className="text-[10px] text-amber-700 dark:text-amber-400 font-mono">
+                            <span className="text-[10px] text-amber-700 font-mono">
                               Temporarily lock public storefront access for scheduled database maintenance
                             </span>
                           </div>

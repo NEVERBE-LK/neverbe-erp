@@ -60,25 +60,24 @@ const RevenueByCategory = () => {
   };
 
   const widthColors = [
-    "#0f172a", // Slate 900
-    "#3b82f6", // Blue 500
-    "#10b981", // Emerald 500
-    "#f59e0b", // Amber 500
-    "#64748b", // Slate 500
-    "#cbd5e1", // Slate 300
+    "#183d2b", // Botanical Pine
+    "#111210", // Obsidian Ink
+    "#2c5a44", // Moss
+    "#d97706", // Ochre
+    "#757268", // Warm Stone
+    "#d4d0c5", // Linen Border
   ];
 
   return (
     <DashboardCard 
-      title="Revenue by Category" 
-      subtitle="This Month"
+      title="Revenue by Category"      subtitle="This Month"
     >
       <div className="py-2 flex flex-col h-[350px]">
         <Spinner spinning={loading}>
           {data.length > 0 ? (
             <div className="flex flex-col h-full min-h-0 space-y-4">
               {/* Stacked Segment Bar */}
-              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800 shrink-0">
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-panel shrink-0">
                 {data.map((cat, idx) => (
                   <Tooltip
                     key={cat.category}
@@ -88,7 +87,7 @@ const RevenueByCategory = () => {
                       className="h-full transition-all duration-300 hover:opacity-90"
                       style={{
                         width: `${cat.percentage}%`,
-                        backgroundColor: widthColors[idx] || "#cbd5e1",
+                        backgroundColor: widthColors[idx] || "#d4d0c5",
                       }}
                     />
                   </Tooltip>
@@ -100,29 +99,29 @@ const RevenueByCategory = () => {
                 {data.map((item, idx, arr) => (
                   <div 
                     key={item.category}
-                    className={`flex justify-between items-center py-3 ${idx !== arr.length - 1 ? 'border-b border-slate-100 dark:border-slate-800/80' : ''}`}
+                    className={`flex justify-between items-center py-3 ${idx !== arr.length - 1 ? 'border-b border-card-border' : ''}`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <span
                         className="w-2.5 h-2.5 rounded-full shrink-0"
                         style={{
-                          backgroundColor: widthColors[idx] || "#cbd5e1",
+                          backgroundColor: widthColors[idx] || "#d4d0c5",
                         }}
                       ></span>
                       <div className="flex flex-col min-w-0">
-                        <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate">
+                        <span className="text-sm font-semibold text-text-main truncate">
                           {item.category}
                         </span>
-                        <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mt-0.5">
+                        <span className="text-[10px] font-semibold text-text-muted uppercase tracking-wider mt-0.5">
                           {item.orders} orders
                         </span>
                       </div>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="text-sm font-bold text-slate-800 dark:text-slate-200 block">
+                      <span className="text-sm font-bold text-text-main block">
                         LKR {item.revenue.toLocaleString()}
                       </span>
-                      <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-50 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/60 text-slate-500 dark:text-slate-400 mt-1">
+                      <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface border border-card-border/50 text-text-muted mt-1">
                         {item.percentage}%
                       </span>
                     </div>
@@ -131,9 +130,9 @@ const RevenueByCategory = () => {
               </div>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center h-full text-slate-400">
-              <IconCategory2 size={32} className="mb-2 opacity-50 text-slate-300" />
-              <span className="text-xs font-semibold text-slate-400">No sales data this month</span>
+            <div className="flex flex-col items-center justify-center h-full text-text-muted">
+              <IconCategory2 size={32} className="mb-2 opacity-50 text-text-muted" />
+              <span className="text-xs font-semibold text-text-muted">No sales data this month</span>
             </div>
           )}
         </Spinner>

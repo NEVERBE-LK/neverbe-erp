@@ -9,12 +9,12 @@ const EmptyState = ({
   subtitle?: string;
 }) => {
   return (
-    <div className="flex items-center justify-center py-12 w-full bg-gray-50/50 rounded-md border border-dashed border-gray-200">
+    <div className="flex items-center justify-center py-12 w-full bg-surface rounded-xl border border-dashed border-border-strong">
       <Empty
         description={
           <div className="flex flex-col gap-1">
-            <span className="text-sm font-semibold text-gray-700">{title}</span>
-            <span className="text-xs text-gray-400">{subtitle}</span>
+            <span className="text-sm font-semibold text-text-main">{title}</span>
+            <span className="text-xs text-text-muted">{subtitle}</span>
           </div>
         }
       />

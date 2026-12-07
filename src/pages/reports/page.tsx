@@ -68,9 +68,9 @@ const Reports = () => {
     <PageContainer title="Reports">
       <div className="w-full space-y-5">
         {/* Header */}
-        <div className="flex items-center gap-3 pb-3 border-b border-card-border dark:border-card-border-dark">
-          <div className="w-1 h-7 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
-          <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+        <div className="flex items-center gap-3 pb-3 border-b border-card-border">
+          <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
+          <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight leading-none font-mono m-0">
             Reports
           </h2>
         </div>
@@ -79,29 +79,29 @@ const Reports = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {reportList.map((report) => (
             <Link key={report.link} to={report.link} className="group block">
-              <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-4 rounded-2xl hover:border-slate-400 dark:hover:border-slate-600 hover:shadow-xs transition-all duration-200 flex flex-col justify-between gap-3 h-full">
+              <div className="bg-card border border-card-border p-4 rounded-2xl hover:border-border-strong hover:shadow-xs transition-all duration-200 flex flex-col justify-between gap-3 h-full">
                 <div className="space-y-2.5">
                   <div className="flex items-center gap-2.5">
-                    <span className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 shrink-0">
+                    <span className="p-2 rounded-xl bg-panel text-text-main shrink-0">
                       {report.icon}
                     </span>
-                    <h3 className="font-bold text-sm text-text-main dark:text-text-main-dark group-hover:text-slate-900 dark:group-hover:text-white transition-colors m-0">
+                    <h3 className="font-bold text-sm text-text-main group-hover:text-text-main transition-colors m-0">
                       {report.title}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-text-sub dark:text-slate-400 leading-relaxed m-0">
+                  <p className="text-xs text-text-sub leading-relaxed m-0">
                     {report.description}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-2.5 border-t border-slate-100 dark:border-slate-800 font-mono">
-                  <span className="text-[11px] font-bold text-slate-700 dark:text-slate-300 group-hover:text-slate-900 dark:group-hover:text-white transition-colors">
+                <div className="flex items-center justify-between pt-2.5 border-t border-card-border font-mono">
+                  <span className="text-[11px] font-bold text-text-sub group-hover:text-text-main transition-colors">
                     Open Report
                   </span>
                   <IconArrowRight
                     size={14}
-                    className="text-slate-500 group-hover:text-slate-900 dark:group-hover:text-white group-hover:translate-x-1 transition-all"
+                    className="text-text-muted group-hover:text-text-main group-hover:translate-x-1 transition-all"
                   />
                 </div>
               </div>

@@ -110,16 +110,16 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-canvas flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center flex-col items-center">
           <figure className="mb-4">
-            <BrandLogo variant="short" tone="auto" className="h-8 w-auto" />
+            <BrandLogo variant="short" tone="dark" className="h-8 w-auto" />
           </figure>
-          <h2 className="text-center text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight uppercase">
+          <h2 className="text-center text-3xl font-extrabold font-display text-text-main tracking-tight uppercase">
             Reset Access
           </h2>
-          <p className="mt-2 text-center text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest font-mono">
+          <p className="mt-2 text-center text-xs font-bold text-text-muted uppercase tracking-widest font-mono">
             Two-Step Identity Verification
           </p>
         </div>
@@ -127,7 +127,7 @@ const ResetPassword = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <Card
-          className="bg-white dark:bg-[#141414] py-8 px-4 shadow-sm sm:rounded-2xl border border-zinc-200 dark:border-zinc-800"
+          className="bg-white py-8 px-4 shadow-sm sm:rounded-2xl border border-card-border"
           style={{ borderRadius: "1.25rem" }}
         >
           <div className="mb-8">
@@ -153,7 +153,7 @@ const ResetPassword = () => {
             >
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     Registered Email
                   </span>
                 }
@@ -164,15 +164,15 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input
-                  prefix={<IconMail size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-base font-medium"
+                  prefix={<IconMail size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-base font-medium"
                   placeholder="admin@neverbe.com"
                 />
               </Form.Item>
 
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     Registered Phone Number
                   </span>
                 }
@@ -183,8 +183,8 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input
-                  prefix={<IconPhone size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-base font-medium"
+                  prefix={<IconPhone size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-base font-medium"
                   placeholder="+94771234567"
                 />
               </Form.Item>
@@ -194,27 +194,27 @@ const ResetPassword = () => {
                 onClick={() => setIsVerified(!isVerified)}
                 className={`flex items-center justify-between p-4 border rounded-xl cursor-pointer transition-all mb-0! ${
                   isVerified
-                    ? "border-gray-200 bg-green-50"
-                    : "border-gray-200 bg-gray-50 hover:border-gray-200 hover:bg-white"
+                    ? "border-brand/30 bg-brand/8"
+                    : "border-card-border bg-surface hover:border-border-strong hover:bg-card"
                 }`}
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-6 h-6 border rounded-md flex items-center justify-center ${isVerified ? "bg-green-600 border-gray-200" : "border-gray-300 bg-white"}`}
+                    className={`w-6 h-6 border rounded-md flex items-center justify-center ${isVerified ? "bg-brand border-brand" : "border-border-strong bg-white"}`}
                   >
                     {isVerified && (
                       <IconCheck size={16} className="text-white" stroke={3} />
                     )}
                   </div>
                   <span
-                    className={`text-sm font-bold uppercase tracking-wide ${isVerified ? "text-green-700" : "text-gray-700"}`}
+                    className={`text-sm font-bold uppercase tracking-wide ${isVerified ? "text-brand" : "text-text-sub"}`}
                   >
                     Human Verification
                   </span>
                 </div>
                 <IconRobot
                   size={24}
-                  className={isVerified ? "text-green-600" : "text-gray-400"}
+                  className={isVerified ? "text-brand" : "text-text-muted"}
                 />
               </div>
 
@@ -243,13 +243,13 @@ const ResetPassword = () => {
             >
               <div className="text-center mb-4">
                 <Text type="secondary" className="text-sm">
-                  We've sent a 6-digit confirmation code to <strong className="text-gray-900">{email}</strong>. Please enter it below.
+                  We've sent a 6-digit confirmation code to <strong className="text-text-main">{email}</strong>. Please enter it below.
                 </Text>
               </div>
 
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     Email Verification Code
                   </span>
                 }
@@ -260,8 +260,8 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input
-                  prefix={<IconKey size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-center text-lg font-bold"
+                  prefix={<IconKey size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-center text-lg font-bold"
                   placeholder="000000"
                   maxLength={6}
                 />
@@ -291,13 +291,13 @@ const ResetPassword = () => {
             >
               <div className="text-center mb-4">
                 <Text type="secondary" className="text-sm">
-                  SMS code sent to <strong className="text-gray-900">{phoneNumber.slice(0, -4) + "****"}</strong>. Enter the SMS code and choose your new password.
+                  SMS code sent to <strong className="text-text-main">{phoneNumber.slice(0, -4) + "****"}</strong>. Enter the SMS code and choose your new password.
                 </Text>
               </div>
 
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     SMS Verification Code
                   </span>
                 }
@@ -308,8 +308,8 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input
-                  prefix={<IconDeviceMobile size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-center text-lg font-bold"
+                  prefix={<IconDeviceMobile size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-center text-lg font-bold"
                   placeholder="000000"
                   maxLength={6}
                 />
@@ -317,7 +317,7 @@ const ResetPassword = () => {
 
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     New Password
                   </span>
                 }
@@ -328,15 +328,15 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input.Password
-                  prefix={<IconLock size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-base font-medium"
+                  prefix={<IconLock size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-base font-medium"
                   placeholder="New Password"
                 />
               </Form.Item>
 
               <Form.Item
                 label={
-                  <span className="block text-sm font-bold text-gray-700 uppercase tracking-wide">
+                  <span className="block text-sm font-bold text-text-sub uppercase tracking-wide">
                     Confirm New Password
                   </span>
                 }
@@ -346,8 +346,8 @@ const ResetPassword = () => {
                 ]}
               >
                 <Input.Password
-                  prefix={<IconLock size={20} className="text-gray-400 mr-2" />}
-                  className="h-14 rounded-xl border-gray-200 bg-gray-50 focus:bg-white text-base font-medium"
+                  prefix={<IconLock size={20} className="text-text-muted mr-2" />}
+                  className="h-14 rounded-xl border-card-border bg-surface focus:bg-white text-base font-medium"
                   placeholder="Confirm Password"
                 />
               </Form.Item>

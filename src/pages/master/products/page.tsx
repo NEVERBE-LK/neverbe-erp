@@ -297,20 +297,20 @@ const ProductPage = () => {
             <img
               src={record.thumbnail.url}
               alt="thumb"
-              className="w-10 h-10 object-cover rounded-lg border border-card-border dark:border-card-border-dark"
+              className="w-10 h-10 object-cover rounded-lg border border-card-border"
             />
           ) : (
-            <div className="w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-lg"></div>
+            <div className="w-10 h-10 bg-panel rounded-lg"></div>
           )}
           <div>
-            <span className="text-sm font-semibold text-text-main dark:text-text-main-dark block">
+            <span className="text-sm font-semibold text-text-main block">
               {record.name}
             </span>
             <div className="flex items-center gap-1 mt-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-panel text-text-sub">
                 {record.brand}
               </span>
-              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400">
+              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-panel text-text-sub">
                 {record.category}
               </span>
             </div>
@@ -335,29 +335,29 @@ const ProductPage = () => {
         const profit = discountedPrice - costPrice;
         const margin = discountedPrice > 0 ? Math.round((profit / discountedPrice) * 100) : 0;
 
-        let marginColor = "text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30";
-        if (margin >= 40) marginColor = "text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/30";
-        else if (margin >= 20) marginColor = "text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30";
+        let marginColor = "text-red-600 bg-red-50";
+        if (margin >= 40) marginColor = "text-emerald-700 bg-emerald-50";
+        else if (margin >= 20) marginColor = "text-amber-700 bg-amber-50";
 
         return (
           <div className="flex flex-col items-end gap-1">
-            <div className="text-xs text-text-sub dark:text-slate-500 font-mono">
-              Cost: <span className="font-semibold text-text-main dark:text-text-main-dark">{formatCurrency(costPrice)}</span>
+            <div className="text-xs text-text-sub font-mono">
+              Cost: <span className="font-semibold text-text-main">{formatCurrency(costPrice)}</span>
             </div>
             <div className="flex items-center gap-1.5 font-mono">
               {hasDiscount && (
-                <span className="text-[10px] line-through text-text-sub dark:text-slate-600">
+                <span className="text-[10px] line-through text-text-sub">
                   {formatCurrency(record.sellingPrice)}
                 </span>
               )}
-              <span className={`font-bold text-sm ${hasDiscount ? "text-emerald-600 dark:text-emerald-400" : "text-text-main dark:text-text-main-dark"}`}>
+              <span className={`font-bold text-sm ${hasDiscount ? "text-emerald-600" : "text-text-main"}`}>
                 {formatCurrency(discountedPrice)}
               </span>
             </div>
             {discountedPrice > 0 && (
               <div className="flex items-center gap-1 mt-0.5">
                 {hasDiscount && (
-                  <span className="text-[9px] font-bold px-1 py-0 rounded bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 font-mono">
+                  <span className="text-[9px] font-bold px-1 py-0 rounded bg-emerald-50 text-emerald-700 font-mono">
                     -{record.discount}%
                   </span>
                 )}
@@ -392,10 +392,10 @@ const ProductPage = () => {
 
         return (
           <div className="flex flex-col items-center gap-1">
-            <span className="font-bold text-sm text-text-main dark:text-text-main-dark">
+            <span className="font-bold text-sm text-text-main">
               {count} Units
             </span>
-            <Badge status={statusColor as any} text={<span className="text-xs font-semibold text-text-sub dark:text-slate-500 uppercase">{statusText}</span>} />
+            <Badge status={statusColor as any} text={<span className="text-xs font-semibold text-text-sub uppercase">{statusText}</span>} />
           </div>
         );
       },
@@ -464,7 +464,7 @@ const ProductPage = () => {
         ];
         return (
           <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
-            <button className="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">
+            <button className="p-1.5 rounded-md hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer">
               <IconDotsVertical size={16} />
             </button>
           </Dropdown>
@@ -479,16 +479,16 @@ const ProductPage = () => {
         {/* Page Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1.5 h-7 bg-brand rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-text-muted leading-none mb-1 font-mono">
                 Master Data Management
               </span>
               <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
+                <h2 className="text-xl font-bold font-display text-text-main tracking-tight leading-none">
                   Products
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-panel text-text-sub border border-card-border/80">
                   {pagination.total} items
                 </span>
               </div>
@@ -496,7 +496,7 @@ const ProductPage = () => {
           </div>
           <button
             onClick={handleOpenCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs hover:shadow transition-all cursor-pointer self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs hover:shadow transition-all cursor-pointer self-start md:self-auto"
           >
             <IconPlus size={16} />
             New Product
@@ -504,7 +504,7 @@ const ProductPage = () => {
         </div>
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-card-border/80 rounded-2xl p-4 shadow-xs">
           <Form
             form={form}
             layout="vertical"
@@ -520,7 +520,7 @@ const ProductPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 items-end">
               <Form.Item name="search" label="Search" className="!mb-0">
                 <Input
-                  prefix={<IconSearch size={15} className="text-slate-400" />}
+                  prefix={<IconSearch size={15} className="text-text-muted" />}
                   placeholder="Search products..."
                   allowClear
                   className="w-full rounded-xl"
@@ -564,7 +564,7 @@ const ProductPage = () => {
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition-all cursor-pointer"
                   >
                     <IconFilter size={14} />
                     Filter
@@ -572,7 +572,7 @@ const ProductPage = () => {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all cursor-pointer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-card-border hover:bg-surface text-text-sub text-xs font-medium transition-all cursor-pointer"
                   >
                     <IconX size={14} />
                     Clear
@@ -584,7 +584,7 @@ const ProductPage = () => {
         </div>
 
         {/* Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
           <Table
             scroll={{ x: 1000 }}
             columns={columns}
@@ -594,7 +594,7 @@ const ProductPage = () => {
             loading={{ spinning: loading, indicator: <Spinner size="small" /> }}
             onChange={handleTableChange}
             size="small"
-            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
           />
         </div>
       </div>

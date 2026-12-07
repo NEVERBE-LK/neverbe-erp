@@ -29,7 +29,7 @@ const CouponListTable: React.FC<Props> = ({
       key: "code",
       render: (code: string, record: Coupon) => (
         <div className="flex flex-col font-mono">
-          <span className="font-bold text-xs text-text-main dark:text-text-main-dark">
+          <span className="font-bold text-xs text-text-main">
             {code}
           </span>
           <span className="text-xs text-text-sub font-sans">
@@ -48,7 +48,7 @@ const CouponListTable: React.FC<Props> = ({
         else if (record.discountType === "FREE_SHIPPING") label = "FREE SHIPPING";
 
         return (
-          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40 font-mono">
+          <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-mono">
             {label}
           </span>
         );
@@ -59,7 +59,7 @@ const CouponListTable: React.FC<Props> = ({
       dataIndex: "endDate",
       key: "endDate",
       render: (date: any) => (
-        <span className="font-mono text-xs text-text-sub dark:text-slate-400">
+        <span className="font-mono text-xs text-text-sub">
           {formatSLDate(date) || "—"}
         </span>
       ),
@@ -68,7 +68,7 @@ const CouponListTable: React.FC<Props> = ({
       title: "Usage",
       key: "usage",
       render: (_: any, record: Coupon) => (
-        <span className="font-mono text-xs text-text-sub dark:text-slate-400">
+        <span className="font-mono text-xs text-text-sub">
           {record.usageCount} / {record.usageLimit && record.usageLimit > 0 ? record.usageLimit : "∞"}
         </span>
       ),
@@ -81,13 +81,13 @@ const CouponListTable: React.FC<Props> = ({
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
             isActive
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-              : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+              : "bg-panel text-text-muted border border-card-border"
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              isActive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+              isActive ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
             }`}
           />
           {isActive ? "ACTIVE" : "INACTIVE"}
@@ -114,9 +114,9 @@ const CouponListTable: React.FC<Props> = ({
                 },
                 {
                   key: "delete",
-                  icon: <IconTrash size={14} className="text-rose-600 dark:text-rose-400" />,
+                  icon: <IconTrash size={14} className="text-rose-600" />,
                   label: (
-                    <span className="font-semibold text-rose-600 dark:text-rose-400">
+                    <span className="font-semibold text-rose-600">
                       Delete Coupon
                     </span>
                   ),
@@ -131,7 +131,7 @@ const CouponListTable: React.FC<Props> = ({
             <Dropdown menu={{ items: menuItems }} trigger={["click"]} placement="bottomRight">
               <button
                 type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
               >
                 <IconDotsVertical size={16} />
               </button>

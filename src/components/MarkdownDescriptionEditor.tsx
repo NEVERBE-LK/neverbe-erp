@@ -119,9 +119,9 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
   ];
 
   return (
-    <div className="border border-gray-300 rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors">
+    <div className="border border-border-strong rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors">
       {/* Toolbar */}
-      <div className="flex items-center gap-1 px-2 py-1.5 bg-gray-50 border-b border-gray-200">
+      <div className="flex items-center gap-1 px-2 py-1.5 bg-surface border-b border-card-border">
         {toolbarButtons.map((btn) => (
           <Tooltip key={btn.label} title={btn.label}>
             <button
@@ -131,7 +131,7 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
                 btn.action();
               }}
               disabled={disabled || generating}
-              className="w-7 h-7 rounded flex items-center justify-center text-gray-500 hover:text-gray-900 hover:bg-gray-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="w-7 h-7 rounded flex items-center justify-center text-text-muted hover:text-text-main hover:bg-panel disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {btn.icon}
             </button>
@@ -160,7 +160,7 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
         disabled={disabled || generating}
         rows={7}
         placeholder="Write a product description, or click ✨ Smart Generate..."
-        className="w-full px-3 py-2.5 text-sm font-mono text-gray-800 bg-white resize-none outline-none disabled:bg-gray-50 disabled:text-gray-400 placeholder-gray-400"
+        className="w-full px-3 py-2.5 text-sm font-mono text-text-main bg-white resize-none outline-none disabled:bg-surface disabled:text-text-muted placeholder:text-text-muted"
         style={{
           fontFamily: "'JetBrains Mono', 'Fira Code', monospace",
           lineHeight: 1.7,
@@ -168,11 +168,11 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
       />
 
       {/* Footer hint */}
-      <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 flex items-center justify-between">
-        <span className="text-[10px] text-gray-400">
+      <div className="px-3 py-1.5 bg-surface border-t border-card-border flex items-center justify-between">
+        <span className="text-[10px] text-text-muted">
           Markdown supported · **bold** · _italic_ · - list
         </span>
-        <span className="text-[10px] text-gray-400">
+        <span className="text-[10px] text-text-muted">
           {value?.length ?? 0} chars
         </span>
       </div>

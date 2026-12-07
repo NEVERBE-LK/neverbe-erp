@@ -136,7 +136,7 @@ const ShippingSettingsPage = () => {
       dataIndex: "name",
       key: "name",
       render: (text: string) => (
-        <span className="font-semibold text-xs text-text-main dark:text-text-main-dark">{text}</span>
+        <span className="font-semibold text-xs text-text-main">{text}</span>
       ),
     },
     {
@@ -144,10 +144,10 @@ const ShippingSettingsPage = () => {
       key: "calculation",
       render: (_: any, record: ShippingRule) => (
         <div className="flex flex-col font-mono">
-          <span className="text-xs text-text-main dark:text-text-main-dark">
+          <span className="text-xs text-text-main">
             {record.isIncremental ? "Incremental Rate" : "Flat Rate"}
           </span>
-          <span className="text-[10px] text-text-sub dark:text-slate-500">
+          <span className="text-[10px] text-text-sub">
             {record.minWeight}kg – {record.maxWeight}kg
           </span>
         </div>
@@ -158,16 +158,16 @@ const ShippingSettingsPage = () => {
       key: "rates",
       render: (_: any, record: ShippingRule) =>
         record.isIncremental ? (
-          <div className="flex flex-col font-mono text-xs text-text-main dark:text-text-main-dark">
+          <div className="flex flex-col font-mono text-xs text-text-main">
             <span>
               Base: Rs {record.rate} <span className="text-[10px] text-text-sub">(up to {record.baseWeight}kg)</span>
             </span>
-            <span className="text-[10px] text-text-sub dark:text-slate-400">
+            <span className="text-[10px] text-text-sub">
               + Rs {record.perKgRate}/kg (extra)
             </span>
           </div>
         ) : (
-          <span className="font-bold font-mono text-xs text-text-main dark:text-text-main-dark">
+          <span className="font-bold font-mono text-xs text-text-main">
             Rs {record.rate.toLocaleString()}
           </span>
         ),
@@ -181,13 +181,13 @@ const ShippingSettingsPage = () => {
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
             active
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-              : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+              : "bg-panel text-text-muted border border-card-border"
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              active ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+              active ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
             }`}
           />
           {active ? "ACTIVE" : "INACTIVE"}
@@ -212,8 +212,8 @@ const ShippingSettingsPage = () => {
           },
           {
             key: "delete",
-            icon: <IconTrash size={14} className="text-rose-600 dark:text-rose-400" />,
-            label: <span className="font-semibold text-rose-600 dark:text-rose-400">Delete Rule</span>,
+            icon: <IconTrash size={14} className="text-rose-600" />,
+            label: <span className="font-semibold text-rose-600">Delete Rule</span>,
             onClick: () => handleDelete(record.id!),
           },
         ];
@@ -223,7 +223,7 @@ const ShippingSettingsPage = () => {
             <Dropdown menu={{ items: menuItems }} trigger={["click"]} placement="bottomRight">
               <button
                 type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
               >
                 <IconDotsVertical size={16} />
               </button>
@@ -240,16 +240,16 @@ const ShippingSettingsPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="w-1 h-8 bg-brand rounded-full shrink-0" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Storefront CMS
               </span>
               <div className="flex flex-wrap items-center gap-2 font-mono">
-                <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none m-0">
+                <h2 className="text-xl sm:text-2xl font-bold font-display text-text-main tracking-tight leading-none m-0">
                   Shipping Rates & Logistics
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark">
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-panel text-text-sub border border-card-border">
                   {rules.length} Rules
                 </span>
               </div>
@@ -259,7 +259,7 @@ const ShippingSettingsPage = () => {
             type="primary"
             icon={<IconPlus size={16} />}
             onClick={() => handleOpenDialog()}
-            className="w-full sm:w-auto justify-center bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+            className="w-full sm:w-auto justify-center bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
           >
             New Rule
           </Button>
@@ -268,22 +268,22 @@ const ShippingSettingsPage = () => {
         {/* Mobile Rule Cards */}
         <div className="md:hidden space-y-3">
           {loading ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+            <div className="bg-card border border-card-border rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
               Loading shipping rules...
             </div>
           ) : rules.length === 0 ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+            <div className="bg-card border border-card-border rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
               No Active Rules
             </div>
           ) : (
             rules.map((record) => (
               <div
                 key={record.id}
-                className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-3"
+                className="bg-card border border-card-border rounded-2xl p-4 shadow-xs space-y-3"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-bold text-sm text-text-main dark:text-text-main-dark truncate">
+                    <div className="font-bold text-sm text-text-main truncate">
                       {record.name}
                     </div>
                     <div className="text-[11px] text-text-sub font-mono mt-0.5">
@@ -293,21 +293,21 @@ const ShippingSettingsPage = () => {
                   <span
                     className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
                       record.isActive
-                        ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-                        : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                        : "bg-panel text-text-muted border border-card-border"
                     }`}
                   >
                     <span
                       className={`w-1.5 h-1.5 rounded-full ${
-                        record.isActive ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+                        record.isActive ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
                       }`}
                     />
                     {record.isActive ? "ACTIVE" : "INACTIVE"}
                   </span>
                 </div>
 
-                <div className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2">
-                  <div className="font-mono text-xs text-text-main dark:text-text-main-dark">
+                <div className="pt-2 border-t border-card-border flex items-center justify-between gap-2">
+                  <div className="font-mono text-xs text-text-main">
                     {record.isIncremental ? (
                       <div>
                         <span className="font-bold">Base: Rs {record.rate.toLocaleString()}</span>
@@ -345,8 +345,8 @@ const ShippingSettingsPage = () => {
         </div>
 
         {/* Desktop Table Container */}
-        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
-          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+        <div className="hidden md:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden">
+          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               scroll={{ x: "max-content" }}
               columns={columns}
@@ -363,7 +363,7 @@ const ShippingSettingsPage = () => {
         <Modal
           open={open}
           title={
-            <span className="font-bold text-sm text-text-main dark:text-text-main-dark font-mono">
+            <span className="font-bold text-sm text-text-main font-mono">
               {editingRule ? "Edit Shipping Rule" : "New Shipping Rule"}
             </span>
           }
@@ -371,7 +371,7 @@ const ShippingSettingsPage = () => {
           onOk={() => form.submit()}
           confirmLoading={saving}
           okText="Save Rule"
-          okButtonProps={{ className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 border-none h-10 px-6 rounded-xl font-bold text-xs" }}
+          okButtonProps={{ className: "bg-brand border-none h-10 px-6 rounded-xl font-bold text-xs" }}
           cancelButtonProps={{ className: "h-10 px-4 rounded-xl text-xs font-semibold" }}
         >
           <Form
@@ -429,7 +429,7 @@ const ShippingSettingsPage = () => {
             </Form.Item>
 
             {isIncremental && (
-              <div className="bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-card-border dark:border-card-border-dark space-y-3">
+              <div className="bg-surface p-3 rounded-xl border border-card-border space-y-3">
                 <Form.Item
                   name="baseWeight"
                   label="Base Weight Limit (kg)"

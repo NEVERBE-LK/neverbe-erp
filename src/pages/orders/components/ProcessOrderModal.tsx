@@ -84,13 +84,13 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
       width={660}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
             <IconTruck size={20} />
           </div>
           <div>
             <div className="leading-tight">Ship Website Order #{order.orderId}</div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               Source: {order.from || "Website"} • {order.customer?.name || "Customer"}
             </div>
           </div>
@@ -101,55 +101,55 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
           "bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-10 px-5 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
       <div className="py-2">
-        <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 mb-5">
+        <div className="bg-surface border border-card-border/80 rounded-2xl p-4 mb-5">
           <Row gutter={[16, 12]}>
             <Col xs={24} sm={12}>
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              <div className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
                 Customer Delivery Contact
               </div>
-              <div className="text-xs font-bold text-slate-800 dark:text-slate-200">
+              <div className="text-xs font-bold text-text-main">
                 {order.customer?.shippingName || order.customer?.name || "N/A"}
               </div>
-              <div className="text-xs text-slate-500">
+              <div className="text-xs text-text-muted">
                 {order.customer?.shippingPhone || order.customer?.phone || "No Phone"}
               </div>
-              <div className="text-xs text-slate-500 truncate">
+              <div className="text-xs text-text-muted truncate">
                 {order.customer?.shippingAddress || order.customer?.address},{" "}
                 {order.customer?.shippingCity || order.customer?.city}
               </div>
             </Col>
             <Col xs={24} sm={12}>
-              <div className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+              <div className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
                 Risk & COD Summary
               </div>
               <div className="flex items-center gap-2 mb-1">
                 {isHighRisk ? (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
                     <IconShieldX size={12} /> HIGH RISK{" "}
                     {isFeePrepaid ? "(Prepaid Fee Paid)" : "(Prepaid Fee Pending)"}
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                     <IconShieldCheck size={12} /> Verified Customer
                   </span>
                 )}
               </div>
-              <div className="text-xs font-mono font-bold text-slate-900 dark:text-white">
+              <div className="text-xs font-mono font-bold text-text-main">
                 Total: Rs. {(order.total || 0).toLocaleString("en-LK", { minimumFractionDigits: 2 })}
               </div>
               {isCOD && codBalance > 0 && (
-                <div className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
+                <div className="text-xs font-mono font-bold text-amber-700">
                   COD Collect: Rs. {codBalance.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
                 </div>
               )}
-              <div className="text-[11px] text-slate-500">
+              <div className="text-[11px] text-text-muted">
                 Payment:{" "}
-                <span className="font-semibold text-slate-700 dark:text-slate-300">
+                <span className="font-semibold text-text-sub">
                   {order.paymentMethod || "COD"} ({order.paymentStatus || "Pending"})
                 </span>
               </div>
@@ -162,7 +162,7 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
             <Col xs={24} sm={12}>
               <Form.Item
                 name="courier"
-                label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Courier Partner</span>}
+                label={<span className="text-xs font-bold text-text-sub">Courier Partner</span>}
                 rules={[{ required: true, message: "Please select courier" }]}
               >
                 <Select className="h-10" options={COURIER_OPTIONS} />
@@ -172,7 +172,7 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
               <Form.Item
                 name="trackingNumber"
                 label={
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-bold text-text-sub">
                     Waybill / Tracking Number
                   </span>
                 }
@@ -188,7 +188,7 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
               <Form.Item
                 name="estimatedDelivery"
                 label={
-                  <span className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                  <span className="text-xs font-bold text-text-sub">
                     Estimated Delivery Date
                   </span>
                 }
@@ -199,7 +199,7 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
             <Col xs={24} sm={12}>
               <Form.Item
                 name="notes"
-                label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Dispatch Notes</span>}
+                label={<span className="text-xs font-bold text-text-sub">Dispatch Notes</span>}
               >
                 <Input placeholder="Optional handover notes" className="h-10 text-xs rounded-xl" />
               </Form.Item>
@@ -207,7 +207,7 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
           </Row>
 
           <Form.Item name="sendNotification" valuePropName="checked" className="mb-0">
-            <Checkbox className="text-xs font-bold text-slate-700 dark:text-slate-300">
+            <Checkbox className="text-xs font-bold text-text-sub">
               Send shipment tracking SMS & email to customer
             </Checkbox>
           </Form.Item>

@@ -21,7 +21,7 @@ import { RootState } from "@/lib/store";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import Spinner from "@/pages/components/shared/Spinner";
 
-const labelClass = "block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-2";
+const labelClass = "block text-xs font-semibold text-text-sub mb-2";
 
 interface POItem {
   productId: string;
@@ -253,8 +253,8 @@ const CreateGRNPage = () => {
       key: "product",
       render: (_, i) => (
         <div className="flex flex-col">
-          <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">{i.productName}</span>
-          <span className="text-[10px] text-slate-500 dark:text-slate-400">
+          <span className="font-bold text-text-main text-xs">{i.productName}</span>
+          <span className="text-[10px] text-text-muted">
             {i.variantName ? `${i.variantName} / ` : ""}
             {i.size}
           </span>
@@ -266,7 +266,7 @@ const CreateGRNPage = () => {
       key: "rem",
       align: "center",
       render: (_, i) => (
-        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500">
+        <span className="text-[10px] font-bold text-text-muted">
           {i.orderedQuantity - i.previouslyReceived}
         </span>
       ),
@@ -282,7 +282,7 @@ const CreateGRNPage = () => {
             max={remaining}
             value={item.receivedQuantity}
             onChange={(val) => handleQuantityChange(index, Number(val))}
-            className="w-full rounded-lg border-slate-200 dark:border-slate-700 bg-transparent text-slate-900 dark:text-slate-100"
+            className="w-full rounded-lg border-card-border bg-transparent text-text-main"
             size="middle"
           />
         );
@@ -307,7 +307,7 @@ const CreateGRNPage = () => {
       key: "total",
       align: "right",
       render: (_, item) => (
-        <span className="font-bold text-xs text-slate-900 dark:text-slate-100">
+        <span className="font-bold text-xs text-text-main">
           Rs {(item.receivedQuantity * item.unitCost).toLocaleString()}
         </span>
       ),
@@ -320,12 +320,12 @@ const CreateGRNPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-brand dark:bg-brand-dark rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono">
                 Inventory Control
               </span>
-              <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+              <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                 Create GRN
               </h2>
             </div>
@@ -339,8 +339,8 @@ const CreateGRNPage = () => {
         ) : (
           <div className="space-y-6">
             {/* Order Selection */}
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-5 rounded-2xl shadow-xs">
-              <h3 className="text-[10px] font-bold text-text-sub dark:text-slate-400 mb-4 uppercase tracking-wider font-mono border-b border-card-border dark:border-card-border-dark pb-2">
+            <div className="bg-card border border-card-border p-5 rounded-2xl shadow-xs">
+              <h3 className="text-[10px] font-bold text-text-sub mb-4 uppercase tracking-wider font-mono border-b border-card-border pb-2">
                 Purchase Order Selection
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -362,7 +362,7 @@ const CreateGRNPage = () => {
                 <div>
                   <label className={labelClass}>Received Date</label>
                   <DatePicker
-                    className="w-full h-10 rounded-lg border-card-border dark:border-card-border-dark bg-transparent text-text-main dark:text-text-main-dark"
+                    className="w-full h-10 rounded-lg border-card-border bg-transparent text-text-main"
                     placeholder="Select Date"
                     value={receivedDate ? dayjs(receivedDate) : null}
                     onChange={(_, dateString) =>
@@ -378,7 +378,7 @@ const CreateGRNPage = () => {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Optional notes..."
-                    className="rounded-lg h-10 border-card-border dark:border-card-border-dark bg-transparent text-text-main dark:text-text-main-dark"
+                    className="rounded-lg h-10 border-card-border bg-transparent text-text-main"
                   />
                 </div>
               </div>
@@ -386,22 +386,22 @@ const CreateGRNPage = () => {
 
             {/* PO Summary Card */}
             {selectedPO && (
-              <div className="bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-900/40 rounded-2xl p-4 shadow-xs">
+              <div className="bg-blue-50/50 border border-blue-200/60 rounded-2xl p-4 shadow-xs">
                 <div className="flex items-center gap-2 mb-3">
                   <IconInfoCircle size={16} className="text-blue-500" />
-                  <span className="text-xs font-bold text-blue-700 dark:text-blue-400 uppercase tracking-wider font-mono">
+                  <span className="text-xs font-bold text-blue-700 uppercase tracking-wider font-mono">
                     Purchase Order Details
                   </span>
                 </div>
                 <Descriptions size="small" column={{ xs: 1, sm: 2, md: 3 }} className="p-2">
-                  <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">PO Ref</span>}>
-                    <span className="font-mono font-bold text-text-main dark:text-text-main-dark">{selectedPO.id}</span>
+                  <Descriptions.Item label={<span className="font-semibold text-text-sub">PO Ref</span>}>
+                    <span className="font-mono font-bold text-text-main">{selectedPO.id}</span>
                   </Descriptions.Item>
-                  <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">Supplier</span>}>
-                    <span className="font-bold text-text-main dark:text-text-main-dark">{selectedPO.supplierName}</span>
+                  <Descriptions.Item label={<span className="font-semibold text-text-sub">Supplier</span>}>
+                    <span className="font-bold text-text-main">{selectedPO.supplierName}</span>
                   </Descriptions.Item>
-                  <Descriptions.Item label={<span className="font-semibold text-text-sub dark:text-slate-400">Expected Date</span>}>
-                    <span className="font-bold text-text-main dark:text-text-main-dark">{selectedPO.expectedDate || "Not Specified"}</span>
+                  <Descriptions.Item label={<span className="font-semibold text-text-sub">Expected Date</span>}>
+                    <span className="font-bold text-text-main">{selectedPO.expectedDate || "Not Specified"}</span>
                   </Descriptions.Item>
                 </Descriptions>
               </div>
@@ -411,12 +411,12 @@ const CreateGRNPage = () => {
             {selectedPO && items.length > 0 && (
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
                 <div className="lg:col-span-3">
-                  <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden min-h-[200px] [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
-                    <div className="px-4 py-3 border-b border-card-border dark:border-card-border-dark bg-slate-50/80 dark:bg-slate-800/60 flex justify-between items-center">
-                      <h3 className="text-[10px] font-bold text-text-sub dark:text-slate-400 uppercase tracking-wider font-mono">
+                  <div className="bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden min-h-[200px] [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
+                    <div className="px-4 py-3 border-b border-card-border bg-surface/80 flex justify-between items-center">
+                      <h3 className="text-[10px] font-bold text-text-sub uppercase tracking-wider font-mono">
                         Items to Receive
                       </h3>
-                      <span className="text-[10px] text-text-sub dark:text-slate-400 font-bold font-mono">
+                      <span className="text-[10px] text-text-sub font-bold font-mono">
                         {items.length} Items
                       </span>
                     </div>
@@ -433,7 +433,7 @@ const CreateGRNPage = () => {
 
                 {/* Action Sidebar */}
                 <div className="lg:col-span-1 space-y-4">
-                  <div className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-5 rounded-2xl shadow-xs">
+                  <div className="bg-ink text-white p-5 rounded-2xl shadow-xs">
                     <h4 className="text-[10px] font-bold mb-1 uppercase opacity-80 font-mono tracking-wider">
                       Received Value
                     </h4>
@@ -442,14 +442,14 @@ const CreateGRNPage = () => {
                     </div>
                   </div>
 
-                  <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-4 space-y-3 rounded-2xl shadow-xs">
+                  <div className="bg-card border border-card-border p-4 space-y-3 rounded-2xl shadow-xs">
                     <Button
                       type="primary"
                       size="large"
                       block
                       onClick={() => handleSave("SUBMITTED")}
                       loading={saving}
-                      className="bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs rounded-xl h-12 shadow-xs cursor-pointer transition-all border-none"
+                      className="bg-brand hover:bg-brand-hover text-white font-bold text-xs rounded-xl h-12 shadow-xs cursor-pointer transition-all border-none"
                     >
                       Submit for Review
                     </Button>
@@ -458,7 +458,7 @@ const CreateGRNPage = () => {
                       block
                       onClick={() => handleSave("DRAFT")}
                       disabled={saving}
-                      className="h-12 rounded-xl font-bold text-xs border-card-border dark:border-card-border-dark bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-text-main dark:text-slate-300 cursor-pointer"
+                      className="h-12 rounded-xl font-bold text-xs border-card-border bg-surface hover:bg-panel text-text-main cursor-pointer"
                     >
                       Save as Draft
                     </Button>
@@ -466,13 +466,13 @@ const CreateGRNPage = () => {
                       block
                       onClick={() => navigate("/inventory/grn")}
                       disabled={saving}
-                      className="border-none text-text-sub dark:text-slate-500 text-xs hover:text-slate-600 dark:hover:text-slate-300 cursor-pointer"
+                      className="border-none text-text-sub text-xs hover:text-text-sub cursor-pointer"
                     >
                       Cancel
                     </Button>
                   </div>
 
-                  <div className="p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 rounded-2xl text-[10px] text-amber-800 dark:text-amber-300 font-semibold leading-relaxed">
+                  <div className="p-4 bg-amber-50 border border-amber-200/60 rounded-2xl text-[10px] text-amber-800 font-semibold leading-relaxed">
                     GRN will be sent for approval. Inventory will only be updated once approved by an authorized manager.
                   </div>
                 </div>
@@ -480,8 +480,8 @@ const CreateGRNPage = () => {
             )}
 
             {!selectedPO && !loading && (
-              <div className="flex flex-col items-center justify-center py-20 bg-card dark:bg-card-dark rounded-2xl border border-dashed border-card-border dark:border-card-border-dark text-text-sub dark:text-slate-500 font-medium">
-                <IconPackage size={40} className="text-slate-300 dark:text-slate-600 mb-2" />
+              <div className="flex flex-col items-center justify-center py-20 bg-card rounded-2xl border border-dashed border-card-border text-text-sub font-medium">
+                <IconPackage size={40} className="text-text-muted mb-2" />
                 <span className="text-xs font-bold uppercase tracking-widest font-mono">
                   Select an order to begin
                 </span>

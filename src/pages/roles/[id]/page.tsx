@@ -169,15 +169,15 @@ const EditRolePage = () => {
         </Form.Item>
 
         {/* INTEGRATED EXECUTIVE PAGE HEADER */}
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-5 rounded-2xl shadow-xs">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 bg-card border border-card-border p-5 rounded-2xl shadow-xs">
           <div className="flex items-center gap-3 flex-1 min-w-0">
-            <div className="w-1 h-10 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="w-1 h-10 bg-brand rounded-full shrink-0" />
             <div className="space-y-1 flex-1 min-w-0">
               <div className="flex items-center gap-2 font-mono">
-                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 block">
+                <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub block">
                   Security Administration
                 </span>
-                <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub border border-card-border dark:border-card-border-dark font-mono flex items-center gap-1">
+                <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-panel text-text-sub border border-card-border font-mono flex items-center gap-1">
                   <IconLock size={10} /> {roleId}
                 </span>
               </div>
@@ -190,10 +190,10 @@ const EditRolePage = () => {
                 >
                   <Input
                     placeholder="Enter Role Display Name..."
-                    className="h-10 text-lg font-bold text-text-main dark:text-text-main-dark border-card-border dark:border-card-border-dark rounded-xl px-3 font-sans"
+                    className="h-10 text-lg font-bold text-text-main border-card-border rounded-xl px-3 font-sans"
                   />
                 </Form.Item>
-                <span className="px-2.5 py-1 text-[10px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40 font-mono shrink-0 hidden sm:inline-block">
+                <span className="px-2.5 py-1 text-[10px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-mono shrink-0 hidden sm:inline-block">
                   {selectedPermissions.length} / {permissionsList.length} System Permissions Allowed
                 </span>
               </div>
@@ -204,7 +204,7 @@ const EditRolePage = () => {
             <Button
               onClick={() => navigate("/roles")}
               disabled={saving}
-              className="h-10 px-4 rounded-xl text-xs font-semibold border-card-border dark:border-card-border-dark text-text-sub cursor-pointer"
+              className="h-10 px-4 rounded-xl text-xs font-semibold border-card-border text-text-sub cursor-pointer"
             >
               Cancel
             </Button>
@@ -213,7 +213,7 @@ const EditRolePage = () => {
               onClick={() => form.submit()}
               loading={saving}
               icon={<IconDeviceFloppy size={16} />}
-              className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+              className="bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
             >
               Save Changes
             </Button>
@@ -223,13 +223,13 @@ const EditRolePage = () => {
         {/* BALANCED 2-COLUMN SINGLE-DOMAIN WORKSPACE (lg:col-span-3 & lg:col-span-9) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch font-mono">
           {/* LEFT SIDEBAR: COMPACT DOMAINS MENU (lg:col-span-3) */}
-          <div className="lg:col-span-3 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 shadow-xs space-y-1 flex flex-col justify-between">
+          <div className="lg:col-span-3 bg-card border border-card-border rounded-2xl p-3 shadow-xs space-y-1 flex flex-col justify-between">
             <div>
-              <div className="px-3 py-2 border-b border-card-border dark:border-card-border-dark mb-2 flex items-center justify-between">
+              <div className="px-3 py-2 border-b border-card-border mb-2 flex items-center justify-between">
                 <span className="text-[10px] font-bold uppercase tracking-widest text-text-sub">
                   Domains ({uniqueGroups.length})
                 </span>
-                <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                <span className="text-[10px] font-bold text-emerald-600">
                   {selectedPermissions.length} Active
                 </span>
               </div>
@@ -248,13 +248,13 @@ const EditRolePage = () => {
                       onClick={() => setActiveGroup(group)}
                       className={`w-full text-left p-2.5 rounded-xl transition-all cursor-pointer border ${
                         isActive
-                          ? "bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 border-transparent shadow-xs"
-                          : "bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60 text-text-main dark:text-text-main-dark border-transparent"
+                          ? "bg-brand text-white border-transparent shadow-xs"
+                          : "bg-transparent hover:bg-panel text-text-main border-transparent"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 min-w-0">
-                          <IconFolder size={15} className={isActive ? "text-white dark:text-slate-900" : "text-text-sub"} />
+                          <IconFolder size={15} className={isActive ? "text-white" : "text-text-sub"} />
                           <span className="font-bold text-xs uppercase tracking-wider truncate">
                             {group.replace(/_/g, " ")}
                           </span>
@@ -262,10 +262,10 @@ const EditRolePage = () => {
                         <span
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             isActive
-                              ? "bg-slate-800 text-slate-200 dark:bg-slate-200 dark:text-slate-800"
+                              ? "bg-white/20 text-white"
                               : selectedCount > 0
-                              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60"
-                              : "bg-slate-100 dark:bg-slate-800 text-text-sub"
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+                              : "bg-panel text-text-sub"
                           }`}
                         >
                           {selectedCount}/{perms.length}
@@ -273,14 +273,14 @@ const EditRolePage = () => {
                       </div>
 
                       {/* Mini Progress Bar */}
-                      <div className="w-full bg-slate-200 dark:bg-slate-700/50 h-1 rounded-full mt-2 overflow-hidden">
+                      <div className="w-full bg-panel h-1 rounded-full mt-2 overflow-hidden">
                         <div
                           className={`h-full transition-all duration-300 ${
                             isActive
-                              ? "bg-emerald-400 dark:bg-emerald-600"
+                              ? "bg-emerald-400"
                               : percent === 100
                               ? "bg-emerald-500"
-                              : "bg-slate-400 dark:bg-slate-500"
+                              : "bg-text-muted"
                           }`}
                           style={{ width: `${percent}%` }}
                         />
@@ -293,13 +293,13 @@ const EditRolePage = () => {
           </div>
 
           {/* RIGHT MAIN PANEL: ACTIVE DOMAIN MATRIX (lg:col-span-9) */}
-          <div className="lg:col-span-9 bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 shadow-xs space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-9 bg-card border border-card-border rounded-2xl p-6 shadow-xs space-y-6 flex flex-col justify-between">
             <div className="space-y-6">
               {/* Active Domain Hero Header Card with Embedded Search Bar */}
-              <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-2xl border border-card-border dark:border-card-border-dark space-y-4">
+              <div className="bg-surface p-5 rounded-2xl border border-card-border space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 rounded-xl">
+                    <div className="p-3 bg-brand text-white rounded-xl">
                       <IconShieldCheck size={24} />
                     </div>
                     <div>
@@ -307,11 +307,11 @@ const EditRolePage = () => {
                         <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub">
                           Domain Matrix
                         </span>
-                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60">
+                        <span className="px-2 py-0.5 text-[9px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/60">
                           {activeGroupSelectedKeys.length} / {activeGroupPerms.length} Active
                         </span>
                       </div>
-                      <h3 className="text-xl font-bold text-text-main dark:text-text-main-dark tracking-tight uppercase mt-0.5">
+                      <h3 className="text-xl font-bold text-text-main tracking-tight uppercase mt-0.5">
                         {activeGroup.replace(/_/g, " ")}
                       </h3>
                     </div>
@@ -320,7 +320,7 @@ const EditRolePage = () => {
                   <div className="flex items-center gap-2">
                     <Button
                       onClick={() => handleToggleGroup(activeGroup, activeGroupPerms)}
-                      className="h-9 px-3.5 rounded-xl border-card-border dark:border-card-border-dark text-text-main dark:text-text-main-dark text-xs font-bold cursor-pointer font-mono"
+                      className="h-9 px-3.5 rounded-xl border-card-border text-text-main text-xs font-bold cursor-pointer font-mono"
                     >
                       {isActiveGroupAllSelected ? "Deselect Group" : "Select Group"}
                     </Button>
@@ -329,7 +329,7 @@ const EditRolePage = () => {
                       type="default"
                       onClick={handleToggleAllSystem}
                       icon={<IconChecklist size={16} />}
-                      className="h-9 px-3.5 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-bold cursor-pointer font-mono whitespace-nowrap"
+                      className="h-9 px-3.5 rounded-xl border-card-border text-text-sub text-xs font-bold cursor-pointer font-mono whitespace-nowrap"
                     >
                       {permissionsList.length > 0 && selectedPermissions.length === permissionsList.length
                         ? "Deselect System"
@@ -339,14 +339,14 @@ const EditRolePage = () => {
                 </div>
 
                 {/* Embedded Search Input */}
-                <div className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-900 rounded-xl border border-card-border dark:border-card-border-dark">
+                <div className="flex items-center gap-2 px-3 py-2 bg-white rounded-xl border border-card-border">
                   <IconSearch size={16} className="text-text-sub shrink-0" />
                   <Input
                     placeholder={`Filter permissions in ${activeGroup.replace(/_/g, " ")} by keyword (e.g. view, create, edit)...`}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     variant="borderless"
-                    className="w-full text-xs font-medium placeholder-text-sub text-text-main dark:text-text-main-dark p-0"
+                    className="w-full text-xs font-medium placeholder-text-sub text-text-main p-0"
                     allowClear
                   />
                 </div>
@@ -371,12 +371,12 @@ const EditRolePage = () => {
                         onClick={() => handleTogglePermission(perm.key)}
                         className={`p-4 rounded-2xl border cursor-pointer transition-all flex flex-col justify-between gap-3 select-none h-32 ${
                           isChecked
-                            ? "border-emerald-500/80 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-xs"
-                            : "border-card-border dark:border-card-border-dark bg-slate-50/40 dark:bg-slate-800/20 hover:border-slate-400 dark:hover:border-slate-600"
+                            ? "border-emerald-500/80 bg-emerald-50/40 shadow-xs"
+                            : "border-card-border bg-surface/40 hover:border-border-strong"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="text-xs font-bold text-text-main dark:text-text-main-dark font-sans leading-snug">
+                          <span className="text-xs font-bold text-text-main font-sans leading-snug">
                             {perm.label}
                           </span>
                           <Switch
@@ -386,15 +386,15 @@ const EditRolePage = () => {
                           />
                         </div>
 
-                        <div className="pt-2 border-t border-card-border/60 dark:border-card-border-dark/60 flex items-center justify-between">
-                          <span className="text-[10px] text-text-sub dark:text-slate-400 font-mono truncate">
+                        <div className="pt-2 border-t border-card-border/60 flex items-center justify-between">
+                          <span className="text-[10px] text-text-sub font-mono truncate">
                             {perm.key}
                           </span>
                           <span
                             className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
                               isChecked
-                                ? "bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300"
-                                : "bg-slate-200 dark:bg-slate-700 text-text-sub"
+                                ? "bg-emerald-100 text-emerald-800"
+                                : "bg-panel text-text-sub"
                             }`}
                           >
                             {isChecked ? "Granted" : "Restricted"}

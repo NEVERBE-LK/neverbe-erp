@@ -302,7 +302,7 @@ const DailySummaryPage = () => {
         <span className="text-[10px] font-bold uppercase tracking-wider text-text-sub">
           {title}
         </span>
-        <div className="p-2 rounded-xl bg-slate-100 text-text-sub">
+        <div className="p-2 rounded-xl bg-panel text-text-sub">
           {icon}
         </div>
       </div>
@@ -334,7 +334,7 @@ const DailySummaryPage = () => {
       key: "orders",
       align: "center",
       render: (text) => (
-        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-slate-100 text-text-sub border border-card-border">
+        <span className="inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold rounded-full bg-panel text-text-sub border border-card-border">
           {text}
         </span>
       ),
@@ -426,7 +426,7 @@ const DailySummaryPage = () => {
         {/* Header */}
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Sales Intelligence
@@ -462,7 +462,7 @@ const DailySummaryPage = () => {
                     type="primary"
                     loading={loading}
                     icon={<IconFilter size={15} />}
-                    className="bg-slate-900 hover:bg-slate-800 border-none h-9 px-4 rounded-lg text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
+                    className="bg-brand hover:bg-brand-hover border-none h-9 px-4 rounded-lg text-xs font-bold shadow-xs cursor-pointer flex items-center gap-1.5"
                   >
                     Filter
                   </Button>
@@ -492,7 +492,7 @@ const DailySummaryPage = () => {
               type="button"
               onClick={handleNativePrint}
               disabled={!summary?.daily?.length}
-              className="flex-1 sm:flex-none justify-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
+              className="flex-1 sm:flex-none justify-center bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
             >
               <IconPrinter size={15} />
               <span>Print</span>
@@ -561,19 +561,19 @@ const DailySummaryPage = () => {
                   <div className="h-[280px] w-full text-xs font-mono">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={summary.daily}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.5} />
-                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} />
-                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} width={60} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d4d0c5" opacity={0.5} />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} width={60} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#0f172a",
-                            borderColor: "#1e293b",
+                            backgroundColor: "#111412",
+                            borderColor: "#1c1f1c",
                             borderRadius: "10px",
-                            color: "#f8fafc",
+                            color: "#f7f6f2",
                             fontSize: "12px",
                           }}
                         />
-                        <Line dataKey="sales" name="Total Revenue" stroke="#0ea5e9" strokeWidth={2} dot={false} />
+                        <Line dataKey="sales" name="Total Revenue" stroke="#183d2b" strokeWidth={2} dot={false} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -589,19 +589,19 @@ const DailySummaryPage = () => {
                   <div className="h-[280px] w-full text-xs font-mono">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={summary.daily}>
-                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.5} />
-                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} />
-                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#64748b", fontSize: 10 }} width={40} />
+                        <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#d4d0c5" opacity={0.5} />
+                        <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} />
+                        <YAxis axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} width={40} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#0f172a",
-                            borderColor: "#1e293b",
+                            backgroundColor: "#111412",
+                            borderColor: "#1c1f1c",
                             borderRadius: "10px",
-                            color: "#f8fafc",
+                            color: "#f7f6f2",
                             fontSize: "12px",
                           }}
                         />
-                        <Bar dataKey="itemsSold" name="Items" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={18} />
+                        <Bar dataKey="itemsSold" name="Items" fill="#111210" radius={[4, 4, 0, 0]} barSize={18} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -629,29 +629,29 @@ const DailySummaryPage = () => {
       {summary && (
         <div
           id="printable-daily-sales-report"
-          className="hidden print:block bg-white text-slate-900 font-sans w-full"
+          className="hidden print:block bg-white text-text-main font-sans w-full"
         >
           {/* Print Header */}
-          <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-5">
+          <div className="flex justify-between items-start border-b-2 border-text-main pb-4 mb-5">
             <div className="flex items-center gap-3">
               <img src="/logo.png" alt={companyConfig.name} className="h-9 w-auto object-contain" />
               <div>
-                <h1 className="text-lg font-bold text-slate-900 m-0 leading-tight font-mono">
+                <h1 className="text-lg font-bold text-text-main m-0 leading-tight font-mono">
                   {companyConfig.name}
                 </h1>
-                <p className="text-[10px] text-slate-500 m-0">
+                <p className="text-[10px] text-text-muted m-0">
                   {companyConfig.addressLine1} • {companyConfig.phone}
                 </p>
               </div>
             </div>
             <div className="text-right font-mono">
-              <h2 className="text-base font-bold uppercase text-slate-900 m-0">
+              <h2 className="text-base font-bold uppercase font-display text-text-main m-0">
                 Daily Sales Summary
               </h2>
-              <p className="text-[11px] font-semibold text-slate-700 m-0 mt-0.5">
+              <p className="text-[11px] font-semibold text-text-sub m-0 mt-0.5">
                 Period: {dateRange[0]} to {dateRange[1]} • Status: {statusFilter}
               </p>
-              <p className="text-[10px] text-slate-500 m-0 mt-0.5">
+              <p className="text-[10px] text-text-muted m-0 mt-0.5">
                 Generated: {formatGeneratedTimestamp()}
               </p>
             </div>
@@ -659,30 +659,30 @@ const DailySummaryPage = () => {
 
           {/* Print KPI Summary */}
           <div className="grid grid-cols-4 gap-2.5 mb-5 font-mono">
-            <div className="border border-slate-300 rounded p-2.5">
-              <span className="block text-[9px] uppercase text-slate-500 font-bold">Total Orders</span>
-              <span className="text-sm font-bold text-slate-900">{summary.totalOrders.toLocaleString()}</span>
-              <span className="block text-[9px] text-slate-500">{summary.totalItemsSold} items</span>
+            <div className="border border-border-strong rounded p-2.5">
+              <span className="block text-[9px] uppercase text-text-muted font-bold">Total Orders</span>
+              <span className="text-sm font-bold text-text-main">{summary.totalOrders.toLocaleString()}</span>
+              <span className="block text-[9px] text-text-muted">{summary.totalItemsSold} items</span>
             </div>
-            <div className="border border-slate-300 rounded p-2.5">
-              <span className="block text-[9px] uppercase text-slate-500 font-bold">Gross Revenue</span>
-              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalSales)}</span>
+            <div className="border border-border-strong rounded p-2.5">
+              <span className="block text-[9px] uppercase text-text-muted font-bold">Gross Revenue</span>
+              <span className="text-sm font-bold text-text-main">LKR {fmt(summary.totalSales)}</span>
             </div>
-            <div className="border border-slate-300 rounded p-2.5">
-              <span className="block text-[9px] uppercase text-slate-500 font-bold">Net Sales / COGS</span>
-              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalNetSales)}</span>
-              <span className="block text-[9px] text-slate-500">COGS: LKR {fmt(summary.totalCOGS)}</span>
+            <div className="border border-border-strong rounded p-2.5">
+              <span className="block text-[9px] uppercase text-text-muted font-bold">Net Sales / COGS</span>
+              <span className="text-sm font-bold text-text-main">LKR {fmt(summary.totalNetSales)}</span>
+              <span className="block text-[9px] text-text-muted">COGS: LKR {fmt(summary.totalCOGS)}</span>
             </div>
-            <div className="border border-slate-900 rounded p-2.5 bg-slate-50">
-              <span className="block text-[9px] uppercase text-slate-500 font-bold">Gross Profit</span>
-              <span className="text-sm font-bold text-slate-900">LKR {fmt(summary.totalGrossProfit)}</span>
-              <span className="block text-[9px] text-slate-600">{(summary.totalGrossProfitMargin || 0).toFixed(1)}% Margin</span>
+            <div className="border border-text-main rounded p-2.5 bg-surface">
+              <span className="block text-[9px] uppercase text-text-muted font-bold">Gross Profit</span>
+              <span className="text-sm font-bold text-text-main">LKR {fmt(summary.totalGrossProfit)}</span>
+              <span className="block text-[9px] text-text-sub">{(summary.totalGrossProfitMargin || 0).toFixed(1)}% Margin</span>
             </div>
           </div>
 
           {/* Print Data Table */}
-          <table className="w-full text-[10px] font-mono border border-slate-300">
-            <thead className="bg-slate-900 text-white">
+          <table className="w-full text-[10px] font-mono border border-border-strong">
+            <thead className="bg-ink text-white">
               <tr>
                 <th className="py-2 px-2 text-left uppercase">Date</th>
                 <th className="py-2 px-1.5 text-center uppercase">Orders</th>
@@ -696,7 +696,7 @@ const DailySummaryPage = () => {
                 <th className="py-2 px-2 text-right uppercase">Discount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
+            <tbody className="divide-y divide-card-border">
               {summary.daily.map((row) => (
                 <tr key={row.date}>
                   <td className="py-1.5 px-2 font-semibold">{row.date}</td>
@@ -712,7 +712,7 @@ const DailySummaryPage = () => {
                 </tr>
               ))}
             </tbody>
-            <tfoot className="bg-slate-100 border-t-2 border-slate-900 font-bold">
+            <tfoot className="bg-panel border-t-2 border-text-main font-bold">
               <tr>
                 <td className="py-2 px-2">TOTAL</td>
                 <td className="py-2 px-1.5 text-center">{summary.totalOrders}</td>
@@ -728,7 +728,7 @@ const DailySummaryPage = () => {
             </tfoot>
           </table>
 
-          <div className="mt-4 pt-2 border-t border-slate-200 flex justify-between text-[9px] text-slate-500 font-mono">
+          <div className="mt-4 pt-2 border-t border-card-border flex justify-between text-[9px] text-text-muted font-mono">
             <span>{companyConfig.name} ERP • {companyConfig.email}</span>
             <span>Confidential Sales Report • All values in LKR</span>
           </div>

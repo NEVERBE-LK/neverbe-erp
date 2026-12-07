@@ -345,7 +345,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         icon: <IconCheck size={15} />,
         onClick: handleQuickConfirm,
         loading: actionBusy,
-        className: "bg-blue-600 hover:bg-blue-700",
+        className: "bg-brand hover:bg-brand-hover",
       };
     }
     if (canDo("ship")) {
@@ -381,7 +381,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         icon: <IconCreditCard size={15} />,
         onClick: () => setIsProcessPaymentOpen(true),
         loading: false,
-        className: "bg-blue-600 hover:bg-blue-700",
+        className: "bg-brand hover:bg-brand-hover",
       };
     }
     return null;
@@ -482,16 +482,16 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         return (
           <div className="flex items-center gap-3 min-w-0">
             {imageUrl ? (
-              <div className="w-11 h-11 rounded-lg overflow-hidden border border-card-border dark:border-card-border-dark shrink-0 flex items-center justify-center bg-slate-50 dark:bg-slate-800">
+              <div className="w-11 h-11 rounded-lg overflow-hidden border border-card-border shrink-0 flex items-center justify-center bg-surface">
                 <Image src={imageUrl} alt={text} width={44} height={44} className="object-cover rounded-lg" />
               </div>
             ) : (
-              <div className="w-11 h-11 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-text-sub shrink-0 border border-card-border dark:border-card-border-dark">
+              <div className="w-11 h-11 rounded-lg bg-panel flex items-center justify-center text-text-sub shrink-0 border border-card-border">
                 <IconPackage size={18} />
               </div>
             )}
             <div className="min-w-0">
-              <span className="font-bold text-xs text-text-main dark:text-text-main-dark block truncate">
+              <span className="font-bold text-xs text-text-main block truncate">
                 {text}
               </span>
               {record.isComboItem && (
@@ -517,7 +517,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       key: "size",
       align: "center" as const,
       render: (size: string) => (
-        <span className="inline-block text-[10px] font-bold text-text-sub bg-slate-100 dark:bg-slate-800 border border-card-border rounded px-2 py-0.5 uppercase font-mono">
+        <span className="inline-block text-[10px] font-bold text-text-sub bg-panel border border-card-border rounded px-2 py-0.5 uppercase font-mono">
           {size || "—"}
         </span>
       ),
@@ -555,7 +555,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
   return (
     <div className="w-full space-y-4 sm:space-y-6 flex flex-col min-w-0">
       {/* HEADER CARD: Order Identity, Status Pills, Guided Actions & Lifecycle Stepper */}
-      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
+      <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 sm:space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
           {/* Identity & Badges */}
           <div className="space-y-2 min-w-0">
@@ -567,7 +567,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
             </Link>
 
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-2xl font-extrabold text-text-main dark:text-text-main-dark tracking-tight font-mono m-0 break-all">
+              <h1 className="text-lg sm:text-2xl font-extrabold text-text-main tracking-tight font-mono m-0 break-all">
                 #{order?.orderId}
               </h1>
               <ChannelBadge source={order?.from} />
@@ -584,7 +584,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   className={`inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border whitespace-nowrap font-mono ${
                     order?.deliveryFeePrepaid
                       ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                      : "bg-slate-50 text-slate-600 border-slate-200"
+                      : "bg-surface text-text-sub border-card-border"
                   }`}
                 >
                   {order?.deliveryFeePrepaid
@@ -649,16 +649,16 @@ const OrderView = ({ orderId }: { orderId: string }) => {
           <div
             className={`rounded-xl p-3.5 sm:p-4 border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
               riskTier === "HIGH"
-                ? "bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800/40"
-                : "bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/40"
+                ? "bg-rose-50 border-rose-200"
+                : "bg-amber-50 border-amber-200"
             }`}
           >
             <div className="min-w-0 space-y-1">
               <div
                 className={`flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider font-mono ${
                   riskTier === "HIGH"
-                    ? "text-rose-700 dark:text-rose-400"
-                    : "text-amber-700 dark:text-amber-400"
+                    ? "text-rose-700"
+                    : "text-amber-700"
                 }`}
               >
                 <IconAlertTriangle size={15} className="shrink-0" />
@@ -672,8 +672,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                 <p
                   className={`text-xs m-0 break-words ${
                     riskTier === "HIGH"
-                      ? "text-rose-600 dark:text-rose-400"
-                      : "text-amber-700 dark:text-amber-300"
+                      ? "text-rose-600"
+                      : "text-amber-700"
                   }`}
                 >
                   {order.ipqsReasons.join(" • ")}
@@ -695,7 +695,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
 
         {/* Responsive Lifecycle Progress Tracker (Website Orders) */}
         {!isStore && webStepIndex >= 0 && (
-          <div className="p-3 sm:p-4 rounded-xl bg-slate-50/80 dark:bg-slate-900/40 border border-card-border dark:border-card-border-dark">
+          <div className="p-3 sm:p-4 rounded-xl bg-surface/80 border border-card-border">
             {/* Desktop / Tablet Horizontal Stepper */}
             <div className="hidden sm:grid grid-cols-5 gap-2">
               {WEB_LIFECYCLE_STAGES.map((stage, idx) => {
@@ -709,8 +709,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                           isDone
                             ? "bg-emerald-600 text-white"
                             : isCurrent
-                              ? "bg-black text-white dark:bg-white dark:text-black"
-                              : "bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
+                              ? "bg-brand text-white"
+                              : "bg-panel text-text-muted"
                         }`}
                       >
                         {isDone ? <IconCheck size={13} /> : idx + 1}
@@ -721,16 +721,16 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                             ? "bg-transparent"
                             : isDone
                               ? "bg-emerald-500"
-                              : "bg-slate-200 dark:bg-slate-700"
+                              : "bg-panel"
                         }`}
                       />
                     </div>
                     <span
                       className={`text-[11px] font-mono uppercase tracking-wider ${
                         isCurrent
-                          ? "font-extrabold text-text-main dark:text-text-main-dark"
+                          ? "font-extrabold text-text-main"
                           : isDone
-                            ? "font-bold text-emerald-700 dark:text-emerald-400"
+                            ? "font-bold text-emerald-700"
                             : "font-medium text-text-sub"
                       }`}
                     >
@@ -747,7 +747,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                 <span className="font-bold uppercase tracking-wider text-text-sub">
                   Stage {webStepIndex + 1} of {WEB_LIFECYCLE_STAGES.length}
                 </span>
-                <span className="font-extrabold uppercase text-text-main dark:text-text-main-dark">
+                <span className="font-extrabold uppercase text-text-main">
                   {WEB_LIFECYCLE_STAGES[webStepIndex]?.label}
                 </span>
               </div>
@@ -759,8 +759,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                       idx < webStepIndex
                         ? "bg-emerald-600"
                         : idx === webStepIndex
-                          ? "bg-black dark:bg-white"
-                          : "bg-slate-200 dark:bg-slate-700"
+                          ? "bg-brand"
+                          : "bg-panel"
                     }`}
                   />
                 ))}
@@ -775,8 +775,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         {/* LEFT / MAIN COLUMN */}
         <div className="xl:col-span-8 space-y-4 sm:space-y-6 min-w-0">
           {/* Order Items Card */}
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+          <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border">
               <div className="flex items-center gap-2 min-w-0">
                 <IconPackage size={18} className="text-brand shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
@@ -808,7 +808,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
             </div>
 
             {/* Mobile Item Cards (< md) */}
-            <div className="md:hidden divide-y divide-card-border dark:divide-card-border-dark">
+            <div className="md:hidden divide-y divide-card-border">
               {(order?.items || []).map((record: Record<string, any>, index: number) => {
                 const key = `${record.itemId}_${record.variantId}`;
                 const imageUrl = itemImages[key] || itemImages[`${record.itemId}_fallback`] || "";
@@ -821,7 +821,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                     className="py-3 first:pt-0 last:pb-0 flex items-start gap-3"
                   >
                     {imageUrl ? (
-                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-card-border shrink-0 bg-slate-50">
+                      <div className="w-12 h-12 rounded-xl overflow-hidden border border-card-border shrink-0 bg-surface">
                         <Image
                           src={imageUrl}
                           alt={record.name}
@@ -831,17 +831,17 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                         />
                       </div>
                     ) : (
-                      <div className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-text-sub shrink-0 border border-card-border">
+                      <div className="w-12 h-12 rounded-xl bg-panel flex items-center justify-center text-text-sub shrink-0 border border-card-border">
                         <IconPackage size={18} />
                       </div>
                     )}
 
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-start justify-between gap-2">
-                        <span className="font-bold text-xs text-text-main dark:text-text-main-dark leading-snug break-words">
+                        <span className="font-bold text-xs text-text-main leading-snug break-words">
                           {record.name}
                         </span>
-                        <span className="font-mono text-xs font-extrabold text-text-main dark:text-text-main-dark shrink-0">
+                        <span className="font-mono text-xs font-extrabold text-text-main shrink-0">
                           {formatLKR(lineTotal)}
                         </span>
                       </div>
@@ -849,7 +849,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-text-sub font-mono">
                         {record.variantName && <span>{record.variantName}</span>}
                         {record.size && (
-                          <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-card-border text-[10px] font-bold uppercase">
+                          <span className="px-1.5 py-0.5 rounded bg-panel border border-card-border text-[10px] font-bold uppercase">
                             {record.size}
                           </span>
                         )}
@@ -871,8 +871,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
           </div>
 
           {/* Finance Summary & Payments Ledger Card */}
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+          <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border">
               <div className="flex items-center gap-2">
                 <IconCoin size={18} className="text-brand shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
@@ -936,7 +936,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   <span>Balance Due</span>
                   <span>{formatLKR(balanceDue)}</span>
                 </div>
-                <div className="bg-slate-900 text-white p-3 rounded-xl flex justify-between items-center gap-2 font-bold">
+                <div className="bg-ink text-white p-3 rounded-xl flex justify-between items-center gap-2 font-bold">
                   <span>Net Adjusted Total</span>
                   <span className="text-emerald-400">{formatLKR(netTotal)}</span>
                 </div>
@@ -980,8 +980,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
           {/* Returns & Credit Notes Card */}
           {((order?.returns && order.returns.length > 0) ||
             (order?.creditNotes && order.creditNotes.length > 0)) && (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+            <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-card-border">
                 <IconReceiptRefund size={18} className="text-purple-600 shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
                   Returns & Credit Notes
@@ -1047,8 +1047,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         <div className="xl:col-span-4 space-y-4 sm:space-y-6 min-w-0">
           {/* Customer Card */}
           {order?.customer && (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+            <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-card-border">
                 <div className="flex items-center gap-2">
                   <IconUser size={17} className="text-brand shrink-0" />
                   <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
@@ -1068,11 +1068,11 @@ const OrderView = ({ orderId }: { orderId: string }) => {
               </div>
 
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-full bg-slate-900 text-white font-bold flex items-center justify-center text-xs font-mono shrink-0">
+                <div className="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center text-xs font-mono shrink-0">
                   {getInitials(order.customer.name)}
                 </div>
                 <div className="min-w-0">
-                  <span className="block font-bold text-sm text-text-main dark:text-text-main-dark truncate">
+                  <span className="block font-bold text-sm text-text-main truncate">
                     {order.customer.name}
                   </span>
                   <span className="block text-[11px] text-text-sub font-mono truncate">
@@ -1112,8 +1112,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
           )}
 
           {/* Shipping & Logistics Card */}
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 text-xs">
-            <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+          <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 text-xs">
+            <div className="flex items-center gap-2 pb-3 border-b border-card-border">
               <IconMapPin size={17} className="text-brand shrink-0" />
               <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
                 Shipping & Logistics
@@ -1171,7 +1171,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                     <button
                       type="button"
                       onClick={() => handleCopyTracking(order.trackingNumber!)}
-                      className="p-1 rounded hover:bg-slate-100 text-text-sub border-none bg-transparent cursor-pointer shrink-0"
+                      className="p-1 rounded hover:bg-panel text-text-sub border-none bg-transparent cursor-pointer shrink-0"
                       title="Copy waybill"
                     >
                       <IconCopy size={13} />
@@ -1202,7 +1202,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
             </div>
 
             {order?.trackingNumber && (
-              <div className="pt-3 border-t border-card-border dark:border-card-border-dark space-y-3">
+              <div className="pt-3 border-t border-card-border space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider font-mono text-text-sub">
                     Live Tracking ({order.courier || "Domex"})
@@ -1242,8 +1242,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
 
           {/* Order Audit Timeline Card */}
           {order?.statusHistory && order.statusHistory.length > 0 && (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-              <div className="flex items-center gap-2 pb-3 border-b border-card-border dark:border-card-border-dark">
+            <div className="bg-card border border-card-border rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+              <div className="flex items-center gap-2 pb-3 border-b border-card-border">
                 <IconHistory size={17} className="text-brand shrink-0" />
                 <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider font-mono m-0">
                   Audit Timeline

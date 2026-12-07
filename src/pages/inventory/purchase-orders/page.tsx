@@ -42,28 +42,28 @@ const PO_STATUS_STYLING: Record<
   { bg: string; text: string; dot: string }
 > = {
   DRAFT: {
-    bg: "bg-slate-100 dark:bg-slate-800/60",
-    text: "text-slate-700 dark:text-slate-300 border-slate-200/60 dark:border-slate-700/60",
-    dot: "bg-slate-400",
+    bg: "bg-panel",
+    text: "text-text-sub border-card-border/60",
+    dot: "bg-text-muted",
   },
   SUBMITTED: {
-    bg: "bg-amber-50 dark:bg-amber-950/40",
-    text: "text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40",
+    bg: "bg-amber-50",
+    text: "text-amber-700 border-amber-200/60",
     dot: "bg-amber-500 animate-pulse",
   },
   APPROVED: {
-    bg: "bg-emerald-50 dark:bg-emerald-950/40",
-    text: "text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40",
+    bg: "bg-emerald-50",
+    text: "text-emerald-700 border-emerald-200/60",
     dot: "bg-emerald-500 animate-pulse",
   },
   REJECTED: {
-    bg: "bg-rose-50 dark:bg-rose-950/40",
-    text: "text-rose-700 dark:text-rose-400 border-rose-200/60 dark:border-rose-800/40",
+    bg: "bg-rose-50",
+    text: "text-rose-700 border-rose-200/60",
     dot: "bg-rose-500",
   },
   COMPLETED: {
-    bg: "bg-indigo-50 dark:bg-indigo-950/40",
-    text: "text-indigo-700 dark:text-indigo-400 border-indigo-200/60 dark:border-indigo-800/40",
+    bg: "bg-indigo-50",
+    text: "text-indigo-700 border-indigo-200/60",
     dot: "bg-indigo-500 animate-pulse",
   },
 };
@@ -270,8 +270,8 @@ const PurchaseOrdersPage = () => {
       dataIndex: "id",
       key: "id",
       render: (id: string) => (
-        <span className="inline-flex items-center gap-1.5 font-mono font-bold text-xs text-slate-900 dark:text-slate-100">
-          <IconFileText size={14} className="text-slate-400 shrink-0" />
+        <span className="inline-flex items-center gap-1.5 font-mono font-bold text-xs text-text-main">
+          <IconFileText size={14} className="text-text-muted shrink-0" />
           <span>{id}</span>
         </span>
       ),
@@ -281,8 +281,8 @@ const PurchaseOrdersPage = () => {
       dataIndex: "supplierName",
       key: "supplierName",
       render: (name: string) => (
-        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-800 dark:text-slate-200">
-          <IconBuildingStore size={14} className="text-slate-400 shrink-0" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-text-main">
+          <IconBuildingStore size={14} className="text-text-muted shrink-0" />
           <span>{name || "—"}</span>
         </span>
       ),
@@ -292,8 +292,8 @@ const PurchaseOrdersPage = () => {
       dataIndex: "expectedDate",
       key: "expectedDate",
       render: (date?: string) => (
-        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-slate-600 dark:text-slate-400">
-          <IconCalendar size={14} className="text-slate-400 shrink-0" />
+        <span className="inline-flex items-center gap-1.5 text-xs font-mono text-text-sub">
+          <IconCalendar size={14} className="text-text-muted shrink-0" />
           <span>{formatDate(date)}</span>
         </span>
       ),
@@ -303,7 +303,7 @@ const PurchaseOrdersPage = () => {
       dataIndex: "totalAmount",
       key: "totalAmount",
       render: (amount: number) => (
-        <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100">
+        <span className="font-mono text-xs font-bold text-text-main">
           Rs. {(amount || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
         </span>
       ),
@@ -343,7 +343,7 @@ const PurchaseOrdersPage = () => {
             key: "grn",
             icon: <IconPackage size={14} className="text-emerald-500" />,
             label: (
-              <span className="text-emerald-600 dark:text-emerald-400 font-medium">
+              <span className="text-emerald-600 font-medium">
                 Receive Goods (GRN)
               </span>
             ),
@@ -356,7 +356,7 @@ const PurchaseOrdersPage = () => {
             key: "delete",
             icon: <IconTrash size={14} className="text-rose-500" />,
             label: (
-              <span className="text-rose-600 dark:text-rose-400 font-medium">
+              <span className="text-rose-600 font-medium">
                 Delete Draft
               </span>
             ),
@@ -369,7 +369,7 @@ const PurchaseOrdersPage = () => {
             <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
               <button
                 type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
               >
                 <IconDotsVertical size={16} />
               </button>
@@ -384,18 +384,18 @@ const PurchaseOrdersPage = () => {
     <PageContainer title="Purchase Orders">
       <div className="space-y-6">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-card-border dark:border-card-border-dark">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-brand dark:bg-brand-dark rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono">
                 Procurement
               </span>
               <div className="flex items-center gap-3">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+                <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                   Purchase Orders
                 </h2>
-                <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark">
+                <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-panel text-text-sub border border-card-border">
                   {filteredOrders.length} Total
                 </span>
               </div>
@@ -407,7 +407,7 @@ const PurchaseOrdersPage = () => {
               <Button
                 onClick={() => navigate("/inventory/purchase-orders/approvals")}
                 icon={<IconCheck size={16} />}
-                className="rounded-xl h-10 font-bold text-xs border-card-border dark:border-card-border-dark bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-text-main dark:text-slate-200 cursor-pointer flex items-center gap-2"
+                className="rounded-xl h-10 font-bold text-xs border-card-border bg-surface hover:bg-panel text-text-main cursor-pointer flex items-center gap-2"
               >
                 PO Approvals
               </Button>
@@ -417,7 +417,7 @@ const PurchaseOrdersPage = () => {
                 type="primary"
                 icon={<IconPlus size={16} />}
                 onClick={() => navigate("/inventory/purchase-orders/create")}
-                className="bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 font-bold text-xs rounded-xl px-5 py-2.5 shadow-xs cursor-pointer transition-all h-10 border-none flex items-center gap-2"
+                className="bg-brand hover:bg-brand-hover text-white font-bold text-xs rounded-xl px-5 py-2.5 shadow-xs cursor-pointer transition-all h-10 border-none flex items-center gap-2"
               >
                 New Order
               </Button>
@@ -426,7 +426,7 @@ const PurchaseOrdersPage = () => {
         </div>
 
         {/* Filters */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-card-border/80 rounded-2xl p-4 shadow-xs">
           <Form
             form={form}
             layout="vertical"
@@ -437,7 +437,7 @@ const PurchaseOrdersPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-end">
               <Form.Item name="search" label="Search" className="!mb-0">
                 <Input
-                  prefix={<IconSearch size={15} className="text-slate-400" />}
+                  prefix={<IconSearch size={15} className="text-text-muted" />}
                   placeholder="Search PO Ref or Supplier..."
                   allowClear
                   className="rounded-xl w-full"
@@ -461,7 +461,7 @@ const PurchaseOrdersPage = () => {
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer border-none"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition-all cursor-pointer border-none"
                   >
                     <IconFilter size={15} />
                     Filter
@@ -469,7 +469,7 @@ const PurchaseOrdersPage = () => {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all cursor-pointer bg-transparent"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-card-border hover:bg-surface text-text-sub text-xs font-medium transition-all cursor-pointer bg-transparent"
                   >
                     <IconX size={15} />
                     Clear
@@ -481,7 +481,7 @@ const PurchaseOrdersPage = () => {
         </div>
 
         {/* Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
           <Table
             scroll={{ x: 1000 }}
             columns={columns}
@@ -506,7 +506,7 @@ const PurchaseOrdersPage = () => {
               position: ["bottomRight"],
             }}
             size="middle"
-            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
           />
         </div>
       </div>

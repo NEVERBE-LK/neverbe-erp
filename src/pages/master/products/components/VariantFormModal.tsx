@@ -153,13 +153,13 @@ const VariantFormModal: React.FC<VariantFormModalProps> = ({
 
         <Form.Item
           name="variantName"
-          label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Variant Name</span>}
+          label={<span className="text-xs font-semibold text-text-sub">Variant Name</span>}
           rules={[{ required: true }]}
         >
           <Input placeholder="e.g. Red / Limited Edition" className="rounded-xl" />
         </Form.Item>
 
-        <Form.Item label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Size Availability</span>} name="sizes">
+        <Form.Item label={<span className="text-xs font-semibold text-text-sub">Size Availability</span>} name="sizes">
           <Select
             mode="multiple"
             placeholder="Select available sizes..."
@@ -175,11 +175,11 @@ const VariantFormModal: React.FC<VariantFormModalProps> = ({
           </Select>
         </Form.Item>
 
-        <Form.Item name="status" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Active Status</span>} valuePropName="checked">
+        <Form.Item name="status" label={<span className="text-xs font-semibold text-text-sub">Active Status</span>} valuePropName="checked">
           <Switch checkedChildren="ACTIVE" unCheckedChildren="INACTIVE" />
         </Form.Item>
 
-        <Divider orientation={"left" as any}><span className="text-xs font-mono text-slate-400">Gallery</span></Divider>
+        <Divider orientation={"left" as any}><span className="text-xs font-mono text-text-muted">Gallery</span></Divider>
 
         <div className="mb-4">
           <Upload beforeUpload={beforeUpload} multiple showUploadList={false}>
@@ -190,7 +190,7 @@ const VariantFormModal: React.FC<VariantFormModalProps> = ({
         <div className="flex flex-wrap gap-2">
           {/* Existing Images */}
           {currentImages.map((img, i) => (
-            <div key={i} className="relative w-20 h-20 border border-gray-200">
+            <div key={i} className="relative w-20 h-20 border border-card-border">
               <img
                 src={img.url}
                 className="w-full h-full object-cover"
@@ -208,7 +208,7 @@ const VariantFormModal: React.FC<VariantFormModalProps> = ({
 
           {/* New Images */}
           {newImageFiles.map((file, i) => (
-            <div key={i} className="relative w-20 h-20 border border-gray-200">
+            <div key={i} className="relative w-20 h-20 border border-card-border">
               <img
                 src={URL.createObjectURL(file)}
                 className="w-full h-full object-cover opacity-80"

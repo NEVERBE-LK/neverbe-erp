@@ -229,13 +229,13 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
       width={820}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
             <IconArrowsExchange size={20} />
           </div>
           <div>
             <div className="leading-tight">Process Immutable Exchange • Order #{order.orderId}</div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               Source: {order.from} • Original invoice items & total stay legally unchanged
             </div>
           </div>
@@ -243,10 +243,10 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
       }
       okButtonProps={{
         className:
-          "bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs h-10 px-5 rounded-xl border-none shadow-xs cursor-pointer",
+          "bg-brand hover:bg-brand-hover text-white font-bold text-xs h-10 px-5 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
@@ -261,17 +261,17 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
           />
 
           {/* 1. Returned Items */}
-          <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-            <div className="px-3 py-2 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex justify-between">
+          <div className="border border-card-border rounded-xl overflow-hidden">
+            <div className="px-3 py-2 bg-surface text-[11px] font-bold uppercase tracking-wider text-text-muted flex justify-between">
               <span>1. Select Returned Items</span>
               <span>Return Value: Rs. {returnTotal.toLocaleString("en-LK", { minimumFractionDigits: 2 })}</span>
             </div>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 max-h-44 overflow-y-auto">
+            <div className="divide-y divide-card-border max-h-44 overflow-y-auto">
               {returnRows.map((r, idx) => (
                 <div key={r.key} className="p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <div>
-                    <div className="font-bold text-slate-800 dark:text-slate-200">{r.name}</div>
-                    <div className="text-[11px] text-slate-500 font-mono">
+                    <div className="font-bold text-text-main">{r.name}</div>
+                    <div className="text-[11px] text-text-muted font-mono">
                       {r.variantName} • Size {r.size || "—"} • Avail: {r.remainingQuantity} • Rs.{" "}
                       {(r.price - r.discount).toLocaleString()}
                     </div>
@@ -309,8 +309,8 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
           </div>
 
           {/* 2. Replacement Items */}
-          <div className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden">
-            <div className="px-3 py-2 bg-slate-50 dark:bg-slate-800/60 text-[11px] font-bold uppercase tracking-wider text-slate-500 flex justify-between">
+          <div className="border border-card-border rounded-xl overflow-hidden">
+            <div className="px-3 py-2 bg-surface text-[11px] font-bold uppercase tracking-wider text-text-muted flex justify-between">
               <span>2. Add Replacement Items</span>
               <span>Replacement Value: Rs. {replacementTotal.toLocaleString("en-LK", { minimumFractionDigits: 2 })}</span>
             </div>
@@ -356,14 +356,14 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
                   type="primary"
                   icon={<IconPlus size={14} />}
                   onClick={handleAddReplacement}
-                  className="sm:col-span-2 h-9 bg-slate-900 text-white border-none rounded-lg text-xs font-bold"
+                  className="sm:col-span-2 h-9 bg-brand text-white border-none rounded-lg text-xs font-bold"
                 >
                   Add
                 </Button>
               </div>
 
               {replacements.length > 0 && (
-                <div className="divide-y divide-slate-100 dark:divide-slate-800 pt-1">
+                <div className="divide-y divide-card-border pt-1">
                   {replacements.map((rep, idx) => (
                     <div key={rep.key} className="py-1.5 flex items-center justify-between text-xs">
                       <span>
@@ -385,7 +385,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
           </div>
 
           {/* 3. Financial Settlement */}
-          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <div className="p-3.5 rounded-xl bg-surface border border-card-border">
             <div className="flex justify-between items-center font-mono text-xs font-bold mb-3">
               <span>Net Price Difference (Replacement - Returned):</span>
               <span
@@ -394,7 +394,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
                     ? "text-emerald-600 text-sm"
                     : priceDiff < 0
                     ? "text-amber-600 text-sm"
-                    : "text-slate-600 text-sm"
+                    : "text-text-sub text-sm"
                 }
               >
                 {priceDiff > 0

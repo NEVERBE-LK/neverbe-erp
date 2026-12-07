@@ -1,29 +1,30 @@
 import type { ThemeConfig } from "antd";
 
 /**
- * Ant Design Theme Configuration for NEVERBE ERP
- * Sleek athletic monochrome palette (emerald accents for success metrics)
+ * Ant Design Theme Configuration for neverbe. ERP
+ * Tactile Urban Studio ledger palette (Warm Stone + Obsidian Ink + Botanical Pine)
  */
 export const antdTheme: ThemeConfig = {
   token: {
-    // Primary athletic palette
-    colorPrimary: "#0a0a0a",
-    colorPrimaryHover: "#262626",
-    colorPrimaryActive: "#000000",
-    colorSuccess: "#10b981", // Emerald-500
-    colorWarning: "#f59e0b", // Amber-500
-    colorError: "#ef4444", // Red-500
-    colorInfo: "#0a0a0a",
+    colorPrimary: "#183d2b",
+    colorPrimaryHover: "#112c1f",
+    colorPrimaryActive: "#0d2217",
+    colorSuccess: "#16a34a",
+    colorWarning: "#d97706",
+    colorError: "#dc2626",
+    colorInfo: "#183d2b",
 
-    // Background colors
-    colorBgLayout: "#f5f5f5",
+    colorTextBase: "#111210",
+    colorBgLayout: "#f4f3ef",
+    colorBgContainer: "#ffffff",
+    colorBorder: "#e3dfd5",
+    colorBorderSecondary: "#eae7df",
+    controlOutline: "rgba(24, 61, 43, 0.12)",
 
-    // Typography
     fontFamily:
-      "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      '"Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     fontSize: 14,
 
-    // Clean modern rounded borders
     borderRadius: 10,
     wireframe: false,
   },
@@ -31,39 +32,61 @@ export const antdTheme: ThemeConfig = {
     Button: {
       controlHeight: 40,
       fontWeight: 600,
-      primaryShadow: "0 1px 2px rgba(0, 0, 0, 0.08)",
+      primaryShadow: "0 1px 2px rgba(17, 18, 16, 0.08)",
       borderRadius: 10,
     },
     Input: {
       controlHeight: 40,
-      activeBorderColor: "#0a0a0a",
-      hoverBorderColor: "#71717a",
-      activeShadow: "0 0 0 2px rgba(10, 10, 10, 0.08)",
+      activeBorderColor: "#183d2b",
+      hoverBorderColor: "#757268",
+      activeShadow: "0 0 0 2px rgba(24, 61, 43, 0.12)",
+      borderRadius: 10,
+    },
+    InputNumber: {
+      controlHeight: 40,
+      activeBorderColor: "#183d2b",
+      hoverBorderColor: "#757268",
       borderRadius: 10,
     },
     Select: {
       controlHeight: 40,
+      activeBorderColor: "#183d2b",
+      hoverBorderColor: "#757268",
+      optionSelectedBg: "#efece4",
+      optionSelectedColor: "#183d2b",
       borderRadius: 10,
     },
     DatePicker: {
       controlHeight: 40,
+      activeBorderColor: "#183d2b",
+      hoverBorderColor: "#757268",
       borderRadius: 10,
     },
     Table: {
-      headerBg: "#fafafa",
-      headerColor: "#18181b",
-      rowHoverBg: "#f4f4f5",
+      headerBg: "#f7f6f2",
+      headerColor: "#525049",
+      rowHoverBg: "#eae7df",
+      borderColor: "#e3dfd5",
       borderRadius: 10,
     },
     Menu: {
-      itemSelectedBg: "#f4f4f5",
-      itemSelectedColor: "#0a0a0a",
+      itemSelectedBg: "#eae7df",
+      itemSelectedColor: "#183d2b",
       activeBarBorderWidth: 2,
     },
     Tabs: {
-      inkBarColor: "#0a0a0a",
-      itemSelectedColor: "#0a0a0a",
-      itemHoverColor: "#27272a",
+      inkBarColor: "#183d2b",
+      itemSelectedColor: "#183d2b",
+      itemHoverColor: "#111210",
+    },
+    Pagination: {
+      itemActiveBg: "#183d2b",
+      colorPrimary: "#ffffff",
+    },
+    Segmented: {
+      itemSelectedBg: "#183d2b",
+      itemSelectedColor: "#ffffff",
+      trackBg: "#eae7df",
     },
   },
 };

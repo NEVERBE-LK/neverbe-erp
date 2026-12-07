@@ -35,7 +35,7 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
 
   if (loading) {
     return (
-      <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 flex justify-center">
+      <div className="bg-card border border-card-border rounded-2xl p-6 flex justify-center">
         <Spin />
       </div>
     );
@@ -58,10 +58,10 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
         {exchanges.map((exchange) => (
           <div
             key={exchange.id}
-            className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden"
+            className="bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden"
           >
             {/* Header */}
-            <div className="bg-slate-50/80 dark:bg-slate-900/40 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-card-border dark:border-card-border-dark">
+            <div className="bg-surface/80 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-card-border">
               <div className="flex flex-wrap gap-4 sm:gap-6">
                 <div>
                   <span className="text-[10px] uppercase font-bold tracking-widest text-text-sub block font-mono">
@@ -88,7 +88,7 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
                 </span>
                 <div
                   className={`text-base sm:text-lg font-extrabold font-mono ${
-                    exchange.priceDifference > 0 ? "text-rose-600" : "text-text-main dark:text-text-main-dark"
+                    exchange.priceDifference > 0 ? "text-rose-600" : "text-text-main"
                   }`}
                 >
                   {exchange.priceDifference > 0
@@ -113,7 +113,7 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
               <Col
                 xs={24}
                 md={12}
-                className="p-4 sm:p-6 border-b md:border-b-0 md:border-r border-card-border dark:border-card-border-dark"
+                className="p-4 sm:p-6 border-b md:border-b-0 md:border-r border-card-border"
               >
                 <div className="flex items-center gap-2 mb-3">
                   <div className="w-2 h-2 rounded-full bg-rose-500" />

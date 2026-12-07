@@ -293,7 +293,7 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                       alt="Thumbnail"
                       width={60}
                       height={60}
-                      className="object-cover rounded border border-gray-200"
+                      className="object-cover rounded border border-card-border"
                     />
                   )}
                 </div>
@@ -349,7 +349,7 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                     {fields.map(({ key, name, ...restField }) => (
                       <div
                         key={key}
-                        className="p-3 border border-gray-200 rounded-lg bg-gray-50 relative"
+                        className="p-3 border border-card-border rounded-lg bg-surface relative"
                       >
                         <Row gutter={16} align="middle">
                           <Col span={14}>
@@ -409,12 +409,12 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                               "productId",
                             ]);
                             return productId ? (
-                              <div className="mt-2 pt-2 border-t border-gray-200">
+                              <div className="mt-2 pt-2 border-t border-card-border">
                                 <Form.Item
                                   {...restField}
                                   name={[name, "variantMode"]}
                                   label={
-                                    <span className="text-xs text-gray-500 font-bold">
+                                    <span className="text-xs text-text-muted font-bold">
                                       VARIANT RESTRICTION
                                     </span>
                                   }
@@ -495,8 +495,8 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                 </div>
               }
               size="small"
-              className="mb-4 shadow-sm border-gray-200"
-              headStyle={{ backgroundColor: "#f6ffed", color: "#389e0d" }}
+              className="mb-4 shadow-sm border-card-border"
+              headStyle={{ backgroundColor: "#f7f6f2", color: "#183d2b" }}
             >
               <Form.Item
                 name="originalPrice"
@@ -520,7 +520,7 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                 />
               </Form.Item>
 
-              <div className="bg-gray-50 p-3 rounded flex justify-between items-center border border-gray-100">
+              <div className="bg-surface p-3 rounded flex justify-between items-center border border-card-border">
                 <Text type="secondary" strong>
                   Estimated Savings
                 </Text>

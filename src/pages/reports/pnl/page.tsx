@@ -331,7 +331,7 @@ interface PnLFilterValues {
         {/* Header & Controls */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Financial Statements
@@ -341,7 +341,7 @@ interface PnLFilterValues {
                   Profit & Loss Statement
                 </h2>
                 {report && (
-                  <span className="whitespace-nowrap flex-shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-card-border font-mono">
+                  <span className="whitespace-nowrap flex-shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-panel text-text-sub border border-card-border font-mono">
                     {getPeriodLabel()}
                   </span>
                 )}
@@ -370,7 +370,7 @@ interface PnLFilterValues {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="bg-slate-900 text-white font-semibold text-xs rounded-lg px-3 py-1.5 flex items-center justify-center gap-1.5 hover:bg-slate-800 transition-colors cursor-pointer border-none disabled:opacity-50"
+                  className="bg-brand text-white font-semibold text-xs rounded-lg px-3 py-1.5 flex items-center justify-center gap-1.5 hover:bg-brand-hover transition-colors cursor-pointer border-none disabled:opacity-50"
                 >
                   <IconFilter size={14} />
                   <span>Filter</span>
@@ -402,7 +402,7 @@ interface PnLFilterValues {
               type="button"
               onClick={handleNativePrint}
               disabled={!report}
-              className="flex-1 sm:flex-none justify-center bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
+              className="flex-1 sm:flex-none justify-center bg-brand hover:bg-brand-hover text-white text-xs font-bold rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 shadow-xs transition-colors disabled:opacity-50 cursor-pointer border-none"
             >
               <IconPrinter size={15} />
               <span>Print</span>
@@ -439,7 +439,7 @@ interface PnLFilterValues {
                     {card.value < 0 ? "-" : ""}Rs {fmt(Math.abs(card.value))}
                   </p>
                   {card.margin !== null && card.margin !== undefined && (
-                    <div className="mt-2 pt-2 border-t border-slate-100">
+                    <div className="mt-2 pt-2 border-t border-card-border">
                       <div className="flex items-center justify-between text-[10px] font-mono mb-1">
                         <span className="text-text-sub">Margin</span>
                         <span className={`font-bold ${card.color}`}>
@@ -474,7 +474,7 @@ interface PnLFilterValues {
                     return (
                       <div
                         key={cat.category}
-                        className="bg-slate-50 p-2.5 rounded-lg border border-card-border"
+                        className="bg-surface p-2.5 rounded-lg border border-card-border"
                       >
                         <div className="flex items-center justify-between text-xs mb-1">
                           <span className="font-semibold text-text-main truncate max-w-[180px]">
@@ -489,7 +489,7 @@ interface PnLFilterValues {
                             <Progress
                               percent={pct}
                               showInfo={false}
-                              strokeColor="#3b82f6"
+                              strokeColor="#183d2b"
                               trailColor="rgba(148, 163, 184, 0.2)"
                               size="small"
                             />
@@ -507,7 +507,7 @@ interface PnLFilterValues {
 
             {/* Main Statement Table */}
             <div className="bg-card border border-card-border rounded-xl shadow-xs overflow-hidden">
-              <div className="px-4 py-3 border-b border-card-border flex items-center justify-between bg-slate-50/70">
+              <div className="px-4 py-3 border-b border-card-border flex items-center justify-between bg-surface/70">
                 <div>
                   <span className="text-[9px] font-mono font-bold uppercase tracking-wider text-text-sub block">
                     Statement of Operations
@@ -516,7 +516,7 @@ interface PnLFilterValues {
                     Period: {getPeriodLabel()}
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-200 text-slate-700">
+                <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-panel text-text-sub">
                   LKR
                 </span>
               </div>
@@ -549,7 +549,7 @@ interface PnLFilterValues {
                       <span>Rs {fmt(report.revenue.otherIncome)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between p-2.5 rounded-lg bg-slate-100 font-bold text-text-main mt-1">
+                  <div className="flex justify-between p-2.5 rounded-lg bg-panel font-bold text-text-main mt-1">
                     <span>Total Operating Revenue</span>
                     <span>Rs {fmt(report.revenue.totalRevenue)}</span>
                   </div>
@@ -603,7 +603,7 @@ interface PnLFilterValues {
 
                 {/* OPERATING INCOME */}
                 <div className="p-4">
-                  <div className="flex justify-between items-center font-bold text-text-main text-xs p-2.5 rounded-lg bg-slate-100">
+                  <div className="flex justify-between items-center font-bold text-text-main text-xs p-2.5 rounded-lg bg-panel">
                     <span>Operating Income (EBIT)</span>
                     <span>Rs {fmt(report.operatingIncome)}</span>
                   </div>
@@ -624,14 +624,14 @@ interface PnLFilterValues {
                       <span>Rs {fmt(report.otherExpenses.otherFees)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between p-2.5 rounded-lg bg-slate-100 font-bold text-text-main mt-1">
+                  <div className="flex justify-between p-2.5 rounded-lg bg-panel font-bold text-text-main mt-1">
                     <span>Total Non-Operating Expenses</span>
                     <span>Rs {fmt(report.otherExpenses.totalOther)}</span>
                   </div>
                 </div>
 
                 {/* 5. NET PROFIT FINAL ROW */}
-                <div className={`p-4 ${report.netProfit >= 0 ? "bg-slate-900 text-white" : "bg-rose-900 text-white"}`}>
+                <div className={`p-4 ${report.netProfit >= 0 ? "bg-ink text-white" : "bg-rose-900 text-white"}`}>
                   <div className="flex justify-between items-center font-bold text-sm">
                     <span>NET PROFIT / LOSS ({report.netProfitMargin.toFixed(1)}% Net Margin)</span>
                     <span className="text-base">Rs {fmt(report.netProfit)}</span>
@@ -657,45 +657,45 @@ interface PnLFilterValues {
       {report && (
         <div
           id="printable-pnl-report"
-          className="hidden print:block bg-white text-slate-900 font-sans w-full"
+          className="hidden print:block bg-white text-text-main font-sans w-full"
         >
           {/* Print Header */}
-          <div className="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-5">
+          <div className="flex justify-between items-start border-b-2 border-text-main pb-4 mb-5">
             <div className="flex items-center gap-3">
               <img src="/logo.png" alt={companyConfig.name} className="h-9 w-auto object-contain" />
               <div>
-                <h1 className="text-lg font-bold text-slate-900 m-0 leading-tight font-mono">
+                <h1 className="text-lg font-bold text-text-main m-0 leading-tight font-mono">
                   {companyConfig.name}
                 </h1>
-                <p className="text-[10px] text-slate-500 m-0">
+                <p className="text-[10px] text-text-muted m-0">
                   {companyConfig.addressLine1} • {companyConfig.phone}
                 </p>
               </div>
             </div>
             <div className="text-right font-mono">
-              <h2 className="text-base font-bold uppercase text-slate-900 m-0">
+              <h2 className="text-base font-bold uppercase font-display text-text-main m-0">
                 Profit & Loss Statement
               </h2>
-              <p className="text-[11px] font-semibold text-slate-700 m-0 mt-0.5">
+              <p className="text-[11px] font-semibold text-text-sub m-0 mt-0.5">
                 Period: {getPeriodLabel()} ({report.period.from} to {report.period.to})
               </p>
-              <p className="text-[10px] text-slate-500 m-0 mt-0.5">
+              <p className="text-[10px] text-text-muted m-0 mt-0.5">
                 Generated: {formatGeneratedTimestamp()}
               </p>
             </div>
           </div>
 
           {/* Print Statement Table */}
-          <table className="w-full text-xs font-mono border border-slate-300 border-collapse">
-            <thead className="bg-slate-900 text-white">
+          <table className="w-full text-xs font-mono border border-border-strong border-collapse">
+            <thead className="bg-ink text-white">
               <tr>
                 <th className="py-2 px-3 text-left uppercase">Line Item</th>
                 <th className="py-2 px-3 text-right uppercase">Amount (LKR)</th>
                 <th className="py-2 px-3 text-right uppercase">% of Revenue</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200">
-              <tr className="bg-slate-100 font-bold">
+            <tbody className="divide-y divide-card-border">
+              <tr className="bg-panel font-bold">
                 <td colSpan={3} className="py-1.5 px-3 uppercase text-[10px]">
                   1. Revenue & Income
                 </td>
@@ -727,13 +727,13 @@ interface PnLFilterValues {
                   <td className="py-1.5 px-3 text-right">{pctOf(report.revenue.otherIncome, report.revenue.totalRevenue)}</td>
                 </tr>
               )}
-              <tr className="bg-slate-50 font-bold">
+              <tr className="bg-surface font-bold">
                 <td className="py-2 px-3">Total Operating Revenue</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.revenue.totalRevenue)}</td>
                 <td className="py-2 px-3 text-right">100.0%</td>
               </tr>
 
-              <tr className="bg-slate-100 font-bold">
+              <tr className="bg-panel font-bold">
                 <td colSpan={3} className="py-1.5 px-3 uppercase text-[10px]">
                   2. Cost of Goods Sold (COGS)
                 </td>
@@ -750,19 +750,19 @@ interface PnLFilterValues {
                   <td className="py-1.5 px-3 text-right">{pctOf(report.costOfGoodsSold.shippingCost, report.revenue.totalRevenue)}</td>
                 </tr>
               )}
-              <tr className="bg-slate-50 font-bold">
+              <tr className="bg-surface font-bold">
                 <td className="py-2 px-3">Total Cost of Goods Sold</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.costOfGoodsSold.totalCOGS)}</td>
                 <td className="py-2 px-3 text-right">{pctOf(report.costOfGoodsSold.totalCOGS, report.revenue.totalRevenue)}</td>
               </tr>
 
-              <tr className="bg-emerald-50 font-bold border-y-2 border-slate-400">
+              <tr className="bg-emerald-50 font-bold border-y-2 border-border-strong">
                 <td className="py-2 px-3">GROSS PROFIT ({report.grossProfitMargin.toFixed(1)}% Margin)</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.grossProfit)}</td>
                 <td className="py-2 px-3 text-right">{pctOf(report.grossProfit, report.revenue.totalRevenue)}</td>
               </tr>
 
-              <tr className="bg-slate-100 font-bold">
+              <tr className="bg-panel font-bold">
                 <td colSpan={3} className="py-1.5 px-3 uppercase text-[10px]">
                   3. Operating Expenses
                 </td>
@@ -777,23 +777,23 @@ interface PnLFilterValues {
                 ))
               ) : (
                 <tr>
-                  <td className="py-1.5 px-5 text-slate-500">No operating expenses recorded for period</td>
+                  <td className="py-1.5 px-5 text-text-muted">No operating expenses recorded for period</td>
                   <td className="py-1.5 px-3 text-right">Rs 0.00</td>
                   <td className="py-1.5 px-3 text-right">0.0%</td>
                 </tr>
               )}
-              <tr className="bg-slate-50 font-bold">
+              <tr className="bg-surface font-bold">
                 <td className="py-2 px-3">Total Operating Expenses</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.operatingExpenses.totalExpenses)}</td>
                 <td className="py-2 px-3 text-right">{pctOf(report.operatingExpenses.totalExpenses, report.revenue.totalRevenue)}</td>
               </tr>
-              <tr className="bg-slate-100 font-bold">
+              <tr className="bg-panel font-bold">
                 <td className="py-2 px-3">Operating Income (EBIT)</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.operatingIncome)}</td>
                 <td className="py-2 px-3 text-right">{pctOf(report.operatingIncome, report.revenue.totalRevenue)}</td>
               </tr>
 
-              <tr className="bg-slate-100 font-bold">
+              <tr className="bg-panel font-bold">
                 <td colSpan={3} className="py-1.5 px-3 uppercase text-[10px]">
                   4. Non-Operating Expenses
                 </td>
@@ -810,14 +810,14 @@ interface PnLFilterValues {
                   <td className="py-1.5 px-3 text-right">{pctOf(report.otherExpenses.otherFees, report.revenue.totalRevenue)}</td>
                 </tr>
               )}
-              <tr className="bg-slate-50 font-bold">
+              <tr className="bg-surface font-bold">
                 <td className="py-2 px-3">Total Non-Operating Expenses</td>
                 <td className="py-2 px-3 text-right">Rs {fmt(report.otherExpenses.totalOther)}</td>
                 <td className="py-2 px-3 text-right">{pctOf(report.otherExpenses.totalOther, report.revenue.totalRevenue)}</td>
               </tr>
             </tbody>
             <tfoot>
-              <tr className="bg-slate-900 text-white font-bold">
+              <tr className="bg-ink text-white font-bold">
                 <td className="py-2.5 px-3">
                   NET PROFIT / LOSS ({report.netProfitMargin.toFixed(1)}% Net Margin)
                 </td>
@@ -827,7 +827,7 @@ interface PnLFilterValues {
             </tfoot>
           </table>
 
-          <div className="mt-4 pt-2 border-t border-slate-200 flex justify-between text-[9px] text-slate-500 font-mono">
+          <div className="mt-4 pt-2 border-t border-card-border flex justify-between text-[9px] text-text-muted font-mono">
             <span>{companyConfig.name} ERP • {companyConfig.email}</span>
             <span>Confidential Financial Statement • All values in LKR</span>
           </div>

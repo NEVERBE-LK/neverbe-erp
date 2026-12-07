@@ -63,11 +63,11 @@ const LowStockAlerts = () => {
 
   return (
     <div className="py-2 flex flex-col h-[350px]">
-      <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-4 pb-3 border-b border-slate-100 dark:border-slate-800/80 gap-2 shrink-0">
-        <span className="text-xs font-semibold text-text-sub dark:text-slate-400">
+      <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-4 pb-3 border-b border-card-border gap-2 shrink-0">
+        <span className="text-xs font-semibold text-text-sub">
           Items Below Minimum Threshold
         </span>
-        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/50 dark:border-amber-800/50">
+        <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200/50">
           {items.length} Alerts
         </span>
       </div>
@@ -75,16 +75,16 @@ const LowStockAlerts = () => {
       <div className="flex-1 overflow-hidden min-h-0">
         <Spinner spinning={loading}>
           {items.length === 0 ? (
-            <div className="flex flex-col items-center justify-center h-full text-slate-400">
-              <IconAlertTriangle size={32} className="mb-2 opacity-50 text-slate-300" />
-              <span className="text-xs font-semibold text-slate-400">No low stock items</span>
+            <div className="flex flex-col items-center justify-center h-full text-text-muted">
+              <IconAlertTriangle size={32} className="mb-2 opacity-50 text-text-muted" />
+              <span className="text-xs font-semibold text-text-muted">No low stock items</span>
             </div>
           ) : (
             <div className="h-full overflow-y-auto pr-1 no-scrollbar space-y-1">
               {items.map((item, idx, arr) => (
                 <div 
                   key={item.productId}
-                  className={`flex justify-between items-center py-3 ${idx !== arr.length - 1 ? 'border-b border-card-border dark:border-card-border-dark' : ''}`}
+                  className={`flex justify-between items-center py-3 ${idx !== arr.length - 1 ? 'border-b border-card-border' : ''}`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {item.thumbnail ? (
@@ -99,14 +99,14 @@ const LowStockAlerts = () => {
                         shape="square"
                         size="small"
                         icon={<IconAlertTriangle size={12} />}
-                        className="bg-panel dark:bg-slate-800 text-text-sub shrink-0 rounded-md"
+                        className="bg-panel text-text-sub shrink-0 rounded-md"
                       />
                     )}
                     <div className="flex flex-col min-w-0">
-                      <span className="text-xs font-semibold text-text-main dark:text-text-main-dark truncate max-w-[180px]">
+                      <span className="text-xs font-semibold text-text-main truncate max-w-[180px]">
                         {item.productName}
                       </span>
-                      <span className="text-[10px] text-text-sub dark:text-slate-500 mt-0.5 truncate max-w-[180px]">
+                      <span className="text-[10px] text-text-sub mt-0.5 truncate max-w-[180px]">
                         {item.variantName} • Size {item.size}
                       </span>
                     </div>

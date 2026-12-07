@@ -71,10 +71,10 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
 
   return (
     <div
-      className={`border border-gray-300 rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors ${className || ""}`}
+      className={`border border-border-strong rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors ${className || ""}`}
     >
       {/* Toolbar */}
-      <div className="flex items-center justify-end px-2 py-1.5 bg-gray-50 border-b border-gray-200">
+      <div className="flex items-center justify-end px-2 py-1.5 bg-surface border-b border-card-border">
         <Button
           type="primary"
           size="small"
@@ -96,7 +96,7 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
         rows={rows}
         maxLength={maxLength}
         placeholder={placeholder}
-        className="w-full px-3 py-2.5 text-sm text-gray-800 bg-white resize-none outline-none disabled:bg-gray-50 disabled:text-gray-400 placeholder-gray-400 border-none"
+        className="w-full px-3 py-2.5 text-sm text-text-main bg-white resize-none outline-none disabled:bg-surface disabled:text-text-muted placeholder:text-text-muted border-none"
         style={{
           lineHeight: 1.5,
           boxShadow: "none",
@@ -105,12 +105,12 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
       />
 
       {/* Footer hint */}
-      <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 flex items-center justify-end">
+      <div className="px-3 py-1.5 bg-surface border-t border-card-border flex items-center justify-end">
         <span
           className={`text-[10px] ${
             maxLength && (value?.length ?? 0) > maxLength
               ? "text-red-600 font-semibold"
-              : "text-gray-400"
+              : "text-text-muted"
           }`}
         >
           {value?.length ?? 0}

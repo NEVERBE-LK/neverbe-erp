@@ -14,12 +14,12 @@ const Page = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="w-1 h-8 bg-brand rounded-full shrink-0" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Front-End Controller
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none m-0">
+              <h2 className="text-xl sm:text-2xl font-bold font-display text-text-main tracking-tight leading-none m-0">
                 Storefront CMS
               </h2>
             </div>
@@ -27,9 +27,9 @@ const Page = () => {
         </div>
 
         {/* Content Control Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden">
           {/* Tab Navigation Area */}
-          <div className="p-3 sm:p-4 border-b border-card-border dark:border-card-border-dark bg-slate-50/60 dark:bg-slate-900/40">
+          <div className="p-3 sm:p-4 border-b border-card-border bg-surface/60">
             <Header formType={formType} setFormType={setFormType} />
           </div>
 

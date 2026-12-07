@@ -271,21 +271,21 @@ export default function AppBreadcrumb() {
   return (
     <div
       key={location.pathname}
-      className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs mb-3 sm:mb-5 px-3 sm:px-4 xl:px-8 pt-3 sm:pt-4 text-zinc-500 font-mono uppercase tracking-wider print:hidden"
+      className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] sm:text-xs mb-3 sm:mb-5 px-3 sm:px-4 xl:px-8 pt-3 sm:pt-4 text-text-muted font-mono uppercase tracking-wider print:hidden"
     >
       {hasPermission("view_dashboard") ? (
         <Link
           to="/dashboard"
-          className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
+          className="whitespace-nowrap !text-text-main hover:!text-brand font-bold transition-colors"
         >
           Dashboard
         </Link>
       ) : (
-        <span className="whitespace-nowrap text-zinc-400 font-medium cursor-not-allowed">
+        <span className="whitespace-nowrap text-text-muted font-medium cursor-not-allowed">
           Dashboard
         </span>
       )}
-      <span className="text-zinc-300 dark:text-zinc-700">/</span>
+      <span className="text-border-strong">/</span>
 
       {items.map((item, index) => {
         const last = index === items.length - 1;
@@ -294,17 +294,17 @@ export default function AppBreadcrumb() {
         if (last || !item.isLinkable) {
           if (last) {
             return (
-              <Text key={itemKey} strong className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 font-bold">
+              <Text key={itemKey} strong className="whitespace-nowrap !text-brand font-bold">
                 {item.label}
               </Text>
             );
           }
           return (
             <React.Fragment key={itemKey}>
-              <span className="whitespace-nowrap text-zinc-500 dark:text-zinc-400 font-medium">
+              <span className="whitespace-nowrap text-text-sub font-medium">
                 {item.label}
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">/</span>
+              <span className="text-border-strong">/</span>
             </React.Fragment>
           );
         }
@@ -316,12 +316,12 @@ export default function AppBreadcrumb() {
           return (
             <React.Fragment key={itemKey}>
               <span
-                className="whitespace-nowrap text-zinc-400 font-medium cursor-not-allowed"
+                className="whitespace-nowrap text-text-muted font-medium cursor-not-allowed"
                 title="You do not have permission to access this page"
               >
                 {item.label}
               </span>
-              <span className="text-zinc-300 dark:text-zinc-700">/</span>
+              <span className="text-border-strong">/</span>
             </React.Fragment>
           );
         }
@@ -330,11 +330,11 @@ export default function AppBreadcrumb() {
           <React.Fragment key={itemKey}>
             <Link
               to={item.to}
-              className="whitespace-nowrap !text-zinc-900 dark:!text-zinc-100 hover:!text-zinc-600 dark:hover:!text-zinc-300 font-bold transition-colors"
+              className="whitespace-nowrap !text-text-main hover:!text-brand font-bold transition-colors"
             >
               {item.label}
             </Link>
-            <span className="text-zinc-300 dark:text-zinc-700">/</span>
+            <span className="text-border-strong">/</span>
           </React.Fragment>
         );
       })}

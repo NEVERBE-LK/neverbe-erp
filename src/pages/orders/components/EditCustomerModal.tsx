@@ -102,33 +102,33 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
       width={720}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
             <IconUser size={20} />
           </div>
           <div>
             <div className="leading-tight">Edit Customer Profile & Delivery Details</div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               Order #{order.orderId} • Status: {order.status}
             </div>
           </div>
         </div>
       }
       okButtonProps={{
-        className: "bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 text-white font-bold text-xs h-10 px-6 rounded-xl border-none shadow-xs cursor-pointer",
+        className: "bg-brand hover:bg-brand-hover text-white font-bold text-xs h-10 px-6 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
       <div className="py-2">
         <Form form={form} layout="vertical" requiredMark={false} className="space-y-4">
           {/* Section 1: Customer Profile */}
-          <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">
-              <IconUser size={16} className="text-blue-600 dark:text-blue-400" />
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
+          <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-card-border/60">
+              <IconUser size={16} className="text-blue-600" />
+              <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
                 Customer Details
               </span>
             </div>
@@ -136,7 +136,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             <Row gutter={16}>
               <Col xs={24} sm={14}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Full Name</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Full Name</span>}
                   name="customerName"
                   rules={[{ required: true, message: "Customer name is required" }]}
                 >
@@ -145,7 +145,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
               </Col>
               <Col xs={24} sm={10}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">User ID / Ref</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">User ID / Ref</span>}
                   name="userId"
                 >
                   <Input placeholder="GUEST / User ID" className="h-10 rounded-xl font-mono" />
@@ -156,29 +156,29 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             <Row gutter={16}>
               <Col xs={24} sm={12}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Email Address</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Email Address</span>}
                   name="customerEmail"
                 >
-                  <Input prefix={<IconMail size={15} className="text-slate-400" />} placeholder="email@example.com" className="h-10 rounded-xl" />
+                  <Input prefix={<IconMail size={15} className="text-text-muted" />} placeholder="email@example.com" className="h-10 rounded-xl" />
                 </Form.Item>
               </Col>
               <Col xs={24} sm={12}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Contact Phone</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Contact Phone</span>}
                   name="customerPhone"
                 >
-                  <Input prefix={<IconPhone size={15} className="text-slate-400" />} placeholder="+94 77 123 4567" className="h-10 rounded-xl" />
+                  <Input prefix={<IconPhone size={15} className="text-text-muted" />} placeholder="+94 77 123 4567" className="h-10 rounded-xl" />
                 </Form.Item>
               </Col>
             </Row>
           </div>
 
           {/* Section 2: Billing Address */}
-          <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-200/60 dark:border-slate-700/60">
+          <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-card-border/60">
               <div className="flex items-center gap-2">
-                <IconMapPin size={16} className="text-blue-600 dark:text-blue-400" />
-                <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
+                <IconMapPin size={16} className="text-blue-600" />
+                <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
                   Billing Address
                 </span>
               </div>
@@ -187,14 +187,14 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
                 size="small"
                 icon={<IconCopy size={13} />}
                 onClick={handleCopyBillingToShipping}
-                className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 h-7 px-2 cursor-pointer"
+                className="text-xs font-semibold text-blue-600 hover:text-blue-700 h-7 px-2 cursor-pointer"
               >
                 Copy to Shipping
               </Button>
             </div>
 
             <Form.Item
-              label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Street Address</span>}
+              label={<span className="text-xs font-semibold text-text-sub">Street Address</span>}
               name="customerAddress"
             >
               <Input.TextArea rows={2} placeholder="Billing street address" className="rounded-xl" />
@@ -203,7 +203,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             <Row gutter={16}>
               <Col xs={24} sm={14}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">City</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">City</span>}
                   name="customerCity"
                 >
                   <Input placeholder="Colombo" className="h-10 rounded-xl" />
@@ -211,7 +211,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
               </Col>
               <Col xs={24} sm={10}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Postal / Zip Code</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Postal / Zip Code</span>}
                   name="customerZip"
                 >
                   <Input placeholder="00100" className="h-10 rounded-xl font-mono" />
@@ -221,10 +221,10 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
           </div>
 
           {/* Section 3: Shipping Destination */}
-          <div className="bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl p-4 space-y-3">
-            <div className="flex items-center gap-2 pb-2 border-b border-slate-200/60 dark:border-slate-700/60">
-              <IconTruck size={16} className="text-emerald-600 dark:text-emerald-400" />
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider font-mono">
+          <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
+            <div className="flex items-center gap-2 pb-2 border-b border-card-border/60">
+              <IconTruck size={16} className="text-emerald-600" />
+              <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
                 Shipping Destination (Courier Delivery)
               </span>
             </div>
@@ -232,7 +232,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             <Row gutter={16}>
               <Col xs={24} sm={14}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Recipient Name</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Recipient Name</span>}
                   name="shippingName"
                 >
                   <Input placeholder="Recipient Full Name" className="h-10 rounded-xl" />
@@ -240,16 +240,16 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
               </Col>
               <Col xs={24} sm={10}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Recipient Phone</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Recipient Phone</span>}
                   name="shippingPhone"
                 >
-                  <Input prefix={<IconPhone size={15} className="text-slate-400" />} placeholder="+94 77 999 8888" className="h-10 rounded-xl" />
+                  <Input prefix={<IconPhone size={15} className="text-text-muted" />} placeholder="+94 77 999 8888" className="h-10 rounded-xl" />
                 </Form.Item>
               </Col>
             </Row>
 
             <Form.Item
-              label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Shipping Street Address</span>}
+              label={<span className="text-xs font-semibold text-text-sub">Shipping Street Address</span>}
               name="shippingAddress"
             >
               <Input.TextArea rows={2} placeholder="Delivery street address" className="rounded-xl" />
@@ -258,7 +258,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             <Row gutter={16}>
               <Col xs={24} sm={14}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Shipping City</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Shipping City</span>}
                   name="shippingCity"
                 >
                   <Input placeholder="Kandy" className="h-10 rounded-xl" />
@@ -266,7 +266,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
               </Col>
               <Col xs={24} sm={10}>
                 <Form.Item
-                  label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Shipping Zip Code</span>}
+                  label={<span className="text-xs font-semibold text-text-sub">Shipping Zip Code</span>}
                   name="shippingZip"
                 >
                   <Input placeholder="20000" className="h-10 rounded-xl font-mono" />
@@ -275,7 +275,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
             </Row>
 
             <Form.Item
-              label={<span className="text-xs font-semibold text-slate-600 dark:text-slate-400">Delivery Instructions</span>}
+              label={<span className="text-xs font-semibold text-text-sub">Delivery Instructions</span>}
               name="deliveryInstructions"
               className="!mb-0"
             >

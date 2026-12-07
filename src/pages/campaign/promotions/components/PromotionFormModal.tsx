@@ -266,7 +266,7 @@ const PromotionFormModal: React.FC<Props> = ({
                       alt="Banner"
                       width={100}
                       height={50}
-                      className="object-cover rounded border border-gray-200"
+                      className="object-cover rounded border border-card-border"
                     />
                   )}
                 </div>
@@ -344,7 +344,7 @@ const PromotionFormModal: React.FC<Props> = ({
                   <span className="font-bold text-xs">
                     Stackable Promotion
                   </span>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-text-muted">
                     Can be combined with other discounts
                   </span>
                 </div>
@@ -387,8 +387,8 @@ const PromotionFormModal: React.FC<Props> = ({
             <Card
               title="Reward Configuration"
               size="small"
-              className="mb-4 bg-gray-50 border-gray-200"
-              headStyle={{ color: "#135200" }}
+              className="mb-4 bg-surface border-card-border"
+              headStyle={{ color: "#183d2b" }}
             >
               <Form.List name="actions">
                 {(fields) =>
@@ -494,7 +494,7 @@ const PromotionFormModal: React.FC<Props> = ({
                     {fields.map(({ key, name, ...restField }) => (
                       <div
                         key={key}
-                        className="p-3 bg-gray-50 border border-gray-200 rounded relative"
+                        className="p-3 bg-surface border border-card-border rounded relative"
                       >
                         <Button
                           size="small"
@@ -585,7 +585,7 @@ const PromotionFormModal: React.FC<Props> = ({
 
                             if (type === "SPECIFIC_PRODUCT" && productId) {
                               return (
-                                <div className="mt-2 pt-2 border-t border-gray-200">
+                                <div className="mt-2 pt-2 border-t border-card-border">
                                   <Form.Item
                                     {...restField}
                                     name={[name, "variantMode"]}

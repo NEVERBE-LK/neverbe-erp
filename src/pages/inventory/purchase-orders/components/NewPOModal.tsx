@@ -18,7 +18,7 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import dayjs from "dayjs";
 
 // Fluid label style
-const labelClass = "block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2 font-mono";
+const labelClass = "block text-xs font-bold text-text-muted uppercase tracking-wider mb-2 font-mono";
 
 interface Supplier {
   id: string;
@@ -291,14 +291,14 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
       dataIndex: "productName",
       key: "productName",
       render: (text) => (
-        <span className="font-bold text-slate-900 dark:text-slate-100 text-xs">{text}</span>
+        <span className="font-bold text-text-main text-xs">{text}</span>
       ),
     },
     {
       title: "Variant/Size",
       key: "variantSize",
       render: (_, item) => (
-        <span className="text-slate-500 dark:text-slate-400 text-[10px] font-semibold uppercase">
+        <span className="text-text-muted text-[10px] font-semibold uppercase">
           {item.variantName ? `${item.variantName} / ` : ""}
           {item.size}
         </span>
@@ -309,14 +309,14 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
       dataIndex: "unitCost",
       key: "unitCost",
       align: "right",
-      render: (cost) => <span className="font-semibold text-xs text-slate-700 dark:text-slate-300">Rs {cost.toLocaleString()}</span>,
+      render: (cost) => <span className="font-semibold text-xs text-text-sub">Rs {cost.toLocaleString()}</span>,
     },
     {
       title: "Qty",
       dataIndex: "quantity",
       key: "quantity",
       align: "center",
-      render: (qty) => <span className="font-bold text-xs text-slate-800 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">{qty}</span>,
+      render: (qty) => <span className="font-bold text-xs text-text-main bg-panel px-2 py-0.5 rounded">{qty}</span>,
     },
     {
       title: "Subtotal",
@@ -324,7 +324,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
       key: "totalCost",
       align: "right",
       render: (total) => (
-        <span className="font-bold text-xs text-slate-900 dark:text-slate-100">Rs {total.toLocaleString()}</span>
+        <span className="font-bold text-xs text-text-main">Rs {total.toLocaleString()}</span>
       ),
     },
     {
@@ -335,7 +335,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
         <button
           type="button"
           onClick={() => handleRemoveItem(idx as number)}
-          className="p-1 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 rounded-lg transition-colors cursor-pointer"
+          className="p-1 hover:bg-rose-50 text-rose-500 rounded-lg transition-colors cursor-pointer"
         >
           <IconTrash size={15} />
         </button>
@@ -346,13 +346,13 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
   return (
     <Modal
       title={
-        <div className="flex items-center gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-          <div className="w-1.5 h-6 bg-slate-900 dark:bg-slate-100 rounded-full" />
+        <div className="flex items-center gap-3 pb-3 border-b border-card-border">
+          <div className="w-1.5 h-6 bg-brand rounded-full" />
           <div>
-            <div className="text-lg font-bold text-slate-900 dark:text-slate-100 leading-tight">
+            <div className="text-lg font-bold text-text-main leading-tight">
               New Purchase Order
             </div>
-            <div className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider font-mono">
+            <div className="text-[10px] text-text-muted font-semibold uppercase tracking-wider font-mono">
               Procurement & Supplier Order
             </div>
           </div>
@@ -375,10 +375,10 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
           {/* LEFT COLUMN: Item configuration & Selected list */}
           <div className="lg:col-span-8 space-y-6">
             {/* Add Items Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
-                <IconPlus size={16} className="text-slate-400 dark:text-slate-500" />
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+            <div className="bg-white border border-card-border/80 rounded-2xl p-5 shadow-xs">
+              <div className="flex items-center gap-2 pb-3 mb-4 border-b border-card-border">
+                <IconPlus size={16} className="text-text-muted" />
+                <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                   Add Purchase Order Items
                 </span>
               </div>
@@ -453,7 +453,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddItem}
-                  className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl py-2.5 shadow-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2"
+                  className="w-full bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl py-2.5 shadow-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2"
                 >
                   <IconPlus size={16} />
                   Add Line Item
@@ -462,12 +462,12 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
             </div>
 
             {/* Added Items List */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
-              <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-800/60 flex justify-between items-center">
-                <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider font-mono">
+            <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
+              <div className="px-4 py-3 border-b border-card-border bg-surface/80 flex justify-between items-center">
+                <span className="text-[10px] font-bold text-text-muted uppercase tracking-wider font-mono">
                   Order Line Items
                 </span>
-                <span className="text-xs font-semibold text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-semibold text-text-sub bg-white border border-card-border/80 px-2.5 py-0.5 rounded-full">
                   {items.length} unique items
                 </span>
               </div>
@@ -478,7 +478,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                 dataSource={items}
                 rowKey={(_, idx) => idx as number}
                 pagination={false}
-                className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+                className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
               />
             </div>
           </div>
@@ -486,10 +486,10 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
           {/* RIGHT COLUMN: Logistics & Summary (4 cols) */}
           <div className="lg:col-span-4 space-y-6">
             {/* Logistics Card */}
-            <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs">
-              <div className="flex items-center gap-2 pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
-                <IconTruck size={16} className="text-slate-400 dark:text-slate-500" />
-                <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+            <div className="bg-white border border-card-border/80 rounded-2xl p-5 shadow-xs">
+              <div className="flex items-center gap-2 pb-3 mb-4 border-b border-card-border">
+                <IconTruck size={16} className="text-text-muted" />
+                <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                   Logistics & Route
                 </span>
               </div>
@@ -547,11 +547,11 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
 
             {/* Total and Actions Card */}
             <div className="space-y-4">
-              <div className="bg-slate-900 dark:bg-slate-950 text-white p-6 rounded-2xl shadow-xs relative overflow-hidden border border-slate-800">
-                <div className="absolute right-0 bottom-0 opacity-10 translate-x-2 translate-y-2 text-slate-400">
+              <div className="bg-ink text-white p-6 rounded-2xl shadow-xs relative overflow-hidden border border-ink-surface">
+                <div className="absolute right-0 bottom-0 opacity-10 translate-x-2 translate-y-2 text-text-muted">
                   <IconShoppingCart size={120} />
                 </div>
-                <h4 className="text-[10px] font-bold mb-1 uppercase tracking-widest text-slate-400 font-mono">
+                <h4 className="text-[10px] font-bold mb-1 uppercase tracking-widest text-text-muted font-mono">
                   Total Order Amount
                 </h4>
                 <div className="text-3xl font-black tracking-tight leading-none text-emerald-400 font-mono">
@@ -559,12 +559,12 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                 </div>
               </div>
 
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 space-y-3 rounded-2xl shadow-xs">
+              <div className="bg-white border border-card-border/80 p-4 space-y-3 rounded-2xl shadow-xs">
                 <button
                   type="button"
                   onClick={() => handleSave("SUBMITTED")}
                   disabled={saving}
-                  className="w-full bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl h-11 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl h-11 shadow-xs transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   Submit Order
                 </button>
@@ -572,7 +572,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                   type="button"
                   onClick={() => handleSave("DRAFT")}
                   disabled={saving}
-                  className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold text-xs rounded-xl h-11 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
+                  className="w-full bg-panel hover:bg-panel text-text-sub font-semibold text-xs rounded-xl h-11 transition-all cursor-pointer flex items-center justify-center disabled:opacity-50"
                 >
                   Save as Draft
                 </button>
@@ -580,13 +580,13 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                   type="button"
                   onClick={onClose}
                   disabled={saving}
-                  className="w-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 text-xs font-semibold transition-all cursor-pointer py-2 text-center"
+                  className="w-full text-text-muted hover:text-text-sub text-xs font-semibold transition-all cursor-pointer py-2 text-center"
                 >
                   Discard Changes
                 </button>
               </div>
 
-              <div className="p-3.5 bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/40 rounded-xl text-[11px] text-amber-800 dark:text-amber-400 font-medium leading-relaxed flex gap-2">
+              <div className="p-3.5 bg-amber-50/80 border border-amber-200/60 rounded-xl text-[11px] text-amber-800 font-medium leading-relaxed flex gap-2">
                 <div>⚠️</div>
                 <div>
                   Ensure correct supplier and unit costs are reviewed. Stock will only adjust once goods are received (GRN).

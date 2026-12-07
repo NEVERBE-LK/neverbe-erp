@@ -83,28 +83,28 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
     switch (st) {
       case "APPROVED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40 font-mono">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200/60 font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
             APPROVED
           </span>
         );
       case "PENDING":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40 font-mono">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 border border-amber-200/60 font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
             PENDING
           </span>
         );
       case "REJECTED":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 font-mono">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 border border-rose-200/60 font-mono">
             <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
             REJECTED
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-panel text-text-sub border border-card-border font-mono">
             {status || "UNKNOWN"}
           </span>
         );
@@ -118,7 +118,7 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
       open={open}
       title={
         <div className="flex items-center gap-3">
-          <span className="text-sm font-bold text-text-main dark:text-text-main-dark font-mono">
+          <span className="text-sm font-bold text-text-main font-mono">
             Voucher {entry.voucherNo || entry.id}
           </span>
           {renderStatus(entry.status)}
@@ -156,7 +156,7 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
         </div>
       }
     >
-      <div className="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 p-6 rounded-2xl shadow-xs text-center mb-6 font-mono">
+      <div className="bg-ink text-white p-6 rounded-2xl shadow-xs text-center mb-6 font-mono">
         <span className={`inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full mb-2 ${
           entry.type === "income" ? "bg-emerald-500/20 text-emerald-400" : "bg-rose-500/20 text-rose-400"
         }`}>

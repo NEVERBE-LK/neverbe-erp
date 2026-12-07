@@ -301,7 +301,7 @@ const CashFlowPage: React.FC = () => {
       align: "right",
       render: (v: number) => (
         <span
-          className={`font-mono text-xs font-bold ${v >= 0 ? "text-slate-900" : "text-rose-600"}`}
+          className={`font-mono text-xs font-bold ${v >= 0 ? "text-text-main" : "text-rose-600"}`}
         >
           {fmt(v)}
         </span>
@@ -314,7 +314,7 @@ const CashFlowPage: React.FC = () => {
       <div className="w-full space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-7 bg-slate-900 rounded-full shrink-0" />
+            <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
             <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight font-mono m-0">
               Cash Flow Statement
             </h2>
@@ -406,10 +406,10 @@ const CashFlowPage: React.FC = () => {
               <div className="bg-card border border-card-border rounded-2xl p-4 space-y-1">
                 <div className="flex items-center justify-between text-xs text-text-sub font-mono">
                   <span>Net Cash Flow</span>
-                  <IconScale size={16} className="text-slate-700" />
+                  <IconScale size={16} className="text-text-sub" />
                 </div>
                 <div
-                  className={`text-lg sm:text-xl font-bold font-mono ${report.summary.netCashFlow >= 0 ? "text-slate-900" : "text-rose-600"}`}
+                  className={`text-lg sm:text-xl font-bold font-mono ${report.summary.netCashFlow >= 0 ? "text-text-main" : "text-rose-600"}`}
                 >
                   Rs. {fmt(report.summary.netCashFlow)}
                 </div>
@@ -429,7 +429,7 @@ const CashFlowPage: React.FC = () => {
                   {report.byMethod.map((m) => (
                     <div
                       key={m.method}
-                      className="p-3 rounded-xl bg-slate-50 border border-card-border"
+                      className="p-3 rounded-xl bg-surface border border-card-border"
                     >
                       <div className="text-xs font-semibold text-text-main truncate">
                         {m.method}
@@ -455,7 +455,7 @@ const CashFlowPage: React.FC = () => {
                 scroll={{ x: "max-content" }}
                 pagination={false}
                 summary={() => (
-                  <Table.Summary.Row className="bg-slate-50 font-bold font-mono text-xs">
+                  <Table.Summary.Row className="bg-surface font-bold font-mono text-xs">
                     <Table.Summary.Cell index={0}>
                       TOTAL ({report.daily.length} days)
                     </Table.Summary.Cell>

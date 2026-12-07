@@ -181,7 +181,7 @@ const ExpenseCategoriesPage = () => {
       title: "Name",
       key: "name",
       render: (_, cat) => (
-        <span className="font-semibold text-xs text-text-main dark:text-text-main-dark">
+        <span className="font-semibold text-xs text-text-main">
           {cat.name}
         </span>
       ),
@@ -190,7 +190,7 @@ const ExpenseCategoriesPage = () => {
       title: "Description",
       key: "description",
       render: (_, cat) => (
-        <span className="text-xs text-text-sub dark:text-slate-400">
+        <span className="text-xs text-text-sub">
           {cat.description || "—"}
         </span>
       ),
@@ -202,8 +202,8 @@ const ExpenseCategoriesPage = () => {
         <span
           className={`inline-flex items-center px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
             cat.type === "expense"
-              ? "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40"
-              : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
+              ? "bg-rose-50 text-rose-700 border border-rose-200/60"
+              : "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
           }`}
         >
           {cat.type}
@@ -217,13 +217,13 @@ const ExpenseCategoriesPage = () => {
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full font-mono ${
             cat.status
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40"
-              : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-card-border dark:border-card-border-dark"
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60"
+              : "bg-panel text-text-muted border border-card-border"
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              cat.status ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+              cat.status ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
             }`}
           />
           {cat.status ? "ACTIVE" : "INACTIVE"}
@@ -248,9 +248,9 @@ const ExpenseCategoriesPage = () => {
           },
           {
             key: "delete",
-            icon: <IconTrash size={14} className="text-rose-600 dark:text-rose-400" />,
+            icon: <IconTrash size={14} className="text-rose-600" />,
             label: (
-              <span className="font-semibold text-rose-600 dark:text-rose-400">
+              <span className="font-semibold text-rose-600">
                 Delete Category
               </span>
             ),
@@ -263,7 +263,7 @@ const ExpenseCategoriesPage = () => {
             <Dropdown menu={{ items: menuItems }} trigger={["click"]} placement="bottomRight">
               <button
                 type="button"
-                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent"
+                className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent"
               >
                 <IconDotsVertical size={16} />
               </button>
@@ -289,16 +289,16 @@ const ExpenseCategoriesPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Financial Classifications
               </span>
               <div className="flex items-center gap-2 font-mono">
-                <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+                <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                   Expense Categories
                 </h2>
-                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 dark:bg-slate-800 text-text-sub dark:text-slate-400 border border-card-border dark:border-card-border-dark">
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-panel text-text-sub border border-card-border">
                   {categories.length} Total
                 </span>
               </div>
@@ -308,14 +308,14 @@ const ExpenseCategoriesPage = () => {
             type="primary"
             icon={<IconPlus size={16} />}
             onClick={openAddModal}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+            className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
           >
             Add Category
           </Button>
         </div>
 
         {/* Filters Panel */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-xl p-4">
+        <div className="bg-card border border-card-border rounded-xl p-4">
           <Form
             form={form}
             layout="inline"
@@ -347,14 +347,14 @@ const ExpenseCategoriesPage = () => {
                   type="primary"
                   htmlType="submit"
                   icon={<IconFilter size={15} />}
-                  className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
+                  className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold cursor-pointer"
                 >
                   Filter
                 </Button>
                 <Button
                   icon={<IconX size={15} />}
                   onClick={handleClearFilters}
-                  className="h-10 px-4 rounded-xl border-card-border dark:border-card-border-dark text-text-sub text-xs font-medium cursor-pointer"
+                  className="h-10 px-4 rounded-xl border-card-border text-text-sub text-xs font-medium cursor-pointer"
                 >
                   Clear
                 </Button>
@@ -369,13 +369,13 @@ const ExpenseCategoriesPage = () => {
             <Spinner size="large" tip="Loading Categories..." />
           </div>
         ) : filteredCategories.length === 0 ? (
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark p-12 text-center rounded-2xl shadow-xs">
+          <div className="bg-card border border-card-border p-12 text-center rounded-2xl shadow-xs">
             <IconCategory size={48} className="mx-auto text-text-sub mb-4" />
             <p className="text-text-sub text-sm font-semibold">No expense categories found</p>
           </div>
         ) : (
-          <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
-            <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+          <div className="bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden">
+            <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
               <Table
                 scroll={{ x: 800 }}
                 columns={columns}
@@ -414,7 +414,7 @@ const ExpenseCategoriesPage = () => {
                 type="primary"
                 onClick={handleSave}
                 loading={saving}
-                className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
+                className="bg-brand hover:bg-brand-hover border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
               >
                 Save
               </Button>
@@ -463,7 +463,7 @@ const ExpenseCategoriesPage = () => {
                 checked={formData.status}
                 onChange={(checked) => setFormData({ ...formData, status: checked })}
               />
-              <span className="text-xs font-bold text-text-main dark:text-text-main-dark uppercase font-mono">
+              <span className="text-xs font-bold text-text-main uppercase font-mono">
                 Active Category
               </span>
             </div>

@@ -22,7 +22,7 @@ import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 
 // Fluid label style
 const labelClass =
-  "block text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest mb-1.5 ml-0.5";
+  "block text-[10px] font-mono font-bold text-text-muted uppercase tracking-widest mb-1.5 ml-0.5";
 
 type ItemAdjustmentType = "add" | "remove" | "damage" | "return" | "transfer";
 type AdjustmentDocType = ItemAdjustmentType | "mixed";
@@ -106,8 +106,8 @@ const TYPE_CONFIG: Record<
     label: "Mixed Types",
     shortLabel: "Mixed",
     icon: <IconAdjustments size={15} />,
-    badgeClass: "bg-slate-100 text-slate-800 border-slate-300",
-    activeClass: "bg-slate-100 text-slate-900 border-slate-300 shadow-xs",
+    badgeClass: "bg-panel text-text-main border-border-strong",
+    activeClass: "bg-panel text-text-main border-border-strong shadow-xs",
   },
 };
 
@@ -367,7 +367,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
 
         return (
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg overflow-hidden border border-card-border bg-white flex-shrink-0 flex items-center justify-center">
               {imageUrl ? (
                 <img
                   src={imageUrl}
@@ -375,12 +375,12 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <IconPackage className="text-slate-400 dark:text-slate-600" size={18} />
+                <IconPackage className="text-text-muted" size={18} />
               )}
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 text-xs">{i.productName}</span>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="font-semibold text-text-main text-xs">{i.productName}</span>
+              <span className="text-[10px] text-text-muted">
                 {i.variantName ? `${i.variantName} / ` : ""}
                 {i.size}
               </span>
@@ -411,10 +411,10 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
           <span
             className={`font-bold text-xs font-mono ${
               isTransfer
-                ? "text-purple-600 dark:text-purple-400"
+                ? "text-purple-600"
                 : isPositive
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-rose-600 dark:text-rose-400"
+                  ? "text-emerald-600"
+                  : "text-rose-600"
             }`}
           >
             {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
@@ -428,11 +428,11 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
       key: "location",
       render: (_, item) => (
         <div className="flex flex-col">
-          <span className="text-[10px] font-bold text-slate-900 dark:text-slate-100">
+          <span className="text-[10px] font-bold text-text-main">
             {item.stockName}
           </span>
           {item.type === "transfer" && (
-            <span className="text-[10px] text-purple-600 dark:text-purple-400">
+            <span className="text-[10px] text-purple-600">
               → {item.destinationStockName}
             </span>
           )}
@@ -447,7 +447,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
         <button
           type="button"
           onClick={() => handleRemoveItem(idx as number)}
-          className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors border-none bg-transparent cursor-pointer"
+          className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-text-muted hover:text-rose-600 hover:bg-rose-50 transition-colors border-none bg-transparent cursor-pointer"
         >
           <IconTrash size={15} />
         </button>
@@ -464,17 +464,17 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
       footer={null}
       closable={false}
       centered
-      className="[&_.ant-modal-content]:!rounded-2xl [&_.ant-modal-content]:!p-0 [&_.ant-modal-content]:!overflow-hidden [&_.ant-modal-content]:!bg-white [&_.ant-modal-content]:dark:!bg-slate-900 [&_.ant-modal-content]:!border [&_.ant-modal-content]:!border-slate-200/80 [&_.ant-modal-content]:dark:!border-slate-800"
+      className="[&_.ant-modal-content]:!rounded-2xl [&_.ant-modal-content]:!p-0 [&_.ant-modal-content]:!overflow-hidden [&_.ant-modal-content]:!bg-white [&_.ant-modal-content]:[&_.ant-modal-content]:!border [&_.ant-modal-content]:!border-card-border/80 [&_.ant-modal-content]:"
     >
       {/* Modal Header */}
-      <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/40">
+      <div className="px-6 py-4 border-b border-card-border flex justify-between items-center bg-surface/50">
         <div className="flex items-center gap-3">
-          <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
+          <div className="w-1.5 h-7 bg-brand rounded-full" />
           <div className="flex flex-col">
-            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
+            <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-text-muted leading-none mb-1 font-mono">
               Stock Adjustment
             </span>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none m-0">
+            <h3 className="text-lg font-bold text-text-main tracking-tight leading-none m-0">
               New Inventory Adjustment
             </h3>
           </div>
@@ -483,7 +483,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+          className="p-1.5 rounded-lg text-text-muted hover:text-text-sub hover:bg-panel transition-colors cursor-pointer"
         >
           <IconX size={18} />
         </button>
@@ -499,10 +499,10 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
             {/* Left Panel: Item Builder & Item List */}
             <div className="lg:col-span-7 space-y-5">
               {/* Item Builder Box */}
-              <div className="bg-slate-50/70 dark:bg-slate-800/40 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 rounded-2xl space-y-4">
-                <div className="flex items-center gap-2 border-b border-slate-200/60 dark:border-slate-800 pb-2.5">
-                  <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
-                  <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
+              <div className="bg-surface/70 p-4 sm:p-5 border border-card-border/80 rounded-2xl space-y-4">
+                <div className="flex items-center gap-2 border-b border-card-border/60 pb-2.5">
+                  <span className="w-1.5 h-3.5 bg-brand rounded-full" />
+                  <h4 className="text-xs font-bold text-text-main uppercase tracking-widest font-mono m-0">
                     Add Item
                   </h4>
                 </div>
@@ -525,7 +525,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                           className={`flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer ${
                             isSelected
                               ? conf.activeClass
-                              : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800"
+                              : "bg-white text-text-sub border-card-border/80 hover:bg-panel"
                           }`}
                         >
                           {conf.icon}
@@ -538,8 +538,8 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
 
                 {/* Product Live Preview Header */}
                 {currentProduct && (
-                  <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-xl p-3.5 flex gap-3 items-center shadow-xs">
-                    <div className="w-12 h-12 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0 flex items-center justify-center">
+                  <div className="bg-white border border-card-border/80 rounded-xl p-3.5 flex gap-3 items-center shadow-xs">
+                    <div className="w-12 h-12 rounded-lg overflow-hidden border border-card-border bg-white shrink-0 flex items-center justify-center">
                       {currentVariant?.images?.[0]?.url || currentProduct?.thumbnail?.url ? (
                         <img
                           src={currentVariant?.images?.[0]?.url || currentProduct?.thumbnail?.url}
@@ -547,28 +547,28 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <IconPackage className="text-slate-400 dark:text-slate-600" size={20} />
+                        <IconPackage className="text-text-muted" size={20} />
                       )}
                     </div>
                     
                     <div className="flex-1 min-w-0">
-                      <h5 className="text-xs font-bold text-slate-900 dark:text-slate-100 truncate m-0 leading-tight">
+                      <h5 className="text-xs font-bold text-text-main truncate m-0 leading-tight">
                         {currentProduct.label}
                       </h5>
                       
                       <div className="flex flex-wrap items-center gap-1.5 mt-1">
                         {currentVariant && (
-                          <span className="text-[9px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 px-2 py-0.5 rounded-md">
+                          <span className="text-[9px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
                             {currentVariant.variantName}
                           </span>
                         )}
                         {size && (
-                          <span className="text-[9px] font-bold text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-md">
+                          <span className="text-[9px] font-bold text-text-sub bg-panel px-2 py-0.5 rounded-md">
                             Size: {size}
                           </span>
                         )}
                         {currentStockQty !== null && (
-                          <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${currentStockQty > 0 ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40" : "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40"}`}>
+                          <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${currentStockQty > 0 ? "bg-emerald-50 text-emerald-700 border border-emerald-200/60" : "bg-rose-50 text-rose-700 border border-rose-200/60"}`}>
                             Current Stock: {currentStockQty}
                           </span>
                         )}
@@ -715,7 +715,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                   <button
                     type="button"
                     onClick={handleAddItem}
-                    className="w-full h-10 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all border-none"
+                    className="w-full h-10 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all border-none"
                   >
                     <IconPlus size={16} />
                     Add Item to Adjustment
@@ -724,15 +724,15 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
               </div>
 
               {/* Items Table / Mobile List Box */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
-                <div className="px-4 sm:px-5 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-between items-center">
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 font-mono">
+              <div className="bg-white border border-card-border/80 rounded-2xl overflow-hidden shadow-xs">
+                <div className="px-4 sm:px-5 py-3 border-b border-card-border bg-surface/50 flex justify-between items-center">
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-text-muted font-mono">
                     Items List ({items.length})
                   </span>
                 </div>
 
                 {/* Mobile Items Cards */}
-                <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800 max-h-[260px] overflow-y-auto">
+                <div className="md:hidden divide-y divide-card-border max-h-[260px] overflow-y-auto">
                   {items.length === 0 ? (
                     <div className="p-6 text-center text-xs text-text-sub font-mono">
                       No items added yet
@@ -749,11 +749,11 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${conf.badgeClass}`}>
                                 {conf.shortLabel}
                               </span>
-                              <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate">
+                              <span className="text-xs font-semibold text-text-main truncate">
                                 {item.productName}
                               </span>
                             </div>
-                            <div className="text-[11px] text-slate-500 font-mono">
+                            <div className="text-[11px] text-text-muted font-mono">
                               {item.variantName ? `${item.variantName} · ` : ""}{item.size} · {item.stockName}
                               {item.type === "transfer" && item.destinationStockName ? ` → ${item.destinationStockName}` : ""}
                             </div>
@@ -770,7 +770,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                             <button
                               type="button"
                               onClick={() => handleRemoveItem(idx)}
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border-none bg-transparent cursor-pointer"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-lg text-text-muted hover:text-rose-600 hover:bg-rose-50 border-none bg-transparent cursor-pointer"
                             >
                               <IconTrash size={14} />
                             </button>
@@ -791,7 +791,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                     size="small"
                     rowKey={(_, idx) => idx as number}
                     pagination={false}
-                    className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:dark:!text-slate-400 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3"
+                    className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3"
                   />
                 </div>
               </div>
@@ -801,10 +801,10 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
             <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
               <div className="space-y-4">
                 {/* General Info Card */}
-                <div className="bg-white dark:bg-slate-900 p-5 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs space-y-4">
-                  <div className="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                    <span className="w-1.5 h-3.5 bg-slate-900 dark:bg-slate-100 rounded-full" />
-                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-widest font-mono m-0">
+                <div className="bg-white p-5 border border-card-border/80 rounded-2xl shadow-xs space-y-4">
+                  <div className="flex items-center gap-2 border-b border-card-border pb-2.5">
+                    <span className="w-1.5 h-3.5 bg-brand rounded-full" />
+                    <h4 className="text-xs font-bold text-text-main uppercase tracking-widest font-mono m-0">
                       Reason & Audit Notes
                     </h4>
                   </div>
@@ -832,27 +832,27 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                 </div>
 
                 {/* Summary Card */}
-                <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-4 rounded-2xl shadow-xs flex justify-between items-center gap-3">
+                <div className="bg-white border border-card-border/80 p-4 rounded-2xl shadow-xs flex justify-between items-center gap-3">
                   <div className="flex flex-col">
-                    <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest font-mono">
+                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest font-mono">
                       Adjustment Summary
                     </span>
-                    <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                    <span className="text-xs font-bold text-text-main">
                       {TYPE_CONFIG[docType].label}
                     </span>
                   </div>
                   <div className="flex flex-col text-right">
-                    <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest font-mono">
+                    <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest font-mono">
                       Items Count
                     </span>
-                    <span className="text-lg font-black text-emerald-600 dark:text-emerald-400">
+                    <span className="text-lg font-black text-emerald-600">
                       {items.length} Lines
                     </span>
                   </div>
                 </div>
 
                 {/* Notice */}
-                <div className="p-3.5 bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 rounded-2xl text-[11px] text-amber-800 dark:text-amber-300 font-medium leading-relaxed flex gap-2">
+                <div className="p-3.5 bg-amber-50/60 border border-amber-200/60 rounded-2xl text-[11px] text-amber-800 font-medium leading-relaxed flex gap-2">
                   <span className="text-sm leading-none shrink-0">⚠️</span>
                   <span>
                     Stock level updates require approval review before physical stock values change.
@@ -861,12 +861,12 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
               </div>
 
               {/* Action Buttons */}
-              <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 p-5 rounded-2xl shadow-xs space-y-2.5">
+              <div className="bg-white border border-card-border/80 p-5 rounded-2xl shadow-xs space-y-2.5">
                 <button
                   type="button"
                   onClick={() => handleSave("SUBMITTED")}
                   disabled={saving}
-                  className="w-full h-11 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all border-none disabled:opacity-50"
+                  className="w-full h-11 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold shadow-xs flex items-center justify-center gap-2 cursor-pointer transition-all border-none disabled:opacity-50"
                 >
                   <IconAdjustments size={17} />
                   SUBMIT ADJUSTMENT
@@ -877,7 +877,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                     type="button"
                     onClick={() => handleSave("DRAFT")}
                     disabled={saving}
-                    className="h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 text-xs font-semibold cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors disabled:opacity-50"
+                    className="h-9 rounded-xl bg-panel text-text-sub border border-card-border/80 text-xs font-semibold cursor-pointer hover:bg-panel transition-colors disabled:opacity-50"
                   >
                     Save Draft
                   </button>
@@ -885,7 +885,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                     type="button"
                     onClick={onClose}
                     disabled={saving}
-                    className="h-9 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 text-xs font-medium cursor-pointer transition-colors"
+                    className="h-9 rounded-xl border border-card-border text-text-muted hover:text-text-sub text-xs font-medium cursor-pointer transition-colors"
                   >
                     Cancel
                   </button>

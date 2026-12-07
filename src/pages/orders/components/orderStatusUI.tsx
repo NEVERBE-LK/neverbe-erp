@@ -66,26 +66,26 @@ export const getOrderFinancialSummary = (order?: Partial<Order> | null) => {
 
 export const OrderStatusBadge: React.FC<{ status?: string }> = ({ status }) => {
   const st = (status || "Pending").toLowerCase();
-  let cls = "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400";
+  let cls = "bg-amber-50 text-amber-700 border-amber-200";
   let dot = "bg-amber-500";
 
   if (st === "completed") {
-    cls = "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400";
+    cls = "bg-emerald-50 text-emerald-700 border-emerald-200";
     dot = "bg-emerald-500";
   } else if (st === "delivered") {
-    cls = "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/40 dark:text-teal-400";
+    cls = "bg-teal-50 text-teal-700 border-teal-200";
     dot = "bg-teal-500";
   } else if (st === "shipped") {
-    cls = "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-400";
+    cls = "bg-indigo-50 text-indigo-700 border-indigo-200";
     dot = "bg-indigo-500";
   } else if (st === "processing") {
-    cls = "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/40 dark:text-blue-400";
+    cls = "bg-blue-50 text-blue-700 border-blue-200";
     dot = "bg-blue-500";
   } else if (st === "returned") {
-    cls = "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-400";
+    cls = "bg-purple-50 text-purple-700 border-purple-200";
     dot = "bg-purple-500";
   } else if (st === "cancelled" || st === "refused (rto)") {
-    cls = "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400";
+    cls = "bg-rose-50 text-rose-700 border-rose-200";
     dot = "bg-rose-500";
   }
 
@@ -101,27 +101,27 @@ export const OrderStatusBadge: React.FC<{ status?: string }> = ({ status }) => {
 
 export const PaymentStatusBadge: React.FC<{ status?: string }> = ({ status }) => {
   const st = (status || "Pending").toLowerCase();
-  let cls = "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300";
-  let dot = "bg-slate-400";
+  let cls = "bg-panel text-text-sub border-card-border";
+  let dot = "bg-text-muted";
 
   if (st === "paid") {
-    cls = "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-400";
+    cls = "bg-emerald-50 text-emerald-700 border-emerald-200";
     dot = "bg-emerald-500";
   } else if (st === "partially paid") {
-    cls = "bg-cyan-50 text-cyan-700 border-cyan-200 dark:bg-cyan-950/40 dark:text-cyan-400";
+    cls = "bg-cyan-50 text-cyan-700 border-cyan-200";
     dot = "bg-cyan-500";
   } else if (st === "pending") {
-    cls = "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/40 dark:text-amber-400";
+    cls = "bg-amber-50 text-amber-700 border-amber-200";
     dot = "bg-amber-500";
   } else if (st === "failed") {
-    cls = "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/40 dark:text-rose-400";
+    cls = "bg-rose-50 text-rose-700 border-rose-200";
     dot = "bg-rose-500";
   } else if (st === "refunded" || st === "partially refunded") {
-    cls = "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/40 dark:text-purple-400";
+    cls = "bg-purple-50 text-purple-700 border-purple-200";
     dot = "bg-purple-500";
   } else if (st === "voided" || st === "cancelled") {
-    cls = "bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800 dark:text-slate-400";
-    dot = "bg-slate-400";
+    cls = "bg-panel text-text-sub border-border-strong";
+    dot = "bg-text-muted";
   }
 
   return (
@@ -152,7 +152,7 @@ export const ChannelBadge: React.FC<{ source?: string }> = ({ source }) => {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-200 rounded-full px-2 py-0.5 uppercase whitespace-nowrap font-mono">
+    <span className="inline-flex items-center gap-1 text-[10px] font-bold text-text-sub bg-panel border border-card-border rounded-full px-2 py-0.5 uppercase whitespace-nowrap font-mono">
       <IconUser size={11} /> Admin
     </span>
   );

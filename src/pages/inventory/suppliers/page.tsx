@@ -179,9 +179,9 @@ const SuppliersPage = () => {
       key: "name",
       render: (_, supplier) => (
         <div>
-          <div className="font-semibold text-slate-900 dark:text-slate-100">{supplier.name}</div>
+          <div className="font-semibold text-text-main">{supplier.name}</div>
           {supplier.city && (
-            <div className="text-xs text-slate-500 dark:text-slate-400">{supplier.city}</div>
+            <div className="text-xs text-text-muted">{supplier.city}</div>
           )}
         </div>
       ),
@@ -190,7 +190,7 @@ const SuppliersPage = () => {
       title: "Contact",
       key: "contact",
       render: (_, supplier) => (
-        <span className="text-sm text-slate-600 dark:text-slate-300">
+        <span className="text-sm text-text-sub">
           {supplier.contactPerson || "\u2014"}
         </span>
       ),
@@ -199,7 +199,7 @@ const SuppliersPage = () => {
       title: "Phone",
       key: "phone",
       render: (_, supplier) => (
-        <span className="text-sm font-mono text-slate-600 dark:text-slate-300">
+        <span className="text-sm font-mono text-text-sub">
           {supplier.phone || "\u2014"}
         </span>
       ),
@@ -208,7 +208,7 @@ const SuppliersPage = () => {
       title: "Payment Terms",
       key: "paymentTerms",
       render: (_, supplier) => (
-        <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/60 dark:border-slate-700/60">
+        <span className="inline-block text-xs font-medium px-2 py-0.5 rounded-md bg-panel text-text-sub border border-card-border/60">
           {supplier.paymentTerms || "\u2014"}
         </span>
       ),
@@ -222,13 +222,13 @@ const SuppliersPage = () => {
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
             supplier.status
-              ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40"
-              : "bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200 dark:border-slate-700"
+              ? "bg-emerald-50 text-emerald-700 border-emerald-200/60"
+              : "bg-panel text-text-muted border-card-border"
           }`}
         >
           <span
             className={`w-1.5 h-1.5 rounded-full ${
-              supplier.status ? "bg-emerald-500 animate-pulse" : "bg-slate-400"
+              supplier.status ? "bg-emerald-500 animate-pulse" : "bg-text-muted"
             }`}
           />
           {supplier.status ? "ACTIVE" : "INACTIVE"}
@@ -259,7 +259,7 @@ const SuppliersPage = () => {
         ];
         return (
           <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
-            <button className="p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer">
+            <button className="p-1.5 rounded-md hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer">
               <IconDotsVertical size={16} />
             </button>
           </Dropdown>
@@ -277,16 +277,16 @@ const SuppliersPage = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-7 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1.5 h-7 bg-brand rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-text-muted leading-none mb-1 font-mono">
                 Procurement
               </span>
               <div className="flex items-center gap-2.5">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
+                <h2 className="text-xl font-bold font-display text-text-main tracking-tight leading-none">
                   Supplier Directory
                 </h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-panel text-text-sub border border-card-border/80">
                   {suppliers.length} items
                 </span>
               </div>
@@ -294,7 +294,7 @@ const SuppliersPage = () => {
           </div>
           <button
             onClick={handleAdd}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs hover:shadow transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs hover:shadow transition-all cursor-pointer"
           >
             <IconPlus size={16} />
             Add Supplier
@@ -302,7 +302,7 @@ const SuppliersPage = () => {
         </div>
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <div className="bg-white border border-card-border/80 rounded-2xl p-4 shadow-xs">
           <Form
             form={form}
             layout="inline"
@@ -312,7 +312,7 @@ const SuppliersPage = () => {
           >
             <Form.Item name="search" className="mb-0! flex-1 min-w-[200px]">
               <Input
-                prefix={<IconSearch size={16} className="text-slate-400" />}
+                prefix={<IconSearch size={16} className="text-text-muted" />}
                 placeholder="Search by name, contact or phone..."
                 allowClear
                 className="rounded-xl"
@@ -329,7 +329,7 @@ const SuppliersPage = () => {
               <div className="flex gap-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition-all cursor-pointer"
                 >
                   <IconFilter size={14} />
                   Filter
@@ -337,7 +337,7 @@ const SuppliersPage = () => {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-card-border hover:bg-surface text-text-sub text-xs font-medium transition-all cursor-pointer"
                 >
                   <IconX size={14} />
                   Clear
@@ -348,7 +348,7 @@ const SuppliersPage = () => {
         </div>
 
         {/* Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
           <Table
             scroll={{ x: 1000 }}
             columns={columns}
@@ -377,7 +377,7 @@ const SuppliersPage = () => {
               position: ["bottomRight"],
             }}
             size="small"
-            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
           />
         </div>
 
@@ -385,7 +385,7 @@ const SuppliersPage = () => {
         <Modal
           open={isModalOpen}
           title={
-            <span className="text-base font-bold text-slate-900 dark:text-slate-100">
+            <span className="text-base font-bold text-text-main">
               {editingSupplier ? "Edit Supplier" : "Add Supplier"}
             </span>
           }
@@ -397,7 +397,7 @@ const SuppliersPage = () => {
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-card-border hover:bg-surface text-text-sub text-xs font-medium transition-all cursor-pointer"
               >
                 Cancel
               </button>
@@ -405,7 +405,7 @@ const SuppliersPage = () => {
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
               >
                 {saving && <Spinner size="small" />}
                 {editingSupplier ? "Update" : "Create"}
@@ -415,7 +415,7 @@ const SuppliersPage = () => {
         >
           <div className="space-y-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-text-sub mb-1.5">
                 Name <span className="text-red-500">*</span>
               </label>
               <Input
@@ -429,7 +429,7 @@ const SuppliersPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   Contact Person
                 </label>
                 <Input
@@ -442,7 +442,7 @@ const SuppliersPage = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   Phone
                 </label>
                 <Input
@@ -456,7 +456,7 @@ const SuppliersPage = () => {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-text-sub mb-1.5">
                 Email
               </label>
               <Input
@@ -471,7 +471,7 @@ const SuppliersPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   City
                 </label>
                 <Input
@@ -484,7 +484,7 @@ const SuppliersPage = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   Payment Terms
                 </label>
                 <Select
@@ -504,7 +504,7 @@ const SuppliersPage = () => {
               </div>
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-text-sub mb-1.5">
                 Address
               </label>
               <Input.TextArea
@@ -519,7 +519,7 @@ const SuppliersPage = () => {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   Status
                 </label>
                 <Select
@@ -535,7 +535,7 @@ const SuppliersPage = () => {
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-text-sub mb-1.5">
                   Notes
                 </label>
                 <Input.TextArea

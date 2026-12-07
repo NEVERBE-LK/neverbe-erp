@@ -37,8 +37,8 @@ const SalesOverview = () => {
 
   const { currentUser } = useAppSelector((state) => state.authSlice);
 
-  const primaryColor = "#0f172a";
-  const secondaryColor = "#3b82f6";
+  const primaryColor = "#111210";
+  const secondaryColor = "#183d2b";
 
   const chartHeight = 300;
 
@@ -60,7 +60,7 @@ const SalesOverview = () => {
       categories: months,
       labels: {
         style: {
-          colors: "#94a3b8",
+          colors: "#757268",
           fontSize: "11px",
           fontFamily: "inherit",
           fontWeight: 600,
@@ -72,7 +72,7 @@ const SalesOverview = () => {
     yaxis: {
       labels: {
         style: {
-          colors: "#94a3b8",
+          colors: "#757268",
           fontSize: "11px",
           fontFamily: "inherit",
           fontWeight: 600,
@@ -81,7 +81,7 @@ const SalesOverview = () => {
       },
     },
     grid: {
-      borderColor: "#f1f5f9",
+      borderColor: "#e3dfd5",
       strokeDashArray: 3,
       xaxis: { lines: { show: false } },
       yaxis: { lines: { show: true } },
@@ -158,14 +158,14 @@ const SalesOverview = () => {
           className="w-2.5 h-2.5 rounded-xs"
           style={{ backgroundColor: primaryColor }}
         />
-        <span className="text-slate-600 dark:text-slate-400">WEBSITE</span>
+        <span className="text-text-sub">WEBSITE</span>
       </div>
       <div className="flex items-center gap-1.5">
         <span
           className="w-2.5 h-2.5 rounded-xs"
           style={{ backgroundColor: secondaryColor }}
         />
-        <span className="text-slate-600 dark:text-slate-400">STORE</span>
+        <span className="text-text-sub">STORE</span>
       </div>
     </div>
   );

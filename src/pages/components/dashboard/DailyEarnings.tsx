@@ -69,12 +69,12 @@ const DailyEarnings = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center mb-6 min-w-0 gap-2">
         <div className="flex items-center gap-2 overflow-hidden">
-          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200 tracking-tight">
+          <h4 className="text-sm font-semibold text-text-main tracking-tight">
             Daily Overview
           </h4>
         </div>
 
-        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 border border-slate-200/60 dark:border-slate-700/60">
+        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-surface text-text-sub border border-card-border/60">
           {invoiceCount} Orders
         </span>
       </div>
@@ -82,19 +82,19 @@ const DailyEarnings = () => {
       <Spinner spinning={loading}>
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Main Profit Block */}
-          <div className="flex-1 bg-slate-50 dark:bg-slate-800/40 border border-slate-200/40 dark:border-slate-700/60 rounded-xl p-5 flex flex-col justify-between min-h-[140px] transition-all hover:border-slate-200">
+          <div className="flex-1 bg-surface border border-card-border/40 rounded-xl p-5 flex flex-col justify-between min-h-[140px] transition-all hover:border-card-border">
             <div>
-              <span className="text-xs font-medium text-slate-500 block mb-1">
+              <span className="text-xs font-medium text-text-muted block mb-1">
                 Net Profit
               </span>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">LKR</span>
-                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
+                <span className="text-sm font-bold text-text-muted">LKR</span>
+                <span className="text-2xl font-bold text-text-main tracking-tight">
                   {totalProfit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
-            <div className="text-[11px] text-slate-400 mt-4 flex items-center gap-1.5">
+            <div className="text-[11px] text-text-muted mt-4 flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-emerald-500 inline-block"></span>
               Live calculations
             </div>
@@ -103,42 +103,42 @@ const DailyEarnings = () => {
           {/* Grid of other metrics */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 flex-[2]">
             {/* Gross Sales */}
-            <div className="border border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 rounded-lg p-4 transition-all hover:border-slate-200/60">
-              <span className="text-[11px] font-medium text-slate-400 block mb-1">
+            <div className="border border-card-border bg-white rounded-lg p-4 transition-all hover:border-card-border/60">
+              <span className="text-[11px] font-medium text-text-muted block mb-1">
                 Gross Sales
               </span>
-              <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="text-sm font-semibold text-text-main">
                 LKR {totalGrossSales.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
 
             {/* Net Sales */}
-            <div className="border border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 rounded-lg p-4 transition-all hover:border-slate-200/60">
-              <span className="text-[11px] font-medium text-slate-400 block mb-1">
+            <div className="border border-card-border bg-white rounded-lg p-4 transition-all hover:border-card-border/60">
+              <span className="text-[11px] font-medium text-text-muted block mb-1">
                 Net Sales
               </span>
-              <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="text-sm font-semibold text-text-main">
                 LKR {totalNetSales.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
 
             {/* Total Discounts */}
-            <div className="border border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 rounded-lg p-4 transition-all hover:border-slate-200/60">
-              <span className="text-[11px] font-medium text-slate-400 block mb-1">
+            <div className="border border-card-border bg-white rounded-lg p-4 transition-all hover:border-card-border/60">
+              <span className="text-[11px] font-medium text-text-muted block mb-1">
                 Discounts Given
               </span>
-              <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="text-sm font-semibold text-text-main">
                 LKR {totalDiscount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>
 
             {/* Refunds */}
-            <div className="border border-slate-100 dark:border-slate-800/80 bg-white dark:bg-slate-900/50 rounded-lg p-4 transition-all hover:border-slate-200/60">
+            <div className="border border-card-border bg-white rounded-lg p-4 transition-all hover:border-card-border/60">
               <div className="flex items-center gap-1 mb-1">
-                <span className="text-[11px] font-medium text-slate-400">Refunds</span>
-                <IconReceiptRefund size={12} className="text-slate-400" />
+                <span className="text-[11px] font-medium text-text-muted">Refunds</span>
+                <IconReceiptRefund size={12} className="text-text-muted" />
               </div>
-              <div className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+              <div className="text-sm font-semibold text-text-main">
                 LKR {totalRefunds.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
               </div>
             </div>

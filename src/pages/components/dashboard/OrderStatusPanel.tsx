@@ -74,7 +74,7 @@ const OrderStatusPanel = () => {
   const chartOptions: ApexCharts.ApexOptions = {
     chart: { type: "donut", fontFamily: "inherit" },
     labels: ["Pending", "Processing", "Shipped", "Delivered", "Completed", "Cancelled", "Returned", "Refused (RTO)"],
-    colors: ["#f59e0b", "#3b82f6", "#6366f1", "#14b8a6", "#10b981", "#64748b", "#a855f7", "#ef4444"],
+    colors: ["#d97706", "#2c5a44", "#525049", "#183d2b", "#15803d", "#757268", "#854d0e", "#b91c1c"],
     legend: { show: false },
     dataLabels: { enabled: false },
     stroke: { width: 0 },
@@ -89,14 +89,14 @@ const OrderStatusPanel = () => {
               fontSize: "11px",
               fontFamily: "inherit",
               fontWeight: 500,
-              color: "#94a3b8",
+              color: "#757268",
             },
             value: {
               show: true,
               fontSize: "20px",
               fontFamily: "inherit",
               fontWeight: 600,
-              color: "#0f172a",
+              color: "#111210",
             },
             total: {
               show: true,
@@ -104,7 +104,7 @@ const OrderStatusPanel = () => {
               fontSize: "11px",
               fontFamily: "inherit",
               fontWeight: 500,
-              color: "#94a3b8",
+              color: "#757268",
               formatter: (w) =>
                 w.globals.seriesTotals.reduce(
                   (a: number, b: number) => a + b,
@@ -136,8 +136,7 @@ const OrderStatusPanel = () => {
 
   return (
     <DashboardCard 
-      title="Order Status" 
-      subtitle="This Month"
+      title="Order Status"      subtitle="This Month"
     >
       <Spinner spinning={loading}>
         <div className="flex flex-col md:flex-row items-center gap-5 sm:gap-6 justify-between">
@@ -152,9 +151,9 @@ const OrderStatusPanel = () => {
                 width={240}
               />
             ) : (
-              <div className="flex flex-col items-center justify-center h-[200px] text-slate-400">
-                <IconChartPie size={32} className="mb-2 opacity-50 text-slate-300 dark:text-slate-700" />
-                <span className="text-xs font-semibold text-slate-400 dark:text-slate-500">No orders this month</span>
+              <div className="flex flex-col items-center justify-center h-[200px] text-text-muted">
+                <IconChartPie size={32} className="mb-2 opacity-50 text-text-muted" />
+                <span className="text-xs font-semibold text-text-muted">No orders this month</span>
               </div>
             )}
           </div>
@@ -164,48 +163,48 @@ const OrderStatusPanel = () => {
             {/* Custom Status Legend */}
             <div className="flex flex-col gap-2.5">
               {[
-                { label: "Pending", count: statusData?.pending || 0, color: "bg-amber-500" },
-                { label: "Processing", count: statusData?.processing || 0, color: "bg-blue-500" },
-                { label: "Shipped", count: statusData?.shipped || 0, color: "bg-indigo-500" },
-                { label: "Delivered", count: statusData?.delivered || 0, color: "bg-teal-500" },
-                { label: "Completed", count: statusData?.completed || 0, color: "bg-emerald-500" },
-                { label: "Cancelled", count: statusData?.cancelled || 0, color: "bg-slate-400" },
-                { label: "Returned", count: statusData?.returned || 0, color: "bg-purple-500" },
-                { label: "Refused (RTO)", count: statusData?.refusedRto || 0, color: "bg-rose-500" },
+                { label: "Pending", count: statusData?.pending || 0, color: "bg-[#d97706]" },
+                { label: "Processing", count: statusData?.processing || 0, color: "bg-[#2c5a44]" },
+                { label: "Shipped", count: statusData?.shipped || 0, color: "bg-[#525049]" },
+                { label: "Delivered", count: statusData?.delivered || 0, color: "bg-[#183d2b]" },
+                { label: "Completed", count: statusData?.completed || 0, color: "bg-[#15803d]" },
+                { label: "Cancelled", count: statusData?.cancelled || 0, color: "bg-[#757268]" },
+                { label: "Returned", count: statusData?.returned || 0, color: "bg-[#854d0e]" },
+                { label: "Refused (RTO)", count: statusData?.refusedRto || 0, color: "bg-[#b91c1c]" },
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${item.color}`} />
-                    <span className="text-text-sub dark:text-slate-400 font-medium">{item.label}</span>
+                    <span className="text-text-sub font-medium">{item.label}</span>
                   </div>
-                  <span className="font-bold text-text-main dark:text-text-main-dark">{item.count}</span>
+                  <span className="font-bold text-text-main">{item.count}</span>
                 </div>
               ))}
             </div>
 
             {/* Needs Attention Section */}
             {statusData && (
-              <div className="border-t border-card-border dark:border-card-border-dark pt-4 mt-5">
+              <div className="border-t border-card-border pt-4 mt-5">
                 <div className="flex items-center gap-1.5 mb-2.5">
                   <IconAlertTriangle size={14} className="text-amber-500 animate-pulse" />
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-text-sub dark:text-slate-500">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-text-sub">
                     Needs Attention
                   </span>
                 </div>
                 <div className="grid grid-cols-2 gap-2.5">
-                  <div className="p-2.5 border border-card-border dark:border-card-border-dark bg-panel dark:bg-slate-900/50 rounded-lg">
+                  <div className="p-2.5 border border-card-border bg-panel rounded-lg">
                     <span className="text-[9px] font-semibold uppercase tracking-wider text-text-sub block truncate">
                       Awaiting Pay
                     </span>
-                    <span className="text-base font-bold text-text-main dark:text-text-main-dark block mt-0.5">
+                    <span className="text-base font-bold text-text-main block mt-0.5">
                       {statusData.pending}
                     </span>
                   </div>
-                  <div className="p-2.5 border border-card-border dark:border-card-border-dark bg-panel dark:bg-slate-900/50 rounded-lg">
+                  <div className="p-2.5 border border-card-border bg-panel rounded-lg">
                     <span className="text-[9px] font-semibold uppercase tracking-wider text-text-sub block truncate">
                       To Fulfill
                     </span>
-                    <span className="text-base font-bold text-text-main dark:text-text-main-dark block mt-0.5">
+                    <span className="text-base font-bold text-text-main block mt-0.5">
                       {statusData.processing}
                     </span>
                   </div>

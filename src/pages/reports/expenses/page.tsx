@@ -315,7 +315,7 @@ const ExpenseReportPage: React.FC = () => {
       dataIndex: "type",
       key: "type",
       render: (v: string) => (
-        <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+        <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-panel text-text-sub">
           {v}
         </span>
       ),
@@ -344,7 +344,7 @@ const ExpenseReportPage: React.FC = () => {
       <div className="w-full space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-7 bg-slate-900 rounded-full shrink-0" />
+            <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
             <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight font-mono m-0">
               Expense Breakdown
             </h2>
@@ -452,7 +452,7 @@ const ExpenseReportPage: React.FC = () => {
                   {report.byCategory.map((c) => (
                     <div
                       key={c.category}
-                      className="p-3 rounded-xl bg-slate-50 border border-card-border"
+                      className="p-3 rounded-xl bg-surface border border-card-border"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold truncate">
@@ -483,7 +483,7 @@ const ExpenseReportPage: React.FC = () => {
                 scroll={{ x: "max-content" }}
                 pagination={false}
                 summary={() => (
-                  <Table.Summary.Row className="bg-slate-50 font-bold font-mono text-xs">
+                  <Table.Summary.Row className="bg-surface font-bold font-mono text-xs">
                     <Table.Summary.Cell index={0} colSpan={5}>
                       TOTAL NET ({report.items.length} entries)
                     </Table.Summary.Cell>

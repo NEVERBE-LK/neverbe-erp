@@ -148,10 +148,10 @@ const ProfilePage = () => {
     <Card
       bordered
       size="small"
-      className="hover:border-gray-200 transition-colors"
+      className="hover:border-card-border transition-colors"
     >
       <Space align="start">
-        <div className="p-2 border rounded bg-gray-50 text-gray-400">
+        <div className="p-2 border rounded bg-surface text-text-muted">
           <Icon size={20} />
         </div>
         <div>
@@ -172,10 +172,10 @@ const ProfilePage = () => {
           <div className="flex items-center gap-3">
             <div className="w-1.5 h-10 bg-green-600 rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 leading-none mb-1">
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-text-muted leading-none mb-1">
                 Account Settings
               </span>
-              <h2 className="text-4xl font-black text-gray-900 tracking-tight leading-none">
+              <h2 className="text-4xl font-black font-display text-text-main tracking-tight leading-none">
                 User Profile
               </h2>
             </div>
@@ -195,7 +195,7 @@ const ProfilePage = () => {
             <Col xs={24} lg={8}>
               <Card className="text-center" bordered>
                 <div className="relative inline-block mb-6">
-                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-gray-200 p-1 mx-auto">
+                  <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-card-border p-1 mx-auto">
                     <div className="w-full h-full rounded-full overflow-hidden relative bg-green-600">
                       {currentUser.photoURL ? (
                         <img
@@ -311,7 +311,7 @@ const ProfilePage = () => {
             <div className="flex flex-col items-center gap-4 mb-6">
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="relative w-24 h-24 rounded-full border-2 border-dashed border-gray-300 hover:border-gray-200 cursor-pointer overflow-hidden flex items-center justify-center group"
+                className="relative w-24 h-24 rounded-full border-2 border-dashed border-border-strong hover:border-card-border cursor-pointer overflow-hidden flex items-center justify-center group"
               >
                 {previewUrl ? (
                   <img
@@ -320,9 +320,9 @@ const ProfilePage = () => {
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <IconCamera className="text-gray-300 group-hover:text-black" />
+                  <IconCamera className="text-text-muted group-hover:text-text-main" />
                 )}
-                <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 bg-ink/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <IconPencil className="text-white" size={20} />
                 </div>
               </div>

@@ -102,15 +102,15 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
       width={620}
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
-        <div className="flex items-center gap-2.5 text-base font-bold text-slate-900 dark:text-white pb-2 border-b border-slate-100 dark:border-slate-800">
-          <div className="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400">
+        <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
+          <div className="p-2 rounded-xl bg-rose-50 text-rose-600">
             <IconAlertOctagon size={20} />
           </div>
           <div>
             <div className="leading-tight">
               {isStore ? `Same-Day Void POS Invoice #${order.orderId}` : `Cancel Order #${order.orderId}`}
             </div>
-            <div className="text-xs font-mono text-slate-400 font-normal">
+            <div className="text-xs font-mono text-text-muted font-normal">
               Customer: {order.customer?.name || "Walk-in"} • Total: Rs. {(order.total || 0).toLocaleString("en-LK")}
             </div>
           </div>
@@ -121,7 +121,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
           "bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs h-10 px-5 rounded-xl border-none shadow-xs cursor-pointer",
       }}
       cancelButtonProps={{
-        className: "h-10 text-xs font-semibold rounded-xl border-slate-200 dark:border-slate-700",
+        className: "h-10 text-xs font-semibold rounded-xl border-card-border",
       }}
       destroyOnClose
     >
@@ -136,13 +136,13 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
               ? `This order has Rs. ${refundablePaid.toLocaleString("en-LK", { minimumFractionDigits: 2 })} paid. Cancelling will automatically generate a sequential Credit Note and restock items if checked.`
               : "Cancelling will lock the order and restore reserved items back to inventory stock if checked."
           }
-          className="rounded-2xl text-xs font-medium border-rose-200 dark:border-rose-900/50 bg-rose-50/60 dark:bg-rose-950/30 mb-5"
+          className="rounded-2xl text-xs font-medium border-rose-200 bg-rose-50/60 mb-5"
         />
 
         <Form form={form} layout="vertical" className="space-y-3">
           <Form.Item
             name="reason"
-            label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Reason</span>}
+            label={<span className="text-xs font-bold text-text-sub">Reason</span>}
             rules={[{ required: true, message: "Please select reason" }]}
           >
             <Select className="h-10 text-xs">
@@ -157,8 +157,8 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
           </Form.Item>
 
           {refundablePaid > 0 && (
-            <div className="p-3.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 space-y-3">
-              <div className="text-xs font-bold text-amber-800 dark:text-amber-300">
+            <div className="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 space-y-3">
+              <div className="text-xs font-bold text-amber-800">
                 Automatic Credit Note Refund: Rs.{" "}
                 {refundablePaid.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
               </div>
@@ -167,7 +167,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
                   <Form.Item
                     name="refundMethod"
                     className="!mb-2"
-                    label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Refund Method</span>}
+                    label={<span className="text-xs font-bold text-text-sub">Refund Method</span>}
                     rules={[{ required: true }]}
                   >
                     <Select className="h-9 text-xs" options={REFUND_METHOD_OPTIONS} />
@@ -177,7 +177,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
                   <Form.Item
                     name="bankAccountId"
                     className="!mb-2"
-                    label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Source Bank Account (Optional)</span>}
+                    label={<span className="text-xs font-bold text-text-sub">Source Bank Account (Optional)</span>}
                   >
                     <Select allowClear placeholder="Select bank account" className="h-9 text-xs">
                       {bankAccounts.map((b) => (
@@ -192,7 +192,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
               <Form.Item
                 name="referenceNo"
                 className="!mb-0"
-                label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Refund Reference / Slip #</span>}
+                label={<span className="text-xs font-bold text-text-sub">Refund Reference / Slip #</span>}
               >
                 <Input placeholder="Optional bank transfer or IPG refund ref" className="h-9 text-xs font-mono rounded-xl" />
               </Form.Item>
@@ -201,19 +201,19 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
 
           <Form.Item
             name="notes"
-            label={<span className="text-xs font-bold text-slate-700 dark:text-slate-300">Notes / Comments</span>}
+            label={<span className="text-xs font-bold text-text-sub">Notes / Comments</span>}
           >
             <Input.TextArea rows={2} placeholder="Enter cancellation or void rationale..." className="rounded-xl text-xs" />
           </Form.Item>
 
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-slate-200/70 dark:border-slate-800 space-y-2">
+          <div className="bg-surface p-3 rounded-xl border border-card-border/70 space-y-2">
             <Form.Item name="restock" valuePropName="checked" className="!mb-0">
-              <Checkbox className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <Checkbox className="text-xs font-bold text-text-sub">
                 Restock items back to inventory
               </Checkbox>
             </Form.Item>
             <Form.Item name="sendNotification" valuePropName="checked" className="!mb-0">
-              <Checkbox className="text-xs font-bold text-slate-700 dark:text-slate-300">
+              <Checkbox className="text-xs font-bold text-text-sub">
                 Send cancellation & credit note notification to customer
               </Checkbox>
             </Form.Item>

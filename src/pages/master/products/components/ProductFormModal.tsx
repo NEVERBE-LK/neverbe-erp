@@ -285,7 +285,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                           </Button>
                         </Upload>
 
-                        <div className="mt-4 border border-gray-200 bg-gray-50 h-64 flex items-center justify-center relative overflow-hidden rounded-md">
+                        <div className="mt-4 border border-card-border bg-surface h-64 flex items-center justify-center relative overflow-hidden rounded-md">
                           {thumbnailFile ? (
                             <img
                               src={URL.createObjectURL(thumbnailFile)}
@@ -299,7 +299,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                               className="w-full h-full object-contain"
                             />
                           ) : (
-                            <div className="text-gray-400 text-center px-4">
+                            <div className="text-text-muted text-center px-4">
                               <IconPackage
                                 size={48}
                                 className="mx-auto mb-2 opacity-20"
@@ -308,7 +308,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                             </div>
                           )}
                         </div>
-                        <div className="text-xs text-gray-400 mt-2 text-center">
+                        <div className="text-xs text-text-muted mt-2 text-center">
                           {thumbnailFile
                             ? thumbnailFile.name
                             : isEditing
@@ -319,7 +319,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     </Col>
 
                     <Col xs={24} lg={16}>
-                      <div className="bg-white p-4 rounded-xl border border-gray-100 mb-4">
+                      <div className="bg-white p-4 rounded-xl border border-card-border mb-4">
                         <Row gutter={[16, 16]}>
                           <Col xs={24} md={16}>
                             <Form.Item
@@ -435,7 +435,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 key: "2",
                 label: "Financials",
                 children: (
-                  <div className="bg-gray-50 p-6 rounded-xl border border-gray-100 my-2">
+                  <div className="bg-surface p-6 rounded-xl border border-card-border my-2">
                     <Row gutter={[24, 16]}>
                       <Col xs={24} sm={12} md={6}>
                         <Form.Item
@@ -463,26 +463,26 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                       </Col>
                     </Row>
                     {(sellingPrice > 0 || buyingPrice > 0) && (
-                      <div className="mt-4 p-4 bg-white rounded-lg border border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                      <div className="mt-4 p-4 bg-white rounded-lg border border-card-border flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div className="flex flex-wrap gap-4 items-center">
                           <div>
-                            <span className="text-[10px] uppercase font-black tracking-wider text-gray-400 block">Net Revenue</span>
-                            <span className="font-bold text-gray-800 text-sm">
+                            <span className="text-[10px] uppercase font-black tracking-wider text-text-muted block">Net Revenue</span>
+                            <span className="font-bold text-text-main text-sm">
                               Rs. {Math.round((sellingPrice * (1 - discount / 100)) / 10) * 10}
                             </span>
                           </div>
                           {buyingPrice > 0 && (
                             <>
-                              <div className="w-[1px] bg-gray-200 h-8 self-center" />
+                              <div className="w-[1px] bg-panel h-8 self-center" />
                               <div>
-                                <span className="text-[10px] uppercase font-black tracking-wider text-gray-400 block">Est. Profit</span>
+                                <span className="text-[10px] uppercase font-black tracking-wider text-text-muted block">Est. Profit</span>
                                 <span className={`font-bold text-sm ${(sellingPrice * (1 - discount / 100) - buyingPrice) >= 0 ? "text-green-600" : "text-red-500"}`}>
                                   Rs. {Math.round((sellingPrice * (1 - discount / 100) - buyingPrice))}
                                 </span>
                               </div>
-                              <div className="w-[1px] bg-gray-200 h-8 self-center" />
+                              <div className="w-[1px] bg-panel h-8 self-center" />
                               <div>
-                                <span className="text-[10px] uppercase font-black tracking-wider text-gray-400 block">Margin</span>
+                                <span className="text-[10px] uppercase font-black tracking-wider text-text-muted block">Margin</span>
                                 {(() => {
                                   const netRev = sellingPrice * (1 - discount / 100);
                                   const profit = netRev - buyingPrice;
@@ -518,14 +518,14 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 children: (
                   <div className="bg-blue-50/30 p-6 rounded-xl border border-blue-100/50 my-2">
                     <div className="flex justify-between items-center mb-6">
-                      <span className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider font-mono">
+                      <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                         Target Attributes & Demographics
                       </span>
                       <button
                         type="button"
                         onClick={handleSuggestAttributes}
                         disabled={suggesting}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50"
                       >
                         {suggesting ? <Spinner size="small" /> : <IconSparkles size={14} />}
                         {suggesting ? "ANALYZING..." : "AI Auto Select"}
@@ -630,9 +630,9 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 key: "4",
                 label: "Description",
                 children: (
-                  <div className="bg-white p-6 rounded-xl border border-gray-100 my-2">
+                  <div className="bg-white p-6 rounded-xl border border-card-border my-2">
                     <div className="flex justify-between items-center mb-4">
-                      <span className="text-sm font-semibold text-gray-800 uppercase tracking-wider">
+                      <span className="text-sm font-semibold text-text-main uppercase tracking-wider">
                         Product Content
                       </span>
                       <div className="flex items-center gap-3 bg-red-50 px-3 py-1.5 rounded-full border border-red-100">
@@ -701,11 +701,11 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     />
                   </div>
                 ) : (
-                  <div className="p-8 text-center bg-gray-50 border border-dashed border-gray-200 rounded-xl my-2">
-                    <p className="text-gray-500 font-medium mb-1">
+                  <div className="p-8 text-center bg-surface border border-dashed border-card-border rounded-xl my-2">
+                    <p className="text-text-muted font-medium mb-1">
                       Configure Variants After Saving
                     </p>
-                    <p className="text-xs text-gray-400">
+                    <p className="text-xs text-text-muted">
                       To manage colors, sizes, and specific stock lists, please save the product first, then edit it.
                     </p>
                   </div>

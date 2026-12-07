@@ -84,12 +84,12 @@ const TYPE_LABELS: Record<AdjustmentType, string> = {
 };
 
 const TYPE_COLORS: Record<AdjustmentType, string> = {
-  add: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40",
-  remove: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40",
-  damage: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40",
-  return: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/40",
-  transfer: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-200/60 dark:border-purple-800/40",
-  mixed: "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700",
+  add: "bg-emerald-50 text-emerald-700 border border-emerald-200/60",
+  remove: "bg-rose-50 text-rose-700 border border-rose-200/60",
+  damage: "bg-amber-50 text-amber-700 border border-amber-200/60",
+  return: "bg-blue-50 text-blue-700 border border-blue-200/60",
+  transfer: "bg-purple-50 text-purple-700 border border-purple-200/60",
+  mixed: "bg-panel text-text-main border border-border-strong",
 };
 
 const renderStatusPill = (status: AdjustmentStatus) => {
@@ -98,25 +98,25 @@ const renderStatusPill = (status: AdjustmentStatus) => {
     { bg: string; dot: string; pulseDot: string; label: string }
   > = {
     DRAFT: {
-      bg: "bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border-slate-200/80 dark:border-slate-700/80",
-      dot: "bg-slate-400",
+      bg: "bg-panel text-text-sub border-card-border/80",
+      dot: "bg-text-muted",
       pulseDot: "",
       label: ADJUSTMENT_STATUS_LABELS.DRAFT || "Draft",
     },
     SUBMITTED: {
-      bg: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40",
+      bg: "bg-amber-50 text-amber-700 border-amber-200/60",
       dot: "bg-amber-500",
       pulseDot: "bg-amber-400",
       label: ADJUSTMENT_STATUS_LABELS.SUBMITTED || "Submitted",
     },
     APPROVED: {
-      bg: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40",
+      bg: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
       dot: "bg-emerald-500",
       pulseDot: "bg-emerald-400",
       label: ADJUSTMENT_STATUS_LABELS.APPROVED || "Approved",
     },
     REJECTED: {
-      bg: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200/60 dark:border-rose-800/40",
+      bg: "bg-rose-50 text-rose-700 border-rose-200/60",
       dot: "bg-rose-500",
       pulseDot: "bg-rose-400",
       label: ADJUSTMENT_STATUS_LABELS.REJECTED || "Rejected",
@@ -335,7 +335,7 @@ export default function AdjustmentDetailPage() {
   if (!adjustment) {
     return (
       <PageContainer title="Adjustment">
-        <div className="text-center py-20 text-slate-500 dark:text-slate-400">
+        <div className="text-center py-20 text-text-muted">
           Adjustment not found
         </div>
       </PageContainer>
@@ -353,7 +353,7 @@ export default function AdjustmentDetailPage() {
 
         return (
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-lg overflow-hidden border border-card-border bg-white flex-shrink-0 flex items-center justify-center">
               {imageUrl ? (
                 <img
                   src={imageUrl}
@@ -361,13 +361,13 @@ export default function AdjustmentDetailPage() {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <IconPackage className="text-slate-400 dark:text-slate-600" size={18} />
+                <IconPackage className="text-text-muted" size={18} />
               )}
             </div>
             <div className="flex flex-col">
-              <span className="font-semibold text-slate-900 dark:text-slate-100 text-xs">{item.productName}</span>
+              <span className="font-semibold text-text-main text-xs">{item.productName}</span>
               {item.variantName && (
-                <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-normal">
+                <span className="block text-[10px] text-text-muted font-normal">
                   {item.variantName}
                 </span>
               )}
@@ -391,7 +391,7 @@ export default function AdjustmentDetailPage() {
     {
       title: "Size",
       key: "size",
-      render: (_, item) => <span className="text-slate-700 dark:text-slate-300 text-xs font-medium">{item.size}</span>,
+      render: (_, item) => <span className="text-text-sub text-xs font-medium">{item.size}</span>,
     },
     {
       title: "Quantity",
@@ -404,10 +404,10 @@ export default function AdjustmentDetailPage() {
           <span
             className={`font-bold text-xs font-mono ${
               isTransfer
-                ? "text-purple-600 dark:text-purple-400"
+                ? "text-purple-600"
                 : isPositive
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-rose-600 dark:text-rose-400"
+                  ? "text-emerald-600"
+                  : "text-rose-600"
             }`}
           >
             {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
@@ -420,8 +420,8 @@ export default function AdjustmentDetailPage() {
       title: "Stock Location",
       key: "stock",
       render: (_, item) => (
-        <span className="inline-flex items-center gap-1 text-slate-700 dark:text-slate-300 text-xs">
-          <IconMapPin size={14} className="text-slate-400" />
+        <span className="inline-flex items-center gap-1 text-text-sub text-xs">
+          <IconMapPin size={14} className="text-text-muted" />
           <span>{item.stockName || item.stockId}</span>
         </span>
       ),
@@ -430,7 +430,7 @@ export default function AdjustmentDetailPage() {
       title: "Destination Location",
       key: "destination",
       render: (_, item) => (
-        <span className="text-slate-700 dark:text-slate-300 text-xs">
+        <span className="text-text-sub text-xs">
           {item.destinationStockName || item.destinationStockId || "—"}
         </span>
       ),
@@ -441,14 +441,14 @@ export default function AdjustmentDetailPage() {
     <PageContainer title={adjustment.id}>
       <div className="space-y-6">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-6 border-b border-card-border/80">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1.5 h-8 bg-brand rounded-full" />
             <div className="flex flex-col">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400 dark:text-slate-500 leading-none mb-1 font-mono">
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-text-muted leading-none mb-1 font-mono">
                 Adjustment Details
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none font-mono">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight leading-none font-mono">
                 {adjustment.id}
               </h2>
             </div>
@@ -460,7 +460,7 @@ export default function AdjustmentDetailPage() {
               <button
                 type="button"
                 onClick={handleDeleteDraft}
-                className="bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 font-semibold text-xs rounded-xl px-4 py-2 cursor-pointer hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors flex items-center gap-1.5"
+                className="bg-rose-50 text-rose-700 border border-rose-200/60 font-semibold text-xs rounded-xl px-4 py-2 cursor-pointer hover:bg-rose-100 transition-colors flex items-center gap-1.5"
               >
                 <IconTrash size={15} />
                 Delete Draft
@@ -473,14 +473,14 @@ export default function AdjustmentDetailPage() {
               <button
                 type="button"
                 onClick={() => handleUpdateStatus("REJECTED")}
-                className="bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 font-semibold text-xs rounded-xl px-4 py-2 cursor-pointer hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors"
+                className="bg-rose-50 text-rose-700 border border-rose-200/60 font-semibold text-xs rounded-xl px-4 py-2 cursor-pointer hover:bg-rose-100 transition-colors"
               >
                 Reject
               </button>
               <button
                 type="button"
                 onClick={() => handleUpdateStatus("APPROVED")}
-                className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl px-4 py-2 shadow-xs cursor-pointer transition-all border-none flex items-center gap-1.5"
+                className="bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl px-4 py-2 shadow-xs cursor-pointer transition-all border-none flex items-center gap-1.5"
               >
                 <IconCheck size={16} />
                 Approve Adjustment
@@ -490,27 +490,27 @@ export default function AdjustmentDetailPage() {
         </div>
 
         {/* Single Card: Adjustment Details */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs space-y-4">
-          <div className="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-800">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 font-mono">
+        <div className="bg-white border border-card-border/80 rounded-2xl p-5 shadow-xs space-y-4">
+          <div className="flex justify-between items-center pb-3 border-b border-card-border">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-text-muted font-mono">
               Adjustment Details
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4">
             {/* 1. Adjustment Ref */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Adjustment Ref
               </span>
-              <span className="font-mono text-sm font-bold text-slate-900 dark:text-slate-100 truncate block">
+              <span className="font-mono text-sm font-bold text-text-main truncate block">
                 {adjustment.id}
               </span>
             </div>
 
             {/* 2. Type */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Adjustment Type
               </span>
               <div>
@@ -521,8 +521,8 @@ export default function AdjustmentDetailPage() {
             </div>
 
             {/* 3. Status */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Current Status
               </span>
               <div>
@@ -531,73 +531,73 @@ export default function AdjustmentDetailPage() {
             </div>
 
             {/* 4. Reason */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Stated Reason
               </span>
-              <span className="text-sm font-bold text-slate-900 dark:text-slate-100 uppercase block truncate">
+              <span className="text-sm font-bold text-text-main uppercase block truncate">
                 {adjustment.reason || "N/A"}
               </span>
             </div>
 
             {/* 5. Adjusted By */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Adjusted By
               </span>
               <div className="flex items-center gap-2 mt-0.5">
-                <div className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 flex items-center justify-center text-[10px] font-bold text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50 shrink-0">
+                <div className="w-5 h-5 rounded-full bg-emerald-50 flex items-center justify-center text-[10px] font-bold text-emerald-600 border border-emerald-100 shrink-0">
                   {adjustment.adjustedByName?.charAt(0).toUpperCase() || "S"}
                 </div>
-                <span className="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+                <span className="text-sm font-bold text-text-main truncate">
                   {adjustment.adjustedByName || "System Process"}
                 </span>
               </div>
             </div>
 
             {/* 6. Impacted Items */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Impacted Items
               </span>
-              <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 block">
+              <span className="text-sm font-bold text-emerald-600 block">
                 {adjustment.items?.length || 0} SKU Items
               </span>
             </div>
 
             {/* 7. Created At */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Created At
               </span>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 truncate font-mono">
-                <IconCalendar size={14} className="text-slate-400 shrink-0" />
+              <span className="text-xs font-semibold text-text-sub flex items-center gap-1.5 truncate font-mono">
+                <IconCalendar size={14} className="text-text-muted shrink-0" />
                 {formatDate(adjustment.createdAt)}
               </span>
             </div>
 
             {/* 8. Last Update */}
-            <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-800 rounded-xl flex flex-col justify-between">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1">
+            <div className="p-3.5 bg-surface border border-card-border/60 rounded-xl flex flex-col justify-between">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Last Update
               </span>
-              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 truncate font-mono">
-                <IconClock size={14} className="text-slate-400 shrink-0" />
+              <span className="text-xs font-semibold text-text-sub flex items-center gap-1.5 truncate font-mono">
+                <IconClock size={14} className="text-text-muted shrink-0" />
                 {formatDate(adjustment.updatedAt)}
               </span>
             </div>
 
             {/* 9. Approved By (when approved) */}
             {(adjustment.approvedByName || adjustment.status === "APPROVED") && (
-              <div className="p-3.5 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 rounded-xl flex flex-col justify-between">
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+              <div className="p-3.5 bg-emerald-50/50 border border-emerald-200/60 rounded-xl flex flex-col justify-between">
+                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 mb-1">
                   Approved By
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <div className="w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-900/60 flex items-center justify-center text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center text-[10px] font-bold text-emerald-700 border border-emerald-200 shrink-0">
                     {(adjustment.approvedByName || "A").charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+                  <span className="text-sm font-bold text-text-main truncate">
                     {adjustment.approvedByName || adjustment.approvedBy || "System Approver"}
                   </span>
                 </div>
@@ -606,11 +606,11 @@ export default function AdjustmentDetailPage() {
 
             {/* 10. Approved Date (when approved) */}
             {(adjustment.approvedAt || adjustment.status === "APPROVED") && (
-              <div className="p-3.5 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 rounded-xl flex flex-col justify-between">
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-1">
+              <div className="p-3.5 bg-emerald-50/50 border border-emerald-200/60 rounded-xl flex flex-col justify-between">
+                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-600 mb-1">
                   Approved Date & Time
                 </span>
-                <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 flex items-center gap-1.5 truncate font-mono">
+                <span className="text-xs font-semibold text-emerald-700 flex items-center gap-1.5 truncate font-mono">
                   <IconCalendar size={14} className="text-emerald-500 shrink-0" />
                   {formatDate(adjustment.approvedAt || adjustment.updatedAt)}
                 </span>
@@ -619,15 +619,15 @@ export default function AdjustmentDetailPage() {
 
             {/* 11. Rejected By (when rejected) */}
             {(adjustment.rejectedByName || adjustment.status === "REJECTED") && (
-              <div className="p-3.5 bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 rounded-xl flex flex-col justify-between">
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
+              <div className="p-3.5 bg-rose-50/50 border border-rose-200/60 rounded-xl flex flex-col justify-between">
+                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-rose-600 mb-1">
                   Rejected By
                 </span>
                 <div className="flex items-center gap-2 mt-0.5">
-                  <div className="w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-900/60 flex items-center justify-center text-[10px] font-bold text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 shrink-0">
+                  <div className="w-5 h-5 rounded-full bg-rose-100 flex items-center justify-center text-[10px] font-bold text-rose-700 border border-rose-200 shrink-0">
                     {(adjustment.rejectedByName || "R").charAt(0).toUpperCase()}
                   </div>
-                  <span className="text-sm font-bold text-slate-800 dark:text-slate-200 truncate">
+                  <span className="text-sm font-bold text-text-main truncate">
                     {adjustment.rejectedByName || adjustment.rejectedBy || "System User"}
                   </span>
                 </div>
@@ -636,11 +636,11 @@ export default function AdjustmentDetailPage() {
 
             {/* 12. Rejected Date (when rejected) */}
             {(adjustment.rejectedAt || adjustment.status === "REJECTED") && (
-              <div className="p-3.5 bg-rose-50/50 dark:bg-rose-950/20 border border-rose-200/60 dark:border-rose-900/40 rounded-xl flex flex-col justify-between">
-                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 mb-1">
+              <div className="p-3.5 bg-rose-50/50 border border-rose-200/60 rounded-xl flex flex-col justify-between">
+                <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-rose-600 mb-1">
                   Rejected Date & Time
                 </span>
-                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300 flex items-center gap-1.5 truncate font-mono">
+                <span className="text-xs font-semibold text-rose-700 flex items-center gap-1.5 truncate font-mono">
                   <IconCalendar size={14} className="text-rose-500 shrink-0" />
                   {formatDate(adjustment.rejectedAt || adjustment.updatedAt)}
                 </span>
@@ -649,12 +649,12 @@ export default function AdjustmentDetailPage() {
           </div>
 
           {adjustment.notes && (
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800">
-              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1.5">
+            <div className="pt-3 border-t border-card-border">
+              <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1.5">
                 Auditor Notes
               </span>
-              <div className="bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800 border-dashed">
-                <p className="text-slate-600 dark:text-slate-300 text-xs italic leading-relaxed m-0">
+              <div className="bg-surface p-3 rounded-xl border border-card-border/60 border-dashed">
+                <p className="text-text-sub text-xs italic leading-relaxed m-0">
                   "{adjustment.notes}"
                 </p>
               </div>
@@ -663,9 +663,9 @@ export default function AdjustmentDetailPage() {
         </div>
 
         {/* Full Width Table Container */}
-        <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex justify-between items-center">
-            <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 font-mono">
+        <div className="bg-white border border-card-border/80 rounded-2xl shadow-xs overflow-hidden">
+          <div className="px-5 py-4 border-b border-card-border bg-surface/50 flex justify-between items-center">
+            <span className="text-[10px] uppercase font-bold tracking-widest text-text-muted font-mono">
               Inventory Items ({adjustment.items?.length || 0})
             </span>
           </div>
@@ -684,12 +684,12 @@ export default function AdjustmentDetailPage() {
               }
               pagination={false}
               size="small"
-              className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:dark:!text-slate-400 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+              className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
             />
           </div>
 
           {/* Mobile Cards */}
-          <div className="md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="md:hidden divide-y divide-card-border">
             {adjustment.items?.map((item, idx) => {
               const prod = products.find((p) => p.id === item.productId);
               const variant = prod?.variants.find((v) => v.variantId === item.variantId);
@@ -702,7 +702,7 @@ export default function AdjustmentDetailPage() {
                 <div key={idx} className="p-4 flex flex-col gap-3">
                   <div className="flex justify-between items-start gap-3">
                     <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex-shrink-0 flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-lg overflow-hidden border border-card-border bg-white flex-shrink-0 flex items-center justify-center">
                         {imageUrl ? (
                           <img
                             src={imageUrl}
@@ -710,15 +710,15 @@ export default function AdjustmentDetailPage() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <IconPackage className="text-slate-400 dark:text-slate-600" size={18} />
+                          <IconPackage className="text-text-muted" size={18} />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 block truncate">
+                        <span className="text-xs font-semibold text-text-main block truncate">
                           {item.productName}
                         </span>
                         {item.variantName && (
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase tracking-wide">
+                          <span className="text-[10px] text-text-muted block uppercase tracking-wide">
                             {item.variantName}
                           </span>
                         )}
@@ -726,7 +726,7 @@ export default function AdjustmentDetailPage() {
                           <span className={`px-2 py-0.5 text-[10px] font-bold rounded-full ${TYPE_COLORS[effType] || TYPE_COLORS.add}`}>
                             {TYPE_LABELS[effType] || effType}
                           </span>
-                          <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-700/80">
+                          <span className="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-panel text-text-sub border border-card-border/80">
                             SIZE: {item.size}
                           </span>
                         </div>
@@ -736,10 +736,10 @@ export default function AdjustmentDetailPage() {
                       <span
                         className={`text-base font-bold font-mono ${
                           isTransfer
-                            ? "text-purple-600 dark:text-purple-400"
+                            ? "text-purple-600"
                             : isPositive
-                              ? "text-emerald-600 dark:text-emerald-400"
-                              : "text-rose-600 dark:text-rose-400"
+                              ? "text-emerald-600"
+                              : "text-rose-600"
                         }`}
                       >
                         {isTransfer ? "⇄ " : isPositive ? "+" : "-"}
@@ -748,25 +748,25 @@ export default function AdjustmentDetailPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 text-[10px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                  <div className="flex items-center gap-2 text-[10px] font-semibold text-text-muted bg-surface p-2.5 rounded-xl border border-card-border">
                     <div className="flex flex-col gap-0.5 flex-1">
-                      <span className="uppercase tracking-widest text-[9px] text-slate-400 dark:text-slate-500 font-mono">
+                      <span className="uppercase tracking-widest text-[9px] text-text-muted font-mono">
                         Source
                       </span>
-                      <span className="text-slate-700 dark:text-slate-300 truncate">
+                      <span className="text-text-sub truncate">
                         {item.stockName || item.stockId}
                       </span>
                     </div>
                     {isTransfer && (
                       <>
-                        <div className="w-5 h-5 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center shadow-xs text-slate-400">
+                        <div className="w-5 h-5 rounded-full bg-white flex items-center justify-center shadow-xs text-text-muted">
                           →
                         </div>
                         <div className="flex flex-col gap-0.5 flex-1 text-right">
-                          <span className="uppercase tracking-widest text-[9px] text-slate-400 dark:text-slate-500 font-mono">
+                          <span className="uppercase tracking-widest text-[9px] text-text-muted font-mono">
                             Destination
                           </span>
-                          <span className="text-slate-700 dark:text-slate-300 truncate">
+                          <span className="text-text-sub truncate">
                             {item.destinationStockName || item.destinationStockId}
                           </span>
                         </div>

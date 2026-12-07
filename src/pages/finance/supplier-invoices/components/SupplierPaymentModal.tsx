@@ -85,7 +85,7 @@ const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
       open={open && !!invoice}
       title={
         <div>
-          <div className="text-sm font-bold text-text-main dark:text-text-main-dark font-mono uppercase">
+          <div className="text-sm font-bold text-text-main font-mono uppercase">
             Record Supplier Payment
           </div>
           <p className="text-xs text-text-sub font-mono mt-0.5">
@@ -103,7 +103,7 @@ const SupplierPaymentModal: React.FC<SupplierPaymentModalProps> = ({
             type="primary"
             onClick={handleSubmit}
             loading={processing}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
+            className="bg-brand hover:bg-brand-hover border-none rounded-xl h-10 px-5 font-bold text-xs cursor-pointer"
           >
             Confirm Payment
           </Button>

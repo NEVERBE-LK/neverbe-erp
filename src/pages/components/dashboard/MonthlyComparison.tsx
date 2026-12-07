@@ -66,9 +66,9 @@ const MonthlyComparison = () => {
     <DashboardCard>
       <div className="flex justify-between items-center mb-6">
         <div className="flex items-center gap-2">
-          <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-200 tracking-tight m-0">Monthly Comparison</h4>
+          <h4 className="text-sm font-semibold text-text-main tracking-tight m-0">Monthly Comparison</h4>
         </div>
-        <Space size={4} className="text-xs font-medium text-slate-400 dark:text-slate-500">
+        <Space size={4} className="text-xs font-medium text-text-muted">
           <span>vs Last Month</span>
         </Space>
       </div>
@@ -99,19 +99,19 @@ const MonthlyComparison = () => {
               return (
                 <div 
                   key={item.label}
-                  className={`flex justify-between items-center py-4 ${idx !== arr.length - 1 ? 'border-b border-slate-100 dark:border-slate-800/80' : ''}`}
+                  className={`flex justify-between items-center py-4 ${idx !== arr.length - 1 ? 'border-b border-card-border' : ''}`}
                 >
                   <div>
-                    <span className="text-[11px] font-medium text-slate-400 dark:text-slate-500 block mb-1">
+                    <span className="text-[11px] font-medium text-text-muted block mb-1">
                       {item.label}
                     </span>
                     <div className="flex items-baseline gap-1">
                       {item.isCurrency && (
-                        <span className="text-xs font-semibold text-slate-400">
+                        <span className="text-xs font-semibold text-text-muted">
                           LKR
                         </span>
                       )}
-                      <span className="text-base font-bold text-slate-800 dark:text-slate-100 tracking-tight">
+                      <span className="text-base font-bold text-text-main tracking-tight">
                         {item.current.toLocaleString(undefined, { minimumFractionDigits: item.isCurrency ? 2 : 0, maximumFractionDigits: item.isCurrency ? 2 : 0 })}
                       </span>
                     </div>
@@ -119,8 +119,7 @@ const MonthlyComparison = () => {
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                       isPositive 
-                        ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400" 
-                        : "bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-400"
+                        ? "bg-emerald-50 text-emerald-700"                        : "bg-rose-50 text-rose-700"
                     }`}
                   >
                     {isPositive ? (
@@ -135,7 +134,7 @@ const MonthlyComparison = () => {
             })}
           </div>
         ) : (
-          <div className="text-center text-slate-400 dark:text-slate-500 py-8 text-xs">
+          <div className="text-center text-text-muted py-8 text-xs">
             No data available
           </div>
         )}

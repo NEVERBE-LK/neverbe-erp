@@ -59,21 +59,21 @@ const TYPE_LABELS: Record<AdjustmentType, string> = {
 };
 
 const TYPE_COLORS: Record<AdjustmentType, string> = {
-  add: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border border-emerald-200/60 dark:border-emerald-800/40",
-  remove: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40",
-  damage: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200/60 dark:border-amber-800/40",
-  return: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border border-blue-200/60 dark:border-blue-800/40",
-  transfer: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border border-purple-200/60 dark:border-purple-800/40",
-  mixed: "bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700",
+  add: "bg-emerald-50 text-emerald-700 border border-emerald-200/60",
+  remove: "bg-rose-50 text-rose-700 border border-rose-200/60",
+  damage: "bg-amber-50 text-amber-700 border border-amber-200/60",
+  return: "bg-blue-50 text-blue-700 border border-blue-200/60",
+  transfer: "bg-purple-50 text-purple-700 border border-purple-200/60",
+  mixed: "bg-panel text-text-main border border-border-strong",
 };
 
 const TYPE_ICONS: Record<AdjustmentType, React.ReactNode> = {
-  add: <IconTrendingUp size={14} className="text-emerald-600 dark:text-emerald-400" />,
-  remove: <IconTrendingDown size={14} className="text-rose-600 dark:text-rose-400" />,
-  damage: <IconAlertTriangle size={14} className="text-amber-600 dark:text-amber-400" />,
-  return: <IconRotateDot size={14} className="text-blue-600 dark:text-blue-400" />,
-  transfer: <IconArrowsExchange size={14} className="text-purple-600 dark:text-purple-400" />,
-  mixed: <IconAdjustments size={14} className="text-slate-700 dark:text-slate-300" />,
+  add: <IconTrendingUp size={14} className="text-emerald-600" />,
+  remove: <IconTrendingDown size={14} className="text-rose-600" />,
+  damage: <IconAlertTriangle size={14} className="text-amber-600" />,
+  return: <IconRotateDot size={14} className="text-blue-600" />,
+  transfer: <IconArrowsExchange size={14} className="text-purple-600" />,
+  mixed: <IconAdjustments size={14} className="text-text-sub" />,
 };
 
 const renderStatusPill = (status: any) => {
@@ -83,25 +83,25 @@ const renderStatusPill = (status: any) => {
     { bg: string; dot: string; pulseDot: string; label: string }
   > = {
     DRAFT: {
-      bg: "bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400 border-slate-200/80 dark:border-slate-700/80",
-      dot: "bg-slate-400",
+      bg: "bg-panel text-text-sub border-card-border/80",
+      dot: "bg-text-muted",
       pulseDot: "",
       label: ADJUSTMENT_STATUS_LABELS.DRAFT || "Draft",
     },
     SUBMITTED: {
-      bg: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200/60 dark:border-amber-800/40",
+      bg: "bg-amber-50 text-amber-700 border-amber-200/60",
       dot: "bg-amber-500",
       pulseDot: "bg-amber-400",
       label: ADJUSTMENT_STATUS_LABELS.SUBMITTED || "Submitted",
     },
     APPROVED: {
-      bg: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/40",
+      bg: "bg-emerald-50 text-emerald-700 border-emerald-200/60",
       dot: "bg-emerald-500",
       pulseDot: "bg-emerald-400",
       label: ADJUSTMENT_STATUS_LABELS.APPROVED || "Approved",
     },
     REJECTED: {
-      bg: "bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 border-rose-200/60 dark:border-rose-800/40",
+      bg: "bg-rose-50 text-rose-700 border-rose-200/60",
       dot: "bg-rose-500",
       pulseDot: "bg-rose-400",
       label: ADJUSTMENT_STATUS_LABELS.REJECTED || "Rejected",
@@ -297,8 +297,8 @@ const AdjustmentsPage = () => {
       key: "id",
       render: (_, adj) => (
         <div className="flex items-center gap-2">
-          <IconFileText size={16} className="text-slate-400 dark:text-slate-500" />
-          <span className="font-mono font-bold text-slate-900 dark:text-slate-100 text-xs">
+          <IconFileText size={16} className="text-text-muted" />
+          <span className="font-mono font-bold text-text-main text-xs">
             {adj.id}
           </span>
         </div>
@@ -311,8 +311,8 @@ const AdjustmentsPage = () => {
         const rawDate =
           adj.createdAt || adj.created_at || adj.date || adj.updatedAt || adj.updated_at;
         return (
-          <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-xs font-mono">
-            <IconCalendar size={14} className="text-slate-400 dark:text-slate-500" />
+          <div className="flex items-center gap-1.5 text-text-sub text-xs font-mono">
+            <IconCalendar size={14} className="text-text-muted" />
             <span>{formatDate(rawDate)}</span>
           </div>
         );
@@ -324,7 +324,7 @@ const AdjustmentsPage = () => {
       render: (_, adj) => (
         <span
           className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold rounded-full ${
-            TYPE_COLORS[adj.type] || "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+            TYPE_COLORS[adj.type] || "bg-panel text-text-sub"
           }`}
         >
           {TYPE_ICONS[adj.type]}
@@ -341,7 +341,7 @@ const AdjustmentsPage = () => {
       title: "Reason",
       key: "reason",
       render: (_, adj) => (
-        <span className="text-slate-700 dark:text-slate-300 text-xs truncate max-w-[200px] block">
+        <span className="text-text-sub text-xs truncate max-w-[200px] block">
           {adj.reason}
         </span>
       ),
@@ -350,8 +350,8 @@ const AdjustmentsPage = () => {
       title: "Adjusted By",
       key: "adjustedBy",
       render: (_, adj) => (
-        <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 text-xs">
-          <IconUser size={14} className="text-slate-400 dark:text-slate-500" />
+        <div className="flex items-center gap-1.5 text-text-sub text-xs">
+          <IconUser size={14} className="text-text-muted" />
           <span>{adj.adjustedByName || "-"}</span>
         </div>
       ),
@@ -360,7 +360,7 @@ const AdjustmentsPage = () => {
       title: "Items",
       key: "items",
       render: (_, adj) => (
-        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-400 border border-cyan-200/60 dark:border-cyan-800/40">
+        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-700 border border-cyan-200/60">
           {adj.items?.length || 0} items
         </span>
       ),
@@ -405,7 +405,7 @@ const AdjustmentsPage = () => {
               <button
                 type="button"
                 onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 dark:bg-amber-600 dark:hover:bg-amber-500 text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition-all cursor-pointer border-none"
               >
                 <IconChecklist size={14} />
                 Review
@@ -416,7 +416,7 @@ const AdjustmentsPage = () => {
               <button
                 type="button"
                 onClick={() => handleDelete(adjId)}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200/60 dark:border-rose-800/40 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-xs font-semibold cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-rose-50 text-rose-600 border border-rose-200/60 hover:bg-rose-100 text-xs font-semibold cursor-pointer transition-colors"
                 title="Delete Draft"
               >
                 <IconTrash size={14} />
@@ -425,7 +425,7 @@ const AdjustmentsPage = () => {
             )}
 
             <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
-              <button className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors cursor-pointer border-none bg-transparent">
+              <button className="p-1.5 rounded-lg hover:bg-panel text-text-muted hover:text-text-sub transition-colors cursor-pointer border-none bg-transparent">
                 <IconDotsVertical size={16} />
               </button>
             </Dropdown>
@@ -439,14 +439,14 @@ const AdjustmentsPage = () => {
     <PageContainer title="Inventory Adjustments">
       <div className="w-full space-y-5">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-card-border dark:border-card-border-dark">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-card-border">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-7 bg-slate-900 dark:bg-slate-100 rounded-full shrink-0" />
+            <div className="w-1 h-7 bg-brand rounded-full shrink-0" />
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none font-mono m-0">
+              <h2 className="text-xl sm:text-2xl font-bold text-text-main tracking-tight leading-none font-mono m-0">
                 Inventory Adjustments
               </h2>
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-card-border dark:border-card-border-dark font-mono">
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-panel text-text-sub border border-card-border font-mono">
                 {pagination.total} entries
               </span>
             </div>
@@ -454,7 +454,7 @@ const AdjustmentsPage = () => {
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xs transition-all cursor-pointer border-none"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-semibold shadow-xs transition-all cursor-pointer border-none"
           >
             <IconPlus size={16} />
             New Adjustment
@@ -471,7 +471,7 @@ const AdjustmentsPage = () => {
         />
 
         {/* Filters */}
-        <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-3 sm:p-4 shadow-xs">
+        <div className="bg-card border border-card-border rounded-2xl p-3 sm:p-4 shadow-xs">
           <Form
             form={form}
             layout="vertical"
@@ -482,7 +482,7 @@ const AdjustmentsPage = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
               <Form.Item name="search" label={<span className="text-xs font-semibold text-text-sub">Search</span>} className="!mb-0">
                 <Input
-                  prefix={<IconSearch size={15} className="text-slate-400" />}
+                  prefix={<IconSearch size={15} className="text-text-muted" />}
                   placeholder="Search by Ref or reason..."
                   allowClear
                   className="rounded-xl h-10 w-full"
@@ -521,7 +521,7 @@ const AdjustmentsPage = () => {
                 <div className="flex gap-2">
                   <button
                     type="submit"
-                    className="bg-slate-900 hover:bg-slate-800 dark:bg-slate-100 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-xs rounded-xl px-4 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all flex-1 h-10 border-none"
+                    className="bg-brand hover:bg-brand-hover text-white font-semibold text-xs rounded-xl px-4 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 transition-all flex-1 h-10 border-none"
                   >
                     <IconFilter size={15} />
                     Filter
@@ -529,7 +529,7 @@ const AdjustmentsPage = () => {
                   <button
                     type="button"
                     onClick={handleClearFilters}
-                    className="bg-transparent text-text-sub border border-card-border dark:border-card-border-dark rounded-xl px-4 font-semibold text-xs cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center justify-center gap-1.5 flex-1 h-10"
+                    className="bg-transparent text-text-sub border border-card-border rounded-xl px-4 font-semibold text-xs cursor-pointer hover:bg-surface transition-colors flex items-center justify-center gap-1.5 flex-1 h-10"
                   >
                     <IconX size={15} />
                     Clear
@@ -543,11 +543,11 @@ const AdjustmentsPage = () => {
         {/* Mobile Adjustment Cards */}
         <div className="md:hidden space-y-3">
           {loading ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-8 flex justify-center">
+            <div className="bg-card border border-card-border rounded-2xl p-8 flex justify-center">
               <Spinner size="small" />
             </div>
           ) : adjustments.length === 0 ? (
-            <div className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
+            <div className="bg-card border border-card-border rounded-2xl p-6 text-center text-xs text-text-sub font-mono">
               No adjustments found
             </div>
           ) : (
@@ -560,11 +560,11 @@ const AdjustmentsPage = () => {
                 <div
                   key={adjId}
                   onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
-                  className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
+                  className="bg-card border border-card-border rounded-2xl p-4 shadow-xs space-y-2.5 cursor-pointer"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-mono font-bold text-sm text-text-main dark:text-text-main-dark">
+                      <div className="font-mono font-bold text-sm text-text-main">
                         {adjId}
                       </div>
                       <div className="text-[11px] text-text-sub font-mono mt-0.5">
@@ -577,7 +577,7 @@ const AdjustmentsPage = () => {
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-semibold rounded-full ${
-                        TYPE_COLORS[adj.type] || "bg-slate-100 text-slate-700"
+                        TYPE_COLORS[adj.type] || "bg-panel text-text-sub"
                       }`}
                     >
                       {TYPE_ICONS[adj.type]}
@@ -592,7 +592,7 @@ const AdjustmentsPage = () => {
                   )}
 
                   <div
-                    className="pt-2 border-t border-card-border dark:border-card-border-dark flex items-center justify-between gap-2"
+                    className="pt-2 border-t border-card-border flex items-center justify-between gap-2"
                     onClick={(e) => e.stopPropagation()}
                   >
                     <span className="text-[11px] text-text-sub truncate">
@@ -620,7 +620,7 @@ const AdjustmentsPage = () => {
                       <button
                         type="button"
                         onClick={() => navigate(`/inventory/adjustments/${adjId}`)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border-none text-[11px] font-semibold cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-panel text-text-main border-none text-[11px] font-semibold cursor-pointer"
                       >
                         <IconEye size={13} /> View
                       </button>
@@ -633,7 +633,7 @@ const AdjustmentsPage = () => {
         </div>
 
         {/* Desktop Table Container */}
-        <div className="hidden md:block bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl shadow-xs overflow-hidden">
+        <div className="hidden md:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden">
           <Table
             scroll={{ x: "max-content" }}
             columns={columns}
@@ -643,7 +643,7 @@ const AdjustmentsPage = () => {
             pagination={{ ...pagination, position: ["bottomRight"] }}
             onChange={handleTableChange}
             size="middle"
-            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-slate-500 [&_.ant-table-thead>tr>th]:dark:!text-slate-400 [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-slate-100 [&_.ant-table-thead>tr>th]:dark:!border-slate-800 [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-slate-100 [&_.ant-table-tbody>tr>td]:dark:!border-slate-800/60 [&_.ant-table-tbody>tr>td]:!py-3.5"
+            className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-muted [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5"
           />
         </div>
       </div>

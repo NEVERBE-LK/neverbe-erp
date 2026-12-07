@@ -29,14 +29,14 @@ const Spinner = ({
     <div className="flex flex-col items-center justify-center gap-3">
       <div className="relative flex items-center justify-center">
         {/* Outer glowing pulse */}
-        <div className="absolute h-full w-full rounded-full bg-brand/10 dark:bg-brand-dark/10 animate-ping opacity-75" />
+        <div className="absolute h-full w-full rounded-full bg-brand/10 animate-ping opacity-75" />
         {/* Main rotating track */}
         <div
-          className={`${sizeClasses[size]} rounded-full border-card-border dark:border-slate-800 border-t-brand dark:border-t-brand-dark animate-spin`}
+          className={`${sizeClasses[size]} rounded-full border-card-border border-t-brand animate-spin`}
         />
       </div>
       {tip && (
-        <span className="text-[10px] font-mono font-bold tracking-widest text-text-sub dark:text-slate-500 uppercase animate-pulse">
+        <span className="text-[10px] font-mono font-bold tracking-widest text-text-sub uppercase animate-pulse">
           {tip}
         </span>
       )}
@@ -45,7 +45,7 @@ const Spinner = ({
 
   if (fullscreen) {
     return (
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-white/60 backdrop-blur-xl saturate-150 transition-all duration-300">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-canvas/80 backdrop-blur-xl saturate-150 transition-all duration-300">
         {spinnerElement}
       </div>
     );
@@ -80,7 +80,7 @@ export const PageLoader = ({
   <div
     className={
       fullScreen
-        ? "fixed inset-0 z-[9999] flex items-center justify-center bg-white/60 backdrop-blur-xl saturate-150 transition-all duration-300"
+        ? "fixed inset-0 z-[9999] flex items-center justify-center bg-canvas/80 backdrop-blur-xl saturate-150 transition-all duration-300"
         : "flex-1 flex items-center justify-center min-h-[55vh]"
     }
   >

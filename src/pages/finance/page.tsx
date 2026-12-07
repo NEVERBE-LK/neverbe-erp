@@ -66,7 +66,7 @@ const FinanceDashboard = () => {
 
   const cashFlowOptions = {
     chart: { type: "bar", toolbar: { show: false }, fontFamily: "inherit" },
-    colors: ["#10b981", "#64748b"],
+    colors: ["#10b981", "#525049"],
     plotOptions: {
       bar: { borderRadius: 4, columnWidth: "50%" },
     },
@@ -75,7 +75,7 @@ const FinanceDashboard = () => {
       categories: cashFlow.map((c: any) => c.date),
       axisBorder: { show: false },
       axisTicks: { show: false },
-      labels: { style: { colors: "#94a3b8" } },
+      labels: { style: { colors: "#757268" } },
     },
     yaxis: { labels: { show: false } },
     grid: { show: false },
@@ -111,8 +111,8 @@ const FinanceDashboard = () => {
           <div
             className={`w-8 h-8 flex items-center justify-center rounded-full ${
               record.type === "income"
-                ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400"
-                : "bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400"
+                ? "bg-emerald-50 text-emerald-600"
+                : "bg-rose-50 text-rose-600"
             }`}
           >
             {record.type === "income" ? (
@@ -122,8 +122,8 @@ const FinanceDashboard = () => {
             )}
           </div>
           <div className="flex flex-col">
-            <span className="font-semibold text-xs text-text-main dark:text-text-main-dark">{text}</span>
-            <span className="text-[10px] text-text-sub dark:text-slate-500 font-mono">
+            <span className="font-semibold text-xs text-text-main">{text}</span>
+            <span className="text-[10px] text-text-sub font-mono">
               {record.date}
             </span>
           </div>
@@ -134,7 +134,7 @@ const FinanceDashboard = () => {
       title: "Note",
       dataIndex: "note",
       key: "note",
-      render: (text: string) => <span className="text-xs text-text-sub dark:text-slate-400">{text || "—"}</span>,
+      render: (text: string) => <span className="text-xs text-text-sub">{text || "—"}</span>,
     },
     {
       title: "Amount",
@@ -144,7 +144,7 @@ const FinanceDashboard = () => {
       render: (amount: number, record: any) => (
         <span
           className={`font-mono text-xs font-bold ${
-            record.type === "income" ? "text-emerald-600 dark:text-emerald-400" : "text-text-main dark:text-text-main-dark"
+            record.type === "income" ? "text-emerald-600" : "text-text-main"
           }`}
         >
           {record.type === "income" ? "+" : "-"} {formatCurrency(amount)}
@@ -159,12 +159,12 @@ const FinanceDashboard = () => {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-2">
           <div className="flex items-center gap-3">
-            <div className="w-1 h-8 bg-slate-900 dark:bg-slate-100 rounded-full" />
+            <div className="w-1 h-8 bg-brand rounded-full" />
             <div>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub dark:text-slate-500 leading-none mb-1 font-mono block">
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-text-sub leading-none mb-1 font-mono block">
                 Finance
               </span>
-              <h2 className="text-2xl font-bold text-text-main dark:text-text-main-dark tracking-tight leading-none">
+              <h2 className="text-2xl font-bold font-display text-text-main tracking-tight leading-none">
                 Financial Overview
               </h2>
             </div>
@@ -172,7 +172,7 @@ const FinanceDashboard = () => {
           <Button
             type="primary"
             icon={<IconTrendingUp size={16} />}
-            className="bg-slate-900 dark:bg-slate-100 dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+            className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
           >
             Generate Report
           </Button>
@@ -185,12 +185,12 @@ const FinanceDashboard = () => {
               <Statistic
                 title={<span className="text-xs font-semibold text-text-sub uppercase font-mono">Total Bank Balance</span>}
                 value={cards.totalBankBalance}
-                prefix={<IconBuildingBank size={18} className="mr-2 text-emerald-600 dark:text-emerald-400" />}
+                prefix={<IconBuildingBank size={18} className="mr-2 text-emerald-600" />}
                 formatter={(val) => `Rs ${val.toLocaleString()}`}
                 valueStyle={{ fontSize: "1.25rem", fontWeight: "700" }}
               />
               <div className="mt-2 flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-mono">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 font-mono">
                   <IconArrowUpRight size={10} />
                   Up
                 </span>
@@ -208,7 +208,7 @@ const FinanceDashboard = () => {
                 valueStyle={{ fontSize: "1.25rem", fontWeight: "700" }}
               />
               <div className="mt-2 flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-400 font-mono">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-700 font-mono">
                   <IconArrowDownRight size={10} />
                   Pending
                 </span>
@@ -226,7 +226,7 @@ const FinanceDashboard = () => {
                 valueStyle={{ fontSize: "1.25rem", fontWeight: "700" }}
               />
               <div className="mt-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 font-mono">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 font-mono">
                   This Month
                 </span>
               </div>
@@ -242,7 +242,7 @@ const FinanceDashboard = () => {
                 valueStyle={{ fontSize: "1.25rem", fontWeight: "700" }}
               />
               <div className="mt-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 font-mono">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 font-mono">
                   This Month
                 </span>
               </div>
@@ -282,7 +282,7 @@ const FinanceDashboard = () => {
                   height={220}
                 />
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <span className="text-xl font-bold font-mono text-text-main dark:text-text-main-dark">
+                  <span className="text-xl font-bold font-mono text-text-main">
                     {(
                       (expenseBreakdown.reduce(
                         (acc: any, curr: any) => acc + curr.amount,
@@ -303,11 +303,11 @@ const FinanceDashboard = () => {
                         className="w-2 h-2 rounded-full"
                         style={{ background: item.color }}
                       ></span>
-                      <span className="text-text-sub dark:text-slate-400">
+                      <span className="text-text-sub">
                         {item.category}
                       </span>
                     </div>
-                    <span className="font-bold text-text-main dark:text-text-main-dark">
+                    <span className="font-bold text-text-main">
                       {formatCurrency(item.amount)}
                     </span>
                   </div>
@@ -323,13 +323,13 @@ const FinanceDashboard = () => {
           action={
             <a
               href="/finance/petty-cash"
-              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline font-mono uppercase"
+              className="text-xs font-bold text-emerald-600 hover:underline font-mono uppercase"
             >
               View All
             </a>
           }
         >
-          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-slate-50/80 [&_.ant-table-thead>tr>th]:dark:!bg-slate-800/60 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:dark:!border-card-border-dark [&_.ant-table-tbody>tr]:hover:!bg-slate-50/60 [&_.ant-table-tbody>tr]:dark:hover:!bg-slate-800/40 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:dark:!border-card-border-dark [&_.ant-table-tbody>tr>td]:!py-3.5">
+          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               scroll={{ x: 800 }}
               columns={transactionColumns}

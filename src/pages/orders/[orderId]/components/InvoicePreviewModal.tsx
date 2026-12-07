@@ -430,9 +430,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       </style>
 
       {/* Action Header in Modal */}
-      <div className="flex items-center justify-between p-4 bg-slate-900 text-white rounded-t-2xl no-print">
+      <div className="flex items-center justify-between p-4 bg-ink text-white rounded-t-2xl no-print">
         <div className="flex items-center gap-2 font-mono">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
             Invoice Preview
           </span>
           <span className="text-sm font-bold">#{order.orderId}</span>
@@ -449,7 +449,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+            className="p-1.5 rounded-lg text-text-muted hover:text-white transition-colors cursor-pointer border-none bg-transparent"
           >
             <IconX size={18} />
           </button>
@@ -457,57 +457,57 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       </div>
 
       {/* Printable Invoice Paper Area */}
-      <div className="max-h-[80vh] overflow-y-auto p-4 sm:p-8 md:p-12 bg-white text-slate-900 font-sans" id="printable-invoice">
+      <div className="max-h-[80vh] overflow-y-auto p-4 sm:p-8 md:p-12 bg-white text-text-main font-sans" id="printable-invoice">
         {/* Header Branding */}
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-slate-100 pb-6 sm:pb-8 mb-6 sm:mb-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-card-border pb-6 sm:pb-8 mb-6 sm:mb-8">
           <div className="flex flex-col gap-3">
             <img src="/logo.png" alt="neverbe." className="h-10 w-auto object-contain self-start" />
             <div>
-              <h1 className="text-3xl font-black tracking-tight text-slate-900 leading-none mb-1 font-mono">
+              <h1 className="text-3xl font-black tracking-tight text-text-main leading-none mb-1 font-mono">
                 INVOICE
               </h1>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted font-mono">
                 Official Receipt
               </span>
             </div>
           </div>
 
           <div className="text-right font-mono">
-            <h2 className="text-lg font-bold text-slate-900 mb-1">neverbe.</h2>
-            <p className="text-xs text-slate-500 leading-relaxed">
+            <h2 className="text-lg font-bold font-display text-text-main mb-1">neverbe.</h2>
+            <p className="text-xs text-text-muted leading-relaxed">
               330/4/10 New Kandy Road
               <br />
               Delgoda, Sri Lanka
             </p>
-            <p className="text-xs text-slate-500 mt-1">+94 70 520 8999</p>
+            <p className="text-xs text-text-muted mt-1">+94 70 520 8999</p>
           </div>
         </div>
 
         {/* Customer & Order Metadata Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10 border-b border-slate-100 pb-6 sm:pb-8 font-mono">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10 border-b border-card-border pb-6 sm:pb-8 font-mono">
           <div className="space-y-4">
             {order.customer && (
               <div>
-                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
                   Invoice To
                 </span>
-                <p className="text-xs font-bold text-slate-900">{order.customer.name}</p>
-                <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                <p className="text-xs font-bold text-text-main">{order.customer.name}</p>
+                <p className="text-xs text-text-sub leading-relaxed font-sans">
                   {order.customer.address}
                   {order.customer.city && `, ${order.customer.city}`}
                   {order.customer.zip && ` ${order.customer.zip}`}
                 </p>
-                {order.customer.phone && <p className="text-[11px] text-slate-500 font-mono mt-0.5">Tel: {order.customer.phone}</p>}
+                {order.customer.phone && <p className="text-[11px] text-text-muted font-mono mt-0.5">Tel: {order.customer.phone}</p>}
               </div>
             )}
 
             {order.customer?.shippingAddress && (
               <div>
-                <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
+                <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
                   Ship To
                 </span>
-                <p className="text-xs font-bold text-slate-900">{order.customer.shippingName || order.customer.name}</p>
-                <p className="text-xs text-slate-600 leading-relaxed font-sans">
+                <p className="text-xs font-bold text-text-main">{order.customer.shippingName || order.customer.name}</p>
+                <p className="text-xs text-text-sub leading-relaxed font-sans">
                   {order.customer.shippingAddress}
                   {order.customer.shippingCity && `, ${order.customer.shippingCity}`}
                   {order.customer.shippingZip && ` ${order.customer.shippingZip}`}
@@ -518,41 +518,41 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
 
           <div className="text-right space-y-3 font-mono">
             <div>
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Order No.</span>
-              <p className="text-sm font-bold text-slate-900">#{order.orderId}</p>
+              <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider">Order No.</span>
+              <p className="text-sm font-bold text-text-main">#{order.orderId}</p>
             </div>
             <div>
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Date Issued</span>
-              <p className="text-xs font-bold text-slate-700">{formatSLDateTime(order.createdAt) || "N/A"}</p>
+              <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider">Date Issued</span>
+              <p className="text-xs font-bold text-text-sub">{formatSLDateTime(order.createdAt) || "N/A"}</p>
             </div>
             <div>
-              <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Payment Status</span>
+              <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider">Payment Status</span>
               <p className="text-xs font-bold uppercase text-emerald-700">{order.paymentStatus || "PENDING"}</p>
             </div>
           </div>
         </div>
 
         {/* Line Items Table */}
-        <div className="mb-10 overflow-hidden rounded-xl border border-slate-100">
+        <div className="mb-10 overflow-hidden rounded-xl border border-card-border">
           <table className="w-full text-xs font-mono">
-            <thead className="bg-slate-50 border-b border-slate-100">
+            <thead className="bg-surface border-b border-card-border">
               <tr>
-                <th className="text-left font-bold uppercase py-3 px-4 text-slate-500">Item Description</th>
-                <th className="text-center font-bold uppercase py-3 px-3 text-slate-500">Size</th>
-                <th className="text-center font-bold uppercase py-3 px-3 text-slate-500">Qty</th>
-                <th className="text-right font-bold uppercase py-3 px-4 text-slate-500">Amount</th>
+                <th className="text-left font-bold uppercase py-3 px-4 text-text-muted">Item Description</th>
+                <th className="text-center font-bold uppercase py-3 px-3 text-text-muted">Size</th>
+                <th className="text-center font-bold uppercase py-3 px-3 text-text-muted">Qty</th>
+                <th className="text-right font-bold uppercase py-3 px-4 text-text-muted">Amount</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-card-border">
               {order.items?.map((item, idx) => (
-                <tr key={idx} className="hover:bg-slate-50/50">
+                <tr key={idx} className="hover:bg-surface/50">
                   <td className="py-3 px-4">
-                    <p className="font-bold text-slate-900">{item.name}</p>
-                    {item.variantName && <p className="text-[10px] text-slate-500 uppercase">{item.variantName}</p>}
+                    <p className="font-bold text-text-main">{item.name}</p>
+                    {item.variantName && <p className="text-[10px] text-text-muted uppercase">{item.variantName}</p>}
                   </td>
-                  <td className="py-3 px-3 text-center text-slate-700">{item.size || "—"}</td>
-                  <td className="py-3 px-3 text-center text-slate-700">{item.quantity}</td>
-                  <td className="py-3 px-4 text-right font-bold text-slate-900">
+                  <td className="py-3 px-3 text-center text-text-sub">{item.size || "—"}</td>
+                  <td className="py-3 px-3 text-center text-text-sub">{item.quantity}</td>
+                  <td className="py-3 px-4 text-right font-bold text-text-main">
                     Rs {((item.price - (item.discount || 0)) * item.quantity).toLocaleString()}
                   </td>
                 </tr>
@@ -564,9 +564,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         {/* Financial Totals */}
         <div className="flex justify-end font-mono text-xs mb-8">
           <div className="w-full max-w-xs space-y-2">
-            <div className="flex justify-between text-slate-600">
+            <div className="flex justify-between text-text-sub">
               <span>Subtotal</span>
-              <span className="font-bold text-slate-900">Rs {subtotal.toLocaleString()}</span>
+              <span className="font-bold text-text-main">Rs {subtotal.toLocaleString()}</span>
             </div>
 
             {itemDiscountTotal > 0 && (
@@ -598,14 +598,14 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             )}
 
             {order.shippingFee !== undefined && order.shippingFee > 0 && (
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-text-sub">
                 <span>Shipping Fee</span>
                 <span className="font-bold">Rs {order.shippingFee.toLocaleString()}</span>
               </div>
             )}
 
             {order.fee !== undefined && order.fee > 0 && (
-              <div className="flex justify-between text-slate-600">
+              <div className="flex justify-between text-text-sub">
                 <span>Processing Fee</span>
                 <span className="font-bold">Rs {order.fee.toLocaleString()}</span>
               </div>
@@ -618,7 +618,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               </div>
             )}
 
-            <div className="pt-2 border-t-2 border-slate-900 flex justify-between text-sm font-bold text-slate-900">
+            <div className="pt-2 border-t-2 border-text-main flex justify-between text-sm font-bold text-text-main">
               <span className="uppercase">Grand Total</span>
               <span className="text-emerald-700">Rs {(order.total || 0).toLocaleString()}</span>
             </div>
@@ -645,7 +645,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             )}
 
             {order.netTotal !== undefined && order.netTotal !== order.total && (
-              <div className="pt-1.5 border-t border-slate-300 flex justify-between text-xs font-black text-slate-900">
+              <div className="pt-1.5 border-t border-border-strong flex justify-between text-xs font-black text-text-main">
                 <span className="uppercase">Net Adjusted Total</span>
                 <span>Rs {order.netTotal.toLocaleString()}</span>
               </div>
@@ -654,8 +654,8 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         </div>
 
         {((order.creditNotes && order.creditNotes.length > 0) || (order.exchanges && order.exchanges.length > 0)) && (
-          <div className="mb-6 p-4 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs space-y-2">
-            <div className="font-bold uppercase text-slate-700">Linked Adjustments (Credit Notes & Exchanges)</div>
+          <div className="mb-6 p-4 rounded-xl bg-surface border border-card-border font-mono text-xs space-y-2">
+            <div className="font-bold uppercase text-text-sub">Linked Adjustments (Credit Notes & Exchanges)</div>
             {(order.creditNotes || []).map((cn) => (
               <div key={cn.id} className="flex justify-between text-purple-700">
                 <span>Credit Note {cn.id} ({cn.refundMethod})</span>
@@ -672,7 +672,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         )}
 
         {/* Footer Notice */}
-        <div className="pt-6 border-t border-slate-100 text-center font-mono text-[10px] text-slate-400">
+        <div className="pt-6 border-t border-card-border text-center font-mono text-[10px] text-text-muted">
           Thank you for choosing neverbe.! For support queries, contact info@neverbe.lk
         </div>
       </div>

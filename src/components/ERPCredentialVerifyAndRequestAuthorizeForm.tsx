@@ -79,16 +79,16 @@ export default function ERPCredentialVerifyAndRequestAuthorizeForm({
       zIndex={3000}
       className="[&_.ant-modal-content]:!rounded-3xl [&_.ant-modal-content]:!p-0 overflow-hidden"
     >
-      <div className="border-b border-gray-100 bg-gray-50/50 p-6">
+      <div className="border-b border-card-border bg-surface/50 p-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600">
             <IconLock size={22} />
           </div>
           <div>
-            <h3 className="text-lg font-black text-gray-900 leading-tight">
+            <h3 className="text-lg font-black text-text-main leading-tight">
               {title}
             </h3>
-            <p className="text-xs text-gray-400 font-bold uppercase tracking-wider mt-0.5">
+            <p className="text-xs text-text-muted font-bold uppercase tracking-wider mt-0.5">
               Access Authorization Required
             </p>
           </div>
@@ -96,12 +96,12 @@ export default function ERPCredentialVerifyAndRequestAuthorizeForm({
       </div>
 
       <div className="p-6 space-y-4">
-        <p className="text-sm text-gray-600 font-medium">
+        <p className="text-sm text-text-sub font-medium">
           {description}
         </p>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest ml-1">
             Username or Email
           </label>
           <Input
@@ -110,13 +110,13 @@ export default function ERPCredentialVerifyAndRequestAuthorizeForm({
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="admin or admin@neverbe.com"
-            prefix={<IconUser size={18} className="text-gray-400 mr-2" />}
-            className="h-12 rounded-xl border-gray-200"
+            prefix={<IconUser size={18} className="text-text-muted mr-2" />}
+            className="h-12 rounded-xl border-card-border"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">
+          <label className="text-[10px] font-bold text-text-muted uppercase tracking-widest ml-1">
             Password
           </label>
           <Input.Password
@@ -124,20 +124,20 @@ export default function ERPCredentialVerifyAndRequestAuthorizeForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="h-12 rounded-xl border-gray-200"
+            className="h-12 rounded-xl border-card-border"
             onKeyDown={(e) => {
               if (e.key === "Enter") handleVerify();
             }}
           />
         </div>
 
-        <div className="flex justify-end gap-3 pt-3 border-t border-gray-50">
+        <div className="flex justify-end gap-3 pt-3 border-t border-card-border">
           <Button
             onClick={() => {
               setPassword("");
               onCancel();
             }}
-            className="h-12 px-6 rounded-xl hover:bg-gray-100 border-transparent text-gray-600 font-semibold"
+            className="h-12 px-6 rounded-xl hover:bg-panel border-transparent text-text-sub font-semibold"
           >
             Cancel
           </Button>

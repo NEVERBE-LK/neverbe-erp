@@ -1,16 +1,35 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* ==========================================================================
+   NEVERBE Tactile Urban Studio — Enterprise Resource Planning (ERP)
+   Light-only ledger palette aligned with web/config/design-tokens.json.
+   ========================================================================== */
 
 @theme {
-  --color-canvas: #f5f5f5;
+  --font-sans:
+    "Instrument Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+  --font-display:
+    "Space Grotesk", "Instrument Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+
+  --color-canvas: #f4f3ef;
+  --color-surface: #f7f6f2;
   --color-card: #ffffff;
-  --color-panel: #ebebeb;
-  --color-card-border: #e5e5e5;
-  --color-text-main: #0a0a0a;
-  --color-text-sub: #525252;
-  --color-brand: #0a0a0a;
+  --color-panel: #eae7df;
+  --color-elevated: #e5e1d6;
+  --color-card-border: #e3dfd5;
+  --color-border-strong: #d4d0c5;
+  --color-text-main: #111210;
+  --color-text-sub: #525049;
+  --color-text-muted: #757268;
+  --color-brand: #183d2b;
+  --color-brand-hover: #112c1f;
+  --color-ink: #111412;
+  --color-ink-surface: #1c1f1c;
 }
 
 html,
@@ -23,12 +42,12 @@ body,
   color-scheme: light;
   background-color: var(--color-canvas);
   color: var(--color-text-main);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Owned Floating Pill Scrollbars */
+/* Custom Studio Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -37,17 +56,17 @@ body,
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(10, 10, 10, 0.16);
+  background: rgba(17, 18, 16, 0.18);
   border-radius: 9999px;
   border: 1px solid transparent;
   background-clip: padding-box;
   transition: background-color 0.2s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(10, 10, 10, 0.35);
+  background: rgba(17, 18, 16, 0.36);
 }
 ::-webkit-scrollbar-thumb:active {
-  background: rgba(10, 10, 10, 0.65);
+  background: rgba(17, 18, 16, 0.65);
 }
 
 @layer utilities {
@@ -55,8 +74,8 @@ body,
     display: none;
   }
   .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   .sidebar-accordion {
@@ -68,27 +87,34 @@ body,
   }
 }
 
-/* Fluid Button Utility Class */
 .btn-fluid-primary {
-  @apply h-12 rounded-xl bg-black text-white hover:bg-neutral-800 text-sm font-bold uppercase tracking-wider shadow-sm border-none transition-all hover:-translate-y-0.5;
+  @apply h-12 rounded-[10px] bg-[#183d2b] text-white hover:bg-[#112c1f] text-sm font-bold tracking-wide shadow-sm border-none transition-colors;
 }
 
-/* Ant Design Global Polish for Sportswear ERP */
-.ant-btn-primary {
-  background: #0a0a0a !important;
-  border-color: #0a0a0a !important;
+/* Ant Design Tactile Urban Studio Global Overrides */
+.ant-btn-primary:not(.ant-btn-dangerous) {
+  background: var(--color-brand) !important;
+  border-color: var(--color-brand) !important;
   color: #ffffff !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
 }
-.ant-btn-primary:hover, .ant-btn-primary:focus {
-  background: #262626 !important;
-  border-color: #262626 !important;
+.ant-btn-primary:not(.ant-btn-dangerous):hover,
+.ant-btn-primary:not(.ant-btn-dangerous):focus {
+  background: var(--color-brand-hover) !important;
+  border-color: var(--color-brand-hover) !important;
+}
+.ant-btn-primary:disabled {
+  background: #d4d0c5 !important;
+  border-color: #d4d0c5 !important;
+  color: #757268 !important;
 }
 
 .ant-modal-content {
-  border-radius: 20px !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--color-card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 48px -12px rgba(17, 18, 16, 0.18) !important;
 }
 
 .ant-modal {
@@ -96,19 +122,65 @@ body,
   margin-inline: auto;
 }
 
+.ant-card {
+  background: #ffffff;
+  border-color: var(--color-card-border);
+  color: var(--color-text-main);
+}
+
 .ant-table-wrapper {
   max-width: 100%;
   overflow-x: auto;
 }
 
+.ant-table-wrapper .ant-table {
+  background: #ffffff !important;
+  color: var(--color-text-main) !important;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--color-surface) !important;
+  color: var(--color-text-sub) !important;
+  border-bottom: 1px solid var(--color-card-border) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  border-bottom: 1px solid var(--color-card-border) !important;
+  color: var(--color-text-main);
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: var(--color-panel) !important;
+}
+
+.ant-switch.ant-switch-checked {
+  background: var(--color-brand) !important;
+}
+
+.ant-pagination .ant-pagination-item-active {
+  background: var(--color-brand) !important;
+  border-color: var(--color-brand) !important;
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: #ffffff !important;
+}
+
+.erp-drawer .ant-drawer-content {
+  background: var(--color-canvas) !important;
+}
 .erp-drawer .ant-drawer-content-wrapper {
   max-width: 100vw !important;
 }
-
 .erp-drawer .ant-drawer-header {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--color-card-border) !important;
   padding: 12px 16px !important;
 }
-
 .erp-drawer .ant-drawer-header-title {
   width: 100%;
 }
@@ -121,7 +193,7 @@ body,
 
   .ant-modal .ant-modal-content {
     padding: 16px !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
   }
 
   .ant-modal .ant-modal-footer {
