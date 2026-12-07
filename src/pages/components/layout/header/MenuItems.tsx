@@ -12,8 +12,6 @@ import {
   IconShield,
   IconMessage2,
   IconTruck,
-  IconReceipt,
-  IconBuildingStore,
 } from "@tabler/icons-react";
 import { uniqueId } from "lodash";
 
@@ -186,12 +184,6 @@ const Menuitems = [
         id: uniqueId(),
         title: "Media Management",
         href: "/website/media",
-        permission: "view_website",
-      },
-      {
-        id: uniqueId(),
-        title: "Collections",
-        href: "/website/collections",
         permission: "view_website",
       },
       {

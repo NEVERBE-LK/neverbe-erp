@@ -79,7 +79,6 @@ const RoleEdit = lazy(() => import("@/pages/roles/[id]/page"));
 const Website = lazy(() => import("@/pages/website/page"));
 const MediaManagement = lazy(() => import("@/pages/website/media/page"));
 const Navigation = lazy(() => import("@/pages/website/navigation/page"));
-const Collections = lazy(() => import("@/pages/website/collections/page"));
 
 // Profile & Communications
 const Profile = lazy(() => import("@/pages/profile/page"));
@@ -198,7 +197,7 @@ export default function App() {
           <Route path="website/media" element={withPermission("view_website", <div className="p-4 sm:p-6 max-w-[1440px] mx-auto"><MediaManagement /></div>)} />
           <Route path="website/banner" element={<Navigate to="/website/media" replace />} />
           <Route path="website/navigation" element={withPermission("view_website", <Navigation />)} />
-          <Route path="website/collections" element={withPermission("view_website", <Collections />)} />
+          <Route path="website/collections" element={<Navigate to="/website/media" replace />} />
           <Route path="website/shipping" element={withPermission("view_shipping", <Shipping />)} />
 
           {/* Profile & Communications */}
