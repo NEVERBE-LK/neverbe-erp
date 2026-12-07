@@ -230,7 +230,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
         <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
-          <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+          <div className="p-2 rounded-xl bg-brand/10 text-brand">
             <IconArrowsExchange size={20} />
           </div>
           <div>

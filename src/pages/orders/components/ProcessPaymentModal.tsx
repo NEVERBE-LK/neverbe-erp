@@ -112,7 +112,7 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
         <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
-          <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+          <div className="p-2 rounded-xl bg-brand/10 text-brand">
             <IconCreditCard size={20} />
           </div>
           <div>
@@ -136,23 +136,23 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
       destroyOnClose
     >
       <div className="py-2 space-y-4">
-        <div className="bg-blue-50/60 border border-blue-100 rounded-2xl p-4 flex flex-col gap-2">
+        <div className="bg-surface border border-card-border rounded-2xl p-4 flex flex-col gap-2">
           <div className="flex justify-between items-center">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-xl bg-blue-100 text-blue-700">
+              <div className="p-2.5 rounded-xl bg-brand/10 text-brand">
                 <IconCoin size={22} />
               </div>
               <div>
-                <span className="text-[10px] font-bold text-blue-900 uppercase tracking-wider block">
+                <span className="text-[10px] font-bold text-text-main uppercase tracking-wider block">
                   Balance Due ({order.paymentStatus || "Pending"})
                 </span>
-                <span className="text-xs text-blue-600 font-mono">
+                <span className="text-xs text-brand font-mono">
                   Total: Rs. {(order.total || 0).toLocaleString("en-LK", { minimumFractionDigits: 2 })} • Paid: Rs.{" "}
                   {paidSoFar.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
                 </span>
               </div>
             </div>
-            <span className="text-xl font-bold font-mono text-blue-700">
+            <span className="text-xl font-bold font-mono text-brand">
               Rs. {remainingDue.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
             </span>
           </div>

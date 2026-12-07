@@ -56,10 +56,10 @@ const S = StyleSheet.create({
     paddingBottom: 42,
     paddingHorizontal: 0,
     backgroundColor: "#ffffff",
-    color: "#0f172a",
+    color: "#111412",
   },
   headerBand: {
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingHorizontal: 32,
     paddingVertical: 18,
     flexDirection: "row",
@@ -83,7 +83,7 @@ const S = StyleSheet.create({
     letterSpacing: 0.6,
   },
   companyTagline: {
-    color: "#94a3b8",
+    color: "#757268",
     fontSize: 7.5,
     marginTop: 2,
   },
@@ -98,13 +98,13 @@ const S = StyleSheet.create({
     letterSpacing: 0.5,
   },
   periodText: {
-    color: "#cbd5e1",
+    color: "#d4d0c5",
     fontSize: 8,
     fontFamily: "Helvetica-Bold",
     marginTop: 3,
   },
   accentStripe: {
-    backgroundColor: "#16a34a",
+    backgroundColor: "#183d2b",
     height: 3,
   },
   content: {
@@ -115,23 +115,23 @@ const S = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 5,
     paddingHorizontal: 12,
     paddingVertical: 7,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   metaLabel: {
     fontSize: 7.5,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
   },
   metaValue: {
     fontSize: 8,
-    color: "#0f172a",
+    color: "#111412",
     fontFamily: "Helvetica-Bold",
   },
   kpiGrid: {
@@ -144,19 +144,19 @@ const S = StyleSheet.create({
   },
   kpiCard: {
     flex: 1,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 5,
     padding: 8,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   kpiHighlightCard: {
-    backgroundColor: "#f0fdf4",
-    borderColor: "#bbf7d0",
+    backgroundColor: "#eef4f0",
+    borderColor: "#b8d4c3",
   },
   kpiTitle: {
     fontSize: 6.5,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
     marginBottom: 3,
@@ -164,11 +164,11 @@ const S = StyleSheet.create({
   kpiValue: {
     fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   kpiSub: {
     fontSize: 6.5,
-    color: "#15803d",
+    color: "#183d2b",
     fontFamily: "Helvetica-Bold",
     marginTop: 2,
   },
@@ -179,16 +179,16 @@ const S = StyleSheet.create({
   },
   chartBox: {
     flex: 1,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 5,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
     padding: 7,
   },
   chartTitle: {
     fontSize: 7.5,
     fontFamily: "Helvetica-Bold",
-    color: "#334155",
+    color: "#525049",
     textTransform: "uppercase",
     marginBottom: 4,
   },
@@ -200,7 +200,7 @@ const S = StyleSheet.create({
   sectionHeading: {
     fontSize: 9,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
     textTransform: "uppercase",
     letterSpacing: 0.4,
     marginBottom: 6,
@@ -208,13 +208,13 @@ const S = StyleSheet.create({
   table: {
     width: "100%",
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
     borderRadius: 4,
     overflow: "hidden",
   },
   thead: {
     flexDirection: "row",
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
@@ -229,30 +229,30 @@ const S = StyleSheet.create({
     paddingVertical: 5,
     paddingHorizontal: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#f1f5f9",
+    borderBottomColor: "#eae7df",
   },
   trAlt: {
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
   },
   trTotal: {
     flexDirection: "row",
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
   td: {
     fontSize: 7.5,
-    color: "#334155",
+    color: "#525049",
   },
   tdBold: {
     fontSize: 7.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   tdGreen: {
     fontSize: 7.5,
     fontFamily: "Helvetica-Bold",
-    color: "#15803d",
+    color: "#183d2b",
   },
   tdRed: {
     fontSize: 7.5,
@@ -283,12 +283,12 @@ const S = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     borderTopWidth: 1,
-    borderTopColor: "#e2e8f0",
+    borderTopColor: "#e3dfd5",
     paddingTop: 6,
   },
   footerText: {
     fontSize: 7,
-    color: "#94a3b8",
+    color: "#757268",
   },
 });
 
@@ -371,7 +371,7 @@ export const DailySalesPDFDocument: React.FC<DailySalesPDFDocumentProps> = ({
                 <Text
                   style={[
                     S.kpiValue,
-                    { color: summary.totalGrossProfit >= 0 ? "#15803d" : "#b91c1c" },
+                    { color: summary.totalGrossProfit >= 0 ? "#183d2b" : "#b91c1c" },
                   ]}
                 >
                   Rs {fmt(summary.totalGrossProfit)}

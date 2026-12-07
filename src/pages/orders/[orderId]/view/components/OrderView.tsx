@@ -392,8 +392,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       ? [
           {
             key: "record-payment",
-            icon: <IconCreditCard size={14} className="text-blue-600" />,
-            label: <span className="font-semibold text-blue-600">Record Payment</span>,
+            icon: <IconCreditCard size={14} className="text-brand" />,
+            label: <span className="font-semibold text-brand">Record Payment</span>,
             onClick: () => setIsProcessPaymentOpen(true),
           },
         ]
@@ -416,8 +416,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       ? [
           {
             key: "exchange",
-            icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
-            label: <span className="font-semibold text-indigo-600">Process Exchange</span>,
+            icon: <IconArrowsExchange size={14} className="text-brand" />,
+            label: <span className="font-semibold text-brand">Process Exchange</span>,
             onClick: () => setIsProcessExchangeOpen(true),
           },
         ]
@@ -617,7 +617,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
               <AntButton
                 icon={<IconCreditCard size={15} />}
                 onClick={() => setIsProcessPaymentOpen(true)}
-                className="hidden lg:inline-flex h-9 px-3.5 rounded-xl border-blue-300 bg-blue-50 text-blue-700 font-bold text-xs"
+                className="hidden lg:inline-flex h-9 px-3.5 rounded-xl border-brand/30 bg-brand/10 text-brand font-bold text-xs"
               >
                 Record Payment
               </AntButton>
@@ -884,7 +884,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   size="small"
                   icon={<IconCreditCard size={13} />}
                   onClick={() => setIsProcessPaymentOpen(true)}
-                  className="rounded-lg font-bold text-[11px] font-mono border-blue-200 bg-blue-50 text-blue-700"
+                  className="rounded-lg font-bold text-[11px] font-mono border-brand/25 bg-brand/10 text-brand"
                 >
                   Record Payment
                 </AntButton>
@@ -916,7 +916,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   <span>Original Invoice Total</span>
                   <span>{formatLKR(order?.total || 0)}</span>
                 </div>
-                <div className="flex justify-between gap-2 text-blue-600 font-bold">
+                <div className="flex justify-between gap-2 text-brand font-bold">
                   <span>Paid Amount</span>
                   <span>{formatLKR(paidAmount)}</span>
                 </div>

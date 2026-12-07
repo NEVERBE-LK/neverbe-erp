@@ -274,8 +274,8 @@ interface PnLFilterValues {
           label: "Total Revenue",
           value: report.revenue.totalRevenue,
           icon: <IconCoin size={18} />,
-          color: "text-blue-600",
-          bg: "bg-blue-50",
+          color: "text-brand",
+          bg: "bg-brand/10",
           margin: null,
         },
         {

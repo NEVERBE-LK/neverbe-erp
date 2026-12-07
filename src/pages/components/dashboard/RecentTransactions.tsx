@@ -101,10 +101,10 @@ const RecentTransactions = () => {
                 items={orders.map((order) => ({
                   color:
                     order.paymentStatus === "Paid"
-                      ? "green"
+                      ? "#183d2b"
                       : order.paymentStatus === "Failed"
-                        ? "red"
-                        : "gray",
+                        ? "#dc2626"
+                        : "#757268",
                   children: (
                     <div className="pb-4">
                       <div className="flex justify-between items-center mb-1">

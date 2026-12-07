@@ -17,10 +17,10 @@ const S = StyleSheet.create({
     paddingBottom: 42,
     paddingHorizontal: 0,
     backgroundColor: "#ffffff",
-    color: "#0f172a",
+    color: "#111412",
   },
   headerBand: {
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingHorizontal: 36,
     paddingVertical: 18,
     flexDirection: "row",
@@ -44,7 +44,7 @@ const S = StyleSheet.create({
     letterSpacing: 0.6,
   },
   companyTagline: {
-    color: "#94a3b8",
+    color: "#757268",
     fontSize: 8,
     marginTop: 2,
   },
@@ -59,13 +59,13 @@ const S = StyleSheet.create({
     textTransform: "uppercase",
   },
   periodText: {
-    color: "#cbd5e1",
+    color: "#d4d0c5",
     fontSize: 8,
     marginTop: 3,
     fontFamily: "Helvetica-Bold",
   },
   accentStripe: {
-    backgroundColor: "#16a34a",
+    backgroundColor: "#183d2b",
     height: 3,
   },
   content: {
@@ -76,23 +76,23 @@ const S = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 6,
     paddingHorizontal: 14,
     paddingVertical: 8,
     marginBottom: 14,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   metaLabel: {
     fontSize: 8,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
   },
   metaValue: {
     fontSize: 8.5,
-    color: "#0f172a",
+    color: "#111412",
     fontFamily: "Helvetica-Bold",
   },
   kpiRow: {
@@ -102,15 +102,15 @@ const S = StyleSheet.create({
   },
   kpiCard: {
     flex: 1,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 6,
     padding: 9,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   kpiTitle: {
     fontSize: 6.8,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
     marginBottom: 4,
@@ -118,11 +118,11 @@ const S = StyleSheet.create({
   kpiValue: {
     fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   kpiSub: {
     fontSize: 7,
-    color: "#15803d",
+    color: "#183d2b",
     marginTop: 2,
     fontFamily: "Helvetica-Bold",
   },
@@ -131,7 +131,7 @@ const S = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitleRow: {
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingHorizontal: 10,
     paddingVertical: 5.5,
     borderRadius: 4,
@@ -154,26 +154,26 @@ const S = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4.5,
     borderBottomWidth: 1,
-    borderBottomColor: "#f1f5f9",
+    borderBottomColor: "#eae7df",
   },
   rowAlt: {
-    backgroundColor: "#fafafa",
+    backgroundColor: "#f7f6f2",
   },
   rowSubtotal: {
-    backgroundColor: "#f1f5f9",
+    backgroundColor: "#eae7df",
     borderBottomWidth: 1,
-    borderBottomColor: "#cbd5e1",
+    borderBottomColor: "#d4d0c5",
   },
   rowHighlight: {
-    backgroundColor: "#f0fdf4",
+    backgroundColor: "#eef4f0",
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: "#bbf7d0",
+    borderColor: "#b8d4c3",
     paddingVertical: 6,
     marginBottom: 10,
   },
   rowTotal: {
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     borderRadius: 4,
     paddingVertical: 7.5,
     marginTop: 4,
@@ -191,17 +191,17 @@ const S = StyleSheet.create({
   },
   cellLabel: {
     fontSize: 8.5,
-    color: "#334155",
+    color: "#525049",
   },
   cellLabelIndent: {
     fontSize: 8.5,
-    color: "#475569",
+    color: "#525049",
     paddingLeft: 10,
   },
   cellLabelBold: {
     fontSize: 8.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   cellLabelTotal: {
     fontSize: 9.5,
@@ -211,11 +211,11 @@ const S = StyleSheet.create({
   cellValue: {
     fontSize: 8.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   cellPct: {
     fontSize: 8,
-    color: "#64748b",
+    color: "#757268",
   },
   cellValueTotal: {
     fontSize: 10.5,
@@ -231,12 +231,12 @@ const S = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     borderTopWidth: 1,
-    borderTopColor: "#e2e8f0",
+    borderTopColor: "#e3dfd5",
     paddingTop: 6,
   },
   footerText: {
     fontSize: 7,
-    color: "#94a3b8",
+    color: "#757268",
   },
 });
 
@@ -354,8 +354,8 @@ export const PNLPDFDocument: React.FC<PNLPDFDocumentProps> = ({
               style={[
                 S.kpiCard,
                 {
-                  backgroundColor: report.netProfit >= 0 ? "#f0fdf4" : "#fef2f2",
-                  borderColor: report.netProfit >= 0 ? "#bbf7d0" : "#fecaca",
+                  backgroundColor: report.netProfit >= 0 ? "#eef4f0" : "#fef2f2",
+                  borderColor: report.netProfit >= 0 ? "#b8d4c3" : "#fecaca",
                 },
               ]}
             >
@@ -363,7 +363,7 @@ export const PNLPDFDocument: React.FC<PNLPDFDocumentProps> = ({
               <Text
                 style={[
                   S.kpiValue,
-                  { color: report.netProfit >= 0 ? "#15803d" : "#b91c1c" },
+                  { color: report.netProfit >= 0 ? "#183d2b" : "#b91c1c" },
                 ]}
               >
                 Rs {fmt(report.netProfit)}
@@ -371,7 +371,7 @@ export const PNLPDFDocument: React.FC<PNLPDFDocumentProps> = ({
               <Text
                 style={[
                   S.kpiSub,
-                  { color: report.netProfit >= 0 ? "#15803d" : "#b91c1c" },
+                  { color: report.netProfit >= 0 ? "#183d2b" : "#b91c1c" },
                 ]}
               >
                 {report.netProfitMargin.toFixed(1)}% Margin
@@ -456,7 +456,7 @@ export const PNLPDFDocument: React.FC<PNLPDFDocumentProps> = ({
               style={[
                 S.cellValue,
                 S.cellAmountCol,
-                { color: report.grossProfit >= 0 ? "#15803d" : "#b91c1c", fontSize: 9.5 },
+                { color: report.grossProfit >= 0 ? "#183d2b" : "#b91c1c", fontSize: 9.5 },
               ]}
             >
               Rs {fmt(report.grossProfit)}
@@ -542,7 +542,7 @@ export const PNLPDFDocument: React.FC<PNLPDFDocumentProps> = ({
             >
               Rs {fmt(report.netProfit)}
             </Text>
-            <Text style={[S.cellPct, S.cellPctCol, { color: "#cbd5e1" }]}>
+            <Text style={[S.cellPct, S.cellPctCol, { color: "#d4d0c5" }]}>
               {report.netProfitMargin.toFixed(1)}%
             </Text>
           </View>

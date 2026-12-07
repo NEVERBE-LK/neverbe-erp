@@ -443,8 +443,8 @@ const OrdersPage = () => {
         ? [
             {
               key: "mark-fee-paid",
-              icon: <IconShieldCheck size={14} className="text-blue-600" />,
-              label: <span className="font-bold text-blue-600">Mark Prepaid Fee Paid</span>,
+              icon: <IconShieldCheck size={14} className="text-brand" />,
+              label: <span className="font-bold text-brand">Mark Prepaid Fee Paid</span>,
               onClick: async () => {
                 try {
                   await recordOrderPaymentAction(order.orderId, {
@@ -468,8 +468,8 @@ const OrdersPage = () => {
         ? [
             {
               key: "confirm-order",
-              icon: <IconCheck size={14} className="text-blue-600" />,
-              label: <span className="font-bold text-blue-600">Confirm Order</span>,
+              icon: <IconCheck size={14} className="text-brand" />,
+              label: <span className="font-bold text-brand">Confirm Order</span>,
               onClick: async () => {
                 try {
                   await confirmOrderAction(order.orderId, {
@@ -542,8 +542,8 @@ const OrdersPage = () => {
         ? [
             {
               key: "process-payment",
-              icon: <IconCreditCard size={14} className="text-blue-600" />,
-              label: <span className="font-bold text-blue-600">Record Payment</span>,
+              icon: <IconCreditCard size={14} className="text-brand" />,
+              label: <span className="font-bold text-brand">Record Payment</span>,
               onClick: () => {
                 setSelectedOrderForPayment(order);
                 setIsProcessPaymentOpen(true);
@@ -572,8 +572,8 @@ const OrdersPage = () => {
         ? [
             {
               key: "process-exchange",
-              icon: <IconArrowsExchange size={14} className="text-indigo-600" />,
-              label: <span className="font-bold text-indigo-600">Process Exchange</span>,
+              icon: <IconArrowsExchange size={14} className="text-brand" />,
+              label: <span className="font-bold text-brand">Process Exchange</span>,
               onClick: () => {
                 setSelectedOrderForAction(order);
                 setIsProcessExchangeOpen(true);
@@ -605,7 +605,7 @@ const OrdersPage = () => {
               ? [
                   {
                     key: "edit-customer",
-                    icon: <IconUser size={14} className="text-blue-600" />,
+                    icon: <IconUser size={14} className="text-brand" />,
                     label: <span className="font-semibold">Edit Customer</span>,
                     onClick: () => {
                       setSelectedOrderForEditCustomer(order);
@@ -618,7 +618,7 @@ const OrdersPage = () => {
               ? [
                   {
                     key: "edit-items",
-                    icon: <IconPackage size={14} className="text-indigo-600" />,
+                    icon: <IconPackage size={14} className="text-brand" />,
                     label: <span className="font-semibold">Edit Items</span>,
                     onClick: () => {
                       setSelectedOrderForEditItems(order);
@@ -696,7 +696,7 @@ const OrdersPage = () => {
               <button
                 type="button"
                 onClick={() => navigate(`/orders/${order.orderId}/view`)}
-                className="font-mono font-bold text-text-main hover:text-blue-600 text-xs bg-transparent border-none p-0 cursor-pointer text-left"
+                className="font-mono font-bold text-text-main hover:text-brand text-xs bg-transparent border-none p-0 cursor-pointer text-left"
               >
                 #{order.orderId}
               </button>
@@ -954,7 +954,7 @@ const OrdersPage = () => {
         {/* Dual-Mode Order List: Desktop Table (lg+) + Mobile Cards (< lg) */}
         <Spinner spinning={isLoading || isBulkLoading}>
           {/* Desktop Table */}
-          <div className="hidden lg:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
+          <div className="hidden lg:block bg-card border border-card-border rounded-2xl shadow-xs overflow-hidden [&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               rowSelection={
                 isProcessingView || isPaymentPendingView
@@ -1016,7 +1016,7 @@ const OrdersPage = () => {
                             <button
                               type="button"
                               onClick={() => navigate(`/orders/${order.orderId}/view`)}
-                              className="font-mono font-extrabold text-sm text-text-main hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer"
+                              className="font-mono font-extrabold text-sm text-text-main hover:text-brand bg-transparent border-none p-0 cursor-pointer"
                             >
                               #{order.orderId}
                             </button>

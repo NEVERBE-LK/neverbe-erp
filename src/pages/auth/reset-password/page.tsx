@@ -368,7 +368,7 @@ const ResetPassword = () => {
 
           {step === "success" && (
             <div className="text-center space-y-6 py-4">
-              <div className="w-20 h-20 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+              <div className="w-20 h-20 bg-brand/10 text-brand rounded-full flex items-center justify-center mx-auto shadow-inner">
                 <IconCheck size={40} stroke={3} />
               </div>
               <div className="space-y-2">

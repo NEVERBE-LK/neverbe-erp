@@ -164,7 +164,7 @@ const SpammersPage = () => {
           )}
           {record.email && (
             <span className="text-xs text-text-sub flex items-center gap-1.5">
-              <IconMail size={13} className="text-blue-500 shrink-0" />
+              <IconMail size={13} className="text-brand shrink-0" />
               {record.email}
             </span>
           )}
@@ -333,7 +333,7 @@ const SpammersPage = () => {
                   );
                 },
               }}
-              className="[&_.ant-table]:bg-card [&_.ant-table]:[&_.ant-table-thead>tr>th]:bg-surface [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:text-[11px] [&_.ant-table-thead>tr>th]:font-bold [&_.ant-table-thead>tr>th]:uppercase [&_.ant-table-thead>tr>th]:tracking-wider [&_.ant-table-thead>tr>th]:text-text-sub"
+              className="[&_.ant-table]:bg-card [&_.ant-table-thead>tr>th]:bg-surface [&_.ant-table-thead>tr>th]:text-[11px] [&_.ant-table-thead>tr>th]:font-bold [&_.ant-table-thead>tr>th]:uppercase [&_.ant-table-thead>tr>th]:tracking-wider [&_.ant-table-thead>tr>th]:text-text-sub"
             />
           )}
         </div>

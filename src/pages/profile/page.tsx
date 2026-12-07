@@ -170,7 +170,7 @@ const ProfilePage = () => {
         {/* PREMIUM HEADER */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-6 gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-1.5 h-10 bg-green-600 rounded-full" />
+            <div className="w-1.5 h-10 bg-brand rounded-full" />
             <div className="flex flex-col">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-text-muted leading-none mb-1">
                 Account Settings
@@ -196,7 +196,7 @@ const ProfilePage = () => {
               <Card className="text-center" bordered>
                 <div className="relative inline-block mb-6">
                   <div className="w-32 h-32 rounded-full overflow-hidden border-4 border-card-border p-1 mx-auto">
-                    <div className="w-full h-full rounded-full overflow-hidden relative bg-green-600">
+                    <div className="w-full h-full rounded-full overflow-hidden relative bg-brand">
                       {currentUser.photoURL ? (
                         <img
                           src={currentUser.photoURL}

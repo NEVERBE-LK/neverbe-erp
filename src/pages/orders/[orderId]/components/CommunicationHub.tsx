@@ -249,7 +249,7 @@ const CommunicationHub: React.FC<CommunicationHubProps> = ({
         <div className="p-4 sm:p-6 flex flex-col min-w-0">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="p-2 bg-blue-50 text-blue-600 rounded-xl shrink-0">
+              <div className="p-2 bg-brand/10 text-brand rounded-xl shrink-0">
                 <IconHistory size={20} />
               </div>
               <div className="min-w-0">
@@ -297,7 +297,7 @@ const CommunicationHub: React.FC<CommunicationHubProps> = ({
                   >
                     <div className="flex justify-between items-center gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className={`p-1.5 rounded-lg text-xs shrink-0 ${isSms ? "bg-emerald-50 text-emerald-600" : "bg-blue-50 text-blue-600"}`}>
+                        <span className={`p-1.5 rounded-lg text-xs shrink-0 ${isSms ? "bg-emerald-50 text-emerald-600" : "bg-brand/10 text-brand"}`}>
                           {isSms ? <IconMessage2 size={13} /> : <IconMail size={13} />}
                         </span>
                         <span className="text-[10px] font-black uppercase tracking-wider text-text-main truncate">

@@ -631,7 +631,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             )}
 
             {effectivePaidAmount > 0 && (
-              <div className="pt-1 flex justify-between text-xs font-bold text-blue-700">
+              <div className="pt-1 flex justify-between text-xs font-bold text-brand">
                 <span className="uppercase">Paid Amount</span>
                 <span>Rs {effectivePaidAmount.toLocaleString()}</span>
               </div>
@@ -663,7 +663,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
               </div>
             ))}
             {(order.exchanges || []).map((ex) => (
-              <div key={ex.id} className="flex justify-between text-indigo-700">
+              <div key={ex.id} className="flex justify-between text-brand">
                 <span>Exchange {ex.id}</span>
                 <span>{ex.priceDifference >= 0 ? `+Rs ${ex.priceDifference.toLocaleString()}` : `-Rs ${Math.abs(ex.priceDifference).toLocaleString()}`}</span>
               </div>

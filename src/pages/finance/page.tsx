@@ -221,12 +221,12 @@ const FinanceDashboard = () => {
               <Statistic
                 title={<span className="text-xs font-semibold text-text-sub uppercase font-mono">Monthly Expenses</span>}
                 value={cards.monthlyExpenses}
-                prefix={<IconWallet size={18} className="mr-2 text-blue-500" />}
+                prefix={<IconWallet size={18} className="mr-2 text-brand" />}
                 formatter={(val) => `Rs ${val.toLocaleString()}`}
                 valueStyle={{ fontSize: "1.25rem", fontWeight: "700" }}
               />
               <div className="mt-2">
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-blue-700 font-mono">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand/10 text-brand font-mono">
                   This Month
                 </span>
               </div>
@@ -329,7 +329,7 @@ const FinanceDashboard = () => {
             </a>
           }
         >
-          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:[&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-thead>tr>th]:[&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr]:[&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:[&_.ant-table-tbody>tr>td]:!py-3.5">
+          <div className="[&_.ant-table]:!bg-transparent [&_.ant-table-thead>tr>th]:!bg-surface/80 [&_.ant-table-thead>tr>th]:!text-text-sub [&_.ant-table-thead>tr>th]:!font-bold [&_.ant-table-thead>tr>th]:!text-[11px] [&_.ant-table-thead>tr>th]:!uppercase [&_.ant-table-thead>tr>th]:!tracking-wider [&_.ant-table-thead>tr>th]:!border-b [&_.ant-table-thead>tr>th]:!border-card-border [&_.ant-table-tbody>tr]:hover:!bg-surface/60 [&_.ant-table-tbody>tr>td]:!border-b [&_.ant-table-tbody>tr>td]:!border-card-border [&_.ant-table-tbody>tr>td]:!py-3.5">
             <Table
               scroll={{ x: 800 }}
               columns={transactionColumns}

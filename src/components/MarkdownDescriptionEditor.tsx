@@ -119,7 +119,7 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
   ];
 
   return (
-    <div className="border border-border-strong rounded-lg overflow-hidden focus-within:border-blue-500 transition-colors">
+    <div className="border border-border-strong rounded-lg overflow-hidden focus-within:border-brand transition-colors">
       {/* Toolbar */}
       <div className="flex items-center gap-1 px-2 py-1.5 bg-surface border-b border-card-border">
         {toolbarButtons.map((btn) => (
@@ -146,7 +146,7 @@ const MarkdownDescriptionEditor: React.FC<MarkdownDescriptionEditorProps> = ({
           icon={generating ? <Spin size="small" /> : <IconSparkles size={13} />}
           onClick={handleGenerateAI}
           disabled={disabled || generating}
-          className="flex items-center gap-1 text-xs font-black uppercase tracking-widest bg-green-600 hover:bg-green-700 border-none shadow-lg shadow-green-100 h-8 px-4 rounded-xl transition-all hover:scale-[1.02]"
+          className="flex items-center gap-1 text-xs font-black uppercase tracking-widest bg-brand hover:bg-brand-hover border-none shadow-xs h-8 px-4 rounded-xl transition-all hover:scale-[1.02]"
         >
           {generating ? "ORCHESTRATING..." : "Smart Generate"}
         </Button>

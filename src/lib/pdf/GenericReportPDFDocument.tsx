@@ -59,10 +59,10 @@ const S = StyleSheet.create({
     paddingBottom: 42,
     paddingHorizontal: 0,
     backgroundColor: "#ffffff",
-    color: "#0f172a",
+    color: "#111412",
   },
   headerBand: {
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingHorizontal: 28,
     paddingVertical: 16,
     flexDirection: "row",
@@ -86,7 +86,7 @@ const S = StyleSheet.create({
     letterSpacing: 0.6,
   },
   companyTagline: {
-    color: "#94a3b8",
+    color: "#757268",
     fontSize: 7.5,
     marginTop: 2,
   },
@@ -101,13 +101,13 @@ const S = StyleSheet.create({
     letterSpacing: 0.5,
   },
   periodText: {
-    color: "#cbd5e1",
+    color: "#d4d0c5",
     fontSize: 8,
     fontFamily: "Helvetica-Bold",
     marginTop: 3,
   },
   accentStripe: {
-    backgroundColor: "#16a34a",
+    backgroundColor: "#183d2b",
     height: 3,
   },
   content: {
@@ -120,23 +120,23 @@ const S = StyleSheet.create({
     alignItems: "center",
     flexWrap: "wrap",
     gap: 8,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 5,
     paddingHorizontal: 10,
     paddingVertical: 6,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   metaLabel: {
     fontSize: 7.5,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
   },
   metaValue: {
     fontSize: 8,
-    color: "#0f172a",
+    color: "#111412",
     fontFamily: "Helvetica-Bold",
   },
   kpiGrid: {
@@ -149,15 +149,15 @@ const S = StyleSheet.create({
   },
   kpiCard: {
     flex: 1,
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
     borderRadius: 5,
     padding: 7,
     borderWidth: 1,
-    borderColor: "#e2e8f0",
+    borderColor: "#e3dfd5",
   },
   kpiTitle: {
     fontSize: 6.8,
-    color: "#64748b",
+    color: "#757268",
     textTransform: "uppercase",
     fontFamily: "Helvetica-Bold",
     marginBottom: 2,
@@ -165,32 +165,32 @@ const S = StyleSheet.create({
   kpiValue: {
     fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
   },
   kpiSub: {
     fontSize: 6.8,
-    color: "#64748b",
+    color: "#757268",
     marginTop: 2,
   },
   sectionHeading: {
     fontSize: 8,
     fontFamily: "Helvetica-Bold",
     textTransform: "uppercase",
-    color: "#0f172a",
+    color: "#111412",
     letterSpacing: 0.4,
     marginBottom: 5,
     marginTop: 4,
   },
   table: {
     borderWidth: 1,
-    borderColor: "#cbd5e1",
+    borderColor: "#d4d0c5",
     borderRadius: 4,
     overflow: "hidden",
     marginBottom: 12,
   },
   thead: {
     flexDirection: "row",
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingVertical: 5.5,
     paddingHorizontal: 7,
   },
@@ -206,32 +206,32 @@ const S = StyleSheet.create({
     paddingVertical: 4.5,
     paddingHorizontal: 7,
     borderBottomWidth: 1,
-    borderBottomColor: "#f1f5f9",
+    borderBottomColor: "#eae7df",
   },
   trAlt: {
-    backgroundColor: "#f8fafc",
+    backgroundColor: "#f7f6f2",
   },
   trTotal: {
     flexDirection: "row",
-    backgroundColor: "#0f172a",
+    backgroundColor: "#111412",
     paddingVertical: 5.5,
     paddingHorizontal: 7,
   },
   td: {
     fontSize: 7.2,
-    color: "#334155",
+    color: "#525049",
     paddingRight: 4,
   },
   tdBold: {
     fontSize: 7.2,
     fontFamily: "Helvetica-Bold",
-    color: "#0f172a",
+    color: "#111412",
     paddingRight: 4,
   },
   tdGreen: {
     fontSize: 7.2,
     fontFamily: "Helvetica-Bold",
-    color: "#15803d",
+    color: "#183d2b",
     paddingRight: 4,
   },
   tdRed: {
@@ -250,7 +250,7 @@ const S = StyleSheet.create({
     paddingVertical: 14,
     textAlign: "center",
     fontSize: 8,
-    color: "#64748b",
+    color: "#757268",
   },
   footer: {
     position: "absolute",
@@ -261,12 +261,12 @@ const S = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     borderTopWidth: 1,
-    borderTopColor: "#e2e8f0",
+    borderTopColor: "#e3dfd5",
     paddingTop: 5,
   },
   footerText: {
     fontSize: 7,
-    color: "#94a3b8",
+    color: "#757268",
   },
 });
 
@@ -425,7 +425,7 @@ export const GenericReportPDFDocument: React.FC<
                         style={[
                           S.kpiValue,
                           card.tone === "positive"
-                            ? { color: "#15803d" }
+                            ? { color: "#183d2b" }
                             : card.tone === "negative"
                               ? { color: "#b91c1c" }
                               : {},

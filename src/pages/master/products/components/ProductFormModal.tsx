@@ -516,7 +516,7 @@ const ProductFormModal: React.FC<ProductFormModalProps> = ({
                 key: "3",
                 label: "Categorization Details",
                 children: (
-                  <div className="bg-blue-50/30 p-6 rounded-xl border border-blue-100/50 my-2">
+                  <div className="bg-surface p-6 rounded-xl border border-card-border my-2">
                     <div className="flex justify-between items-center mb-6">
                       <span className="text-xs font-bold text-text-sub uppercase tracking-wider font-mono">
                         Target Attributes & Demographics

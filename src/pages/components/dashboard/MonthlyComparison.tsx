@@ -119,7 +119,8 @@ const MonthlyComparison = () => {
                   <span
                     className={`text-xs font-semibold px-2 py-0.5 rounded-full flex items-center gap-1 ${
                       isPositive 
-                        ? "bg-emerald-50 text-emerald-700"                        : "bg-rose-50 text-rose-700"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-rose-50 text-rose-700"
                     }`}
                   >
                     {isPositive ? (

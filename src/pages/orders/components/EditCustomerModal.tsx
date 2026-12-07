@@ -103,7 +103,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
       style={{ maxWidth: "calc(100vw - 24px)" }}
       title={
         <div className="flex items-center gap-2.5 text-base font-bold text-text-main pb-2 border-b border-card-border">
-          <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+          <div className="p-2 rounded-xl bg-brand/10 text-brand">
             <IconUser size={20} />
           </div>
           <div>
@@ -127,7 +127,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
           {/* Section 1: Customer Profile */}
           <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
             <div className="flex items-center gap-2 pb-2 border-b border-card-border/60">
-              <IconUser size={16} className="text-blue-600" />
+              <IconUser size={16} className="text-brand" />
               <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
                 Customer Details
               </span>
@@ -177,7 +177,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
           <div className="bg-surface border border-card-border/80 rounded-2xl p-4 space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-card-border/60">
               <div className="flex items-center gap-2">
-                <IconMapPin size={16} className="text-blue-600" />
+                <IconMapPin size={16} className="text-brand" />
                 <span className="text-xs font-bold text-text-main uppercase tracking-wider font-mono">
                   Billing Address
                 </span>
@@ -187,7 +187,7 @@ export const EditCustomerModal: React.FC<EditCustomerModalProps> = ({
                 size="small"
                 icon={<IconCopy size={13} />}
                 onClick={handleCopyBillingToShipping}
-                className="text-xs font-semibold text-blue-600 hover:text-blue-700 h-7 px-2 cursor-pointer"
+                className="text-xs font-semibold text-brand hover:text-brand-hover h-7 px-2 cursor-pointer"
               >
                 Copy to Shipping
               </Button>

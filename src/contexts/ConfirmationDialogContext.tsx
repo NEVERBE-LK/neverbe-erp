@@ -43,7 +43,7 @@ export const ConfirmationDialogProvider = ({
       variant = "default",
     } = options;
 
-    let icon = <IconInfoCircle size={24} className="text-blue-500" />;
+    let icon = <IconInfoCircle size={24} className="text-brand" />;
     let okType: "primary" | "danger" | "dashed" | "link" | "text" | "default" =
       "primary";
     let okButtonProps = {};
