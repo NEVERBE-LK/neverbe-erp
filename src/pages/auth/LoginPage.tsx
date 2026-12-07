@@ -76,7 +76,7 @@ const Login = () => {
           <div className="relative z-10 flex flex-col justify-between p-12 w-full">
             {/* Top — Logo */}
             <div className="flex items-center gap-3">
-              <BrandLogo variant="short" className="h-6 w-auto text-white" />
+              <BrandLogo variant="short" tone="light" className="h-6 w-auto" />
               <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest bg-white text-black font-mono">
                 ERP
               </span>
@@ -149,7 +149,7 @@ const Login = () => {
         <div className="flex-1 flex flex-col justify-center items-center px-6 sm:px-12 bg-white dark:bg-[#0a0a0a]">
           {/* Mobile logo (hidden on lg+) */}
           <div className="lg:hidden flex flex-col items-center mb-8">
-            <BrandLogo variant="short" className="h-7 w-auto text-black dark:text-white mb-2.5" />
+            <BrandLogo variant="short" tone="auto" className="h-7 w-auto mb-2.5" />
             <span className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500 font-mono">
               Enterprise Resource Planning
             </span>

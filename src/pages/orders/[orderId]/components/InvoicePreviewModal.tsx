@@ -57,16 +57,23 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       }
 
       // 1. HEADER BRANDING
-      try {
+      const loadBrandImage = async (src: string) => {
         const img = new (window as any).Image();
-        img.src = "/logo.png"; // Requires logo.png in public dir
+        img.src = src;
         await new Promise((res) => {
           img.onload = res;
-          img.onerror = res; 
+          img.onerror = res;
         });
-        doc.addImage(img, "PNG", 14, 12, 12, 12);
+        return img;
+      };
+
+      try {
+        const markImg = await loadBrandImage("/brand/neverbe-mark-black-bg.png");
+        if (markImg.naturalWidth > 0) {
+          doc.addImage(markImg, "PNG", 14, 12, 12, 12);
+        }
       } catch (e) {
-        console.error("Logo not found", e);
+        console.error("Brand mark not found", e);
       }
 
       doc.setFont("helvetica", "bold");
@@ -79,10 +86,22 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       doc.setTextColor(148, 163, 184); 
       doc.text("OFFICIAL RECEIPT", 30, 23);
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(14);
-      doc.setTextColor(15, 23, 42);
-      doc.text("neverbe.", 196, 16, { align: "right" });
+      let wordmarkLoaded = false;
+      try {
+        const logoImg = await loadBrandImage("/logo.png");
+        if (logoImg.naturalWidth > 0) {
+          doc.addImage(logoImg, "PNG", 167, 10, 29, 7);
+          wordmarkLoaded = true;
+        }
+      } catch (e) {
+        console.error("Wordmark logo not found", e);
+      }
+      if (!wordmarkLoaded) {
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(14);
+        doc.setTextColor(15, 23, 42);
+        doc.text("neverbe.", 196, 16, { align: "right" });
+      }
       
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
