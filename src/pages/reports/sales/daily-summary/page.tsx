@@ -566,8 +566,8 @@ const DailySummaryPage = () => {
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} width={60} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#111412",
-                            borderColor: "#1c1f1c",
+                            backgroundColor: "#183d2b",
+                            borderColor: "#112c1f",
                             borderRadius: "10px",
                             color: "#f7f6f2",
                             fontSize: "12px",
@@ -594,8 +594,8 @@ const DailySummaryPage = () => {
                         <YAxis axisLine={false} tickLine={false} tick={{ fill: "#525049", fontSize: 10 }} width={40} />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: "#111412",
-                            borderColor: "#1c1f1c",
+                            backgroundColor: "#183d2b",
+                            borderColor: "#112c1f",
                             borderRadius: "10px",
                             color: "#f7f6f2",
                             fontSize: "12px",
@@ -682,7 +682,7 @@ const DailySummaryPage = () => {
 
           {/* Print Data Table */}
           <table className="w-full text-[10px] font-mono border border-border-strong">
-            <thead className="bg-ink text-white">
+            <thead className="bg-brand text-white">
               <tr>
                 <th className="py-2 px-2 text-left uppercase">Date</th>
                 <th className="py-2 px-1.5 text-center uppercase">Orders</th>

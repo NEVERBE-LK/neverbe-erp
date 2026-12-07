@@ -631,7 +631,7 @@ interface PnLFilterValues {
                 </div>
 
                 {/* 5. NET PROFIT FINAL ROW */}
-                <div className={`p-4 ${report.netProfit >= 0 ? "bg-ink text-white" : "bg-rose-900 text-white"}`}>
+                <div className={`p-4 ${report.netProfit >= 0 ? "bg-brand text-white" : "bg-rose-900 text-white"}`}>
                   <div className="flex justify-between items-center font-bold text-sm">
                     <span>NET PROFIT / LOSS ({report.netProfitMargin.toFixed(1)}% Net Margin)</span>
                     <span className="text-base">Rs {fmt(report.netProfit)}</span>
@@ -687,7 +687,7 @@ interface PnLFilterValues {
 
           {/* Print Statement Table */}
           <table className="w-full text-xs font-mono border border-border-strong border-collapse">
-            <thead className="bg-ink text-white">
+            <thead className="bg-brand text-white">
               <tr>
                 <th className="py-2 px-3 text-left uppercase">Line Item</th>
                 <th className="py-2 px-3 text-right uppercase">Amount (LKR)</th>
@@ -817,7 +817,7 @@ interface PnLFilterValues {
               </tr>
             </tbody>
             <tfoot>
-              <tr className="bg-ink text-white font-bold">
+              <tr className="bg-brand text-white font-bold">
                 <td className="py-2.5 px-3">
                   NET PROFIT / LOSS ({report.netProfitMargin.toFixed(1)}% Net Margin)
                 </td>

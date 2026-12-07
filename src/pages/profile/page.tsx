@@ -322,7 +322,7 @@ const ProfilePage = () => {
                 ) : (
                   <IconCamera className="text-text-muted group-hover:text-text-main" />
                 )}
-                <div className="absolute inset-0 bg-ink/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute inset-0 bg-brand/55 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <IconPencil className="text-white" size={20} />
                 </div>
               </div>

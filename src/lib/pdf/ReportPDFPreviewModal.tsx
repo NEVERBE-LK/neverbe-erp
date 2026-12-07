@@ -55,9 +55,9 @@ export const ReportPDFPreviewModal: React.FC<ReportPDFPreviewModalProps> = ({
       wrapClassName="no-print"
     >
       {/* Modal Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-ink text-white rounded-t-lg">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 bg-brand text-white rounded-t-lg">
         <div>
-          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#a39f93] block">
+          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-white/70 block">
             PDF Report Preview
           </span>
           <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ export const ReportPDFPreviewModal: React.FC<ReportPDFPreviewModalProps> = ({
               {title}
             </h3>
             {subtitle && (
-              <span className="text-[11px] font-mono text-[#e3dfd5] px-2 py-0.5 rounded bg-ink-surface">
+              <span className="text-[11px] font-mono text-white/90 px-2 py-0.5 rounded bg-white/15">
                 {subtitle}
               </span>
             )}
@@ -76,7 +76,7 @@ export const ReportPDFPreviewModal: React.FC<ReportPDFPreviewModalProps> = ({
           <Button
             icon={<IconPrinter size={15} />}
             onClick={handlePrint}
-            className="bg-ink-surface hover:bg-[#2a2e2a] text-white border-[#2f342f] font-bold text-xs rounded-lg h-9 px-3.5 flex items-center gap-1.5"
+            className="bg-white/12 hover:bg-white/20 text-white border-white/20 font-bold text-xs rounded-lg h-9 px-3.5 flex items-center gap-1.5"
           >
             Print
           </Button>
@@ -85,7 +85,7 @@ export const ReportPDFPreviewModal: React.FC<ReportPDFPreviewModalProps> = ({
             icon={<IconDownload size={15} />}
             onClick={handleDownload}
             disabled={!pdfUrl}
-            className="bg-brand hover:bg-brand-hover border-none font-bold text-xs rounded-lg h-9 px-4 flex items-center gap-1.5"
+            className="bg-card hover:bg-surface !text-brand border-none font-bold text-xs rounded-lg h-9 px-4 flex items-center gap-1.5"
           >
             Download PDF
           </Button>
@@ -93,7 +93,7 @@ export const ReportPDFPreviewModal: React.FC<ReportPDFPreviewModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close preview"
-            className="p-1.5 rounded-lg text-[#a39f93] hover:text-white hover:bg-ink-surface transition-colors cursor-pointer border-none bg-transparent ml-1"
+            className="p-1.5 rounded-lg text-white/75 hover:text-white hover:bg-white/15 transition-colors cursor-pointer border-none bg-transparent ml-1"
           >
             <IconX size={18} />
           </button>

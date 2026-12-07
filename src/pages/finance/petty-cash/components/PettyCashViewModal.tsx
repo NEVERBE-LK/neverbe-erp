@@ -156,7 +156,7 @@ const PettyCashViewModal: React.FC<PettyCashViewModalProps> = ({
         </div>
       }
     >
-      <div className="bg-ink text-white p-6 rounded-2xl shadow-xs text-center mb-6 font-mono">
+      <div className="bg-brand text-white p-6 rounded-2xl shadow-xs text-center mb-6 font-mono">
         <span className={`inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full mb-2 ${
           entry.type === "income" ? "bg-emerald-500/20 text-emerald-400" : "bg-rose-500/20 text-rose-400"
         }`}>

@@ -453,7 +453,7 @@ const NewGRNModal: React.FC<NewGRNModalProps> = ({
 
               {/* Action Sidebar */}
               <div className="lg:col-span-1 space-y-4">
-                <div className="bg-ink text-white p-5 rounded-2xl shadow-xs">
+                <div className="bg-brand text-white p-5 rounded-2xl shadow-xs">
                   <h4 className="text-[10px] font-bold mb-1 uppercase opacity-80 font-mono tracking-wider">
                     Received Value
                   </h4>

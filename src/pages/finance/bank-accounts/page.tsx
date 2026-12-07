@@ -187,7 +187,7 @@ const BankAccountsPage = () => {
         </div>
 
         {/* Summary Card */}
-        <div className="bg-ink text-white p-6 rounded-2xl shadow-xs font-mono">
+        <div className="bg-brand text-white p-6 rounded-2xl shadow-xs font-mono">
           <span className="text-[10px] font-bold uppercase tracking-wider text-text-muted block mb-1">
             Total Combined Balance
           </span>

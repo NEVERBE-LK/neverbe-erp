@@ -56,7 +56,7 @@ const Login = () => {
     <PageContainer title="Sign In — neverbe. ERP">
       <div className="min-h-screen flex">
         {/* LEFT PANEL — Branding & Illustration */}
-        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-ink">
+        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-gradient-to-br from-[#183d2b] via-[#133223] to-[#0f291c]">
           {/* Abstract background pattern */}
           <div className="absolute inset-0">
             <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_20%_40%,rgba(255,255,255,0.06),transparent_60%)]" />
@@ -77,7 +77,7 @@ const Login = () => {
             {/* Logo */}
             <div className="flex items-center gap-3">
               <BrandLogo variant="short" tone="light" className="h-6 w-auto" />
-              <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest bg-surface text-ink font-mono">
+              <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest bg-surface text-brand font-mono">
                 ERP
               </span>
             </div>
@@ -91,9 +91,9 @@ const Login = () => {
               <h1 className="text-4xl sm:text-5xl font-extrabold font-display text-[#f7f6f2] leading-[1.08] tracking-tight uppercase">
                 Core Operations.
                 <br />
-                <span className="text-[#a39f93]">Total Velocity.</span>
+                <span className="text-[#a8c5b5]">Total Velocity.</span>
               </h1>
-              <p className="text-[#c5c1b6] text-sm leading-relaxed max-w-sm">
+              <p className="text-[#d3e2d9] text-sm leading-relaxed max-w-sm">
                 Unifying omnichannel inventory, real-time fulfillment, POS terminal sync, and financial analytics across neverbe. retail.
               </p>
 
@@ -120,14 +120,14 @@ const Login = () => {
                     key={i}
                     className="flex items-center gap-3.5 p-3 rounded-xl bg-white/[0.04] border border-white/[0.1] backdrop-blur-sm hover:border-white/[0.2] transition-all"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-[#183d2b]/70 border border-white/[0.08] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-white/12 border border-white/15 flex items-center justify-center shrink-0">
                       <f.icon size={18} className="text-[#f7f6f2]" />
                     </div>
                     <div>
                       <span className="text-xs font-bold text-[#f7f6f2] uppercase tracking-wider font-mono block">
                         {f.label}
                       </span>
-                      <span className="text-[11px] text-[#a39f93]">
+                      <span className="text-[11px] text-[#b8d1c2]">
                         {f.sub}
                       </span>
                     </div>
@@ -138,7 +138,7 @@ const Login = () => {
 
             {/* Bottom — Footer */}
             <div>
-              <span className="text-[10px] text-[#757268] font-mono uppercase tracking-widest">
+              <span className="text-[10px] text-white/60 font-mono uppercase tracking-widest">
                 © {new Date().getFullYear()} neverbe. &middot; Internal Operating System
               </span>
             </div>

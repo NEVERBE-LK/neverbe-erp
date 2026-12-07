@@ -37,8 +37,8 @@ const SalesOverview = () => {
 
   const { currentUser } = useAppSelector((state) => state.authSlice);
 
-  const primaryColor = "#111210";
-  const secondaryColor = "#183d2b";
+  const primaryColor = "#183d2b";
+  const secondaryColor = "#8c7a5b";
 
   const chartHeight = 300;
 

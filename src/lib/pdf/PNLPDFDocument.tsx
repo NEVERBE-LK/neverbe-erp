@@ -17,10 +17,10 @@ const S = StyleSheet.create({
     paddingBottom: 42,
     paddingHorizontal: 0,
     backgroundColor: "#ffffff",
-    color: "#111412",
+    color: "#111210",
   },
   headerBand: {
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     paddingHorizontal: 36,
     paddingVertical: 18,
     flexDirection: "row",
@@ -65,7 +65,7 @@ const S = StyleSheet.create({
     fontFamily: "Helvetica-Bold",
   },
   accentStripe: {
-    backgroundColor: "#183d2b",
+    backgroundColor: "#2c5a44",
     height: 3,
   },
   content: {
@@ -92,7 +92,7 @@ const S = StyleSheet.create({
   },
   metaValue: {
     fontSize: 8.5,
-    color: "#111412",
+    color: "#111210",
     fontFamily: "Helvetica-Bold",
   },
   kpiRow: {
@@ -118,7 +118,7 @@ const S = StyleSheet.create({
   kpiValue: {
     fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
   },
   kpiSub: {
     fontSize: 7,
@@ -131,7 +131,7 @@ const S = StyleSheet.create({
     marginBottom: 10,
   },
   sectionTitleRow: {
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     paddingHorizontal: 10,
     paddingVertical: 5.5,
     borderRadius: 4,
@@ -173,7 +173,7 @@ const S = StyleSheet.create({
     marginBottom: 10,
   },
   rowTotal: {
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     borderRadius: 4,
     paddingVertical: 7.5,
     marginTop: 4,
@@ -201,7 +201,7 @@ const S = StyleSheet.create({
   cellLabelBold: {
     fontSize: 8.5,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
   },
   cellLabelTotal: {
     fontSize: 9.5,
@@ -211,7 +211,7 @@ const S = StyleSheet.create({
   cellValue: {
     fontSize: 8.5,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
   },
   cellPct: {
     fontSize: 8,

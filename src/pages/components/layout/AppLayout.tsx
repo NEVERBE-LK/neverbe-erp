@@ -53,7 +53,7 @@ export default function AppLayout() {
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
-          <div className="bg-amber-500 text-ink px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold font-mono flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 z-50 shadow-xs print:hidden">
+          <div className="bg-amber-500 text-text-main px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold font-mono flex flex-wrap items-center justify-center text-center gap-1.5 sm:gap-2 z-50 shadow-xs print:hidden">
             <IconAlertTriangle size={15} className="shrink-0" />
             <span>SYSTEM MAINTENANCE MODE IS ACTIVE — Storefront checkout is locked.</span>
           </div>

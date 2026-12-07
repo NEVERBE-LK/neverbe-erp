@@ -936,7 +936,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                   <span>Balance Due</span>
                   <span>{formatLKR(balanceDue)}</span>
                 </div>
-                <div className="bg-ink text-white p-3 rounded-xl flex justify-between items-center gap-2 font-bold">
+                <div className="bg-brand text-white p-3 rounded-xl flex justify-between items-center gap-2 font-bold">
                   <span>Net Adjusted Total</span>
                   <span className="text-emerald-400">{formatLKR(netTotal)}</span>
                 </div>

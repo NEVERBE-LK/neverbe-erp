@@ -430,9 +430,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       </style>
 
       {/* Action Header in Modal */}
-      <div className="flex items-center justify-between p-4 bg-ink text-white rounded-t-2xl no-print">
+      <div className="flex items-center justify-between p-4 bg-brand text-white rounded-t-2xl no-print">
         <div className="flex items-center gap-2 font-mono">
-          <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
+          <span className="text-xs font-bold uppercase tracking-wider text-white/75">
             Invoice Preview
           </span>
           <span className="text-sm font-bold">#{order.orderId}</span>
@@ -449,7 +449,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-text-muted hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+            className="p-1.5 rounded-lg text-white/75 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
           >
             <IconX size={18} />
           </button>

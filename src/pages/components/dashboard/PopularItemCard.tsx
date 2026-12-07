@@ -11,7 +11,7 @@ const PopularItemCard = ({ item }: { item: PopularItem }) => {
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
         />
         {/* Manufacturer Badge */}
-        <div className="absolute top-2 left-2 bg-ink/85 backdrop-blur-md rounded-md px-2.5 py-1 shadow-sm">
+        <div className="absolute top-2 left-2 bg-brand/90 backdrop-blur-md rounded-md px-2.5 py-1 shadow-sm">
           <span className="text-[10px] font-bold text-white uppercase tracking-wider leading-none block">
             {item.item.brand}
           </span>

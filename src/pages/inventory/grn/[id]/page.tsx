@@ -539,7 +539,7 @@ const ViewGRNPage = () => {
             )}
 
             {/* 10. Total Amount */}
-            <div className="p-3.5 bg-ink text-white rounded-xl flex flex-col justify-between shadow-xs">
+            <div className="p-3.5 bg-brand text-white rounded-xl flex flex-col justify-between shadow-xs">
               <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted mb-1">
                 Grand Total Amount
               </span>

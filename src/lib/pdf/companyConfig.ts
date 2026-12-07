@@ -25,7 +25,7 @@ export const companyConfig: CompanyConfig = {
   phone: "+94 70 520 8999",
   email: "info@neverbe.lk",
   website: "www.neverbe.lk",
-  primaryColor: "#111412", // Obsidian Ink
+  primaryColor: "#183d2b", // Botanical Pine
   accentColor: "#183d2b", // Botanical Pine
 };
 

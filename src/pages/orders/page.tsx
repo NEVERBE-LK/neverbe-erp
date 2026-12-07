@@ -912,7 +912,7 @@ const OrdersPage = () => {
 
         {/* Bulk Action Alert Panel */}
         {selectedRowKeys.length > 0 && (
-          <div className="bg-ink text-white p-3.5 sm:px-5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="bg-brand text-white p-3.5 sm:px-5 rounded-2xl shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-mono text-xs font-bold uppercase tracking-wider">
                 {selectedRowKeys.length} Order{selectedRowKeys.length > 1 ? "s" : ""} Selected
@@ -1190,7 +1190,7 @@ const OrdersPage = () => {
             Position the shipping label barcode within the viewfinder below.
           </div>
 
-          <div className="relative w-full aspect-[4/3] bg-ink rounded-xl overflow-hidden border border-card-border shadow-inner flex items-center justify-center">
+          <div className="relative w-full aspect-[4/3] bg-panel rounded-xl overflow-hidden border border-card-border shadow-inner flex items-center justify-center">
             <div id="scanner-container" className="w-full h-full object-cover" />
             <div className="absolute inset-x-8 top-1/2 h-0.5 bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.8)] animate-pulse pointer-events-none" />
             <div className="absolute inset-x-12 inset-y-16 border-2 border-dashed border-emerald-500 rounded pointer-events-none" />

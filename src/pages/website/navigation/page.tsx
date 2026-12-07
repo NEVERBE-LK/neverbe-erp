@@ -203,7 +203,7 @@ const NavigationPage = () => {
                 status={!mainNavValid ? "error" : ""}
                 spellCheck="false"
                 placeholder='[ { "title": "Home", "link": "/" } ]'
-                className="font-mono text-xs flex-1 min-h-[500px] !bg-ink !text-surface !border-ink-surface rounded-xl p-3"
+                className="font-mono text-xs flex-1 min-h-[500px] !bg-surface !text-text-main !border-card-border rounded-xl p-3"
               />
             </div>
           </Col>
@@ -233,7 +233,7 @@ const NavigationPage = () => {
                 status={!footerNavValid ? "error" : ""}
                 spellCheck="false"
                 placeholder='[ { "title": "About", "link": "/about" } ]'
-                className="font-mono text-xs flex-1 min-h-[500px] !bg-ink !text-surface !border-ink-surface rounded-xl p-3"
+                className="font-mono text-xs flex-1 min-h-[500px] !bg-surface !text-text-main !border-card-border rounded-xl p-3"
               />
             </div>
           </Col>
@@ -263,7 +263,7 @@ const NavigationPage = () => {
                 status={!socialLinksValid ? "error" : ""}
                 spellCheck="false"
                 placeholder='[ { "name": "facebook", "url": "https://facebook.com/yourpage" } ]'
-                className="font-mono text-xs flex-1 min-h-[500px] !bg-ink !text-surface !border-ink-surface rounded-xl p-3"
+                className="font-mono text-xs flex-1 min-h-[500px] !bg-surface !text-text-main !border-card-border rounded-xl p-3"
               />
             </div>
           </Col>

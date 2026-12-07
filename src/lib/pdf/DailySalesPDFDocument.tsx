@@ -56,10 +56,10 @@ const S = StyleSheet.create({
     paddingBottom: 42,
     paddingHorizontal: 0,
     backgroundColor: "#ffffff",
-    color: "#111412",
+    color: "#111210",
   },
   headerBand: {
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     paddingHorizontal: 32,
     paddingVertical: 18,
     flexDirection: "row",
@@ -104,7 +104,7 @@ const S = StyleSheet.create({
     marginTop: 3,
   },
   accentStripe: {
-    backgroundColor: "#183d2b",
+    backgroundColor: "#2c5a44",
     height: 3,
   },
   content: {
@@ -131,7 +131,7 @@ const S = StyleSheet.create({
   },
   metaValue: {
     fontSize: 8,
-    color: "#111412",
+    color: "#111210",
     fontFamily: "Helvetica-Bold",
   },
   kpiGrid: {
@@ -164,7 +164,7 @@ const S = StyleSheet.create({
   kpiValue: {
     fontSize: 10.5,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
   },
   kpiSub: {
     fontSize: 6.5,
@@ -200,7 +200,7 @@ const S = StyleSheet.create({
   sectionHeading: {
     fontSize: 9,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
     textTransform: "uppercase",
     letterSpacing: 0.4,
     marginBottom: 6,
@@ -214,7 +214,7 @@ const S = StyleSheet.create({
   },
   thead: {
     flexDirection: "row",
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
@@ -236,7 +236,7 @@ const S = StyleSheet.create({
   },
   trTotal: {
     flexDirection: "row",
-    backgroundColor: "#111412",
+    backgroundColor: "#183d2b",
     paddingVertical: 6,
     paddingHorizontal: 8,
   },
@@ -247,7 +247,7 @@ const S = StyleSheet.create({
   tdBold: {
     fontSize: 7.5,
     fontFamily: "Helvetica-Bold",
-    color: "#111412",
+    color: "#111210",
   },
   tdGreen: {
     fontSize: 7.5,

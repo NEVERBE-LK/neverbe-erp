@@ -272,7 +272,7 @@ export default function StorefrontMediaPage() {
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <Tag color="#111412" className="m-0 font-mono text-[10px] uppercase">
+                    <Tag color="#183d2b" className="m-0 font-mono text-[10px] uppercase">
                       {item.slot}
                     </Tag>
                     {!item.isActive && (

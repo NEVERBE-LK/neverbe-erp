@@ -547,7 +547,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
 
             {/* Total and Actions Card */}
             <div className="space-y-4">
-              <div className="bg-ink text-white p-6 rounded-2xl shadow-xs relative overflow-hidden border border-ink-surface">
+              <div className="bg-brand text-white p-6 rounded-2xl shadow-xs relative overflow-hidden border border-brand-hover">
                 <div className="absolute right-0 bottom-0 opacity-10 translate-x-2 translate-y-2 text-text-muted">
                   <IconShoppingCart size={120} />
                 </div>

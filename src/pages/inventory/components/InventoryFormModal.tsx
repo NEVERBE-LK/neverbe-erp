@@ -257,7 +257,7 @@ const InventoryFormModal: React.FC<StockFormModalProps> = ({
                 <IconPackage className="text-text-muted" size={28} />
               )}
               {selectedVariant?.images?.[0]?.url && (
-                <span className="absolute bottom-1 right-1 bg-ink/85 text-[8px] font-bold text-white px-1 py-0.5 rounded uppercase tracking-wider">
+                <span className="absolute bottom-1 right-1 bg-brand/90 text-[8px] font-bold text-white px-1 py-0.5 rounded uppercase tracking-wider">
                   Variant
                 </span>
               )}
