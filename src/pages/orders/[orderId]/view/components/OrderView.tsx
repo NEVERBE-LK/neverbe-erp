@@ -709,8 +709,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                           isDone
                             ? "bg-emerald-600 text-white"
                             : isCurrent
-                              ? "bg-[#183d2b] text-white"
-                              : "bg-[#eae7df] text-[#525049]"
+                              ? "bg-black text-white dark:bg-white dark:text-black"
+                              : "bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-400"
                         }`}
                       >
                         {isDone ? <IconCheck size={13} /> : idx + 1}
@@ -759,8 +759,8 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                       idx < webStepIndex
                         ? "bg-emerald-600"
                         : idx === webStepIndex
-                          ? "bg-[#183d2b]"
-                          : "bg-[#eae7df]"
+                          ? "bg-black dark:bg-white"
+                          : "bg-slate-200 dark:bg-slate-700"
                     }`}
                   />
                 ))}

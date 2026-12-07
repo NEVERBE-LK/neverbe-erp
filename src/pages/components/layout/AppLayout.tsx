@@ -39,17 +39,17 @@ export default function AppLayout() {
 
   return (
     <Layout
-      className="bg-[#f4f3ef] text-[#111210] font-sans selection:bg-[#183d2b] selection:text-white flex flex-row overflow-x-hidden"
+      className="bg-[#f5f5f5] text-zinc-900 font-sans selection:bg-black selection:text-white flex flex-row overflow-x-hidden"
       style={{ minHeight: "100vh" }}
     >
       {/* Main Content Area */}
       <Layout
         hasSider={false}
-        className="bg-[#f4f3ef] print:bg-white flex flex-col flex-1 w-full"
+        className="bg-[#f5f5f5] print:bg-white flex flex-col flex-1 w-full"
         style={{ minHeight: "100vh" }}
       >
         {/* Global Brand Accent */}
-        <div className="w-full h-[2px] bg-[#183d2b] fixed top-0 z-[100] left-0 print:hidden"></div>
+        <div className="w-full h-[2px] bg-black fixed top-0 z-[100] left-0 print:hidden"></div>
 
         {/* System Maintenance Alert Banner */}
         {settings?.maintenanceMode && (
@@ -59,7 +59,7 @@ export default function AppLayout() {
           </div>
         )}
 
-        <header className="sticky top-0 bg-[#f7f6f2]/92 backdrop-blur-md border-b border-[#e3dfd5] h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 z-40 print:hidden">
+        <header className="sticky top-0 bg-white/90 backdrop-blur-md border-b border-zinc-200/80 h-14 sm:h-16 flex items-center justify-between px-3 sm:px-6 z-40 print:hidden">
           <div className="flex items-center gap-3">
             <Button
               type="text"
@@ -122,9 +122,9 @@ export default function AppLayout() {
         </Content>
 
         {/* Footer */}
-        <footer className="w-full py-4 text-center border-t border-[#e3dfd5] mt-auto bg-[#f4f3ef] print:hidden">
-          <p className="text-[10px] font-bold text-[#757268] uppercase tracking-widest m-0 font-mono">
-            &copy; {new Date().getFullYear()} neverbe. &middot; Operations Platform &middot; v{__APP_VERSION__}
+        <footer className="w-full py-4 text-center border-t border-zinc-200/80 mt-auto bg-[#f5f5f5] print:hidden">
+          <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest m-0 font-mono">
+            &copy; {new Date().getFullYear()} neverbe. &middot; Enterprise Platform &middot; v{__APP_VERSION__}
           </p>
         </footer>
       </Layout>

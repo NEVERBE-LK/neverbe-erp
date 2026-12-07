@@ -262,17 +262,17 @@ export default function StorefrontMediaPage() {
           {visibleItems.map((item) => (
             <div
               key={item.id}
-              className="bg-white border border-[#e3dfd5] rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs"
+              className="bg-card dark:bg-card-dark border border-card-border dark:border-card-border-dark rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs"
             >
               <div>
-                <div className="relative aspect-[16/10] bg-[#efece4] overflow-hidden">
+                <div className="relative aspect-[16/10] bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <img
                     src={item.imageUrl}
                     alt={item.altText || item.title}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
-                    <Tag color="#183d2b" className="m-0 font-mono text-[10px] uppercase">
+                    <Tag color="#0a0a0a" className="m-0 font-mono text-[10px] uppercase">
                       {item.slot}
                     </Tag>
                     {!item.isActive && (
@@ -301,7 +301,7 @@ export default function StorefrontMediaPage() {
                   )}
                 </div>
               </div>
-              <div className="px-4 py-3 border-t border-[#e3dfd5] bg-[#f7f6f2] flex items-center justify-between">
+              <div className="px-4 py-3 border-t border-card-border dark:border-card-border-dark bg-slate-50/80 dark:bg-slate-800/50 flex items-center justify-between">
                 <span className="text-[11px] font-mono text-text-sub truncate max-w-[160px]">
                   {item.ctaHref || "/"}
                 </span>
@@ -363,7 +363,7 @@ export default function StorefrontMediaPage() {
             <label className="text-xs font-semibold block mb-1">
               Campaign Image {editing ? "(optional replacement)" : "(required)"}
             </label>
-            <label className="flex flex-col items-center justify-center border border-dashed border-[#d4d0c5] rounded-xl p-4 bg-[#f7f6f2] hover:border-[#183d2b] cursor-pointer transition-colors">
+            <label className="flex flex-col items-center justify-center border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 bg-slate-50 dark:bg-slate-800/40 hover:border-slate-900 cursor-pointer transition-colors">
               {previewUrl ? (
                 <img
                   src={previewUrl}
@@ -382,7 +382,7 @@ export default function StorefrontMediaPage() {
                     : "Click to select image (Auto-compressed to <= 200 KB)"}
               </span>
               {compressionStats && (
-                <span className="text-[11px] font-mono text-[#183d2b] mt-1">
+                <span className="text-[11px] font-mono text-emerald-700 mt-1">
                   {compressionStats}
                 </span>
               )}

@@ -11,9 +11,6 @@ export interface Brand {
   /** Whether this brand is currently active */
   status: boolean;
 
-  /** Public image URL of the brand logo (from object storage) */
-  logoUrl?: string;
-
   /** Soft delete flag */
   isDeleted: boolean;
 

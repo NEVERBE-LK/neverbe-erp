@@ -6,8 +6,6 @@ import {
   IconSearch,
   IconEdit,
   IconTrash,
-  IconPhoto,
-  IconUpload,
   IconFilter,
   IconX,
   IconDotsVertical,
@@ -18,17 +16,13 @@ import { useAppSelector } from "@/lib/hooks";
 import { Brand } from "@/model/Brand";
 import toast from "react-hot-toast";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
-import AIDescriptionTextarea from "@/components/AIDescriptionTextarea";
 import {
   Table,
-  Button,
   Input,
   Select,
   Modal,
   Form,
   Switch,
-  Avatar,
-  Upload,
   Dropdown,
 } from "antd";
 import type { MenuProps } from "antd";
@@ -62,10 +56,6 @@ const BrandPage: React.FC = () => {
   const [editingBrand, setEditingBrand] = useState<Brand | null>(null);
   const [form] = Form.useForm();
 
-  // Custom states for file upload manual handling since we used state before
-  const [logoFile, setLogoFile] = useState<File | null>(null);
-  const [logoPreview, setLogoPreview] = useState<string>("");
-
   // Fetch Brands
   const fetchBrands = async (override?: { search?: string; status?: string; page?: number; size?: number }) => {
     try {
@@ -96,7 +86,6 @@ const BrandPage: React.FC = () => {
 
   const handleOpenDialog = (brand?: Brand) => {
     form.resetFields();
-    setLogoFile(null);
     if (brand) {
       setEditingBrand(brand);
       form.setFieldsValue({
@@ -104,47 +93,30 @@ const BrandPage: React.FC = () => {
         description: brand.description || "",
         status: brand.status,
       });
-      setLogoPreview(brand.logoUrl || "");
     } else {
       setEditingBrand(null);
       form.setFieldsValue({ status: true });
-      setLogoPreview("");
     }
     setOpen(true);
-  };
-
-  const beforeUpload = (file: File) => {
-    if (file.size > 20 * 1024 * 1024) {
-      toast.error("Logo must be less than 20MB");
-      return Upload.LIST_IGNORE;
-    }
-    setLogoFile(file);
-    setLogoPreview(URL.createObjectURL(file));
-    return false; // Prevent upload
   };
 
   const handleSave = async (values: Record<string, unknown>) => {
     try {
       setSaving(true);
-      const formData = new FormData();
-      if (logoFile) formData.append("logo", logoFile);
-      formData.append("data", JSON.stringify(values));
-
       if (editingBrand) {
         const res = await api.put(
           `/api/v1/erp/master/brands/${editingBrand.id}`,
-          formData,
+          values,
         );
         const updated: Brand = res.data || {
           ...editingBrand,
           ...values,
-          logoUrl: logoPreview,
         };
         setBrands((prev) =>
           prev.map((b) => (b.id === updated.id ? updated : b)),
         );
       } else {
-        const res = await api.post("/api/v1/erp/master/brands", formData);
+        const res = await api.post("/api/v1/erp/master/brands", values);
         const created: Brand = res.data;
         if (created) {
           setBrands((prev) => [created, ...prev]);
@@ -209,21 +181,6 @@ const BrandPage: React.FC = () => {
   };
 
   const columns: ColumnsType<Brand> = [
-    {
-      title: "Logo",
-      dataIndex: "logoUrl",
-      key: "logoUrl",
-      width: 80,
-      render: (url) => (
-        <Avatar
-          shape="square"
-          size="large"
-          src={url}
-          icon={<IconPhoto size={20} />}
-          className="bg-slate-50 dark:bg-slate-800 border border-card-border dark:border-card-border-dark"
-        />
-      ),
-    },
     {
       title: "Brand Name",
       dataIndex: "name",
@@ -405,29 +362,6 @@ const BrandPage: React.FC = () => {
             >
               <Input placeholder="Enter Brand Name..." className="rounded-xl" />
             </Form.Item>
-
-            <Form.Item name="logoUrl" label={<span className="text-xs font-semibold text-slate-700 dark:text-slate-300">Brand Logo</span>}>
-              <div className="flex items-center gap-4">
-                <Upload
-                  beforeUpload={beforeUpload}
-                  showUploadList={false}
-                  maxCount={1}
-                  accept="image/png, image/jpeg, image/webp"
-                >
-                  <Button icon={<IconUpload size={16} />} className="rounded-xl">Select Image</Button>
-                </Upload>
-                {logoPreview && (
-                  <Avatar
-                    shape="square"
-                    size={64}
-                    src={logoPreview}
-                    className="border border-slate-200 dark:border-slate-700 rounded-xl"
-                  />
-                )}
-              </div>
-            </Form.Item>
-
-            {/* Hidden File Input Handling is done via state and FormData construction manually */}
 
             <Form.Item name="status" label="Status" valuePropName="checked">
               <Switch checkedChildren="ACTIVE" unCheckedChildren="INACTIVE" />
