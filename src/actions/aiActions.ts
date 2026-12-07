@@ -6,6 +6,7 @@ export type GenerateDescriptionInput = {
   brand?: string;
   gender?: string[];
   tags?: string[];
+  maxLength?: number;
 };
 
 export type SuggestAttributesInput = {

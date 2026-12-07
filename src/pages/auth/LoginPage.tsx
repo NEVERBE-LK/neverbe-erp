@@ -55,19 +55,17 @@ const Login = () => {
   return (
     <PageContainer title="Sign In — neverbe. ERP">
       <div className="min-h-screen flex">
-        {/* LEFT PANEL — Branding & Illustration */}
-        <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[#0a0a0a]">
-          {/* Abstract background pattern */}
+        {/* LEFT PANEL — Botanical Atelier Command */}
+        <div className="hidden lg:flex lg:w-[54%] relative overflow-hidden bg-[#183d2b]">
           <div className="absolute inset-0">
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_20%_40%,rgba(255,255,255,0.06),transparent_60%)]" />
-            <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_80%_80%,rgba(16,185,129,0.05),transparent_60%)]" />
-            {/* Subtle athletic technical grid overlay */}
+            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_15%_20%,rgba(247,246,242,0.08),transparent_55%)]" />
+            <div className="absolute bottom-0 right-0 w-full h-full bg-[radial-gradient(ellipse_at_85%_85%,rgba(17,18,16,0.55),transparent_65%)]" />
             <div
-              className="absolute inset-0 opacity-[0.04]"
+              className="absolute inset-0 opacity-[0.06]"
               style={{
                 backgroundImage:
-                  "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
-                backgroundSize: "48px 48px",
+                  "linear-gradient(rgba(247,246,242,0.22) 1px, transparent 1px), linear-gradient(90deg, rgba(247,246,242,0.22) 1px, transparent 1px)",
+                backgroundSize: "56px 56px",
               }}
             />
           </div>
@@ -77,24 +75,24 @@ const Login = () => {
             {/* Top — Logo */}
             <div className="flex items-center gap-3">
               <BrandLogo variant="short" tone="light" className="h-6 w-auto" />
-              <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest bg-white text-black font-mono">
-                ERP
+              <span className="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-widest bg-[#f7f6f2] text-[#111210] font-mono">
+                ERP · STUDIO
               </span>
             </div>
 
             {/* Center — Hero text */}
             <div className="max-w-md space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.1] text-[11px] font-bold uppercase tracking-wider text-emerald-400 font-mono">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/[0.08] border border-white/[0.14] text-[11px] font-bold uppercase tracking-wider text-[#f7f6f2] font-mono">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Enterprise Operations System
+                Colombo Operations Workspace
               </div>
-              <h1 className="text-4xl sm:text-5xl font-extrabold text-white leading-[1.08] tracking-tight uppercase">
-                Core Operations.
+              <h1 className="text-4xl sm:text-5xl font-bold text-white leading-[1.06] tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+                Retail Ledger.
                 <br />
-                <span className="text-zinc-500">Total Velocity.</span>
+                <span className="text-emerald-200/70">Built with Clarity.</span>
               </h1>
-              <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
-                Unifying omnichannel inventory, real-time fulfillment, POS terminal sync, and financial analytics across neverbe. retail.
+              <p className="text-stone-300 text-sm leading-relaxed max-w-sm">
+                Unified inventory control, omnichannel fulfillment, POS counter sync, and real-time financial accounting for neverbe..
               </p>
 
               {/* Feature cards */}
@@ -146,10 +144,10 @@ const Login = () => {
         </div>
 
         {/* RIGHT PANEL — Login Form */}
-        <div className="flex-1 flex flex-col justify-center items-center px-6 sm:px-12 bg-white dark:bg-[#0a0a0a]">
+        <div className="flex-1 flex flex-col justify-center items-center px-6 sm:px-12 bg-[#f7f6f2] dark:bg-[#111210]">
           {/* Mobile logo (hidden on lg+) */}
           <div className="lg:hidden flex flex-col items-center mb-8">
-            <BrandLogo variant="short" tone="auto" className="h-7 w-auto mb-2.5" />
+            <BrandLogo variant="short" tone="dark" className="h-7 w-auto mb-2.5" />
             <span className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500 font-mono">
               Enterprise Resource Planning
             </span>
@@ -185,7 +183,7 @@ const Login = () => {
                     placeholder="you@neverbe.com"
                     autoComplete="email"
                     required
-                    className="w-full h-12 pl-10 pr-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141414] text-zinc-900 dark:text-white text-sm font-medium placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 focus:border-zinc-400 dark:focus:border-zinc-600 transition-all"
+                    className="w-full h-12 pl-10 pr-4 rounded-[10px] border border-[#e3dfd5] bg-white text-[#111210] text-sm font-medium placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#183d2b]/15 focus:border-[#183d2b] transition-all"
                   />
                 </div>
               </div>
@@ -214,7 +212,7 @@ const Login = () => {
                     placeholder="••••••••"
                     autoComplete="current-password"
                     required
-                    className="w-full h-12 pl-10 pr-12 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#141414] text-zinc-900 dark:text-white text-sm font-medium placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 focus:border-zinc-400 dark:focus:border-zinc-600 transition-all"
+                    className="w-full h-12 pl-10 pr-12 rounded-[10px] border border-[#e3dfd5] bg-white text-[#111210] text-sm font-medium placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#183d2b]/15 focus:border-[#183d2b] transition-all"
                   />
                   <button
                     type="button"
@@ -230,7 +228,7 @@ const Login = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full h-12 mt-2 rounded-xl bg-black dark:bg-white text-white dark:text-black text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all cursor-pointer disabled:opacity-50 shadow-sm border-none"
+                className="w-full h-12 mt-2 rounded-[10px] bg-[#183d2b] hover:bg-[#112c1f] text-white text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 border-none"
               >
                 {submitting ? (
                   <div className="w-5 h-5 border-2 border-white/30 dark:border-black/30 border-t-white dark:border-t-black rounded-full animate-spin" />

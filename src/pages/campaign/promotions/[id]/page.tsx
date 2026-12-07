@@ -25,7 +25,10 @@ import {
   IconTrash,
 } from "@tabler/icons-react";
 import api from "@/lib/api";
-import { Promotion } from "@/model/Promotion";
+import {
+  PROMOTION_DESCRIPTION_MAX_LENGTH,
+  Promotion,
+} from "@/model/Promotion";
 import PageContainer from "@/pages/components/container/PageContainer";
 import AIDescriptionTextarea from "@/components/AIDescriptionTextarea";
 import { DropdownOption } from "@/pages/master/products/page";
@@ -274,14 +277,24 @@ const EditPromotionPage = () => {
                     <Input placeholder="e.g. SUMMER MEGA SALE 2026" className="h-10 rounded-xl font-mono text-xs" />
                   </Form.Item>
 
-                  <Form.Item name="description" label="Description">
+                  <Form.Item
+                    name="description"
+                    label="Description"
+                    rules={[
+                      {
+                        max: PROMOTION_DESCRIPTION_MAX_LENGTH,
+                        message: `Description must be ${PROMOTION_DESCRIPTION_MAX_LENGTH} characters or fewer`,
+                      },
+                    ]}
+                  >
                     <AIDescriptionTextarea
                       aiContext={{
                         name: watchedName,
                         category: "Promotion",
                       }}
                       rows={3}
-                      placeholder="Internal or customer facing promotional details..."
+                      maxLength={PROMOTION_DESCRIPTION_MAX_LENGTH}
+                      placeholder="Short promotional summary (max 200 chars)..."
                       disabled={saving}
                     />
                   </Form.Item>

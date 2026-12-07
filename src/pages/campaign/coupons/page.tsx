@@ -28,14 +28,19 @@ const CouponsPage = () => {
   const { showConfirmation } = useConfirmationDialog();
 
   const fetchCoupons = React.useCallback(
-    async (filters: any = {}) => {
+    async (filters: { search?: string; status?: string } = {}) => {
       setLoading(true);
       try {
-        const params: any = {
+        const params: Record<string, string | number> = {
           page: pagination.current,
           size: pagination.pageSize,
-          ...filters,
         };
+        if (filters?.search && String(filters.search).trim()) {
+          params.search = String(filters.search).trim();
+        }
+        if (filters?.status && filters.status !== "all") {
+          params.status = filters.status;
+        }
 
         const response = await api.get("/api/v1/erp/master/coupons", {
           params,
@@ -46,7 +51,7 @@ const CouponsPage = () => {
           ...prev,
           total: response.data.rowCount || 0,
         }));
-      } catch (e: any) {
+      } catch (e: unknown) {
         console.error("Failed to fetch coupons", e);
         toast.error("Failed to fetch coupons");
       } finally {
@@ -59,7 +64,7 @@ const CouponsPage = () => {
   useEffect(() => {
     form.setFieldsValue({
       search: getUrlString(searchParams, "search", "") || undefined,
-      status: getUrlString(searchParams, "status", "") || undefined,
+      status: getUrlString(searchParams, "status", "all") || "all",
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -78,7 +83,7 @@ const CouponsPage = () => {
         search: values?.search ? String(values.search).trim() : "",
         status: values?.status,
       },
-      { size: 20 },
+      { size: 20, status: "all" },
     );
   };
 

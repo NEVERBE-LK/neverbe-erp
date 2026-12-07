@@ -1,6 +1,9 @@
 import api from "@/lib/api";
 import React, { useState, useEffect } from "react";
-import { Promotion } from "@/model/Promotion";
+import {
+  PROMOTION_DESCRIPTION_MAX_LENGTH,
+  Promotion,
+} from "@/model/Promotion";
 
 import {
   IconTag,
@@ -277,14 +280,24 @@ const PromotionFormModal: React.FC<Props> = ({
                 <Input size="large" placeholder="E.G. AIR MAX DAY SALE" />
               </Form.Item>
 
-              <Form.Item name="description" label="Description">
+              <Form.Item
+                name="description"
+                label="Description"
+                rules={[
+                  {
+                    max: PROMOTION_DESCRIPTION_MAX_LENGTH,
+                    message: `Description must be ${PROMOTION_DESCRIPTION_MAX_LENGTH} characters or fewer`,
+                  },
+                ]}
+              >
                 <AIDescriptionTextarea
                   aiContext={{
                     name: watchedName,
                     category: "Promotion",
                   }}
                   rows={2}
-                  placeholder="Internal or customer facing notes..."
+                  maxLength={PROMOTION_DESCRIPTION_MAX_LENGTH}
+                  placeholder="Short promotional summary (max 200 chars)..."
                   disabled={saving}
                 />
               </Form.Item>

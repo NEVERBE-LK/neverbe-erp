@@ -184,8 +184,8 @@ const Menuitems = [
     children: [
       {
         id: uniqueId(),
-        title: "Banners",
-        href: "/website/banner",
+        title: "Media Management",
+        href: "/website/media",
         permission: "view_website",
       },
       {

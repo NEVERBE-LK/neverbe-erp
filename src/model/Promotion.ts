@@ -1,5 +1,7 @@
 import type { Timestamp } from "./Timestamp";
 
+export const PROMOTION_DESCRIPTION_MAX_LENGTH = 200;
+
 /**
  * Variant targeting mode for product-level campaign restrictions
  */

@@ -1,51 +1,5 @@
 import api from "@/lib/api";
 
-// ============ BANNER ACTIONS ============
-
-export const addBannerAction = async (data: FormData) => {
-  try {
-    const response = await api.post(
-      "/api/v1/erp/settings/ecom-web/banners",
-      data,
-    );
-    return response.data;
-  } catch (e: unknown) {
-    const err = e as {
-      response?: { data?: { message?: string } };
-      message?: string;
-    };
-    throw new Error(err.response?.data?.message ?? err.message);
-  }
-};
-
-export const getBannersAction = async () => {
-  try {
-    const response = await api.get("/api/v1/erp/settings/ecom-web/banners");
-    return response.data;
-  } catch (e: unknown) {
-    const err = e as {
-      response?: { data?: { message?: string } };
-      message?: string;
-    };
-    throw new Error(err.response?.data?.message ?? err.message);
-  }
-};
-
-export const deleteBannerAction = async (id: string) => {
-  try {
-    const response = await api.delete(
-      `/api/v1/erp/settings/ecom-web/banners/${id}`,
-    );
-    return response.data;
-  } catch (e: unknown) {
-    const err = e as {
-      response?: { data?: { message?: string } };
-      message?: string;
-    };
-    throw new Error(err.response?.data?.message ?? err.message);
-  }
-};
-
 // ============ PROMOTIONS ACTIONS ============
 
 export const addPromotionAction = async (data: FormData) => {
@@ -122,5 +76,64 @@ export const saveNavigationAction = async (data: unknown) => {
       message?: string;
     };
     throw new Error(err.response?.data?.message ?? err.message);
+  }
+};
+
+// ============ STOREFRONT MEDIA ACTIONS ============
+
+const extractErrMsg = (e: unknown): string => {
+  const err = e as {
+    response?: { data?: { message?: string } };
+    message?: string;
+  };
+  return err.response?.data?.message ?? err.message ?? "Request failed";
+};
+
+export const getStorefrontMediaAction = async (slot?: string) => {
+  try {
+    const response = await api.get("/api/v1/erp/settings/ecom-web/media", {
+      params: slot ? { slot } : undefined,
+    });
+    return response.data;
+  } catch (e: unknown) {
+    throw new Error(extractErrMsg(e));
+  }
+};
+
+export const createStorefrontMediaAction = async (data: FormData) => {
+  try {
+    const response = await api.post(
+      "/api/v1/erp/settings/ecom-web/media",
+      data,
+    );
+    return response.data;
+  } catch (e: unknown) {
+    throw new Error(extractErrMsg(e));
+  }
+};
+
+export const updateStorefrontMediaAction = async (
+  id: string,
+  data: FormData,
+) => {
+  try {
+    const response = await api.put(
+      `/api/v1/erp/settings/ecom-web/media/${id}`,
+      data,
+    );
+    return response.data;
+  } catch (e: unknown) {
+    throw new Error(extractErrMsg(e));
+  }
+};
+
+export const deleteStorefrontMediaAction = async (id: string) => {
+  try {
+    const response = await api.delete(
+      `/api/v1/erp/settings/ecom-web/media/${id}`,
+    );
+    return response.data;
+  } catch (e: unknown) {
+    throw new Error(extractErrMsg(e));
   }
 };

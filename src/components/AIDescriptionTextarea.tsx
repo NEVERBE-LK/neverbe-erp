@@ -16,6 +16,7 @@ interface AIDescriptionTextareaProps {
   rows?: number;
   placeholder?: string;
   className?: string;
+  maxLength?: number;
 }
 
 const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
@@ -26,6 +27,7 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
   rows = 4,
   placeholder = "Write a description, or click ✨ Smart Generate...",
   className,
+  maxLength,
 }) => {
   const [generating, setGenerating] = useState(false);
 
@@ -36,7 +38,10 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
     }
     setGenerating(true);
     try {
-      const desc = await generateProductDescription(aiContext);
+      const desc = await generateProductDescription({
+        ...aiContext,
+        maxLength: maxLength ?? aiContext.maxLength,
+      });
 
       // Optional: Clean up markdown from the response if the LLM still returns some
       // For plain text areas, we might want to strip **, #, etc.
@@ -50,7 +55,11 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
       // Remove unordered lists
       plainDesc = plainDesc.replace(/^[*\-]\s+/gm, "");
 
-      onChange?.(plainDesc.trim());
+      plainDesc = plainDesc.trim();
+      if (maxLength && plainDesc.length > maxLength) {
+        plainDesc = plainDesc.slice(0, maxLength).trimEnd();
+      }
+      onChange?.(plainDesc);
       toast.success("Description generated!");
     } catch (e: unknown) {
       const err = e as { message?: string };
@@ -85,6 +94,7 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
         onChange={(e) => onChange?.(e.target.value)}
         disabled={disabled || generating}
         rows={rows}
+        maxLength={maxLength}
         placeholder={placeholder}
         className="w-full px-3 py-2.5 text-sm text-gray-800 bg-white resize-none outline-none disabled:bg-gray-50 disabled:text-gray-400 placeholder-gray-400 border-none"
         style={{
@@ -96,8 +106,15 @@ const AIDescriptionTextarea: React.FC<AIDescriptionTextareaProps> = ({
 
       {/* Footer hint */}
       <div className="px-3 py-1.5 bg-gray-50 border-t border-gray-200 flex items-center justify-end">
-        <span className="text-[10px] text-gray-400">
-          {value?.length ?? 0} chars
+        <span
+          className={`text-[10px] ${
+            maxLength && (value?.length ?? 0) > maxLength
+              ? "text-red-600 font-semibold"
+              : "text-gray-400"
+          }`}
+        >
+          {value?.length ?? 0}
+          {maxLength ? ` / ${maxLength}` : ""} chars
         </span>
       </div>
     </div>

@@ -155,7 +155,7 @@ const Sidebar = ({
               variant="short"
               className="h-5 w-auto text-black"
             />
-            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-widest bg-black text-white font-mono">
+            <span className="px-1.5 py-0.5 rounded text-[9px] font-black uppercase tracking-widest bg-[#183d2b] text-white font-mono">
               ERP
             </span>
           </Link>
@@ -276,8 +276,8 @@ const Sidebar = ({
                               w-full flex items-center h-[32px] rounded-md px-3 text-[12px] font-medium transition-colors duration-150 cursor-pointer
                               ${
                                 active
-                                  ? "text-black dark:text-white bg-black/5 dark:bg-white/10 font-bold"
-                                  : "text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-100/50 dark:hover:bg-zinc-900/30"
+                                  ? "text-[#183d2b] bg-[#183d2b]/10 font-bold"
+                                  : "text-[#525049] hover:text-[#111210] hover:bg-[#eae7df]/60"
                               }
                             `}
                           >
@@ -303,14 +303,14 @@ const Sidebar = ({
                 w-full flex items-center gap-3 h-9 rounded-lg px-3 text-[13px] font-medium transition-colors duration-150 mb-0.5 cursor-pointer relative
                 ${
                   active
-                    ? "text-black dark:text-white bg-zinc-100 dark:bg-zinc-900/80 font-bold"
-                    : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-100/60 dark:hover:bg-zinc-900/40"
+                    ? "text-[#183d2b] bg-[#183d2b]/10 font-bold"
+                    : "text-[#525049] hover:text-[#111210] hover:bg-[#eae7df]/60"
                 }
                 ${collapsed && !isMobile ? "justify-center" : ""}
               `}
             >
               {active && (
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-black dark:bg-white" />
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-4 rounded-r-full bg-[#183d2b]" />
               )}
               {item.icon && (
                 <item.icon
@@ -318,8 +318,8 @@ const Sidebar = ({
                   stroke={1.8}
                   className={`flex-shrink-0 ${
                     active
-                      ? "text-black dark:text-white"
-                      : "text-zinc-400 dark:text-zinc-500"
+                      ? "text-[#183d2b]"
+                      : "text-[#757268]"
                   }`}
                 />
               )}

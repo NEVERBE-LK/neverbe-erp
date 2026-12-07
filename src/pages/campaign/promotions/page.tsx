@@ -26,14 +26,22 @@ const PromotionsPage = () => {
   const { showConfirmation } = useConfirmationDialog();
 
   const fetchPromotions = React.useCallback(
-    async (filters: any = {}) => {
+    async (filters: { search?: string; type?: string; status?: string } = {}) => {
       setLoading(true);
       try {
-        const params: any = {
+        const params: Record<string, string | number> = {
           page: pagination.current,
           size: pagination.pageSize,
-          ...filters,
         };
+        if (filters?.search && String(filters.search).trim()) {
+          params.search = String(filters.search).trim();
+        }
+        if (filters?.type && filters.type !== "all") {
+          params.type = filters.type;
+        }
+        if (filters?.status && filters.status !== "all") {
+          params.status = filters.status;
+        }
 
         const response = await api.get("/api/v1/erp/master/promotions", {
           params,
@@ -44,7 +52,7 @@ const PromotionsPage = () => {
           ...prev,
           total: response.data.rowCount || 0,
         }));
-      } catch (e: any) {
+      } catch (e: unknown) {
         console.error("Failed to fetch promotions", e);
         toast.error("Failed to fetch promotions");
       } finally {
@@ -57,7 +65,8 @@ const PromotionsPage = () => {
   useEffect(() => {
     form.setFieldsValue({
       search: getUrlString(searchParams, "search", "") || undefined,
-      status: getUrlString(searchParams, "status", "") || undefined,
+      type: getUrlString(searchParams, "type", "all") || "all",
+      status: getUrlString(searchParams, "status", "all") || "all",
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -74,9 +83,10 @@ const PromotionsPage = () => {
         page,
         size,
         search: values?.search ? String(values.search).trim() : "",
+        type: values?.type,
         status: values?.status,
       },
-      { size: 20 },
+      { size: 20, type: "all", status: "all" },
     );
   };
 

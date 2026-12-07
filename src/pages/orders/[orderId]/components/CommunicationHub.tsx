@@ -238,7 +238,7 @@ const CommunicationHub: React.FC<CommunicationHubProps> = ({
               block
               loading={sending}
               icon={<IconSend size={15} />}
-              className="h-10 font-bold rounded-xl bg-black border-none text-white flex items-center justify-center gap-1.5 shadow-none"
+              className="h-10 font-bold rounded-[10px] bg-[#183d2b] hover:bg-[#112c1f] border-none text-white flex items-center justify-center gap-1.5 shadow-none"
             >
               Send {activeTab.toUpperCase()}
             </Button>

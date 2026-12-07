@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import PageContainer from "@/pages/components/container/PageContainer";
-import Banner from "@/pages/website/banner/page";
+import StorefrontMedia from "@/pages/website/media/page";
 import Header from "./components/Header";
 import Navigation from "@/pages/website/navigation/page";
 import Shipping from "@/pages/settings/shipping/page";
 
 const Page = () => {
-  const [formType, setFormType] = useState("banner");
+  const [formType, setFormType] = useState("media");
 
   return (
     <PageContainer title="Storefront CMS" description="CMS & Content Control">
@@ -35,9 +35,9 @@ const Page = () => {
 
           {/* Dynamic Content Area */}
           <div className="p-4 sm:p-6 min-h-[420px]">
-            {formType === "banner" && (
+            {formType === "media" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <Banner />
+                <StorefrontMedia />
               </div>
             )}
             {formType === "navigation" && (

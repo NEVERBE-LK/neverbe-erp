@@ -110,16 +110,16 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] dark:bg-[#0a0a0a] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f4f3ef] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center flex-col items-center">
           <figure className="mb-4">
-            <BrandLogo variant="short" tone="auto" className="h-8 w-auto" />
+            <BrandLogo variant="short" tone="dark" className="h-8 w-auto" />
           </figure>
-          <h2 className="text-center text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight uppercase">
+          <h2 className="text-center text-3xl font-extrabold text-[#111210] tracking-tight uppercase">
             Reset Access
           </h2>
-          <p className="mt-2 text-center text-xs font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-widest font-mono">
+          <p className="mt-2 text-center text-xs font-bold text-[#525049] uppercase tracking-widest font-mono">
             Two-Step Identity Verification
           </p>
         </div>
@@ -127,8 +127,8 @@ const ResetPassword = () => {
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
         <Card
-          className="bg-white dark:bg-[#141414] py-8 px-4 shadow-sm sm:rounded-2xl border border-zinc-200 dark:border-zinc-800"
-          style={{ borderRadius: "1.25rem" }}
+          className="bg-white py-8 px-4 shadow-sm sm:rounded-2xl border border-[#e3dfd5]"
+          style={{ borderRadius: "1rem" }}
         >
           <div className="mb-8">
             <Steps

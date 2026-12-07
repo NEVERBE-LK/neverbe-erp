@@ -90,7 +90,7 @@ export default function NotificationPanel({
           <div className="flex flex-col gap-3 w-full">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-bold shrink-0">
+                <div className="w-8 h-8 rounded-xl bg-[#183d2b] text-white flex items-center justify-center font-bold shrink-0">
                   <IconBell size={17} />
                 </div>
                 <div className="flex flex-col min-w-0">
@@ -154,7 +154,7 @@ export default function NotificationPanel({
                   type="text"
                   size="small"
                   onClick={() => setFilter(t)}
-                  className={`w-full text-[9px] font-bold uppercase tracking-wider h-8 rounded-lg border-none transition-all font-mono px-1 ${filter === t ? "bg-black text-white dark:bg-white dark:text-black shadow-xs" : "text-zinc-500 hover:text-black dark:hover:text-white"}`}
+                  className={`w-full text-[9px] font-bold uppercase tracking-wider h-8 rounded-lg border-none transition-all font-mono px-1 ${filter === t ? "bg-[#183d2b] text-white shadow-xs" : "text-zinc-500 hover:text-[#111210]"}`}
                 >
                   {t}
                 </Button>
@@ -187,7 +187,7 @@ export default function NotificationPanel({
                   className={`p-4 sm:p-5 cursor-pointer transition-all hover:border-zinc-400 dark:hover:border-zinc-600 border border-zinc-200 dark:border-zinc-800 rounded-2xl relative overflow-hidden group mb-3 ${item.read ? 'bg-white/60 dark:bg-[#141414]/60 opacity-60' : 'bg-white dark:bg-[#141414] shadow-xs'}`}
                   onClick={() => handleNotificationClick(item)}
                 >
-                  {!item.read && <div className="absolute top-0 left-0 w-1 h-full bg-black dark:bg-white" />}
+                  {!item.read && <div className="absolute top-0 left-0 w-1 h-full bg-[#183d2b]" />}
                   
                   <div className="flex flex-col gap-2.5 w-full">
                     <div className="flex justify-between items-center">
@@ -292,7 +292,7 @@ export default function NotificationPanel({
                             size="small" 
                             icon={<IconExternalLink size={14} />}
                             onClick={(e) => { e.stopPropagation(); handleNotificationClick(item); }}
-                            className="bg-black hover:bg-neutral-800 text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 border-none rounded-xl text-[9px] font-bold uppercase tracking-wider h-8 px-3.5"
+                            className="bg-[#183d2b] hover:bg-[#112c1f] text-white border-none rounded-lg text-[9px] font-bold uppercase tracking-wider h-8 px-3.5"
                           >
                             View Details
                           </Button>

@@ -1,18 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* ==========================================================================
+   NEVERBE Tactile Urban Studio — Enterprise Resource Planning (ERP)
+   ========================================================================== */
 
+/* 1. Tailwind Theme Tokens
+   -------------------------------------------------------------------------- */
 @theme {
-  --color-canvas: #f5f5f5;
+  --color-canvas: #f4f3ef;
   --color-card: #ffffff;
-  --color-panel: #ebebeb;
-  --color-card-border: #e5e5e5;
-  --color-text-main: #0a0a0a;
-  --color-text-sub: #525252;
-  --color-brand: #0a0a0a;
+  --color-panel: #eae7df;
+  --color-card-border: #e3dfd5;
+  --color-text-main: #111210;
+  --color-text-sub: #525049;
+  --color-brand: #183d2b;
+  --color-brand-hover: #112c1f;
 }
 
+/* 2. Document Defaults & Scrollbars
+   -------------------------------------------------------------------------- */
 html,
 body,
 #root {
@@ -28,35 +35,40 @@ body,
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom Owned Floating Pill Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(10, 10, 10, 0.16);
+  background: rgba(17, 18, 16, 0.16);
   border-radius: 9999px;
   border: 1px solid transparent;
   background-clip: padding-box;
   transition: background-color 0.2s ease;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(10, 10, 10, 0.35);
-}
-::-webkit-scrollbar-thumb:active {
-  background: rgba(10, 10, 10, 0.65);
+  background: rgba(17, 18, 16, 0.35);
 }
 
+::-webkit-scrollbar-thumb:active {
+  background: rgba(17, 18, 16, 0.65);
+}
+
+/* 3. Studio Layout Utilities
+   -------------------------------------------------------------------------- */
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
   .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   .sidebar-accordion {
@@ -68,27 +80,29 @@ body,
   }
 }
 
-/* Fluid Button Utility Class */
 .btn-fluid-primary {
-  @apply h-12 rounded-xl bg-black text-white hover:bg-neutral-800 text-sm font-bold uppercase tracking-wider shadow-sm border-none transition-all hover:-translate-y-0.5;
+  @apply h-12 rounded-[10px] bg-[#183d2b] text-white hover:bg-[#112c1f] text-sm font-bold tracking-wide shadow-sm border-none transition-all;
 }
 
-/* Ant Design Global Polish for Sportswear ERP */
+/* 4. Ant Design Studio Overrides & Mobile Drawers
+   -------------------------------------------------------------------------- */
 .ant-btn-primary {
-  background: #0a0a0a !important;
-  border-color: #0a0a0a !important;
+  background: var(--color-brand) !important;
+  border-color: var(--color-brand) !important;
   color: #ffffff !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.02em !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
 }
-.ant-btn-primary:hover, .ant-btn-primary:focus {
-  background: #262626 !important;
-  border-color: #262626 !important;
+
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  background: var(--color-brand-hover) !important;
+  border-color: var(--color-brand-hover) !important;
 }
 
 .ant-modal-content {
-  border-radius: 20px !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 44px -12px rgba(17, 18, 16, 0.18) !important;
 }
 
 .ant-modal {
@@ -121,7 +135,7 @@ body,
 
   .ant-modal .ant-modal-content {
     padding: 16px !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
   }
 
   .ant-modal .ant-modal-footer {
