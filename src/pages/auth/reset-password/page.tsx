@@ -114,7 +114,7 @@ const ResetPassword = () => {
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center flex-col items-center">
           <figure className="mb-4">
-            <BrandLogo variant="full" className="h-8 w-auto text-black dark:text-white" />
+            <BrandLogo variant="short" className="h-8 w-auto text-black dark:text-white" />
           </figure>
           <h2 className="text-center text-3xl font-extrabold text-zinc-900 dark:text-white tracking-tight uppercase">
             Reset Access

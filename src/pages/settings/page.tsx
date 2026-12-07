@@ -399,7 +399,7 @@ const SettingPage = () => {
                         name="companyName"
                         rules={[{ required: true }]}
                       >
-                        <Input placeholder="e.g. NEVERBE Store" className="h-10 rounded-xl text-xs font-semibold" />
+                        <Input placeholder="e.g. neverbe. Store" className="h-10 rounded-xl text-xs font-semibold" />
                       </Form.Item>
                     </Col>
                     <Col xs={24} md={12}>

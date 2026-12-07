@@ -99,7 +99,7 @@ const OrderInvoice = () => {
               <div className="flex flex-col gap-3">
                 <img
                   src="/logo.png"
-                  alt="NeverBe"
+                  alt="neverbe."
                   className="h-10 sm:h-12 w-auto object-contain self-start"
                 />
                 <div>
@@ -114,7 +114,7 @@ const OrderInvoice = () => {
 
               <div className="text-left sm:text-right print:text-right">
                 <h2 className="text-lg sm:text-xl font-bold tracking-tight mb-1">
-                  NeverBe.
+                  neverbe.
                 </h2>
                 <p className="text-xs font-medium text-gray-500 tracking-wide">
                   330/4/10 New Kandy Road
@@ -467,7 +467,7 @@ const OrderInvoice = () => {
               <div className="text-xs font-bold text-gray-400">
                 Thank you for your purchase.
               </div>
-              <div className="text-xs font-bold text-black">Neverbe.lk</div>
+              <div className="text-xs font-bold text-black">neverbe.lk</div>
             </div>
           </div>
         </div>

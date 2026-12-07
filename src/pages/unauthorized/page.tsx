@@ -53,8 +53,8 @@ const RestrictedPage = () => {
 
       {/* Footer Brand Element */}
       <div className="absolute bottom-8 text-center opacity-40">
-        <span className="text-[10px] font-black italic tracking-tighter uppercase block">
-          NeverBe.
+        <span className="text-[10px] font-black italic tracking-tighter block">
+          neverbe.
         </span>
         <span className="text-[8px] font-mono text-gray-500 uppercase tracking-widest">
           Security Protocols Active

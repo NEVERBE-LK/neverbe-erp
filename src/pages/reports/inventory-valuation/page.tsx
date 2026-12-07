@@ -129,7 +129,7 @@ const InventoryValuationPage: React.FC = () => {
   const handleExportExcel = () => {
     if (!report) return;
     const rows: (string | number)[][] = [
-      ["NEVERBE ERP — Inventory Valuation Report"],
+      ["neverbe. ERP — Inventory Valuation Report"],
       [],
       ["Product Ref", "Product", "Variant", "Size", "Location", "Qty", "Buying Price", "Selling Price", "Cost Value", "Retail Value"],
       ...report.items.map((i) => [

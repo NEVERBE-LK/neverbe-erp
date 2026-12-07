@@ -106,7 +106,7 @@ const CashFlowPage: React.FC = () => {
   const handleExportExcel = () => {
     if (!report) return;
     const rows: (string | number)[][] = [
-      ["NEVERBE ERP — Cash Flow Statement"],
+      ["neverbe. ERP — Cash Flow Statement"],
       ["Period", `${report.period.from} to ${report.period.to}`],
       [],
       ["Metric", "Amount (LKR)"],

@@ -128,7 +128,7 @@ const ExpenseReportPage: React.FC = () => {
   const handleExportExcel = () => {
     if (!report) return;
     const rows: (string | number)[][] = [
-      ["NEVERBE ERP — Expense Breakdown Report"],
+      ["neverbe. ERP — Expense Breakdown Report"],
       ["Period", `${report.period.from} to ${report.period.to}`],
       [],
       ["Ref", "Date", "Category", "Description", "Type", "Amount (LKR)"],

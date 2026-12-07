@@ -168,7 +168,7 @@ interface PnLFilterValues {
 
     const totalRev = report.revenue.totalRevenue;
     const rows: (string | number)[][] = [
-      ["NEVERBE ERP — Profit & Loss Statement"],
+      ["neverbe. ERP — Profit & Loss Statement"],
       ["Period", getPeriodLabel()],
       ["Date Range", `${report.period.from} to ${report.period.to}`],
       ["Generated On", formatGeneratedTimestamp()],

@@ -156,7 +156,7 @@ const DailySummaryPage = () => {
 
     // Sheet 1: Executive Summary
     const summaryRows = [
-      ["NEVERBE ERP — Daily Sales Summary"],
+      ["neverbe. ERP — Daily Sales Summary"],
       ["Period", `${dateRange[0]} to ${dateRange[1]}`],
       ["Order Status", statusFilter],
       ["Generated On", formatGeneratedTimestamp()],

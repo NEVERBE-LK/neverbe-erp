@@ -53,7 +53,7 @@ const Login = () => {
   };
 
   return (
-    <PageContainer title="Sign In — Neverbe ERP">
+    <PageContainer title="Sign In — neverbe. ERP">
       <div className="min-h-screen flex">
         {/* LEFT PANEL — Branding & Illustration */}
         <div className="hidden lg:flex lg:w-[55%] relative overflow-hidden bg-[#0a0a0a]">
@@ -76,7 +76,7 @@ const Login = () => {
           <div className="relative z-10 flex flex-col justify-between p-12 w-full">
             {/* Top — Logo */}
             <div className="flex items-center gap-3">
-              <BrandLogo variant="full" className="h-6 w-auto text-white" />
+              <BrandLogo variant="short" className="h-6 w-auto text-white" />
               <span className="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-widest bg-white text-black font-mono">
                 ERP
               </span>
@@ -94,7 +94,7 @@ const Login = () => {
                 <span className="text-zinc-500">Total Velocity.</span>
               </h1>
               <p className="text-zinc-400 text-sm leading-relaxed max-w-sm">
-                Unifying omnichannel inventory, real-time fulfillment, POS terminal sync, and financial analytics across NEVERBE retail.
+                Unifying omnichannel inventory, real-time fulfillment, POS terminal sync, and financial analytics across neverbe. retail.
               </p>
 
               {/* Feature cards */}
@@ -139,7 +139,7 @@ const Login = () => {
             {/* Bottom — Footer */}
             <div>
               <span className="text-[10px] text-zinc-500 font-mono uppercase tracking-widest">
-                © {new Date().getFullYear()} NEVERBE &middot; Internal Operating System
+                © {new Date().getFullYear()} neverbe. &middot; Internal Operating System
               </span>
             </div>
           </div>
@@ -149,7 +149,7 @@ const Login = () => {
         <div className="flex-1 flex flex-col justify-center items-center px-6 sm:px-12 bg-white dark:bg-[#0a0a0a]">
           {/* Mobile logo (hidden on lg+) */}
           <div className="lg:hidden flex flex-col items-center mb-8">
-            <BrandLogo variant="full" className="h-7 w-auto text-black dark:text-white mb-2.5" />
+            <BrandLogo variant="short" className="h-7 w-auto text-black dark:text-white mb-2.5" />
             <span className="text-[9px] font-black uppercase tracking-[0.25em] text-zinc-400 dark:text-zinc-500 font-mono">
               Enterprise Resource Planning
             </span>
@@ -245,7 +245,7 @@ const Login = () => {
 
             {/* Footer */}
             <p className="text-center text-[11px] text-zinc-400 dark:text-zinc-600 mt-8 font-mono">
-              Authorized NEVERBE personnel only.
+              Authorized neverbe. personnel only.
             </p>
           </div>
         </div>

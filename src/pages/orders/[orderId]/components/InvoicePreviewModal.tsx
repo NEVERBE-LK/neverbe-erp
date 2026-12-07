@@ -82,7 +82,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       doc.setFont("helvetica", "bold");
       doc.setFontSize(14);
       doc.setTextColor(15, 23, 42);
-      doc.text("NeverBe.", 196, 16, { align: "right" });
+      doc.text("neverbe.", 196, 16, { align: "right" });
       
       doc.setFont("helvetica", "normal");
       doc.setFontSize(9);
@@ -355,9 +355,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       doc.setTextColor(148, 163, 184); 
       doc.setDrawColor(241, 245, 249); 
       doc.line(14, 280, 196, 280);
-      doc.text("Thank you for choosing NeverBe! For support queries, contact info@neverbe.lk", 105, 285, { align: "center" });
+      doc.text("Thank you for choosing neverbe.! For support queries, contact info@neverbe.lk", 105, 285, { align: "center" });
 
-      doc.save(`NeverBe-Invoice-${orderId}.pdf`);
+      doc.save(`neverbe-Invoice-${orderId}.pdf`);
     } catch (err) {
       console.error("Error generating ebill PDF:", err);
     } finally {
@@ -442,7 +442,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         {/* Header Branding */}
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-slate-100 pb-6 sm:pb-8 mb-6 sm:mb-8">
           <div className="flex flex-col gap-3">
-            <img src="/logo.png" alt="NeverBe" className="h-10 w-auto object-contain self-start" />
+            <img src="/logo.png" alt="neverbe." className="h-10 w-auto object-contain self-start" />
             <div>
               <h1 className="text-3xl font-black tracking-tight text-slate-900 leading-none mb-1 font-mono">
                 INVOICE
@@ -454,7 +454,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
           </div>
 
           <div className="text-right font-mono">
-            <h2 className="text-lg font-bold text-slate-900 mb-1">NeverBe.</h2>
+            <h2 className="text-lg font-bold text-slate-900 mb-1">neverbe.</h2>
             <p className="text-xs text-slate-500 leading-relaxed">
               330/4/10 New Kandy Road
               <br />
@@ -654,7 +654,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
 
         {/* Footer Notice */}
         <div className="pt-6 border-t border-slate-100 text-center font-mono text-[10px] text-slate-400">
-          Thank you for choosing NeverBe! For support queries, contact info@neverbe.lk
+          Thank you for choosing neverbe.! For support queries, contact info@neverbe.lk
         </div>
       </div>
     </Modal>

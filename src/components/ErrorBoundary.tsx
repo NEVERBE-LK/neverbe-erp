@@ -37,7 +37,7 @@ class ErrorBoundary extends Component<Props, State> {
             title={isChunkError ? "App update available" : "Something went wrong"}
             subTitle={
               isChunkError
-                ? "A newer version of NEVERBE ERP was deployed. Refresh to load the latest page."
+                ? "A newer version of neverbe. ERP was deployed. Refresh to load the latest page."
                 : this.state.error?.message || "An unexpected error occurred while rendering this page."
             }
             extra={

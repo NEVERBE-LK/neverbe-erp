@@ -139,7 +139,7 @@ const Sidebar = ({
       {/* ── Logo ── */}
       <div className="h-16 flex items-center justify-between px-5 border-b border-zinc-200/80 flex-shrink-0 overflow-hidden">
         {collapsed && !isMobile ? (
-          <Link to="/dashboard" className="flex items-center justify-center w-full" title="NEVERBE Dashboard">
+          <Link to="/dashboard" className="flex items-center justify-center w-full" title="neverbe. Dashboard">
             <BrandLogo
               variant="short"
               className="h-6 w-auto text-black"

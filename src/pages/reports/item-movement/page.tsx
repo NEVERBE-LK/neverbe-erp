@@ -142,7 +142,7 @@ const ItemMovementPage: React.FC = () => {
   const handleExportExcel = () => {
     if (!report) return;
     const rows: (string | number)[][] = [
-      ["NEVERBE ERP — Item Movement Report"],
+      ["neverbe. ERP — Item Movement Report"],
       ["Period", `${report.period.from} to ${report.period.to}`],
       [],
       ["Product Ref", "Product", "Variant", "Size", "Sold", "Received (GRN)", "Returned", "Adjusted", "Net Movement", "On Hand"],
