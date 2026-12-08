@@ -109,7 +109,7 @@ const PopularItems = () => {
   };
 
   return (
-    <div className="py-2 flex flex-col h-[350px]">
+    <div className="py-2 flex flex-col min-h-[340px]">
       <div className="flex flex-wrap items-center justify-between gap-y-3 mb-4 pb-3 border-b border-card-border shrink-0">
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-text-sub">
@@ -154,11 +154,11 @@ const PopularItems = () => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-hidden flex items-center min-h-0">
+      <div className="flex-1 flex items-center min-w-0">
         <Spinner spinning={isLoading}>
           <div
             ref={sliderRef}
-            className="flex gap-5 overflow-x-auto pb-2 scrollbar-hide scroll-smooth snap-x snap-mandatory w-full"
+            className="flex gap-4 sm:gap-5 overflow-x-auto pb-3 pt-1 scrollbar-hide scroll-smooth snap-x snap-mandatory w-full"
             style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
           >
             {items?.map((item: PopularItem) => (

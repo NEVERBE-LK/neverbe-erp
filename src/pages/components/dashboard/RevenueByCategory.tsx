@@ -72,7 +72,7 @@ const RevenueByCategory = () => {
     <DashboardCard 
       title="Revenue by Category"      subtitle="This Month"
     >
-      <div className="py-2 flex flex-col h-[350px]">
+      <div className="py-2 flex flex-col min-h-[160px] lg:h-[350px]">
         <Spinner spinning={loading}>
           {data.length > 0 ? (
             <div className="flex flex-col h-full min-h-0 space-y-4">

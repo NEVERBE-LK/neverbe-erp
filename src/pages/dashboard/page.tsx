@@ -55,21 +55,22 @@ const Dashboard = () => {
                 <DashboardCard>
                   <Tabs
                     defaultActiveKey="1"
-                    className="dashboard-tabs px-2"
+                    tabBarGutter={14}
+                    className="dashboard-tabs px-1 sm:px-2"
                     items={[
                       {
                         key: "1",
-                        label: <span className="font-bold px-2">Popular Items</span>,
+                        label: <span className="font-bold text-xs sm:text-sm px-1 sm:px-2">Popular Items</span>,
                         children: <PopularItems />,
                       },
                       {
                         key: "2",
-                        label: <span className="font-bold px-2">Low Stock Alerts</span>,
+                        label: <span className="font-bold text-xs sm:text-sm px-1 sm:px-2">Low Stock</span>,
                         children: <LowStockAlerts />,
                       },
                       {
                         key: "3",
-                        label: <span className="font-bold px-2">Recent Transactions</span>,
+                        label: <span className="font-bold text-xs sm:text-sm px-1 sm:px-2">Transactions</span>,
                         children: <RecentTransactions />,
                       },
                     ]}

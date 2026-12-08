@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Modal, Button } from "antd";
+import { Modal } from "antd";
 import { IconPrinter, IconX } from "@tabler/icons-react";
 import { Order } from "@/model/Order";
 import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
@@ -411,10 +411,11 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       open={open}
       onCancel={onClose}
       footer={null}
+      closable={false}
       width={850}
-      style={{ maxWidth: "calc(100vw - 24px)" }}
+      style={{ maxWidth: "calc(100vw - 16px)" }}
       centered
-      className="invoice-preview-modal"
+      className="invoice-preview-modal [&_.ant-modal-content]:!p-0 [&_.ant-modal-content]:!overflow-hidden [&_.ant-modal-content]:!rounded-2xl"
       styles={{ body: { padding: 0 } }}
     >
       <style key="print-style">
@@ -430,26 +431,28 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       </style>
 
       {/* Action Header in Modal */}
-      <div className="flex items-center justify-between p-4 bg-brand text-white rounded-t-2xl no-print">
-        <div className="flex items-center gap-2 font-mono">
-          <span className="text-xs font-bold uppercase tracking-wider text-white/75">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-brand text-white no-print">
+        <div className="flex items-center gap-2 font-mono min-w-0">
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white/75 shrink-0">
             Invoice Preview
           </span>
-          <span className="text-sm font-bold">#{order.orderId}</span>
+          <span className="text-xs sm:text-sm font-bold truncate">#{order.orderId}</span>
         </div>
-        <div className="flex items-center gap-3">
-          <Button
-            type="primary"
-            icon={<IconPrinter size={16} />}
-            onClick={handlePrint}
-            className="bg-emerald-600 hover:bg-emerald-700 border-none font-bold text-xs rounded-xl h-9 px-4 flex items-center gap-1.5 cursor-pointer"
-          >
-            Print PDF / Document
-          </Button>
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
+            onClick={handlePrint}
+            className="bg-emerald-600 hover:bg-emerald-700 text-white border-none font-bold text-xs rounded-xl h-8 sm:h-9 px-3 sm:px-4 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+          >
+            <IconPrinter size={15} className="shrink-0" />
+            <span className="hidden sm:inline">Print PDF / Document</span>
+            <span className="sm:hidden">Print PDF</span>
+          </button>
+          <button
+            type="button"
+            aria-label="Close invoice preview"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-white/75 hover:text-white transition-colors cursor-pointer border-none bg-transparent"
+            className="p-1.5 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors cursor-pointer border-none bg-transparent inline-flex items-center justify-center shrink-0"
           >
             <IconX size={18} />
           </button>
@@ -472,7 +475,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             </div>
           </div>
 
-          <div className="text-right font-mono">
+          <div className="w-full sm:w-auto text-left sm:text-right font-mono">
             <h2 className="text-lg font-bold font-display text-text-main mb-1">neverbe.</h2>
             <p className="text-xs text-text-muted leading-relaxed">
               330/4/10 New Kandy Road
@@ -516,7 +519,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             )}
           </div>
 
-          <div className="text-right space-y-3 font-mono">
+          <div className="text-left sm:text-right space-y-3 font-mono">
             <div>
               <span className="block text-[10px] font-bold text-text-muted uppercase tracking-wider">Order No.</span>
               <p className="text-sm font-bold text-text-main">#{order.orderId}</p>
@@ -533,26 +536,26 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         </div>
 
         {/* Line Items Table */}
-        <div className="mb-10 overflow-hidden rounded-xl border border-card-border">
+        <div className="mb-8 sm:mb-10 overflow-x-auto rounded-xl border border-card-border">
           <table className="w-full text-xs font-mono">
             <thead className="bg-surface border-b border-card-border">
               <tr>
-                <th className="text-left font-bold uppercase py-3 px-4 text-text-muted">Item Description</th>
-                <th className="text-center font-bold uppercase py-3 px-3 text-text-muted">Size</th>
-                <th className="text-center font-bold uppercase py-3 px-3 text-text-muted">Qty</th>
-                <th className="text-right font-bold uppercase py-3 px-4 text-text-muted">Amount</th>
+                <th className="text-left font-bold uppercase py-3 px-3 sm:px-4 text-text-muted">Item Description</th>
+                <th className="text-center font-bold uppercase py-3 px-2 sm:px-3 text-text-muted">Size</th>
+                <th className="text-center font-bold uppercase py-3 px-2 sm:px-3 text-text-muted">Qty</th>
+                <th className="text-right font-bold uppercase py-3 px-3 sm:px-4 text-text-muted">Amount</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-card-border">
               {order.items?.map((item, idx) => (
                 <tr key={idx} className="hover:bg-surface/50">
-                  <td className="py-3 px-4">
+                  <td className="py-3 px-3 sm:px-4">
                     <p className="font-bold text-text-main">{item.name}</p>
                     {item.variantName && <p className="text-[10px] text-text-muted uppercase">{item.variantName}</p>}
                   </td>
-                  <td className="py-3 px-3 text-center text-text-sub">{item.size || "—"}</td>
-                  <td className="py-3 px-3 text-center text-text-sub">{item.quantity}</td>
-                  <td className="py-3 px-4 text-right font-bold text-text-main">
+                  <td className="py-3 px-2 sm:px-3 text-center text-text-sub whitespace-nowrap">{item.size || "—"}</td>
+                  <td className="py-3 px-2 sm:px-3 text-center text-text-sub whitespace-nowrap">{item.quantity}</td>
+                  <td className="py-3 px-3 sm:px-4 text-right font-bold text-text-main whitespace-nowrap">
                     Rs {((item.price - (item.discount || 0)) * item.quantity).toLocaleString()}
                   </td>
                 </tr>
