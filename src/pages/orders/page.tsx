@@ -508,10 +508,11 @@ const OrdersPage = () => {
               onClick: async () => {
                 try {
                   await deliverOrderAction(order.orderId, {
+                    markPaid: true,
                     autoCompleteIfPaid: true,
                     sendNotification: true,
                   });
-                  toast.success(`Order #${order.orderId} marked Delivered!`);
+                  toast.success(`Order #${order.orderId} marked Delivered & Paid!`);
                   fetchOrders();
                 } catch (e: any) {
                   toast.error(e?.message || "Failed to mark delivered");

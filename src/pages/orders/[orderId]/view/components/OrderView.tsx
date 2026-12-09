@@ -236,7 +236,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       title: "Mark Order as Delivered?",
       message: isPaid
         ? `Order #${order.orderId} is already Paid. Marking Delivered will automatically finalize it to Completed.`
-        : `Mark order #${order.orderId} as Delivered? COD payment can be settled separately before Completion.`,
+        : `Mark order #${order.orderId} as Delivered? Payment will be marked as Paid and the order finalized to Completed.`,
       confirmText: "Mark Delivered",
       cancelText: "Cancel",
       variant: "default",
@@ -244,10 +244,11 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         try {
           setActionBusy(true);
           await deliverOrderAction(order.orderId, {
+            markPaid: true,
             autoCompleteIfPaid: true,
             sendNotification: true,
           });
-          toast.success(`Order #${order.orderId} marked Delivered!`);
+          toast.success(`Order #${order.orderId} marked Delivered & Paid!`);
           await fetchOrderAndStocks();
         } catch (err: any) {
           toast.error(err?.message || "Failed to mark delivered");

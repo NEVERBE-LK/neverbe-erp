@@ -61,7 +61,7 @@ export const shipOrderAction = async (
 
 export const deliverOrderAction = async (
   orderId: string,
-  payload: { autoCompleteIfPaid?: boolean; notes?: string; sendNotification?: boolean }
+  payload: { markPaid?: boolean; autoCompleteIfPaid?: boolean; notes?: string; sendNotification?: boolean }
 ) => {
   try {
     const res = await api.post(`/api/v1/erp/orders/${orderId}/deliver`, payload);
