@@ -192,14 +192,14 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
       destroyOnClose
     >
       <Spin spinning={loading}>
-        <div className="py-1 space-y-4">
+        <div className="py-1 flex flex-col gap-4">
           <Alert
             type="warning"
             showIcon
             icon={<IconAlertTriangle size={18} />}
             message={isShippedRTO ? "Courier Return-To-Origin (RTO) Inspection" : "Item-Level Return Inspection & Credit Note"}
             description="Only items marked RESTOCKABLE are added back to inventory. Damaged items stay written off in COGS."
-            className="rounded-2xl text-xs font-medium border-amber-200 bg-amber-50/60"
+            className="rounded-2xl text-xs font-medium border-amber-200 bg-amber-50/60 !mb-1"
           />
 
           {/* Item-level selector */}

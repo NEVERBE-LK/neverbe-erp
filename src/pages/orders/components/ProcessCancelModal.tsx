@@ -125,7 +125,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
       }}
       destroyOnClose
     >
-      <div className="py-1">
+      <div className="py-1 flex flex-col gap-4">
         <Alert
           type="error"
           showIcon
@@ -136,7 +136,7 @@ export const ProcessCancelModal: React.FC<ProcessCancelModalProps> = ({
               ? `This order has Rs. ${refundablePaid.toLocaleString("en-LK", { minimumFractionDigits: 2 })} paid. Cancelling will automatically generate a sequential Credit Note and restock items if checked.`
               : "Cancelling will lock the order and restore reserved items back to inventory stock if checked."
           }
-          className="rounded-2xl text-xs font-medium border-rose-200 bg-rose-50/60 mb-5"
+          className="rounded-2xl text-xs font-medium border-rose-200 bg-rose-50/60 !mb-1"
         />
 
         <Form form={form} layout="vertical" className="space-y-3">

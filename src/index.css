@@ -156,8 +156,34 @@ body,
   background: var(--color-panel) !important;
 }
 
+.ant-switch {
+  flex: 0 0 auto !important;
+}
+
 .ant-switch.ant-switch-checked {
   background: var(--color-brand) !important;
+}
+
+.ant-checkbox-wrapper {
+  align-items: flex-start !important;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.ant-checkbox-wrapper .ant-checkbox {
+  flex: 0 0 auto !important;
+  margin-top: 2px;
+}
+
+.ant-checkbox-wrapper .ant-checkbox-inner {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.ant-checkbox-wrapper > span:not(.ant-checkbox) {
+  min-width: 0;
+  padding-inline-start: 0 !important;
+  line-height: 1.45;
 }
 
 .ant-pagination .ant-pagination-item-active {

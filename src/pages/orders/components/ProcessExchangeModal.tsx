@@ -251,13 +251,13 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
       destroyOnClose
     >
       <Spin spinning={loading}>
-        <div className="py-1 space-y-4">
+        <div className="py-1 flex flex-col gap-4">
           <Alert
             type="info"
             showIcon
             message="Immutable Exchange Ledger"
             description="Original order items remain locked for audit compliance. Stock is restored only for RESTOCKABLE items and deducted for replacements."
-            className="rounded-xl text-xs"
+            className="rounded-xl text-xs !mb-1"
           />
 
           {/* 1. Returned Items */}

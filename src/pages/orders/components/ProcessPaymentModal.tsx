@@ -158,11 +158,11 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-surface border border-card-border/80">
-          <span className="text-xs font-bold text-text-sub">
+        <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-surface border border-card-border/80">
+          <span className="text-xs font-bold text-text-sub flex-1 min-w-0 leading-snug">
             Mark payment attempt as Failed instead of recording collection
           </span>
-          <Switch checked={markFailed} onChange={setMarkFailed} />
+          <Switch checked={markFailed} onChange={setMarkFailed} className="shrink-0" />
         </div>
 
         <Form form={form} layout="vertical" className="space-y-3">
@@ -242,19 +242,21 @@ export const ProcessPaymentModal: React.FC<ProcessPaymentModalProps> = ({
             <Input.TextArea rows={2} placeholder="Optional settlement or failure details" className="rounded-xl text-xs" />
           </Form.Item>
 
-          {!markFailed && (
-            <Form.Item name="autoAdvanceStatus" valuePropName="checked" className="!mb-1">
+          <div className="bg-surface p-3.5 rounded-xl border border-card-border/70 flex flex-col gap-3">
+            {!markFailed && (
+              <Form.Item name="autoAdvanceStatus" valuePropName="checked" className="!mb-0">
+                <Checkbox className="text-xs font-semibold text-text-sub">
+                  Auto-advance status when settled (Pending → Processing, Delivered → Completed)
+                </Checkbox>
+              </Form.Item>
+            )}
+
+            <Form.Item name="sendNotification" valuePropName="checked" className="!mb-0">
               <Checkbox className="text-xs font-semibold text-text-sub">
-                Auto-advance status when settled (Pending → Processing, Delivered → Completed)
+                Send notification to customer if status advances
               </Checkbox>
             </Form.Item>
-          )}
-
-          <Form.Item name="sendNotification" valuePropName="checked" className="mb-0">
-            <Checkbox className="text-xs font-semibold text-text-sub">
-              Send notification to customer if status advances
-            </Checkbox>
-          </Form.Item>
+          </div>
         </Form>
       </div>
     </Modal>
