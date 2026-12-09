@@ -194,7 +194,7 @@ export default function App() {
 
           {/* Website */}
           <Route path="website" element={withPermission("view_website", <Website />)} />
-          <Route path="website/media" element={withPermission("view_website", <div className="p-4 sm:p-6 max-w-[1440px] mx-auto"><MediaManagement /></div>)} />
+          <Route path="website/media" element={withPermission("view_website", <MediaManagement />)} />
           <Route path="website/banner" element={<Navigate to="/website/media" replace />} />
           <Route path="website/navigation" element={withPermission("view_website", <Navigation />)} />
           <Route path="website/collections" element={<Navigate to="/website/media" replace />} />

@@ -37,7 +37,7 @@ const Page = () => {
           <div className="p-4 sm:p-6 min-h-[420px]">
             {formType === "media" && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
-                <StorefrontMedia />
+                <StorefrontMedia embedded />
               </div>
             )}
             {formType === "navigation" && (
