@@ -19,7 +19,6 @@ import {
   IconFilter,
   IconPhoto,
   IconPlus,
-  IconReload,
   IconSearch,
   IconTrash,
   IconUpload,
@@ -440,24 +439,14 @@ export default function StorefrontMediaPage({ embedded = false }: { embedded?: b
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-            <button
-              type="button"
-              onClick={fetchMedia}
-              aria-label="Refresh media"
-              className="p-2.5 rounded-xl border border-card-border bg-card hover:bg-panel text-text-sub transition-colors cursor-pointer"
-            >
-              <IconReload size={16} />
-            </button>
-            <Button
-              type="primary"
-              icon={<IconPlus size={16} />}
-              onClick={openCreateModal}
-              className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
-            >
-              New Media
-            </Button>
-          </div>
+          <Button
+            type="primary"
+            icon={<IconPlus size={16} />}
+            onClick={openCreateModal}
+            className="bg-brand hover:bg-brand-hover border-none h-10 px-4 rounded-xl text-xs font-bold shadow-xs cursor-pointer flex items-center gap-2"
+          >
+            New Media
+          </Button>
         </div>
       )}
 

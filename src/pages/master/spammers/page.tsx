@@ -16,7 +16,6 @@ import {
   IconPhone,
   IconMail,
   IconMapPin,
-  IconReload,
   IconX,
 } from "@tabler/icons-react";
 import PageContainer from "../../components/container/PageContainer";
@@ -261,20 +260,12 @@ const SpammersPage = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 w-full sm:w-auto">
-            <button
-              onClick={fetchSpammers}
-              className="p-2.5 rounded-xl border border-card-border hover:bg-panel text-text-sub transition-colors cursor-pointer"
-            >
-              <IconReload size={16} />
-            </button>
-            <button
-              onClick={handleOpenModal}
-              className="bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs flex items-center gap-2 text-white cursor-pointer"
-            >
-              <IconPlus size={16} /> Add Spammer
-            </button>
-          </div>
+          <button
+            onClick={handleOpenModal}
+            className="bg-brand hover:bg-brand-hover border-none h-10 px-5 rounded-xl text-xs font-bold shadow-xs flex items-center gap-2 text-white cursor-pointer"
+          >
+            <IconPlus size={16} /> Add Spammer
+          </button>
         </div>
 
         {/* Search Panel */}
