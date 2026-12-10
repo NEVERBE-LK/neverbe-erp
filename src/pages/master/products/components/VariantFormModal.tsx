@@ -156,7 +156,7 @@ const VariantFormModal: React.FC<VariantFormModalProps> = ({
           label={<span className="text-xs font-semibold text-text-sub">Variant Name</span>}
           rules={[{ required: true }]}
         >
-          <Input placeholder="e.g. Red / Limited Edition" className="rounded-xl" />
+          <Input placeholder="e.g. RED / LIMITED EDITION" className="rounded-xl uppercase" />
         </Form.Item>
 
         <Form.Item label={<span className="text-xs font-semibold text-text-sub">Size Availability</span>} name="sizes">

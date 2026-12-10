@@ -18,6 +18,7 @@ import {
   IconSearch,
 } from "@tabler/icons-react";
 import PageContainer from "@/pages/components/container/PageContainer";
+import { formatVariantName } from "@/utils/format";
 import Spinner from "@/pages/components/shared/Spinner";
 import api from "@/lib/api";
 import toast from "react-hot-toast";
@@ -318,8 +319,8 @@ const CreatePurchaseOrderPage = () => {
               {item.productName}
             </span>
             {item.variantName && (
-              <span className="block text-[10px] text-text-muted font-normal">
-                {item.variantName}
+              <span className="block text-[10px] text-text-muted font-normal uppercase">
+                {formatVariantName(item.variantName)}
               </span>
             )}
           </div>
@@ -515,8 +516,8 @@ const CreatePurchaseOrderPage = () => {
                           </span>
                           <div className="flex items-center gap-2 mt-0.5">
                             {selectedVariantObj && (
-                              <span className="text-[10px] font-medium text-text-muted truncate">
-                                {selectedVariantObj.label || selectedVariantObj.name}
+                              <span className="text-[10px] font-medium text-text-muted truncate uppercase">
+                                {formatVariantName(selectedVariantObj.label || selectedVariantObj.name)}
                               </span>
                             )}
                             {selectedSize && (
@@ -574,7 +575,7 @@ const CreatePurchaseOrderPage = () => {
                         }
                         options={availableVariants.map((v) => ({
                           value: v.id,
-                          label: v.label || v.name || "Variant",
+                          label: formatVariantName(v.label || v.name || "Variant"),
                         }))}
                       />
                     </div>

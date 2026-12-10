@@ -18,6 +18,7 @@ import {
   IconPackage,
 } from "@tabler/icons-react";
 import PageContainer from "@/pages/components/container/PageContainer";
+import { formatVariantName } from "@/utils/format";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
@@ -269,8 +270,8 @@ const ViewGRNPage = () => {
                 {item.productName}
               </span>
               {item.variantName && (
-                <span className="block text-[10px] text-text-muted font-normal">
-                  {item.variantName}
+                <span className="block text-[10px] text-text-muted font-normal uppercase">
+                  {formatVariantName(item.variantName)}
                 </span>
               )}
             </div>

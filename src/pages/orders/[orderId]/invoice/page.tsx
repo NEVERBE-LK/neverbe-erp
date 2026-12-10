@@ -5,6 +5,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { Order } from "@/model/Order";
 import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
 import PageContainer from "@/pages/components/container/PageContainer";
+import { formatVariantName } from "@/utils/format";
 
 import { useAppSelector } from "@/lib/hooks";
 
@@ -235,8 +236,8 @@ const OrderInvoice = () => {
                               <p className="font-bold text-text-main">
                                 {item.name}
                               </p>
-                              <p className="text-xs text-text-muted mt-0.5">
-                                {item.variantName}
+                              <p className="text-xs text-text-muted mt-0.5 uppercase">
+                                {formatVariantName(item.variantName)}
                               </p>
                               {item.discount > 0 && (
                                 <p className="text-xs text-red-600 mt-0.5">
@@ -305,8 +306,8 @@ const OrderInvoice = () => {
                                       <p className="font-medium text-text-sub text-xs">
                                         └ {item.name}
                                       </p>
-                                      <p className="text-xs text-text-muted mt-0.5 pl-3">
-                                        {item.variantName}
+                                      <p className="text-xs text-text-muted mt-0.5 pl-3 uppercase">
+                                        {formatVariantName(item.variantName)}
                                       </p>
                                     </td>
                                     <td className="py-3 px-4 text-center font-mono text-xs text-text-muted">

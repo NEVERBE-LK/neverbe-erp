@@ -18,6 +18,7 @@ import {
   IconUserCheck,
 } from "@tabler/icons-react";
 import PageContainer from "@/pages/components/container/PageContainer";
+import { formatVariantName } from "@/utils/format";
 import Spinner from "@/pages/components/shared/Spinner";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
@@ -278,8 +279,8 @@ const ViewPurchaseOrderPage = () => {
                 {item.productName}
               </span>
               {item.variantName && (
-                <span className="block text-[10px] text-text-muted font-normal">
-                  {item.variantName}
+                <span className="block text-[10px] text-text-muted font-normal uppercase">
+                  {formatVariantName(item.variantName)}
                 </span>
               )}
             </div>

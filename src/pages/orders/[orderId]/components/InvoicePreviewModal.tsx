@@ -4,6 +4,7 @@ import { IconPrinter, IconX } from "@tabler/icons-react";
 import { Order } from "@/model/Order";
 import { getOrderFinancialSummary } from "@/pages/orders/components/orderStatusUI";
 import { formatSLDateTime } from "@/utils/dateUtils";
+import { formatVariantName } from "@/utils/format";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 
@@ -202,7 +203,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
         const finalTotal = originalTotal - discountTotal;
         return [
           "", 
-          item.variantName ? `${item.name}\n(${item.variantName})` : item.name,
+          item.variantName ? `${item.name}\n(${formatVariantName(item.variantName)})` : item.name,
           item.size || "—",
           (item.quantity || 1).toString(),
           `Rs ${originalTotal.toLocaleString()}`,
@@ -551,7 +552,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                 <tr key={idx} className="hover:bg-surface/50">
                   <td className="py-3 px-3 sm:px-4">
                     <p className="font-bold text-text-main">{item.name}</p>
-                    {item.variantName && <p className="text-[10px] text-text-muted uppercase">{item.variantName}</p>}
+                    {item.variantName && <p className="text-[10px] text-text-muted uppercase">{formatVariantName(item.variantName)}</p>}
                   </td>
                   <td className="py-3 px-2 sm:px-3 text-center text-text-sub whitespace-nowrap">{item.size || "—"}</td>
                   <td className="py-3 px-2 sm:px-3 text-center text-text-sub whitespace-nowrap">{item.quantity}</td>

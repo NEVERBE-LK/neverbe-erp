@@ -3,6 +3,7 @@ import { ProductVariant } from "@/model/ProductVariant";
 import { Table, Empty } from "antd";
 import { IconEdit, IconTrash, IconPlus } from "@tabler/icons-react";
 import { ColumnsType } from "antd/es/table";
+import { formatVariantName } from "@/utils/format";
 
 interface VariantListProps {
   variants: ProductVariant[];
@@ -23,8 +24,8 @@ const VariantList: React.FC<VariantListProps> = ({
       dataIndex: "variantName",
       key: "variantName",
       render: (text) => (
-        <span className="text-sm font-semibold text-text-main">
-          {text}
+        <span className="text-sm font-semibold text-text-main uppercase">
+          {formatVariantName(text)}
         </span>
       ),
     },

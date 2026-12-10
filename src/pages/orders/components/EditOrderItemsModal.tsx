@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import { Order } from "@/model/Order";
 import { OrderItem } from "@/model/OrderItem";
 import type { ColumnsType } from "antd/es/table";
+import { formatVariantName } from "@/utils/format";
 
 interface EditOrderItemsModalProps {
   open: boolean;
@@ -284,7 +285,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
           <div className="font-semibold text-xs text-text-main">{record.name}</div>
           {record.variantName && (
             <div className="text-[10px] text-text-muted font-mono">
-              Variant: <span className="font-semibold">{record.variantName}</span>
+              Variant: <span className="font-semibold uppercase">{formatVariantName(record.variantName)}</span>
             </div>
           )}
         </div>
@@ -427,7 +428,7 @@ export const EditOrderItemsModal: React.FC<EditOrderItemsModalProps> = ({
                   className="w-full h-10"
                   options={availableVariants.map((v) => ({
                     value: v.variantId || v.id,
-                    label: v.variantName || v.label || v.name || v.color || "Standard",
+                    label: formatVariantName(v.variantName || v.label || v.name || v.color || "Standard"),
                   }))}
                 />
               ) : (

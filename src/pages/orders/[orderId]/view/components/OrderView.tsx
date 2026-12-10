@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { Table, Timeline, Button as AntButton, Divider, Image, Tag, Dropdown, MenuProps } from "antd";
 import Spinner, { PageLoader } from "@/pages/components/shared/Spinner";
+import { formatVariantName } from "@/utils/format";
 import {
   IconArrowLeft,
   IconEdit,
@@ -510,7 +511,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
       dataIndex: "variantName",
       key: "variantName",
       render: (text: string) =>
-        text ? <span className="text-xs font-semibold text-text-sub">{text}</span> : <span>—</span>,
+        text ? <span className="text-xs font-semibold text-text-sub uppercase">{formatVariantName(text)}</span> : <span>—</span>,
     },
     {
       title: "Size",
@@ -848,7 +849,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                       </div>
 
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-text-sub font-mono">
-                        {record.variantName && <span>{record.variantName}</span>}
+                        {record.variantName && <span className="uppercase">{formatVariantName(record.variantName)}</span>}
                         {record.size && (
                           <span className="px-1.5 py-0.5 rounded bg-panel border border-card-border text-[10px] font-bold uppercase">
                             {record.size}

@@ -16,6 +16,7 @@ import api from "@/lib/api";
 import { DropdownOption } from "../master/products/page";
 import { InventoryItem } from "@/model/InventoryItem";
 import toast from "react-hot-toast";
+import { formatVariantName } from "@/utils/format";
 import {
   Table,
   Select,
@@ -223,7 +224,7 @@ const InventoryPage = () => {
         const imageUrl = (record as any).thumbnail;
         const productName = (record as any).productName;
         const variantName = (record as any).variantName || "";
-        const formattedVariant = variantName.replace(/\b\w/g, (char: string) => char.toUpperCase());
+        const formattedVariant = formatVariantName(variantName);
 
         return (
           <Space size="middle">
@@ -457,7 +458,7 @@ const InventoryPage = () => {
                   loading={variantLoading}
                   disabled={!variants.length}
                   allowClear
-                  options={variants.map((v) => ({ value: v.id, label: v.label }))}
+                  options={variants.map((v) => ({ value: v.id, label: formatVariantName(v.label) }))}
                 />
               </Form.Item>
               <Form.Item name="size" label={<span className="text-xs font-semibold text-text-sub">Size</span>} className="!mb-0">
@@ -551,8 +552,8 @@ const InventoryPage = () => {
                       <div className="text-xs font-bold text-text-main truncate">
                         {productName}
                       </div>
-                      <div className="text-[11px] text-text-sub truncate">
-                        {variantName || "Standard"} · Size {record.size}
+                      <div className="text-[11px] text-text-sub truncate uppercase">
+                        {formatVariantName(variantName) || "STANDARD"} · Size {record.size}
                       </div>
                     </div>
                     <span
@@ -673,8 +674,8 @@ const InventoryPage = () => {
                       )}
                     </div>
                     {selectedItem.variantName && (
-                      <span className="text-xs text-text-muted block font-normal mt-0.5">
-                        Variant: {selectedItem.variantName}
+                      <span className="text-xs text-text-muted block font-normal mt-0.5 uppercase">
+                        Variant: {formatVariantName(selectedItem.variantName)}
                       </span>
                     )}
                     <div className="mt-2 flex items-center gap-2">

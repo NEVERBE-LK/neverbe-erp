@@ -14,6 +14,7 @@ import {
 import toast from "react-hot-toast";
 import AIDescriptionTextarea from "@/components/AIDescriptionTextarea";
 import { DropdownOption } from "../../../master/products/page";
+import { formatVariantName } from "@/utils/format";
 import {
   Modal,
   Form,
@@ -461,7 +462,7 @@ const ComboFormModal: React.FC<Props> = ({ open, onClose, onSave, combo }) => {
                                               key={v.variantId}
                                               value={v.variantId}
                                             >
-                                              {v.variantName}
+                                              {formatVariantName(v.variantName)}
                                             </Option>
                                           ))}
                                         </Select>

@@ -13,6 +13,7 @@ import {
   Upload,
   Slider,
 } from "antd";
+import { formatVariantName } from "@/utils/format";
 import {
   IconTag,
   IconSettings,
@@ -544,7 +545,7 @@ const CreatePromotionPage = () => {
                                               >
                                                 {(productVariants[productId] || []).map((v) => (
                                                   <Option key={v.variantId} value={v.variantId}>
-                                                    {v.variantName}
+                                                    {formatVariantName(v.variantName)}
                                                   </Option>
                                                 ))}
                                               </Select>

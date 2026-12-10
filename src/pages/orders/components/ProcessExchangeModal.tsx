@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import { Order } from "@/model/Order";
 import { REFUND_METHOD_OPTIONS } from "@/constant";
 import { getOrderReturnableAction, processOrderExchangeAction } from "@/actions/ordersActions";
+import { formatVariantName } from "@/utils/format";
 
 interface ProcessExchangeModalProps {
   open: boolean;
@@ -272,7 +273,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
                   <div>
                     <div className="font-bold text-text-main">{r.name}</div>
                     <div className="text-[11px] text-text-muted font-mono">
-                      {r.variantName} • Size {r.size || "—"} • Avail: {r.remainingQuantity} • Rs.{" "}
+                      {formatVariantName(r.variantName)} • Size {r.size || "—"} • Avail: {r.remainingQuantity} • Rs.{" "}
                       {(r.price - r.discount).toLocaleString()}
                     </div>
                   </div>
@@ -342,7 +343,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
                   }}
                   options={(selProduct?.variants || []).map((v: any) => ({
                     value: v.variantId || v.id,
-                    label: v.variantName || v.name || v.label,
+                    label: formatVariantName(v.variantName || v.name || v.label),
                   }))}
                 />
                 <Select
@@ -367,7 +368,7 @@ export const ProcessExchangeModal: React.FC<ProcessExchangeModalProps> = ({
                   {replacements.map((rep, idx) => (
                     <div key={rep.key} className="py-1.5 flex items-center justify-between text-xs">
                       <span>
-                        <strong>{rep.name}</strong> ({rep.variantName || "Std"} / {rep.size}) × {rep.quantity} — Rs.{" "}
+                        <strong>{rep.name}</strong> ({formatVariantName(rep.variantName) || "STD"} / {rep.size}) × {rep.quantity} — Rs.{" "}
                         {((rep.price - rep.discount) * rep.quantity).toLocaleString()}
                       </span>
                       <Button

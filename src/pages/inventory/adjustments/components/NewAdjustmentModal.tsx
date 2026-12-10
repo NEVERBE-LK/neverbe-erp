@@ -15,6 +15,7 @@ import {
 } from "@tabler/icons-react";
 import api from "@/lib/api";
 import Spinner from "@/pages/components/shared/Spinner";
+import { formatVariantName } from "@/utils/format";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
@@ -381,7 +382,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
             <div className="flex flex-col">
               <span className="font-semibold text-text-main text-xs">{i.productName}</span>
               <span className="text-[10px] text-text-muted">
-                {i.variantName ? `${i.variantName} / ` : ""}
+                {i.variantName ? `${formatVariantName(i.variantName)} / ` : ""}
                 {i.size}
               </span>
             </div>
@@ -558,8 +559,8 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                       
                       <div className="flex flex-wrap items-center gap-1.5 mt-1">
                         {currentVariant && (
-                          <span className="text-[9px] font-bold text-brand bg-brand/10 px-2 py-0.5 rounded-md">
-                            {currentVariant.variantName}
+                          <span className="text-[9px] font-bold text-brand bg-brand/10 px-2 py-0.5 rounded-md uppercase">
+                            {formatVariantName(currentVariant.variantName)}
                           </span>
                         )}
                         {size && (
@@ -625,7 +626,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                         }}
                         options={currentProduct?.variants.map((v) => ({
                           value: v.variantId,
-                          label: v.variantName,
+                          label: formatVariantName(v.variantName),
                         }))}
                       />
                     </div>
@@ -754,7 +755,7 @@ const NewAdjustmentModal: React.FC<NewAdjustmentModalProps> = ({
                               </span>
                             </div>
                             <div className="text-[11px] text-text-muted font-mono">
-                              {item.variantName ? `${item.variantName} · ` : ""}{item.size} · {item.stockName}
+                              {item.variantName ? `${formatVariantName(item.variantName)} · ` : ""}{item.size} · {item.stockName}
                               {item.type === "transfer" && item.destinationStockName ? ` → ${item.destinationStockName}` : ""}
                             </div>
                           </div>

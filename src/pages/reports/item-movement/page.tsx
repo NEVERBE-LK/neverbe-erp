@@ -18,6 +18,7 @@ import { generateTableReportPDFPreview } from "@/lib/pdf/exportTableReportPDF";
 import { exportReportWorkbook } from "@/lib/reports/exportReportExcel";
 import { useReportPDFPreview } from "@/hooks/useReportPDFPreview";
 import toast from "react-hot-toast";
+import { formatVariantName } from "@/utils/format";
 
 interface ItemMovementRow {
   productRef: string;
@@ -195,7 +196,7 @@ const ItemMovementPage: React.FC = () => {
               i.productRef,
               i.productName,
               i.variantRef,
-              i.variantName,
+              formatVariantName(i.variantName),
               i.size,
               i.soldQty,
               i.receivedQty,
@@ -275,7 +276,7 @@ const ItemMovementPage: React.FC = () => {
         rows: report.items.map((i) => ({
           ref: i.productRef || "—",
           product: { value: i.productName || i.productRef, tone: "bold" },
-          variant: i.variantName || i.variantRef || "—",
+          variant: formatVariantName(i.variantName) || i.variantRef || "—",
           size: i.size || "—",
           sold: { value: String(i.soldQty), tone: "negative" },
           received: { value: String(i.receivedQty), tone: "positive" },
@@ -325,8 +326,8 @@ const ItemMovementPage: React.FC = () => {
           <div className="text-xs font-semibold text-text-main">
             {r.productName || r.productRef}
           </div>
-          <div className="text-[11px] text-text-sub font-mono">
-            {r.variantName || r.variantRef}
+          <div className="text-[11px] text-text-sub font-mono uppercase">
+            {formatVariantName(r.variantName) || r.variantRef}
             {r.variantRef ? ` (${r.variantRef})` : ""}
             {r.size ? ` · ${r.size}` : ""}
           </div>

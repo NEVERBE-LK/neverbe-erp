@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { IconAlertTriangle, IconRefresh } from "@tabler/icons-react";
 import { List, Avatar, Tag, Button, Typography } from "antd";
 import Spinner from "../shared/Spinner";
+import { formatVariantName } from "@/utils/format";
 
 interface LowStockItem {
   productId: string;
@@ -106,8 +107,8 @@ const LowStockAlerts = () => {
                       <span className="text-xs font-semibold text-text-main truncate max-w-[180px]">
                         {item.productName}
                       </span>
-                      <span className="text-[10px] text-text-sub mt-0.5 truncate max-w-[180px]">
-                        {item.variantName} • Size {item.size}
+                      <span className="text-[10px] text-text-sub mt-0.5 truncate max-w-[180px] uppercase">
+                        {formatVariantName(item.variantName)} • Size {item.size}
                       </span>
                     </div>
                   </div>

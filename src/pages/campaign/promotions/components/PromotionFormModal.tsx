@@ -14,6 +14,7 @@ import {
 } from "@tabler/icons-react";
 import AIDescriptionTextarea from "@/components/AIDescriptionTextarea";
 import { DropdownOption } from "../../../master/products/page";
+import { formatVariantName } from "@/utils/format";
 import {
   Modal,
   Form,
@@ -628,7 +629,7 @@ const PromotionFormModal: React.FC<Props> = ({
                                                 key={v.variantId}
                                                 value={v.variantId}
                                               >
-                                                {v.variantName}
+                                                {formatVariantName(v.variantName)}
                                               </Option>
                                             ))}
                                           </Select>

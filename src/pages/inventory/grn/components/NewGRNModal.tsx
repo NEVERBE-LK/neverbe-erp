@@ -15,6 +15,7 @@ import { IconPackage, IconShoppingCart, IconInfoCircle } from "@tabler/icons-rea
 import api from "@/lib/api";
 import toast from "react-hot-toast";
 import { dayjs } from "@/utils/dateUtils";
+import { formatVariantName } from "@/utils/format";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
@@ -274,7 +275,7 @@ const NewGRNModal: React.FC<NewGRNModalProps> = ({
         <div className="flex flex-col">
           <span className="font-bold text-text-main text-xs">{i.productName}</span>
           <span className="text-[10px] text-text-muted">
-            {i.variantName ? `${i.variantName} / ` : ""}
+            {i.variantName ? `${formatVariantName(i.variantName)} / ` : ""}
             {i.size}
           </span>
         </div>

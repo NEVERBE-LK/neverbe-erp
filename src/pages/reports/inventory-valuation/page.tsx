@@ -17,6 +17,7 @@ import { generateTableReportPDFPreview } from "@/lib/pdf/exportTableReportPDF";
 import { exportReportWorkbook } from "@/lib/reports/exportReportExcel";
 import { useReportPDFPreview } from "@/hooks/useReportPDFPreview";
 import toast from "react-hot-toast";
+import { formatVariantName } from "@/utils/format";
 
 interface InventoryValuationItem {
   productRef: string;
@@ -190,7 +191,7 @@ const InventoryValuationPage: React.FC = () => {
               i.productName,
               i.category,
               i.brand,
-              i.variantName,
+              formatVariantName(i.variantName),
               i.size,
               i.stockName,
               i.quantity,
@@ -308,7 +309,7 @@ const InventoryValuationPage: React.FC = () => {
           ref: i.productRef,
           product: { value: i.productName, tone: "bold" },
           catBrand: [i.category, i.brand].filter(Boolean).join(" · ") || "—",
-          variant: `${i.variantName || "—"}${i.size ? ` · ${i.size}` : ""}`,
+          variant: `${formatVariantName(i.variantName) || "—"}${i.size ? ` · ${i.size}` : ""}`,
           location: i.stockName,
           qty: { value: String(i.quantity), tone: "bold" },
           unitCost: fmt(i.buyingPrice),
@@ -349,8 +350,8 @@ const InventoryValuationPage: React.FC = () => {
           <div className="text-xs font-semibold text-text-main">
             {r.productName}
           </div>
-          <div className="text-[11px] text-text-sub font-mono">
-            {r.variantName} {r.size ? `· ${r.size}` : ""}
+          <div className="text-[11px] text-text-sub font-mono uppercase">
+            {formatVariantName(r.variantName)} {r.size ? `· ${r.size}` : ""}
           </div>
         </div>
       ),

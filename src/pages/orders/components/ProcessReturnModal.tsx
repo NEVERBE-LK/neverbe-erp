@@ -6,6 +6,7 @@ import api from "@/lib/api";
 import { Order } from "@/model/Order";
 import { REFUND_METHOD_OPTIONS } from "@/constant";
 import { getOrderReturnableAction, processOrderReturnAction } from "@/actions/ordersActions";
+import { formatVariantName } from "@/utils/format";
 
 interface ProcessReturnModalProps {
   open: boolean;
@@ -214,7 +215,7 @@ export const ProcessReturnModal: React.FC<ProcessReturnModalProps> = ({
                   <div className="min-w-0">
                     <div className="font-bold text-text-main truncate">{r.name}</div>
                     <div className="text-[11px] text-text-muted font-mono">
-                      {r.variantName || "Standard"} • Size {r.size || "—"} • Rem: {r.remainingQuantity}/{r.originalQuantity} • Rs.{" "}
+                      {formatVariantName(r.variantName) || "STANDARD"} • Size {r.size || "—"} • Rem: {r.remainingQuantity}/{r.originalQuantity} • Rs.{" "}
                       {(r.price - r.discount).toLocaleString()}
                     </div>
                   </div>

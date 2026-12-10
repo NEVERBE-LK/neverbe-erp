@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ExchangeRecord } from "@/model/ExchangeRecord";
 import { IconRefresh, IconNotes } from "@tabler/icons-react";
 import { formatSLDateTime } from "@/utils/dateUtils";
+import { formatVariantName } from "@/utils/format";
 
 const { Text } = Typography;
 
@@ -136,7 +137,7 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
                           type="secondary"
                           className="text-[11px] font-medium italic block"
                         >
-                          {item.size} {item.variantName ? `• ${item.variantName}` : ""}
+                          {item.size} {item.variantName ? `• ${formatVariantName(item.variantName)}` : ""}
                         </Text>
                       </div>
                       <div className="text-right shrink-0 font-mono">
@@ -188,7 +189,7 @@ export const OrderExchangeHistory: React.FC<OrderExchangeHistoryProps> = ({
                             type="secondary"
                             className="text-[11px] font-medium italic block"
                           >
-                            {item.size} {item.variantName ? `• ${item.variantName}` : ""}
+                            {item.size} {item.variantName ? `• ${formatVariantName(item.variantName)}` : ""}
                           </Text>
                         </div>
                         <div className="text-right shrink-0 font-mono">

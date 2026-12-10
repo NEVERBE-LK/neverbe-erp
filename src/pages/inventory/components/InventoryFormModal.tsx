@@ -6,6 +6,7 @@ import { InventoryItem } from "@/model/InventoryItem";
 import Spinner from "@/pages/components/shared/Spinner";
 import { Modal, Form, Select, InputNumber, Row, Col, Space, Typography } from "antd";
 import { IconBox, IconMapPin, IconScale, IconPackage } from "@tabler/icons-react";
+import { formatVariantName } from "@/utils/format";
 
 const { Option } = Select;
 const { Text } = Typography;
@@ -296,8 +297,8 @@ const InventoryFormModal: React.FC<StockFormModalProps> = ({
                     <div className="h-5 w-px bg-panel self-center" />
                     <div>
                       <span className="block text-[8px] font-bold text-text-muted uppercase tracking-wider font-mono">Active Variant</span>
-                      <span className="text-xs font-bold text-brand truncate max-w-[120px] block font-mono">
-                        {selectedVariant.label}
+                      <span className="text-xs font-bold text-brand truncate max-w-[120px] block font-mono uppercase">
+                        {formatVariantName(selectedVariant.label)}
                       </span>
                     </div>
                   </>
@@ -342,7 +343,7 @@ const InventoryFormModal: React.FC<StockFormModalProps> = ({
           >
             {variants.map((v) => (
               <Option key={v.id} value={v.id}>
-                {v.label}
+                {formatVariantName(v.label)}
               </Option>
             ))}
           </Select>

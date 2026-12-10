@@ -17,6 +17,7 @@ import { useAppSelector } from "@/lib/hooks";
 import type { ColumnsType } from "antd/es/table";
 import { ProductVariant } from "@/model/ProductVariant";
 import { InventoryItem } from "@/model/InventoryItem";
+import { formatVariantName } from "@/utils/format";
 
 const ProductViewPage = () => {
   const params = useParams();
@@ -75,7 +76,7 @@ const ProductViewPage = () => {
       dataIndex: "variantName",
       key: "variantName",
       render: (text: string) => (
-        <span className="font-semibold text-text-main text-xs">{text}</span>
+        <span className="font-semibold text-text-main text-xs uppercase">{formatVariantName(text)}</span>
       ),
     },
     {

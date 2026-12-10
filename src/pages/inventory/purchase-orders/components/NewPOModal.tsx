@@ -16,6 +16,7 @@ import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
 import { useConfirmationDialog } from "@/contexts/ConfirmationDialogContext";
 import dayjs from "dayjs";
+import { formatVariantName } from "@/utils/format";
 
 // Fluid label style
 const labelClass = "block text-xs font-bold text-text-muted uppercase tracking-wider mb-2 font-mono";
@@ -299,7 +300,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
       key: "variantSize",
       render: (_, item) => (
         <span className="text-text-muted text-[10px] font-semibold uppercase">
-          {item.variantName ? `${item.variantName} / ` : ""}
+          {item.variantName ? `${formatVariantName(item.variantName)} / ` : ""}
           {item.size}
         </span>
       ),
@@ -409,7 +410,7 @@ const NewPOModal: React.FC<NewPOModalProps> = ({
                       disabled={availableVariants.length === 0}
                       options={availableVariants.map((v) => ({
                         value: v.id,
-                        label: v.label,
+                        label: formatVariantName(v.label),
                       }))}
                     />
                   </div>

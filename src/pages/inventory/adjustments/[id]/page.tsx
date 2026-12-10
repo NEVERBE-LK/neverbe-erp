@@ -8,6 +8,7 @@ import dayjs from "dayjs";
 
 import PageContainer from "@/pages/components/container/PageContainer";
 import Spinner from "@/pages/components/shared/Spinner";
+import { formatVariantName } from "@/utils/format";
 import toast from "react-hot-toast";
 import { useAppSelector } from "@/lib/hooks";
 import { RootState } from "@/lib/store";
@@ -367,8 +368,8 @@ export default function AdjustmentDetailPage() {
             <div className="flex flex-col">
               <span className="font-semibold text-text-main text-xs">{item.productName}</span>
               {item.variantName && (
-                <span className="block text-[10px] text-text-muted font-normal">
-                  {item.variantName}
+                <span className="block text-[10px] text-text-muted font-normal uppercase">
+                  {formatVariantName(item.variantName)}
                 </span>
               )}
             </div>
@@ -719,7 +720,7 @@ export default function AdjustmentDetailPage() {
                         </span>
                         {item.variantName && (
                           <span className="text-[10px] text-text-muted block uppercase tracking-wide">
-                            {item.variantName}
+                            {formatVariantName(item.variantName)}
                           </span>
                         )}
                         <div className="mt-1 flex flex-wrap items-center gap-1.5">
