@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Modal, Form, Input, Select, DatePicker, Checkbox, Row, Col } from "antd";
 import { IconTruck, IconShieldCheck, IconShieldX } from "@tabler/icons-react";
+import { CopyButton } from "@/components/CopyButton";
 import toast from "react-hot-toast";
 import dayjs from "dayjs";
 import { Order } from "@/model/Order";
@@ -72,6 +73,16 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
     balanceDue: codBalance,
   } = getOrderFinancialSummary(order);
   const isHighRisk = (order.riskStatus === "HIGH_RISK" || order.ipqsRiskLevel === "CRITICAL") && isCOD;
+  const recipientName = order.customer?.shippingName || order.customer?.name || "";
+  const recipientPhone = order.customer?.shippingPhone || order.customer?.phone || "";
+  const recipientEmail = order.customer?.email || "";
+  const shippingFullAddress = [
+    order.customer?.shippingAddress || order.customer?.address,
+    order.customer?.shippingCity || order.customer?.city,
+    order.customer?.shippingZip || order.customer?.zip,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <Modal
@@ -88,8 +99,11 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
           <div className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
             <IconTruck size={20} />
           </div>
-          <div>
-            <div className="leading-tight">Ship Website Order #{order.orderId}</div>
+          <div className="min-w-0">
+            <div className="leading-tight flex items-center gap-1.5 flex-wrap">
+              <span>Ship Website Order #{order.orderId}</span>
+              <CopyButton value={order.orderId} label="Order ID" />
+            </div>
             <div className="text-xs font-mono text-text-muted font-normal">
               Source: {order.from || "Website"} • {order.customer?.name || "Customer"}
             </div>
@@ -112,15 +126,33 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
               <div className="text-[10px] font-bold text-text-muted uppercase tracking-wider mb-1">
                 Customer Delivery Contact
               </div>
-              <div className="text-xs font-bold text-text-main">
-                {order.customer?.shippingName || order.customer?.name || "N/A"}
-              </div>
-              <div className="text-xs text-text-muted">
-                {order.customer?.shippingPhone || order.customer?.phone || "No Phone"}
-              </div>
-              <div className="text-xs text-text-muted truncate">
-                {order.customer?.shippingAddress || order.customer?.address},{" "}
-                {order.customer?.shippingCity || order.customer?.city}
+              <div className="space-y-1">
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <span className="text-xs font-bold text-text-main break-words">
+                    {recipientName || "N/A"}
+                  </span>
+                  <CopyButton value={recipientName} label="Recipient name" />
+                </div>
+                <div className="flex items-center justify-between gap-2 min-w-0">
+                  <span className="text-xs text-text-muted font-mono break-all">
+                    {recipientPhone || "No Phone"}
+                  </span>
+                  <CopyButton value={recipientPhone} label="Phone number" />
+                </div>
+                {recipientEmail && (
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <span className="text-xs text-text-muted break-all">
+                      {recipientEmail}
+                    </span>
+                    <CopyButton value={recipientEmail} label="Email" />
+                  </div>
+                )}
+                <div className="flex items-start justify-between gap-2 min-w-0">
+                  <span className="text-xs text-text-muted break-words">
+                    {shippingFullAddress || "No Address"}
+                  </span>
+                  <CopyButton value={shippingFullAddress} label="Shipping address" />
+                </div>
               </div>
             </Col>
             <Col xs={24} sm={12}>
@@ -139,12 +171,18 @@ export const ProcessOrderModal: React.FC<ProcessOrderModalProps> = ({
                   </span>
                 )}
               </div>
-              <div className="text-xs font-mono font-bold text-text-main">
-                Total: Rs. {(order.total || 0).toLocaleString("en-LK", { minimumFractionDigits: 2 })}
+              <div className="text-xs font-mono font-bold text-text-main flex items-center justify-between gap-2">
+                <span>
+                  Total: Rs. {(order.total || 0).toLocaleString("en-LK", { minimumFractionDigits: 2 })}
+                </span>
+                <CopyButton value={(order.total || 0).toFixed(2)} label="Order total" />
               </div>
               {isCOD && codBalance > 0 && (
-                <div className="text-xs font-mono font-bold text-amber-700">
-                  COD Collect: Rs. {codBalance.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
+                <div className="text-xs font-mono font-bold text-amber-700 flex items-center justify-between gap-2">
+                  <span>
+                    COD Collect: Rs. {codBalance.toLocaleString("en-LK", { minimumFractionDigits: 2 })}
+                  </span>
+                  <CopyButton value={codBalance.toFixed(2)} label="COD amount" />
                 </div>
               )}
               <div className="text-[11px] text-text-muted">

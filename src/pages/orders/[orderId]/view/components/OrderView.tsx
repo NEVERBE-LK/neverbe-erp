@@ -26,11 +26,11 @@ import {
   IconReceiptRefund,
   IconHistory,
   IconChevronDown,
-  IconCopy,
   IconExternalLink,
   IconMapPin,
   IconAlertTriangle,
 } from "@tabler/icons-react";
+import { CopyButton } from "@/components/CopyButton";
 
 import { OrderExchangeHistory } from "../../components/OrderExchangeHistory";
 import CommunicationHub from "../../components/CommunicationHub";
@@ -281,15 +281,6 @@ const OrderView = ({ orderId }: { orderId: string }) => {
         }
       },
     });
-  };
-
-  const handleCopyTracking = async (waybill: string) => {
-    try {
-      await navigator.clipboard.writeText(waybill);
-      toast.success("Tracking number copied");
-    } catch {
-      toast.error("Could not copy tracking number");
-    }
   };
 
   if (loadingOrder) {
@@ -569,9 +560,12 @@ const OrderView = ({ orderId }: { orderId: string }) => {
             </Link>
 
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-lg sm:text-2xl font-extrabold text-text-main tracking-tight font-mono m-0 break-all">
-                #{order?.orderId}
-              </h1>
+              <div className="inline-flex items-center gap-1.5 min-w-0">
+                <h1 className="text-lg sm:text-2xl font-extrabold text-text-main tracking-tight font-mono m-0 break-all">
+                  #{order?.orderId}
+                </h1>
+                <CopyButton value={order?.orderId} label="Order ID" />
+              </div>
               <ChannelBadge source={order?.from} />
             </div>
 
@@ -1073,34 +1067,46 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                 <div className="w-10 h-10 rounded-full bg-brand text-white font-bold flex items-center justify-center text-xs font-mono shrink-0">
                   {getInitials(order.customer.name)}
                 </div>
-                <div className="min-w-0">
-                  <span className="block font-bold text-sm text-text-main truncate">
-                    {order.customer.name}
-                  </span>
-                  <span className="block text-[11px] text-text-sub font-mono truncate">
-                    User: {order.userId || "GUEST"}
-                  </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <span className="block font-bold text-sm text-text-main truncate">
+                      {order.customer.name}
+                    </span>
+                    <CopyButton value={order.customer.name} label="Customer name" />
+                  </div>
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <span className="block text-[11px] text-text-sub font-mono truncate">
+                      User: {order.userId || "GUEST"}
+                    </span>
+                    {order.userId && <CopyButton value={order.userId} label="User ID" />}
+                  </div>
                 </div>
               </div>
 
               <div className="space-y-2 text-xs">
                 {order.customer.phone && (
-                  <a
-                    href={`tel:${order.customer.phone}`}
-                    className="flex items-center gap-2 text-text-sub hover:text-text-main font-mono break-all"
-                  >
-                    <IconPhone size={14} className="shrink-0" />
-                    <span>{order.customer.phone}</span>
-                  </a>
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <a
+                      href={`tel:${order.customer.phone}`}
+                      className="flex items-center gap-2 text-text-sub hover:text-text-main font-mono break-all min-w-0"
+                    >
+                      <IconPhone size={14} className="shrink-0" />
+                      <span>{order.customer.phone}</span>
+                    </a>
+                    <CopyButton value={order.customer.phone} label="Phone number" />
+                  </div>
                 )}
                 {order.customer.email && (
-                  <a
-                    href={`mailto:${order.customer.email}`}
-                    className="flex items-center gap-2 text-text-sub hover:text-text-main break-all"
-                  >
-                    <IconMail size={14} className="shrink-0" />
-                    <span>{order.customer.email}</span>
-                  </a>
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <a
+                      href={`mailto:${order.customer.email}`}
+                      className="flex items-center gap-2 text-text-sub hover:text-text-main break-all min-w-0"
+                    >
+                      <IconMail size={14} className="shrink-0" />
+                      <span>{order.customer.email}</span>
+                    </a>
+                    <CopyButton value={order.customer.email} label="Email" />
+                  </div>
                 )}
               </div>
 
@@ -1122,37 +1128,78 @@ const OrderView = ({ orderId }: { orderId: string }) => {
               </h3>
             </div>
 
-            {order?.customer && (
-              <div className="space-y-3">
-                <div>
-                  <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
-                    Shipping Destination
-                  </span>
-                  <p className="font-bold m-0 break-words">
-                    {order.customer.shippingName || order.customer.name}
-                  </p>
-                  <p className="text-text-sub m-0 mt-0.5 break-words">
-                    {order.customer.shippingAddress || "Same as billing"}
-                    {order.customer.shippingCity && `, ${order.customer.shippingCity}`}
-                  </p>
-                  {order.deliveryInstructions && (
-                    <p className="mt-1.5 mb-0 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-semibold break-words">
-                      Note: {order.deliveryInstructions}
-                    </p>
-                  )}
-                </div>
+            {order?.customer &&
+              (() => {
+                const shippingName = order.customer.shippingName || order.customer.name || "";
+                const shippingPhone = order.customer.shippingPhone || order.customer.phone || "";
+                const shippingFullAddress = [
+                  order.customer.shippingAddress || order.customer.address,
+                  order.customer.shippingCity || order.customer.city,
+                  order.customer.shippingZip || order.customer.zip,
+                ]
+                  .filter(Boolean)
+                  .join(", ");
+                const billingFullAddress = [
+                  order.customer.address,
+                  order.customer.city,
+                  order.customer.zip,
+                ]
+                  .filter(Boolean)
+                  .join(", ");
 
-                <div>
-                  <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
-                    Billing Address
-                  </span>
-                  <p className="text-text-sub m-0 break-words">
-                    {order.customer.address || "—"}
-                    {order.customer.city && `, ${order.customer.city}`}
-                  </p>
-                </div>
-              </div>
-            )}
+                return (
+                  <div className="space-y-3">
+                    <div>
+                      <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
+                        Shipping Destination
+                      </span>
+                      <div className="flex items-center justify-between gap-2 min-w-0">
+                        <p className="font-bold m-0 break-words">
+                          {shippingName}
+                        </p>
+                        <CopyButton value={shippingName} label="Recipient name" />
+                      </div>
+                      {shippingPhone && (
+                        <div className="flex items-center justify-between gap-2 mt-0.5 min-w-0">
+                          <span className="text-text-sub font-mono break-all">
+                            {shippingPhone}
+                          </span>
+                          <CopyButton value={shippingPhone} label="Shipping phone" />
+                        </div>
+                      )}
+                      <div className="flex items-start justify-between gap-2 mt-0.5 min-w-0">
+                        <p className="text-text-sub m-0 break-words">
+                          {shippingFullAddress || "Same as billing"}
+                        </p>
+                        <CopyButton value={shippingFullAddress} label="Shipping address" />
+                      </div>
+                      {order.deliveryInstructions && (
+                        <div className="mt-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 font-semibold flex items-start justify-between gap-2">
+                          <p className="m-0 break-words">
+                            Note: {order.deliveryInstructions}
+                          </p>
+                          <CopyButton
+                            value={order.deliveryInstructions}
+                            label="Delivery instructions"
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    <div>
+                      <span className="block text-[10px] font-bold text-text-sub uppercase font-mono mb-1">
+                        Billing Address
+                      </span>
+                      <div className="flex items-start justify-between gap-2 min-w-0">
+                        <p className="text-text-sub m-0 break-words">
+                          {billingFullAddress || "—"}
+                        </p>
+                        <CopyButton value={billingFullAddress} label="Billing address" />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
 
             <Divider className="my-2" />
 
@@ -1170,14 +1217,7 @@ const OrderView = ({ orderId }: { orderId: string }) => {
                 {order?.trackingNumber ? (
                   <div className="flex items-center gap-1 min-w-0">
                     <span className="font-bold truncate">{order.trackingNumber}</span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyTracking(order.trackingNumber!)}
-                      className="p-1 rounded hover:bg-panel text-text-sub border-none bg-transparent cursor-pointer shrink-0"
-                      title="Copy waybill"
-                    >
-                      <IconCopy size={13} />
-                    </button>
+                    <CopyButton value={order.trackingNumber} label="Tracking number" />
                   </div>
                 ) : (
                   <span className="font-bold">—</span>
