@@ -108,10 +108,13 @@ export default function PettyCashList() {
 
       const { data } = await api.get(url);
 
-      setPettyCashList(Array.isArray(data) ? data : data.data || []);
+      const list = Array.isArray(data)
+        ? data
+        : data?.dataList || data?.data || [];
+      setPettyCashList(list);
       setPagination((prev) => ({
         ...prev,
-        total: Array.isArray(data) ? data.length : data.total || 0,
+        total: Array.isArray(data) ? data.length : (data?.total ?? data?.rowCount ?? list.length),
       }));
     } catch (error) {
       console.error("Failed to fetch petty cash list", error);
